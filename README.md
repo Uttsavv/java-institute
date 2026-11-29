@@ -8,7 +8,7 @@ The lessons follow the chapter order of the free book [Modern Java](https://java
 The app is a fork of [Effect Institute](https://github.com/kitlangton/effect-institute) by Kit Langton (MIT), whose lesson engine, player and teaching style it reuses.
 Narration is generated locally with the open [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) voice model (Apache-2.0); see [`scripts/kokoro/README.md`](scripts/kokoro/README.md).
 
-Chapters so far: Welcome, Set Up, First Steps, Local Variables, Booleans, Integers.
+Chapters so far: Welcome, Set Up, First Steps, Local Variables, Booleans, Integers, Floating Point Numbers, Characters, Strings, Standard Input.
 
 The rest of this README is the engine's documentation, kept from Effect Institute. Lesson code is highlighted as Java.
 

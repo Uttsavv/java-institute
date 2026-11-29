@@ -1,9 +1,13 @@
 import { createHash } from "node:crypto"
 import booleans from "@content/booleans/index.ts"
+import characters from "@content/characters/index.ts"
 import firstSteps from "@content/first-steps/index.ts"
+import floatingPoint from "@content/floating-point/index.ts"
 import integers from "@content/integers/index.ts"
 import intro from "@content/intro/index.ts"
 import setup from "@content/setup/index.ts"
+import standardInput from "@content/standard-input/index.ts"
+import strings from "@content/strings/index.ts"
 import variables from "@content/variables/index.ts"
 import { describe, expect, it } from "vitest"
 import { compileSlideshow } from "@/lib/animated-code/animation"
@@ -20,11 +24,19 @@ const expected: Record<string, string> = {
 	"booleans/operator-precedence": "23c3d8f3da239598",
 	"booleans/or": "48f5989409000435",
 	"booleans/true-and-false": "83c50ad775a7fb8d",
+	"characters/char": "96ea0713095c4e48",
+	"characters/chars-are-numbers": "eb0706beb7449809",
+	"characters/escape-sequences": "6f68e17832e21f0f",
 	"first-steps/comments": "c9b2b1f7ee3b059d",
 	"first-steps/formatting": "817ec2608c261ba7",
 	"first-steps/hello-world": "0c8a49eb907809e6",
 	"first-steps/print-and-println": "82b4ed921a399cd6",
 	"first-steps/semicolons": "7260625a65348a08",
+	"floating-point/accuracy": "671dbf86f8ae0c88",
+	"floating-point/conversions": "279a7ce6a483dd8e",
+	"floating-point/double": "dbe5696dc955b262",
+	"floating-point/nan-and-infinity": "71d9ef5e847f92df",
+	"floating-point/square-root": "22cb8889200510b2",
 	"integers/arithmetic": "98c144a94917b6eb",
 	"integers/comparison": "176b46abd8ee4a13",
 	"integers/division": "95e48b3623663f1e",
@@ -39,6 +51,13 @@ const expected: Record<string, string> = {
 	"setup/install-java": "4fdf31c3b23c8ac7",
 	"setup/run-java-programs": "d5c8a0874812c76b",
 	"setup/the-terminal": "6ca8ab6b9a708a67",
+	"standard-input/prompting": "a3b9ce99553ccc21",
+	"standard-input/reading-numbers": "32626b67454ae847",
+	"strings/concatenation": "1540b2d1055b3101",
+	"strings/length-and-charat": "49319318c1dfaa0e",
+	"strings/string-equality": "6924248c886b041e",
+	"strings/string-escapes": "562ddd5ba5e05dff",
+	"strings/string-literals": "b4c3a092835d9997",
 	"variables/declaring-variables": "c25c38887a43e86f",
 	"variables/delayed-assignment": "c8ec884f96cec457",
 	"variables/final-variables": "4daf0101446db122",
@@ -82,7 +101,18 @@ const canonical = (value: unknown): string =>
 
 const render = async () => {
 	const hashes: Record<string, string> = {}
-	for (const chapter of [intro, setup, firstSteps, variables, booleans, integers]) {
+	for (const chapter of [
+		intro,
+		setup,
+		firstSteps,
+		variables,
+		booleans,
+		integers,
+		floatingPoint,
+		characters,
+		strings,
+		standardInput,
+	]) {
 		for (const section of compileSectionsWithGroups(chapter, { includeDrafts: true })) {
 			const slideshowData = section.animation && (await compileSlideshow(section.animation))
 			const steps = section.animation?.steps
