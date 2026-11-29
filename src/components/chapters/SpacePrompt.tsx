@@ -7,9 +7,11 @@ import { hoverSessionAtom, optionHeldAtom, overrideTooltipAtom } from "@/atoms/c
 interface SpacePromptProps {
 	variant: "begin" | "continue" | "home"
 	onClick?: () => void
+	/** Touch layout: say "Tap to …" instead of showing the SPACE key. */
+	touch?: boolean
 }
 
-export function SpacePrompt({ variant, onClick }: SpacePromptProps) {
+export function SpacePrompt({ variant, onClick, touch = false }: SpacePromptProps) {
 	const setHoverSession = useAtomSet(hoverSessionAtom)
 	const setOverrideTooltip = useAtomSet(overrideTooltipAtom)
 	const optionHeld = useAtomValue(optionHeldAtom)
@@ -83,18 +85,25 @@ export function SpacePrompt({ variant, onClick }: SpacePromptProps) {
 					}}
 				/>
 
-				<div className="flex items-center gap-2 relative z-10">
-					<span className="text-white/60 text-xs font-medium tracking-wide">Press</span>
-					<motion.kbd
-						initial={{ backgroundColor: "rgba(255,255,255,0.25)" }}
-						animate={{ backgroundColor: "rgba(255,255,255,0.15)" }}
-						transition={{ type: "spring", visualDuration: 2, bounce: 0 }}
-						className="px-2 h-5 text-white/70 text-[11px] font-medium flex items-center justify-center border border-[var(--border-subtle)]"
-					>
-						SPACE
-					</motion.kbd>
-					<span className="text-white/60 text-xs font-medium tracking-wide">to {displayText}</span>
-				</div>
+				{touch ? (
+					<div className="flex items-center gap-2 relative z-10">
+						<span className="text-white/70 text-xs font-medium tracking-wide">Tap to {displayText}</span>
+						<ArrowDownIcon size={12} weight="bold" className="text-white/50" />
+					</div>
+				) : (
+					<div className="flex items-center gap-2 relative z-10">
+						<span className="text-white/60 text-xs font-medium tracking-wide">Press</span>
+						<motion.kbd
+							initial={{ backgroundColor: "rgba(255,255,255,0.25)" }}
+							animate={{ backgroundColor: "rgba(255,255,255,0.15)" }}
+							transition={{ type: "spring", visualDuration: 2, bounce: 0 }}
+							className="px-2 h-5 text-white/70 text-[11px] font-medium flex items-center justify-center border border-[var(--border-subtle)]"
+						>
+							SPACE
+						</motion.kbd>
+						<span className="text-white/60 text-xs font-medium tracking-wide">to {displayText}</span>
+					</div>
+				)}
 			</motion.button>
 		</motion.div>
 	)

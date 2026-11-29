@@ -19,6 +19,7 @@ export const FooterLinks = React.memo(function FooterLinks({ uppercase = false }
 			<Link
 				to="/changelog"
 				onClick={playClick}
+				aria-label="Changelog"
 				className="flex items-center gap-1.5 px-3 sm:px-4 h-full text-xs text-white/50 hover:text-white hover:bg-white/6 uppercase tracking-wide cursor-default"
 			>
 				<GitMergeIcon size={14} weight="fill" className="text-white/30" />
@@ -29,6 +30,7 @@ export const FooterLinks = React.memo(function FooterLinks({ uppercase = false }
 				target="_blank"
 				rel="noopener noreferrer"
 				onClick={playClick}
+				aria-label="Book source"
 				className="flex items-center gap-1.5 px-3 sm:px-4 h-full text-xs text-white/50 hover:text-white hover:bg-white/6 uppercase tracking-wide cursor-default"
 			>
 				<CoffeeIcon size={14} weight="fill" className="text-white/30" />
@@ -39,6 +41,7 @@ export const FooterLinks = React.memo(function FooterLinks({ uppercase = false }
 				target="_blank"
 				rel="noopener noreferrer"
 				onClick={playClick}
+				aria-label="Inspired by Effect Institute"
 				className="group flex items-center gap-1.5 px-3 sm:px-4 h-full text-xs text-white/50 hover:text-white hover:bg-white/6 uppercase tracking-wide cursor-default"
 			>
 				<HeartIcon size={12} weight="fill" className="text-white/30 group-hover:text-red-500" />

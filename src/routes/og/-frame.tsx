@@ -20,7 +20,7 @@ export function OGFrame({ children }: { children: ReactNode }) {
 					<div className="grid grid-cols-2 border-b border-white/20">
 						<Cell>
 							<div className="flex items-center gap-3">
-								<span>EFFECT.INSTITUTE</span>
+								<span>JAVA.INSTITUTE</span>
 							</div>
 						</Cell>
 						<Cell className="justify-end text-white/60">

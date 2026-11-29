@@ -102,14 +102,14 @@ const scope = section("inner-scope", {
 
 const anonymousMain = section("anonymous-main-class", {
 	transcript: `
-		Here's a reveal. When you wrote classes next to a plain \`void main\`, you were inside an
+		Think back to the classes you wrote next to a plain \`void main\`. They were sitting inside the
 		**anonymous main class** the whole time.
 
-		Java quietly wraps your file in a class. That means every class you declared there was really an inner class.
+		Java quietly wraps that file in a class. That means every class you declared there was really an inner class.
 
 		That's why those classes could see your top level fields.
-		It's also why a static factory method on them failed: a static method has no instance around,
-		so it can't make an inner class.
+		It's also why a static factory method on them won't compile: a static method has no instance around,
+		so it can't make an inner class. Put such a class in its own file instead.
 	`,
 	code: {
 		animation: stack(

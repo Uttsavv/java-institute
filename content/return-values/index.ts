@@ -115,7 +115,7 @@ const voidMethods = section("void-and-bare-return", {
 	code: {
 		animation: stack(
 			line("sig", "void greet(String name) {"),
-			slot.optional("guard", line("guard", "    if (name.isEmpty()) {")),
+			slot.optional("guard", line("guard", "    if (name.length() == 0) {")),
 			slot.optional("ret", line("ret", "        return;")),
 			slot.optional("endif", line("endif", "    }")),
 			line("print", '    IO.println("Hello, " + name);'),

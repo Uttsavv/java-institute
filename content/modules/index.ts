@@ -115,7 +115,7 @@ const moduleImports = section("module-imports", {
 
 		And here's a secret. When your file has a plain main method with no class around it,
 		Java acts as if you wrote this import for you.
-		That's why \`ArrayList\` worked without any import at all.
+		That's why \`ArrayList\` and friends work in these files without any import at all.
 	`,
 	code: {
 		animation: stack(

@@ -17,7 +17,7 @@ const instant = section("instant", {
 		animation: stack(
 			line("imp", "import java.time.Instant;"),
 			line("now", "var now = Instant.now();"),
-			line("p1", ["IO.println(now);", slot.optional("o1", output("2026-11-29T14:03:12.481925103Z"))]),
+			line("p1", ["IO.println(now);", slot.optional("o1", output("2026-11-29T14:03:12.481925Z"))]),
 			slot.optional("epoch", line("epoch", "var dayTwo = Instant.ofEpochMilli(86_400_000);")),
 			slot.optional("p2", line("p2", ["IO.println(dayTwo);", slot.optional("o2", output("1970-01-02T00:00:00Z"))])),
 		),

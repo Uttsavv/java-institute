@@ -55,7 +55,7 @@ const extend = section("extensions", {
 
 		For a real challenge, try **ultimate tic-tac-toe**, where every square holds a smaller board of its own.
 
-		Later in the course you'll learn enough to add a clickable window, or even play against a friend over the internet.
+		And once you know more Java, you could add a clickable window, or even play against a friend over the internet.
 	`,
 	code: {
 		animation: stack(

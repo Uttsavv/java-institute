@@ -89,7 +89,8 @@ const withSize = section("grid-with-size", {
 		This makes a board that's eight rows tall and eight columns wide.
 
 		Every inner row is created for you, and every element gets the usual default value.
-		Zero for numbers, false for booleans, and null for strings.
+		Zero for numbers, false for booleans.
+		Strings get a special value called null, which means no value at all. We'll look at null properly soon.
 		Asking for the length of the outer array tells you how many rows there are.
 	`,
 	code: {

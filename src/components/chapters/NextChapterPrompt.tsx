@@ -7,9 +7,11 @@ import { hoverSessionAtom, optionHeldAtom, overrideTooltipAtom } from "@/atoms/c
 interface NextChapterPromptProps {
 	chapterTitle: string
 	onClick?: () => void
+	/** Touch layout: say "Tap to continue to …" instead of showing the Space key. */
+	touch?: boolean
 }
 
-export function NextChapterPrompt({ chapterTitle, onClick }: NextChapterPromptProps) {
+export function NextChapterPrompt({ chapterTitle, onClick, touch = false }: NextChapterPromptProps) {
 	const setHoverSession = useAtomSet(hoverSessionAtom)
 	const setOverrideTooltip = useAtomSet(overrideTooltipAtom)
 	const optionHeld = useAtomValue(optionHeldAtom)
@@ -67,9 +69,15 @@ export function NextChapterPrompt({ chapterTitle, onClick }: NextChapterPromptPr
 				/>
 
 				<div className="flex items-center gap-2 relative z-10">
-					<span className="text-white/50 text-xs font-medium tracking-wide">Press</span>
-					<kbd className="px-1.5 py-0.5 bg-white/10 text-white/60 text-[10px] font-medium">Space</kbd>
-					<span className="text-white/50 text-xs font-medium tracking-wide">to continue to</span>
+					{touch ? (
+						<span className="text-white/50 text-xs font-medium tracking-wide">Tap to continue to</span>
+					) : (
+						<>
+							<span className="text-white/50 text-xs font-medium tracking-wide">Press</span>
+							<kbd className="px-1.5 py-0.5 bg-white/10 text-white/60 text-[10px] font-medium">Space</kbd>
+							<span className="text-white/50 text-xs font-medium tracking-wide">to continue to</span>
+						</>
+					)}
 					<span className="text-white/70 text-xs font-medium">{chapterTitle}</span>
 					<ArrowRightIcon size={12} weight="bold" className="text-white/40" />
 				</div>

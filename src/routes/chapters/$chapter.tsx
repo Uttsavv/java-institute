@@ -1,6 +1,6 @@
 import { useAtom, useAtomSet, useAtomValue } from "@effect/atom-react"
 import { HandEyeIcon } from "@phosphor-icons/react"
-import { createFileRoute, useNavigate } from "@tanstack/react-router"
+import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router"
 import { AnimatePresence, motion } from "motion/react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { isFinishedAtom, pauseAtom, playbackStateAtom } from "@/atoms/audioPlayer"
@@ -128,7 +128,10 @@ function ChapterPage() {
 	const volume = useAtomValue(volumeAtom)
 
 	// URL param for active section (read-only, used only for initial navigation)
-	const sectionParam = useAtomValue(sectionParamAtom)
+	const urlSectionParam = useAtomValue(sectionParamAtom)
+	// The static SPA build routes in memory, so the deep link lives in router state, not window.location.
+	const routerSearch = useSearch({ strict: false }) as { section?: unknown }
+	const sectionParam = urlSectionParam || (typeof routerSearch.section === "string" ? routerSearch.section : undefined)
 	// Persisted last section from localStorage (via kvs atom)
 	const lastSection = useAtomValue(lastSectionFamily(chapter))
 
@@ -149,6 +152,8 @@ function ChapterPage() {
 	const lastSoundPlayedRef = useRef<number>(0)
 
 	const handleScrollAttempt = useCallback(() => {
+		// Phones scroll the transcript natively; the scroll-jack hint is for the desktop layout only.
+		if (isMobile) return
 		if (scrollHintTimeoutRef.current) {
 			clearTimeout(scrollHintTimeoutRef.current)
 		}
@@ -164,7 +169,7 @@ function ChapterPage() {
 		scrollHintTimeoutRef.current = setTimeout(() => {
 			setShowScrollHint(false)
 		}, 3500)
-	}, [volume])
+	}, [volume, isMobile])
 
 	// Cleanup scroll hint timeout on unmount
 	useEffect(() => {
@@ -201,9 +206,6 @@ function ChapterPage() {
 	useEffect(() => {
 		return () => pause()
 	}, [pause])
-	useEffect(() => {
-		if (isMobile) pause()
-	}, [isMobile, pause])
 
 	const [sectionsVersion, setSectionsVersion] = useState(0)
 	const refreshSections = useCallback(() => setSectionsVersion((version) => version + 1), [])
@@ -241,8 +243,10 @@ function ChapterPage() {
 			const idx = sections.findIndex((s) => s.id === sectionParam)
 			if (idx >= 0) {
 				// Clear URL param after using (one-time deep link)
-				url.searchParams.delete("section")
-				window.history.replaceState({}, "", url.toString())
+				if (url.searchParams.has("section")) {
+					url.searchParams.delete("section")
+					window.history.replaceState({}, "", url.toString())
+				}
 				return idx
 			}
 		}
@@ -381,7 +385,19 @@ function ChapterPage() {
 	}
 
 	if (isMobile) {
-		return <MobileLayout />
+		return (
+			<>
+				<CompletionEffects />
+				<MobileLayout
+					chapter={chapter}
+					chapterTitle={chapterTitle}
+					sections={sections}
+					activeSection={activeSection}
+					restartTrigger={restartTrigger}
+					controller={controller}
+				/>
+			</>
+		)
 	}
 
 	return (

@@ -202,7 +202,7 @@ const noVar = section("argument-types-required", {
 		flow: [
 			on("var").nth(2).focus("local").cursor("var"),
 			on("allow").focus("sig"),
-			on("error").slots({ err: "shown" }).squiggle("var", { color: "red" }).sound("error"),
+			on("error").slots({ err: "shown" }).squiggle("var", { nth: 2, color: "red" }).sound("error"),
 			on("full").slots({ t: "good", err: "hidden" }).bright("double").sound("success"),
 		],
 	},

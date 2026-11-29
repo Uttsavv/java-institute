@@ -14,6 +14,7 @@ import { NAV_BAR_HEIGHT } from "@/components/chapters/constants"
 import { FooterEffectLink } from "@/components/chapters/FooterEffectLink"
 import { FooterLinks } from "@/components/FooterLinks"
 import { useHotkeys } from "@/hooks/useHotkeys"
+import { REPO_URL } from "@/lib/site"
 import changelogData from "../../content/changelog"
 
 export const Route = createFileRoute("/changelog")({
@@ -157,7 +158,7 @@ function ChangelogPage() {
 					</Link>
 					<h1 className="text-xs uppercase tracking-[0.3em] text-white/40">Changelog</h1>
 					<a
-						href="https://github.com/kitlangton/effect-institute"
+						href={REPO_URL}
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label="GitHub repository"

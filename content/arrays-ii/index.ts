@@ -10,7 +10,7 @@ const sizedArrays = section("arrays-sized-by-need", {
 		Maybe you need one slot for every second in an hour. That's three thousand six hundred values.
 		Nobody wants to type those out.
 
-		Instead, write \`new\`, the element type, and the size in square brackets.
+		Instead, use \`new\`, which you met briefly in the arrays chapter: the element type, then the size in square brackets.
 		The size doesn't have to be a literal, either. It can come from a variable,
 		like a number the user typed in.
 	`,

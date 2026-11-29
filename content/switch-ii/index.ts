@@ -112,8 +112,8 @@ const exhaustive = section("exhaustiveness", {
 		There are endless possible strings, so a case for February alone isn't enough.
 		Java refuses to compile this. Adding a default case fixes it.
 
-		Enums are different. Cover every one of their values, and the switch is already exhaustive.
-		No default needed.
+		Enums are different. Cover every one of their values, and a switch expression is already exhaustive.
+		No default needed, unlike the plain switch statement from the first switch chapter.
 	`,
 	code: {
 		animation: stack(

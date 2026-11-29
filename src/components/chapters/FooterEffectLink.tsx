@@ -17,6 +17,7 @@ export function FooterEffectLink({ className }: FooterEffectLinkProps) {
 			target="_blank"
 			rel="noopener noreferrer"
 			onClick={playClick}
+			aria-label="The book: Modern Java"
 			className={cn(
 				"flex items-center gap-1.5 px-3 sm:px-4 h-full text-xs text-white/50 hover:text-white hover:bg-white/6 uppercase tracking-wide cursor-default",
 				className,

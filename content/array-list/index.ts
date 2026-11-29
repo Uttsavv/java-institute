@@ -7,9 +7,10 @@ const growable = section("growable-list", {
 	transcript: `
 		Arrays have one big limitation. You pick their size when you create them, and it never changes.
 
-		Java ships with a list that grows for you. It's called an **ArrayList**, and it lives in the \`java.util\` package.
+		You built a growable array yourself, but Java ships with a list that grows for you.
+		It's called an **ArrayList**, and it lives in the \`java.util\` package.
 		The type in angle brackets says what it holds. This one holds strings.
-		The empty angle brackets on the right, sometimes called the diamond, let Java fill in that type for you.
+		On the right is the diamond you met with generics, letting Java fill in that type for you.
 
 		Pay attention here. You'll see this class in nearly every real Java program you ever read.
 	`,

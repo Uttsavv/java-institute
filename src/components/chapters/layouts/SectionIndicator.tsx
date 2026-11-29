@@ -196,7 +196,7 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 						</AnimatePresence>
 					</div>
 				</NavIconButton>
-				{isUnavailable && <span className="px-2 text-xs text-amber-400">Audio unavailable</span>}
+				{isUnavailable && <span className="px-2 text-xs text-amber-400 whitespace-nowrap">Audio unavailable</span>}
 			</div>
 
 			{/* Section counter + nav on the right */}

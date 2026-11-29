@@ -89,7 +89,7 @@ function ChaptersIndexPage() {
 	}
 
 	return (
-		<div className="relative min-h-dvh bg-black overflow-y-auto flex justify-center">
+		<div className="relative min-h-dvh bg-black flex justify-center">
 			<div className="max-w-2xl w-full sm:border-x border-[var(--border-subtle)] sm:mx-8 flex flex-col min-h-dvh">
 				<IndexNavBar />
 

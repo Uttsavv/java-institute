@@ -6,13 +6,13 @@ import { chapter, empty, group, line, on, output, section, slot, stack } from "@
 
 const instanceofPatterns = section("instanceof-patterns", {
 	transcript: `
-		Sometimes you have a value whose exact type you don't know yet.
-		Maybe it's declared as an \`Object\`, and it could be holding a string or an integer.
+		Back in the Object chapter, you checked a type with **instanceof**, and put a name after the type.
+		This is the first of a few bonus chapters on newer Java, and it takes that idea much further.
 
-		The old way took two steps. First check the type with **instanceof**, then cast it into a new variable.
+		Without the name, you'd need two steps: check the type, then cast the value into a new variable.
 
-		Modern Java does both at once. Put a name after the type, and if the check passes,
-		Java hands you that variable, already the right type. It's called a **pattern variable**.
+		With the name, Java does both at once. If the check passes, it hands you that variable,
+		already the right type. That's called a **pattern variable**.
 		Inside the if, it really is a string, so you can ask for its length.
 	`,
 	code: {

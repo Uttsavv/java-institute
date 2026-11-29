@@ -93,17 +93,28 @@ export function ChapterList({
 	onContinue,
 	onChapterClick,
 }: ChapterListProps) {
-	const hasAnyProgress = Array.from(chapterProgress.values()).some((p) => p.completed > 0)
+	const progressValues = Array.from(chapterProgress.values())
+	const hasAnyProgress = progressValues.some((p) => p.completed > 0)
+	const finishedCount = progressValues.filter((p) => p.total > 0 && p.completed >= p.total).length
 	const continueLabel = continueTarget ? (hasAnyProgress ? "Continue" : "Get Started") : "All caught up"
+	const continueChapter =
+		continueTarget && hasAnyProgress ? chapters.find((c) => c.id === continueTarget.chapterId) : undefined
 
 	return (
 		<>
-			{/* Chapters header */}
+			{/* Chapters header: sticky, so "Continue" stays in reach while scrolling a long course */}
 			<div
-				className="px-5 border-t border-[var(--border-subtle)] flex items-center justify-between"
+				className="sticky top-0 z-20 bg-black pl-5 border-y border-[var(--border-subtle)] -mb-px flex items-center justify-between gap-4"
 				style={{ height: NAV_BAR_HEIGHT }}
 			>
-				<h1 className="text-xs uppercase tracking-[0.3em] text-white/40">Chapters</h1>
+				<h1 className="flex items-baseline gap-3 text-xs uppercase tracking-[0.3em] text-white/50 whitespace-nowrap">
+					<span>Chapters</span>
+					{!isLoading && !progressLoading && (
+						<span className="tracking-normal normal-case tabular-nums text-white/40">
+							{hasAnyProgress ? `${finishedCount} / ${chapters.length} done` : `${chapters.length}`}
+						</span>
+					)}
+				</h1>
 				{!isLoading && !progressLoading && (
 					<button
 						type="button"
@@ -111,9 +122,15 @@ export function ChapterList({
 						onClick={() => {
 							if (continueTarget) onContinue(continueTarget)
 						}}
-						className="group flex items-center gap-1.5 -mr-5 pl-4 pr-4 h-full border-l border-[var(--border-subtle)] bg-clip-padding text-xs uppercase tracking-[0.3em] text-white/40 hover:text-white/70 hover:bg-white/5 whitespace-nowrap cursor-default disabled:opacity-100 disabled:text-white/50 disabled:hover:bg-transparent disabled:hover:text-white/50"
+						title={continueChapter ? `Continue with ${continueChapter.title}` : undefined}
+						className="group flex items-center gap-1.5 min-w-0 pl-4 pr-4 h-full border-l border-[var(--border-subtle)] bg-clip-padding text-xs uppercase tracking-[0.3em] text-white/60 hover:text-white hover:bg-white/5 whitespace-nowrap cursor-default disabled:opacity-100 disabled:text-white/50 disabled:hover:bg-transparent disabled:hover:text-white/50"
 					>
 						<span>{continueLabel}</span>
+						{continueChapter && (
+							<span className="hidden sm:inline truncate tracking-normal normal-case text-white/40 group-hover:text-white/70">
+								{continueChapter.title}
+							</span>
+						)}
 						{continueTarget ? (
 							<ArrowRightIcon size={14} weight="bold" className="text-white/40 group-hover:text-white/70" />
 						) : (
@@ -176,7 +193,10 @@ export function ChapterList({
 								>
 									<div className="flex items-center gap-4">
 										<div className="flex-1 min-w-0">
-											<div className="flex items-center gap-2">
+											<div className="flex items-baseline gap-3 pr-6">
+												<span aria-hidden className="w-6 flex-none text-xs tabular-nums text-white/30">
+													{String(index + 1).padStart(2, "0")}
+												</span>
 												<h2 className="text-lg font-medium text-white">{chapter.title}</h2>
 												{chapter.draft && import.meta.env.DEV && (
 													<span className="px-2 py-0.5 text-[10px] font-medium bg-amber-500/20 text-amber-400 border border-amber-500/30 uppercase tracking-wide">
@@ -185,7 +205,7 @@ export function ChapterList({
 												)}
 											</div>
 											{chapter.description && (
-												<p className="mt-1.5 text-sm text-white/50 leading-relaxed">{chapter.description}</p>
+												<p className="mt-1.5 pl-9 text-sm text-white/55 leading-relaxed">{chapter.description}</p>
 											)}
 										</div>
 										{progressLoading ? null : progress && progress.total > 0 ? null : (

@@ -32,7 +32,7 @@ const forLoop = section("for-loops", {
 		),
 		base: { shape: "while" },
 		flow: [
-			on("for").nth(1).slots({ shape: "for" }).cursor("for").sound("whoosh"),
+			on("together").slots({ shape: "for" }).cursor("for").sound("whoosh"),
 			on("starting").bright("int i = 0"),
 			on("condition").bright("i < 3"),
 			on("step").bright("i++"),
@@ -115,15 +115,19 @@ const forDetails = section("for-loop-details", {
 	code: {
 		animation: stack(
 			line("a", "for (var i = 0; i < 10; i++) {"),
-			line("b", "    if (i == 5) break;"),
-			line("c", "    if (i % 2 == 0) continue;"),
+			line("b", "    if (i == 5) {"),
+			line("b2", "        break;"),
+			line("b3", "    }"),
+			line("c", "    if (i % 2 == 0) {"),
+			line("c2", "        continue;"),
+			line("c3", "    }"),
 			line("d", "    IO.println(i);"),
 			line("e", "}"),
 			slot.optional("forever", line("f", "for (;;) { /* forever */ }")),
 		),
 		flow: [
-			on("break").nth(1).focus("b"),
-			on("continue").nth(2).focus("c"),
+			on("break").nth(1).focus("b", "b2", "b3"),
+			on("continue").nth(2).focus("c", "c2", "c3"),
 			on("var").cursor("var"),
 			on("empty").slots({ forever: "shown" }).focus("f"),
 		],

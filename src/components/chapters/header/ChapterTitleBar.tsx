@@ -36,13 +36,14 @@ export function ChapterTitleBar({
 			</div>
 			<button
 				type="button"
-				className="flex items-center justify-center h-full cursor-default hover:text-white/80 uppercase gap-2"
+				className="flex items-center justify-center h-full min-w-0 px-2 cursor-default hover:text-white/80 uppercase gap-2"
+				aria-label={`${title}: show chapter outline`}
 				onClick={() => {
 					playClick()
 					setOutlineMode((prev) => !prev)
 				}}
 			>
-				<span>{title}</span>
+				<span className="truncate">{title}</span>
 			</button>
 			<div className="flex items-center h-full justify-end">
 				<HeaderMenu openFeedback={() => onFeedbackOpenChange?.(true)} />

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import type { SectionData } from "@/atoms/narration"
 import { GROUP_HEADER_HEIGHT, NAV_BAR_HEIGHT } from "@/components/chapters/constants"
 
-type GroupBoundary = {
+export type GroupBoundary = {
 	groupId: string
 	groupTitle: string
 	groupDraft?: boolean
@@ -39,6 +39,41 @@ interface UseDesktopLayoutScrollResult {
 	nextGroupApproaching: boolean
 	pushProgress: number
 	groupBoundaries: GroupBoundary[]
+}
+
+/** Group runs of sections into their authored groups (first and last section index of each). */
+export function computeGroupBoundaries(sections: readonly SectionData[]): GroupBoundary[] {
+	const boundaries: GroupBoundary[] = []
+	let pendingGroup: {
+		groupId: string
+		groupTitle: string
+		groupDraft?: boolean
+		firstIndex: number
+	} | null = null
+
+	for (let index = 0; index < sections.length; index++) {
+		const section = sections[index]
+		if (section.isFirstInGroup && section.groupId && section.groupTitle) {
+			// Close previous group
+			if (pendingGroup) {
+				boundaries.push({ ...pendingGroup, lastIndex: index - 1 })
+			}
+			// Start new group
+			pendingGroup = {
+				groupId: section.groupId,
+				groupTitle: section.groupTitle,
+				...(section.groupDraft && { groupDraft: section.groupDraft }),
+				firstIndex: index,
+			}
+		}
+	}
+
+	// Close final group
+	if (pendingGroup) {
+		boundaries.push({ ...pendingGroup, lastIndex: sections.length - 1 })
+	}
+
+	return boundaries
 }
 
 export function useDesktopLayoutScroll({
@@ -77,39 +112,7 @@ export function useDesktopLayoutScroll({
 	}, [])
 
 	// Compute group boundaries for sticky header calculation
-	const groupBoundaries = useMemo(() => {
-		const boundaries: GroupBoundary[] = []
-		let pendingGroup: {
-			groupId: string
-			groupTitle: string
-			groupDraft?: boolean
-			firstIndex: number
-		} | null = null
-
-		for (let index = 0; index < sections.length; index++) {
-			const section = sections[index]
-			if (section.isFirstInGroup && section.groupId && section.groupTitle) {
-				// Close previous group
-				if (pendingGroup) {
-					boundaries.push({ ...pendingGroup, lastIndex: index - 1 })
-				}
-				// Start new group
-				pendingGroup = {
-					groupId: section.groupId,
-					groupTitle: section.groupTitle,
-					...(section.groupDraft && { groupDraft: section.groupDraft }),
-					firstIndex: index,
-				}
-			}
-		}
-
-		// Close final group
-		if (pendingGroup) {
-			boundaries.push({ ...pendingGroup, lastIndex: sections.length - 1 })
-		}
-
-		return boundaries
-	}, [sections])
+	const groupBoundaries = useMemo(() => computeGroupBoundaries(sections), [sections])
 
 	const measureLayout = useCallback(() => {
 		if (sections.length === 0) return

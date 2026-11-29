@@ -261,7 +261,7 @@ export default chapter(
 	"Lambdas",
 	[
 		group("lambda-basics", "Lambdas", [functionalInterfaces, lambdaExpressions, argumentsAndReturn]),
-		group("lambda-more", "References and Types", [methodReferences, inference, builtIns, checkedExceptions]),
+		group("lambda-more", "References and Types", [builtIns, methodReferences, inference, checkedExceptions]),
 	],
 	{ description: "Functional interfaces, lambda expressions, method references and built-in interfaces", order: 69 },
 )

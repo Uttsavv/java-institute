@@ -7,9 +7,11 @@ import { CodePanelContent } from "./CodePanelContent"
 interface CodePanelProps {
 	section: SectionData
 	sectionIndex: number
+	/** Mobile layout: drop the action bar above the code to leave room for the code itself. */
+	compact?: boolean
 }
 
-export function CodePanel({ section, sectionIndex }: CodePanelProps) {
+export function CodePanel({ section, sectionIndex, compact = false }: CodePanelProps) {
 	const scrollRef = useRef<HTMLDivElement>(null)
 
 	// Reset scroll position when section changes
@@ -25,10 +27,10 @@ export function CodePanel({ section, sectionIndex }: CodePanelProps) {
 			style={{
 				fontSize: "var(--code-text-size)",
 				lineHeight: "var(--code-line-height)",
-				paddingTop: NAV_BAR_HEIGHT,
+				paddingTop: compact ? 0 : NAV_BAR_HEIGHT,
 			}}
 		>
-			<CodeActionBar />
+			{!compact && <CodeActionBar />}
 			<div ref={scrollRef} className="w-full h-full overflow-auto hide-scrollbar flex items-center justify-center">
 				<CodePanelContent section={section} sectionIndex={sectionIndex} />
 			</div>

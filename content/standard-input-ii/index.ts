@@ -47,7 +47,7 @@ const delayed = section("reprompting-with-try-catch", {
 		Some bad answers crash your program instead. parseInt throws an exception when the text isn't a number.
 		Wrap it in try, and in the catch block, continue so you ask again.
 
-		Notice the variable is declared before the loop, without a value. That's called **delayed assignment**.
+		Notice the variable is declared before the loop, without a value. That's **delayed assignment**, from back in the variables chapter.
 		Java checks that the variable is definitely set before you use it.
 		The only way out of this loop is the break, after a parse that worked, so it always is.
 	`,

@@ -70,7 +70,7 @@ const scope = section("scope", {
 
 const mathClass = section("math", {
 	transcript: `
-		Java comes with a whole class full of static methods for numbers. It's called **Math**.
+		Remember Math dot sqrt, from square roots? **Math** turns out to be a whole class full of static methods for numbers.
 
 		Math dot max gives you the larger of two values. Math dot abs drops the minus sign.
 		Math dot sqrt handles roots, and pow handles powers.
@@ -90,7 +90,7 @@ const mathClass = section("math", {
 			on("Math").nth(1).focus.all(),
 			on("max").slots({ o1: "shown" }).focus("max").cursor("Math.max"),
 			on("abs").slots({ o2: "shown" }).focus("abs").cursor("Math.abs"),
-			on("sqrt").slots({ o3: "shown" }).focus("sqrt").cursor("Math.sqrt"),
+			on("sqrt").nth(2).slots({ o3: "shown" }).focus("sqrt").cursor("Math.sqrt"),
 			on("pow").slots({ o4: "shown" }).focus("pow").cursor("Math.pow"),
 			on("never").focus.all(),
 		],
@@ -109,6 +109,7 @@ const factories = section("factories", {
 	`,
 	code: {
 		animation: stack(
+			line("h1", "// Temperature.java"),
 			line("class", "class Temperature {"),
 			line("f", "    final double celsius;"),
 			line("ctor", "    Temperature(double celsius) { this.celsius = celsius; }"),
@@ -123,6 +124,7 @@ const factories = section("factories", {
 			),
 			line("end", "}"),
 			line("blank", ""),
+			line("h2", "// Main.java"),
 			slot.optional("use", line("use", "Temperature hot = Temperature.fromFahrenheit(98.6);")),
 		),
 		flow: [

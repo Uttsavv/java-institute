@@ -90,6 +90,7 @@ const writing = section("write-to-a-file", {
 	`,
 	code: {
 		animation: stack(
+			line("imp0", "import java.io.IOException;"),
 			line("imp1", "import java.nio.file.Files;"),
 			line("imp2", "import java.nio.file.Path;"),
 			line("blank", ""),

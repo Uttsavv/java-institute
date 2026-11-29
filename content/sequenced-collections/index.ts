@@ -12,7 +12,7 @@ const firstAndLast = section("first-and-last", {
 
 		Java twenty one added **sequenced collections**.
 		Any collection with a defined order now has \`getFirst\` and \`getLast\`.
-		They say exactly what you mean.
+		You met them briefly with lists in the Collections chapter. They say exactly what you mean.
 	`,
 	code: {
 		animation: stack(
@@ -119,7 +119,8 @@ const gatherers = section("gatherers", {
 		But some jobs never fit, such as splitting the items into chunks.
 
 		Java twenty four added **gatherers**, a way to plug your own intermediate steps into a stream,
-		using the stream's gather method. The Gatherers class comes with several ready-made ones.
+		using the stream's gather method. You got a quick peek at it in the Streams chapter.
+		The Gatherers class comes with several ready-made ones.
 
 		\`windowFixed\` with three groups the stream into lists of three items.
 		The last window holds whatever is left over, which here is just the seven.
