@@ -1,0 +1,139 @@
+import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+
+// Follows "Boxed Primitives" in Modern Java by Ethan McCue
+// (https://javabook.mccue.dev/boxed_primitives, Apache-2.0). Lesson text and examples are original.
+
+const boxedIntro = section("why-boxed-primitives", {
+	transcript: `
+		Primitive types like int can't be null. Usually that's good, but sometimes you need a number
+		that might not be known yet.
+
+		For that, Java has a matching type with a capital letter: \`Integer\`.
+		An Integer holds an int, or it can hold null.
+
+		This method takes a temperature that might be missing. It checks for null first, and otherwise prints the reading.
+		These nullable versions are called **boxed primitives**, because the value sits inside a box that might be empty.
+	`,
+	code: {
+		animation: stack(
+			line("sig", ["void report(", slot("t", { prim: "int", boxed: "Integer" }), " temp) {"]),
+			slot.optional("body", stack(
+				line("if", "    if (temp == null) {"),
+				line("a", '        IO.println("No reading yet");'),
+				line("else", "    } else {"),
+				line("b", '        IO.println("It is " + temp + " degrees");'),
+				line("end", "    }"),
+			)),
+			line("close", "}"),
+		),
+		flow: [
+			on("Primitive").cursor("int"),
+			on("capital").slots({ t: "boxed" }).cursor("Integer"),
+			on("missing").slots({ body: "shown" }).focus("sig"),
+			on("checks").focus("if", "a"),
+			on("reading").nth(1).focus("else", "b"),
+			on("box").nth(2).focus.all().sound("pop"),
+		],
+	},
+})
+
+const theFourBoxes = section("the-boxed-types", {
+	transcript: `
+		Each primitive you know has a boxed partner. int goes with \`Integer\`, double with \`Double\`,
+		char with \`Character\`, and boolean with \`Boolean\`.
+
+		Each one can hold a regular value, or null.
+
+		But be careful with math. Adding to an Integer that holds null crashes with a NullPointerException,
+		because there's no number inside to add to. Check for null first, just as you would with a string.
+	`,
+	code: {
+		animation: stack(
+			line("i", "Integer count = 3;"),
+			line("d", "Double price = null;"),
+			line("c", "Character initial = 'Q';"),
+			line("b", "Boolean done = null;"),
+			slot.optional("bad1", line("bad1", "Integer missing = null;")),
+			slot.optional("bad2", line("bad2", ["IO.println(missing + 1);", slot.optional("err", "  // NullPointerException")])),
+		),
+		flow: [
+			on("Integer").nth(1).focus("i"),
+			on("Double").focus("d"),
+			on("Character").focus("c"),
+			on("Boolean").nth(1).focus("b"),
+			on("regular").bright("3"),
+			on("null").nth(1).bright("null", { nth: 1 }),
+			on("math").slots({ bad1: "shown", bad2: "shown" }).focus("bad1", "bad2"),
+			on("crashes").slots({ err: "shown" }).squiggle("missing + 1", { color: "red" }).sound("doom"),
+		],
+	},
+})
+
+const conversions = section("boxing-and-unboxing", {
+	transcript: `
+		Java converts between the two automatically.
+
+		Assign an int to an Integer, and it gets put in a box. That's called **boxing**.
+
+		Use an Integer where an int is expected, like in math, and the value comes back out.
+		That's **unboxing**. The same works for Boolean in an if, and the other boxed types too.
+
+		Just remember that unboxing a null can't give you a value, so it crashes.
+	`,
+	code: {
+		animation: stack(
+			line("prim", "int apples = 4;"),
+			slot.optional("box", line("box", "Integer boxed = apples;")),
+			slot.optional("unbox", line("unbox", ["int total = boxed * 2;", slot.optional("o1", output("8"))])),
+			slot.optional("bool", line("bool", 'Boolean ready = true;  if (ready) IO.println("Go!");')),
+			slot.optional("bad", line("bad", ["Integer nothing = null;  int n = nothing;", slot.optional("err", "  // crash")])),
+		),
+		flow: [
+			on("automatically").focus("prim"),
+			on("box").nth(1).slots({ box: "shown" }).focus("box"),
+			on("expected").slots({ unbox: "shown" }).focus("unbox").cursor("boxed", { nth: 2 }),
+			on("out").slots({ o1: "shown" }).sound("pop"),
+			on("if").nth(1).slots({ bool: "shown" }).focus("bool"),
+			on("remember").slots({ bad: "shown" }).focus("bad"),
+			on("crashes").slots({ err: "shown" }).squiggle("int n = nothing", { color: "red" }).sound("doom"),
+		],
+	},
+})
+
+const boxedArrays = section("arrays-of-boxed-primitives", {
+	transcript: `
+		Arrays don't get that automatic treatment. An array of ints and an array of Integers are different types,
+		and you can't assign one to the other.
+
+		To convert, make a new array of the right size and copy the items over with a loop.
+		Each assignment inside the loop boxes one value at a time.
+		The same trick works in the other direction, unboxing each item.
+	`,
+	code: {
+		animation: stack(
+			line("a", "int[] small = { 1, 2, 3 };"),
+			line("b", ["Integer[] big = ", slot.optional("nw", "new Integer["), "small", slot.optional("nw", ".length]"), ";", slot.optional("err", "  // error!")]),
+			slot.optional("for", line("for", "for (int i = 0; i < small.length; i++) {")),
+			slot.optional("set", line("set", "    big[i] = small[i];")),
+			slot.optional("end", line("end", "}")),
+		),
+		flow: [
+			on("different").bright("int[]").bright("Integer[]"),
+			on("assign").slots({ err: "shown" }).squiggle("small;", { color: "red" }).sound("error"),
+			on("convert").slots({ nw: "shown", err: "hidden" }).focus("b"),
+			on("loop").nth(1).slots({ for: "shown", end: "shown" }).focus("for", "end"),
+			on("boxes").slots({ set: "shown" }).focus("set").sound("success"),
+			on("direction").focus.all(),
+		],
+	},
+})
+
+export default chapter(
+	"boxed-primitives",
+	"Boxed Primitives",
+	[
+		group("boxed-basics", "Boxed Primitives", [boxedIntro, theFourBoxes]),
+		group("boxed-conversions", "Boxing and Unboxing", [conversions, boxedArrays]),
+	],
+	{ description: "Integer, Double, Character and Boolean: primitives that can be null", order: 22 },
+)

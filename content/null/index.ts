@@ -1,0 +1,131 @@
+import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+
+// Follows "null" in Modern Java by Ethan McCue (https://javabook.mccue.dev/null, Apache-2.0).
+// Lesson text and examples are original.
+
+const nullIntro = section("what-is-null", {
+	transcript: `
+		Java has a special value called **null**. It means "no value here", and you can assign it
+		to most types, like strings and arrays.
+
+		Print a null variable and you'll just see the word null.
+
+		There's one big exception. The primitive types, like int, double, char and boolean, can't hold null.
+		Try it, and Java won't compile your program. Those types always hold a real value.
+	`,
+	code: {
+		animation: stack(
+			line("s", "String nickname = null;"),
+			line("a", "int[] scores = null;"),
+			slot.optional("p", line("p", ["IO.println(nickname);", slot.optional("o1", output("null"))])),
+			slot.optional("bad", line("bad", ["int age = null;", slot.optional("err", "  // error!")])),
+		),
+		flow: [
+			on("null").nth(1).bright("null", { nth: 1 }),
+			on("strings").focus("s"),
+			on("arrays").focus("a"),
+			on("Print").slots({ p: "shown", o1: "shown" }).focus("p"),
+			on("exception").slots({ bad: "shown" }).focus("bad"),
+			on("primitive").cursor("int", { nth: 2 }),
+			on("compile").slots({ err: "shown" }).squiggle("null", { nth: 4, color: "red" }).sound("error"),
+		],
+	},
+})
+
+const nullMeanings = section("null-absent-or-unknown", {
+	transcript: `
+		So when would you use null? There are two common meanings.
+
+		The first is **absence**. Some things genuinely don't exist. A pet with no middle name
+		doesn't have one, and never will. Null says exactly that.
+
+		The second is **unknown**. You don't know the value yet, but you will.
+		Before the user answers your question, their city is unknown. Unlike a plain delayed assignment,
+		you're allowed to use the variable while it's null. Later, you fill in the real value.
+	`,
+	code: {
+		animation: stack(
+			line("first", 'String first = "Biscuit";'),
+			line("middle", "String middle = null;  // there isn't one"),
+			line("blank", ""),
+			line("city", "String city = null;    // not known yet"),
+			slot.optional("ask", line("ask", 'city = IO.readln("Your city? ");')),
+		),
+		flow: [
+			on("absence").focus("first", "middle"),
+			on("middle").nth(1).cursor("null", { nth: 1 }),
+			on("unknown").nth(1).focus("city"),
+			on("allowed").cursor("null", { nth: 2 }),
+			on("fill").slots({ ask: "shown" }).focus("ask").sound("pop"),
+		],
+	},
+})
+
+const checking = section("checking-for-null", {
+	transcript: `
+		When a value might be null, check before you rely on it. Compare it to null with double equals.
+
+		This method greets a pet by name. If there's no middle name, it skips that part.
+		Otherwise it includes it.
+
+		Call it with a middle name, and you get all three words.
+		Pass null instead, and you just get the first name.
+	`,
+	code: {
+		animation: stack(
+			line("sig", "void greet(String first, String middle) {"),
+			line("if", "    if (middle == null) {"),
+			line("a", '        IO.println("Hi " + first);'),
+			line("else", "    } else {"),
+			line("b", '        IO.println("Hi " + first + " " + middle);'),
+			line("end", "    }"),
+			line("close", "}"),
+			slot.optional("c1", line("c1", ['greet("Biscuit", "Von");', slot.optional("o1", output("Hi Biscuit Von"))])),
+			slot.optional("c2", line("c2", ['greet("Biscuit", null);', slot.optional("o2", output("Hi Biscuit"))])),
+		),
+		flow: [
+			on("Compare").focus("if").cursor("=="),
+			on("skips").focus("if", "a"),
+			on("Otherwise").focus("else", "b"),
+			on("Call").slots({ c1: "shown", o1: "shown" }).focus("c1"),
+			on("Pass").slots({ c2: "shown", o2: "shown" }).focus("c2").sound("pop"),
+		],
+	},
+})
+
+const npe = section("null-pointer-exception", {
+	transcript: `
+		Forget to check, and things go wrong. Asking a null for anything, like its length, crashes your program.
+
+		The crash is called a **NullPointerException**. You'll see it a lot, so learn to read it.
+		The message tells you what you tried to do, call length, and which variable was null.
+		Here it's \`word\`. That points you straight at the bug.
+	`,
+	code: {
+		animation: stack(
+			line("decl", "String word = null;"),
+			line("len", "IO.println(word.length());"),
+			slot.optional("e1", line("e1", "// Exception: java.lang.NullPointerException:")),
+			slot.optional("e2", line("e2", '//   Cannot invoke "String.length()" because "word" is null')),
+		),
+		flow: [
+			on("length").nth(1).cursor("length()"),
+			on("crashes").focus("len").sound("doom"),
+			on("NullPointerException").slots({ e1: "shown" }).focus("e1"),
+			on("message").slots({ e2: "shown" }).focus("e2"),
+			on("tried").bright('"String.length()"'),
+			on("which").bright('"word"'),
+			on("bug").focus("decl"),
+		],
+	},
+})
+
+export default chapter(
+	"null",
+	"null",
+	[
+		group("null-basics", "null", [nullIntro, nullMeanings]),
+		group("null-safety", "Working with null", [checking, npe]),
+	],
+	{ description: "The null value, what it means, checking for it, and NullPointerException", order: 21 },
+)
