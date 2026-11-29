@@ -12,12 +12,19 @@ const docComments = section("documentation-comments", {
 		In Java, you write it right in your code, with documentation comments.
 		They're like normal comments, but with three slashes instead of two.
 		Put one above a class or a method to say what it's for.
+
+		Three slashes arrived in Java twenty three. In older code you'll see the classic style instead:
+		it opens with a slash and two stars, and closes with a star and a slash.
 	`,
 	code: {
 		animation: stack(
 			slot.optional("d1", line("d1", "/// A loaf of bread, ready to sell.")),
 			line("cls", "public class Loaf {"),
-			slot.optional("d2", line("d2", "    /// Cuts the loaf into equal slices.")),
+			slot("d2", {
+				none: stack(),
+				md: line("d2", "    /// Cuts the loaf into equal slices."),
+				old: line("d2", "    /** Cuts the loaf into equal slices. */"),
+			}),
 			line("m", "    public void slice(int pieces) {"),
 			line("m1", "        // ..."),
 			line("m2", "    }"),
@@ -27,7 +34,9 @@ const docComments = section("documentation-comments", {
 			on("library").focus("cls", "m", "m2", "c"),
 			on("normal").focus("m1").cursor("//"),
 			on("three").slots({ d1: "shown" }).focus("d1").cursor("///"),
-			on("method").slots({ d2: "shown" }).focus("d1", "d2").sound("pop"),
+			on("method").slots({ d2: "md" }).focus("d1", "d2").sound("pop"),
+			on("classic").slots({ d2: "old" }).focus("d2").cursor("/**"),
+			on("closes").cursor("*/"),
 		],
 	},
 })
@@ -71,15 +80,19 @@ const tags = section("tags", {
 
 		To point readers at another class or method, put link inside curly braces.
 		On the generated pages, that becomes a clickable link.
+		Since these are Markdown comments, square brackets around the name work as a link too.
 	`,
 	code: {
 		animation: stack(
 			slot.optional("a", line("a", "/// @author The Bakery Team")),
 			line("cls", "public class Loaf {"),
 			line("d0", "    /// Cuts the loaf into equal slices."),
+			slot.optional(
+				"l",
+				line("l", ["    /// See also ", slot("ln", { tag: "{@link Loaf#weigh()}", md: "[Loaf#weigh()]" }), "."]),
+			),
 			slot.optional("p", line("p", "    /// @param pieces how many slices, at least one")),
 			slot.optional("t", line("t", "    /// @throws IllegalArgumentException if pieces < 1")),
-			slot.optional("l", line("l", "    /// See also {@link Loaf#weigh()}.")),
 			line("m", "    public void slice(int pieces) { /* ... */ }"),
 			line("c", "}"),
 		),
@@ -90,6 +103,7 @@ const tags = section("tags", {
 			on("author").nth(1).slots({ a: "shown" }).focus("a").cursor("@author"),
 			on("link").nth(1).slots({ l: "shown" }).focus("l").cursor("{@link"),
 			on("clickable").bright("Loaf#weigh()").sound("success"),
+			on("brackets").slots({ ln: "md" }).cursor("[Loaf#weigh()]"),
 		],
 	},
 })

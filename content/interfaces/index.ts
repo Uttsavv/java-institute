@@ -102,7 +102,7 @@ const subtypes = section("interface-subtypes", {
 		animation: stack(
 			line("v", "Instrument i = new Guitar();"),
 			slot.optional("p", line("p", ["i.play();", slot.optional("o1", output("strum"))])),
-			slot.optional("t", line("t", ["IO.println(i.tune(\"C\"));", slot.optional("o2", output("C sharp"))])),
+			slot.optional("t", line("t", ['IO.println(i.tune("C"));', slot.optional("o2", output("C sharp"))])),
 		),
 		flow: [
 			on("subtype").focus("v"),

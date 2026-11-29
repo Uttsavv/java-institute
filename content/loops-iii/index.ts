@@ -16,7 +16,11 @@ const forEach = section("for-each-loops", {
 	code: {
 		animation: stack(
 			line("decl", 'String[] planets = { "Mercury", "Venus", "Earth" };'),
-			line("for", ["for (", slot("head", { index: "int i = 0; i < planets.length; i++", each: "String planet : planets" }), ") {"]),
+			line("for", [
+				"for (",
+				slot("head", { index: "int i = 0; i < planets.length; i++", each: "String planet : planets" }),
+				") {",
+			]),
 			slot("getter", { shown: line("get", "    String planet = planets[i];") }),
 			line("print", ["    IO.println(planet);", slot.optional("o", output("Mercury Venus Earth"))]),
 			line("close", "}"),
@@ -87,7 +91,9 @@ const iterators = section("iterable-and-iterator", {
 			on("moves").cursor("next", { nth: 1 }),
 			on("shot").focus("it"),
 			on("fresh").focus("ib").cursor("iterator()"),
-			on("disguise").slots({ blank: "shown", get: "shown", while: "shown", next: "shown", close: "shown" }).focus("get", "while", "next", "close"),
+			on("disguise")
+				.slots({ blank: "shown", get: "shown", while: "shown", next: "shown", close: "shown" })
+				.focus("get", "while", "next", "close"),
 		],
 	},
 })
@@ -102,12 +108,12 @@ const listsAndStrings = section("arraylist-and-strings", {
 	`,
 	code: {
 		animation: stack(
-			line("list", 'ArrayList<String> chores = new ArrayList<>(); // dishes, laundry'),
+			line("list", "ArrayList<String> chores = new ArrayList<>(); // dishes, laundry"),
 			line("for", ["for (String chore : chores) {", slot.optional("o", output("dishes laundry"))]),
 			line("print", "    IO.println(chore);"),
 			line("close", "}"),
 			slot.optional("str", line("str", 'for (char c : "hello") { }  // error: not iterable')),
-			slot.optional("fix", line("fix", 'for (int i = 0; i < word.length(); i++) { word.charAt(i); }')),
+			slot.optional("fix", line("fix", "for (int i = 0; i < word.length(); i++) { word.charAt(i); }")),
 		),
 		flow: [
 			on("iterable").nth(1).focus("for").cursor("chores", { nth: 2 }),
@@ -132,14 +138,14 @@ const concurrent = section("concurrent-modifications", {
 			slot("form", {
 				each: stack(
 					line("for", "for (String chore : chores) {"),
-					line("if", '    if (chore.equals("dishes")) {'),
+					line("if", '    if (chore.equals("laundry")) {'),
 					line("rm", ["        chores.remove(chore);", slot.optional("o", output("ConcurrentModificationException"))]),
 					line("endif", "    }"),
 					line("close", "}"),
 				),
 				index: stack(
 					line("for", "for (int i = 0; i < chores.size(); i++) {"),
-					line("if", '    if (chores.get(i).equals("dishes")) {'),
+					line("if", '    if (chores.get(i).equals("laundry")) {'),
 					line("rm", "        chores.remove(i);"),
 					line("back", "        i--;"),
 					line("endif", "    }"),

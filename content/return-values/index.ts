@@ -93,7 +93,9 @@ const exhaustive = section("exhaustive-returns", {
 			on("negative").nth(1).focus("if", "neg"),
 			on("isn't").focus("endif", "close"),
 			on("rejects").slots({ err: "shown" }).squiggle("}", { nth: 2, color: "red" }).sound("error"),
-			on("else").slots({ els: "shown", pos: "shown", endelse: "shown", err: "hidden" }).focus("endif", "pos", "endelse"),
+			on("else")
+				.slots({ els: "shown", pos: "shown", endelse: "shown", err: "hidden" })
+				.focus("endif", "pos", "endelse"),
 			on("exhaustive").focus.all().sound("success"),
 		],
 	},
@@ -113,7 +115,7 @@ const voidMethods = section("void-and-bare-return", {
 	code: {
 		animation: stack(
 			line("sig", "void greet(String name) {"),
-			slot.optional("guard", line("guard", '    if (name.isEmpty()) {')),
+			slot.optional("guard", line("guard", "    if (name.isEmpty()) {")),
 			slot.optional("ret", line("ret", "        return;")),
 			slot.optional("endif", line("endif", "    }")),
 			line("print", '    IO.println("Hello, " + name);'),
@@ -149,7 +151,10 @@ const conversion = section("return-conversion", {
 			line("a3", "}"),
 			slot.optional("b", line("b", "int rounded() {")),
 			slot.optional("b1", line("b1", "    double d = 9.7;")),
-			slot.optional("b2", line("b2", ["    return ", slot.optional("cast", "(int) "), "d;", slot.optional("err", "  // error!")])),
+			slot.optional(
+				"b2",
+				line("b2", ["    return ", slot.optional("cast", "(int) "), "d;", slot.optional("err", "  // error!")]),
+			),
 			slot.optional("b3", line("b3", "}")),
 		),
 		flow: [
@@ -157,7 +162,9 @@ const conversion = section("return-conversion", {
 			on("double").nth(1).cursor("double"),
 			on("int").nth(1).focus("a1", "a2"),
 			on("becomes").slots({ o1: "shown" }).sound("pop"),
-			on("lose").slots({ b: "shown", b1: "shown", b2: "shown", b3: "shown", err: "shown" }).focus("b", "b1", "b2", "b3"),
+			on("lose")
+				.slots({ b: "shown", b1: "shown", b2: "shown", b3: "shown", err: "shown" })
+				.focus("b", "b1", "b2", "b3"),
 			on("cast").slots({ cast: "shown", err: "hidden" }).bright("(int)").sound("success"),
 		],
 	},
@@ -170,7 +177,7 @@ const unreachable = section("unreachable-statements", {
 
 		Java's check is simple, though, and easy to fool. Wrap the return in an if with a condition of true,
 		and Java accepts it, even though the last line still never runs.
-		Java doesn't try to see through every if, so it doesn't look inside any of them.
+		When checking this, Java never looks at an if's condition, so it assumes the if might be skipped.
 	`,
 	code: {
 		animation: stack(

@@ -67,12 +67,15 @@ const imports = section("package-imports", {
 
 		To bring in every class from a package at once, end the import with dot star.
 		That's one short line, which is nice, but it also makes it harder to tell where each class came from.
+
+		Since Java twenty five there's an even bigger form, import module, which brings in many packages at once. You'll meet it with modules later.
 	`,
 	code: {
 		animation: stack(
 			line("pkg", "package garden;"),
 			slot.optional("imp", line("imp", ["import kitchen.", slot("what", { one: "Blender", all: "*" }), ";"])),
 			line("use", ["class Gardener { ", slot("ref", { full: "kitchen.Blender", simple: "Blender" }), " tool; }"]),
+			slot.optional("mod", line("mod", "// later: import module java.base;")),
 		),
 		flow: [
 			on("everywhere").nth(1).cursor("kitchen.Blender"),
@@ -80,6 +83,7 @@ const imports = section("package-imports", {
 			on("short").nth(1).slots({ ref: "simple" }).focus("use"),
 			on("star").slots({ what: "all" }).cursor("*"),
 			on("harder").focus("imp"),
+			on("module").nth(1).slots({ mod: "shown" }).focus("mod").cursor("import module"),
 		],
 	},
 })

@@ -118,7 +118,11 @@ const multiple = section("multiple-instances-and-aliasing", {
 			line("aset", 'a.name = "Fern";'),
 			line("b", ["Plant b = ", slot("b", { separate: "new Plant()", alias: "a" }), ";"]),
 			line("bset", 'b.name = "Cactus";'),
-			line("print", ["IO.println(a.name);", slot.optional("o1", output("Fern")), slot.optional("o2", output("Cactus"))]),
+			line("print", [
+				"IO.println(a.name);",
+				slot.optional("o1", output("Fern")),
+				slot.optional("o2", output("Cactus")),
+			]),
 		),
 		flow: [
 			on("separate").focus("a", "b"),
@@ -155,7 +159,10 @@ const returnMultiple = section("return-multiple-values", {
 			line("ret", "    return s;"),
 			line("sigEnd", "}"),
 			line("call", "Size screen = measure();"),
-			line("print", ['IO.println(screen.width + " by " + screen.height);', slot.optional("out", output("1920 by 1080"))]),
+			line("print", [
+				'IO.println(screen.width + " by " + screen.height);',
+				slot.optional("out", output("1920 by 1080")),
+			]),
 		),
 		flow: [
 			on("one").nth(1).cursor("Size", { nth: 2 }),

@@ -40,7 +40,10 @@ const access = section("access-and-set", {
 			line("a", ["IO.println(scores[0]);", slot.optional("o1", output("90"))]),
 			slot.optional("b", line("b", ["IO.println(scores[2]);", slot.optional("o2", output("85"))])),
 			slot.optional("set", line("set", "scores[0] = 100;")),
-			slot.optional("bad", line("bad", ["IO.println(scores[4]);", slot.optional("o3", output("crash: index 4 out of bounds"))])),
+			slot.optional(
+				"bad",
+				line("bad", ["IO.println(scores[4]);", slot.optional("o3", output("crash: index 4 out of bounds"))]),
+			),
 		),
 		flow: [
 			on("index").nth(1).cursor("[0]"),
@@ -91,7 +94,13 @@ const printing = section("printing-arrays", {
 	code: {
 		animation: stack(
 			line("decl", "int[] scores = { 90, 72, 85 };"),
-			line("p", ["IO.println(", slot("call", { raw: "scores", nice: "Arrays.toString(scores)" }), ");", slot.optional("o1", output("[I@6d06d69c")), slot.optional("o2", output("[90, 72, 85]"))]),
+			line("p", [
+				"IO.println(",
+				slot("call", { raw: "scores", nice: "Arrays.toString(scores)" }),
+				");",
+				slot.optional("o1", output("[I@6d06d69c")),
+				slot.optional("o2", output("[90, 72, 85]")),
+			]),
 		),
 		flow: [
 			on("strange").slots({ o1: "shown" }).sound("derp"),
@@ -113,7 +122,10 @@ const withNew = section("new-arrays", {
 	code: {
 		animation: stack(
 			line("decl", ["int[] slots = new int[5];"]),
-			slot.optional("p", line("p", ["IO.println(Arrays.toString(slots));", slot.optional("out", output("[0, 0, 0, 0, 0]"))])),
+			slot.optional(
+				"p",
+				line("p", ["IO.println(Arrays.toString(slots));", slot.optional("out", output("[0, 0, 0, 0, 0]"))]),
+			),
 			slot.optional("empty", line("empty", ["int[] none = {};", slot.optional("o2", output("length 0"))])),
 		),
 		flow: [

@@ -19,7 +19,10 @@ const checked = section("checked-exceptions", {
 		animation: stack(
 			line("sig", "int splitBill(int total, int people) {"),
 			line("if", "    if (people == 0) {"),
-			line("throw", ['        throw new Exception("Nobody to split with");', slot.optional("err", output("error: unreported exception"))]),
+			line("throw", [
+				'        throw new Exception("Nobody to split with");',
+				slot.optional("err", output("error: unreported exception")),
+			]),
 			line("endif", "    }"),
 			line("ret", "    return total / people;"),
 			line("close", "}"),
@@ -89,7 +92,11 @@ const throwsClause = section("throws", {
 				" {",
 			]),
 			line("if", "    if (people == 0) {"),
-			line("throw", ["        throw new ", slot("exc", { checked: "Exception", unchecked: "RuntimeException" }), '("Nobody to split with");']),
+			line("throw", [
+				"        throw new ",
+				slot("exc", { checked: "Exception", unchecked: "RuntimeException" }),
+				'("Nobody to split with");',
+			]),
 			line("endif", "    }"),
 			line("ret", "    return total / people;"),
 			line("close", "}"),
@@ -129,14 +136,22 @@ const propagating = section("propagating-exceptions", {
 			line("callOpen", "    open();"),
 			line("sclose", "}"),
 			line("main", ["void main()", slot.optional("t2", " throws Exception"), " {"]),
-			line("callStart", ["    start();", slot.optional("out", output("Exception: Save file missing"))]),
+			line("callStart", ["    start();", slot.optional("out", output("java.lang.Exception: Save file missing"))]),
 			line("mclose", "}"),
 		),
 		flow: [
 			on("propagate").focus("open", "throw", "oclose"),
 			on("Open").nth(1).cursor("throws Exception", { nth: 1 }),
-			on("calls").nth(2).focus("start", "callOpen", "sclose").slots({ t1: "shown" }).cursor("throws Exception", { nth: 2 }),
-			on("main").nth(1).focus("main", "callStart", "mclose").slots({ t2: "shown" }).cursor("throws Exception", { nth: 3 }),
+			on("calls")
+				.nth(2)
+				.focus("start", "callOpen", "sclose")
+				.slots({ t1: "shown" })
+				.cursor("throws Exception", { nth: 2 }),
+			on("main")
+				.nth(1)
+				.focus("main", "callStart", "mclose")
+				.slots({ t2: "shown" })
+				.cursor("throws Exception", { nth: 3 }),
 			on("crashes").slots({ out: "shown" }).sound("doom"),
 		],
 	},

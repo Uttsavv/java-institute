@@ -76,9 +76,7 @@ const extend = section("extensions", {
 	},
 })
 
-export default chapter(
-	"project-tic-tac-toe",
-	"Project: Tic-Tac-Toe",
-	[group("project", "Project", [goal, extend])],
-	{ description: "Build a game of tic-tac-toe against the computer that never accepts an illegal move", order: 34 },
-)
+export default chapter("project-tic-tac-toe", "Project: Tic-Tac-Toe", [group("project", "Project", [goal, extend])], {
+	description: "Build a game of tic-tac-toe against the computer that never accepts an illegal move",
+	order: 34,
+})

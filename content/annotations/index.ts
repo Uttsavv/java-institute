@@ -17,7 +17,10 @@ const structuredComments = section("structured-comments", {
 	`,
 	code: {
 		animation: stack(
-			line("c1", slot("todo", { comment: "// TODO: should add one, not two", ann: '@Todo("should add one, not two")' })),
+			line(
+				"c1",
+				slot("todo", { comment: "// TODO: should add one, not two", ann: '@Todo("should add one, not two")' }),
+			),
 			line("m1", "int addOne(int x) { return x + 2; }"),
 			line("c2", slot("nn", { comment: "// never returns a negative", ann: "@NonNegative" })),
 			line("m2", "int abs(int x) { return x < 0 ? -x : x; }"),
@@ -152,7 +155,7 @@ const metaAnnotations = section("target-and-retention", {
 		The second is \`Retention\`. It decides how long an annotation sticks around.
 		Source means it's thrown away after compiling. Class keeps it in the compiled file,
 		but out of reach while running. And runtime keeps it available to reflection.
-		For your own annotations, runtime is usually what you want.
+		For your own annotations, runtime is usually what you want. Leave retention off, and you get class.
 	`,
 	code: {
 		animation: stack(
@@ -160,7 +163,11 @@ const metaAnnotations = section("target-and-retention", {
 			slot.optional("t", line("t", "@Target({ ElementType.FIELD, ElementType.METHOD })")),
 			slot.optional(
 				"r",
-				line("r", ["@Retention(RetentionPolicy.", slot("policy", { source: "SOURCE", cls: "CLASS", runtime: "RUNTIME" }), ")"]),
+				line("r", [
+					"@Retention(RetentionPolicy.",
+					slot("policy", { source: "SOURCE", cls: "CLASS", runtime: "RUNTIME" }),
+					")",
+				]),
 			),
 			line("decl", "@interface Important {}"),
 		),
@@ -173,6 +180,7 @@ const metaAnnotations = section("target-and-retention", {
 			on("Class").slots({ policy: "cls" }).cursor("CLASS"),
 			on("runtime").nth(1).slots({ policy: "runtime" }).cursor("RUNTIME"),
 			on("usually").focus.all().sound("success"),
+			on("off").slots({ policy: "cls" }).cursor("CLASS"),
 		],
 	},
 })
@@ -198,7 +206,10 @@ const reading = section("reading-annotations", {
 			line("end", "}"),
 			line("for", "for (Field f : Order.class.getFields()) {"),
 			line("get", "    Important imp = f.getAnnotation(Important.class);"),
-			line("if", ['    if (imp != null) IO.println(f.getName() + " " + imp.level());', slot.optional("out", output("id 3"))]),
+			line("if", [
+				'    if (imp != null) IO.println(f.getName() + " " + imp.level());',
+				slot.optional("out", output("id 3")),
+			]),
 			line("forEnd", "}"),
 		),
 		flow: [

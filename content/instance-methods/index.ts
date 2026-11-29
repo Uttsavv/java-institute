@@ -19,16 +19,22 @@ const invocation = section("declaring-and-calling", {
 			line("w1", "    void wave() {"),
 			line("w2", '        IO.println("*waves*");'),
 			line("w3", "    }"),
-			slot.optional("say", stack(
-				line("s1", "    void say(String words) {"),
-				line("s2", '        IO.println("Robot says: " + words);'),
-				line("s3", "    }"),
-			)),
+			slot.optional(
+				"say",
+				stack(
+					line("s1", "    void say(String words) {"),
+					line("s2", '        IO.println("Robot says: " + words);'),
+					line("s3", "    }"),
+				),
+			),
 			line("clsEnd", "}"),
 			line("main", "void main() {"),
 			line("mk", "    Robot bolt = new Robot();"),
 			line("callWave", ["    bolt.wave();", slot.optional("o1", output("*waves*"))]),
-			slot.optional("say", line("callSay", ['    bolt.say("hello");', slot.optional("o2", output("Robot says: hello"))])),
+			slot.optional(
+				"say",
+				line("callSay", ['    bolt.say("hello");', slot.optional("o2", output("Robot says: hello"))]),
+			),
 			line("mainEnd", "}"),
 		),
 		flow: [
@@ -59,19 +65,21 @@ const fieldUse = section("using-fields", {
 			line("r1", "    void report() {"),
 			line("r2", '        IO.println("Battery: " + battery);'),
 			line("r3", "    }"),
-			slot.optional("charge", stack(
-				line("c1", "    void charge() {"),
-				line("c2", "        battery = battery + 10;"),
-				line("c3", "    }"),
-			)),
+			slot.optional(
+				"charge",
+				stack(line("c1", "    void charge() {"), line("c2", "        battery = battery + 10;"), line("c3", "    }")),
+			),
 			line("clsEnd", "}"),
 			line("mk", "Robot bolt = new Robot();"),
 			line("set", "bolt.battery = 50;"),
 			line("rep1", ["bolt.report();", slot.optional("o1", output("Battery: 50"))]),
-			slot.optional("calls", stack(
-				line("cc", "bolt.charge();"),
-				line("rep2", ["bolt.report();", slot.optional("o2", output("Battery: 60"))]),
-			)),
+			slot.optional(
+				"calls",
+				stack(
+					line("cc", "bolt.charge();"),
+					line("rep2", ["bolt.report();", slot.optional("o2", output("Battery: 60"))]),
+				),
+			),
 		),
 		flow: [
 			on("Inside").slots({ o1: "shown" }).focus("r1", "r2", "r3"),
@@ -140,6 +148,7 @@ const callOthers = section("calling-other-methods", {
 			line("g3", '        IO.println("Welcome to " + place + "!");'),
 			line("g4", "    }"),
 			line("clsEnd", "}"),
+			line("mk", 'Guide sam = new Guide();  sam.name = "Sam";'),
 			line("call", ['sam.greet("the museum");', slot.optional("out", output("I'm Sam. Welcome to the museum!"))]),
 		),
 		flow: [

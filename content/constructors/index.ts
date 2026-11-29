@@ -166,7 +166,10 @@ const invariants = section("invariants", {
 			line("ctorEnd", "    }"),
 			line("close", "}"),
 			line("blank", ""),
-			line("bad", ["Robot broken = new Robot(150);", slot.optional("out", output("crash: Bad battery"))]),
+			line("bad", [
+				"Robot broken = new Robot(150);",
+				slot.optional("out", output("java.lang.RuntimeException: Bad battery")),
+			]),
 		),
 		flow: [
 			on("throw").focus("throw").cursor("throw"),
@@ -224,10 +227,14 @@ const delegation = section("delegation", {
 		Overloads often do the same work, with the shorter one just filling in a default.
 		That means any checks get copied too, and copies drift apart.
 
-		Instead, one constructor can **delegate** to another. Write this, followed by arguments in parentheses,
-		as its very first line. Here the short version hands over the name, plus a full battery of one hundred.
+		Instead, one constructor can **delegate** to another. Write this, followed by arguments in parentheses.
+		Here the short version hands over the name, plus a full battery of one hundred.
 
 		Now the checking lives in exactly one place.
+
+		The call to this used to be required as the very first line.
+		Since Java twenty five, a few statements may come before it, like checking an argument,
+		as long as they don't use the object that's still being built.
 	`,
 	code: {
 		animation: stack(
@@ -252,9 +259,11 @@ const delegation = section("delegation", {
 			on("same").focus("dup1", "check"),
 			on("drift").squiggle("if (name.length() == 0) throw new RuntimeException();", { nth: 1 }),
 			on("delegate").slots({ body: "delegate" }).focus("c1", "del", "c1End").sound("whoosh"),
-			on("very").cursor("this("),
+			on("parentheses").cursor("this("),
 			on("hands").bright("this(name, 100)"),
 			on("exactly").focus("check", "set").sound("success"),
+			on("very").focus("c1", "del", "c1End").cursor("this("),
+			on("statements").bright("this(name, 100)"),
 		],
 	},
 })
@@ -266,5 +275,8 @@ export default chapter(
 		group("setting-up", "Setting Up Objects", [declaration, defaultConstructor, args]),
 		group("ctor-rules", "Rules and Shortcuts", [finalFields, invariants, overloads, delegation]),
 	],
-	{ description: "Give new objects their starting state, enforce rules, and offer several ways to build them", order: 32 },
+	{
+		description: "Give new objects their starting state, enforce rules, and offer several ways to build them",
+		order: 32,
+	},
 )

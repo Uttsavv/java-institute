@@ -12,13 +12,18 @@ const list = section("list", {
 
 		ArrayList is one class that implements it. So you can store an ArrayList in a variable whose type is just List.
 		Everything you did with ArrayList still works, for each loops included.
+		Lists are also **sequenced**, so \`getFirst\` and \`getLast\` reach either end without counting indexes.
 	`,
 	code: {
 		animation: stack(
 			line("iface", "interface List<E> { int size(); E get(int i); boolean add(E e); ... }"),
 			slot.optional("decl", line("decl", "List<String> groceries = new ArrayList<>();")),
 			slot.optional("add", line("add", 'groceries.add("eggs");  groceries.add("eggs");')),
-			slot.optional("for", line("for", ["for (var item : groceries) IO.println(item);", slot.optional("o", output("eggs eggs"))])),
+			slot.optional(
+				"for",
+				line("for", ["for (var item : groceries) IO.println(item);", slot.optional("o", output("eggs eggs"))]),
+			),
+			slot.optional("first", line("first", ["IO.println(groceries.getFirst());", slot.optional("o2", output("eggs"))])),
 		),
 		flow: [
 			on("Framework").focus.all(),
@@ -27,6 +32,7 @@ const list = section("list", {
 			on("implements").slots({ decl: "shown" }).focus("decl").cursor("ArrayList"),
 			on("type").nth(2).bright("List<String>"),
 			on("loops").slots({ for: "shown", o: "shown" }).focus("for"),
+			on("sequenced").slots({ first: "shown", o2: "shown" }).focus("first").cursor("getFirst"),
 		],
 	},
 })
@@ -68,7 +74,7 @@ const set = section("set", {
 			line("decl", "Set<String> visited = new HashSet<>();"),
 			line("a", 'visited.add("Lisbon");  visited.add("Oslo");'),
 			slot.optional("dup", line("dup", 'visited.add("Lisbon");')),
-			slot.optional("p", line("p", ["IO.println(visited);", slot.optional("o1", output("[Lisbon, Oslo]"))])),
+			slot.optional("p", line("p", ["IO.println(visited);", slot.optional("o1", output("[Oslo, Lisbon]"))])),
 			slot.optional("has", line("has", ['IO.println(visited.contains("Oslo"));', slot.optional("o2", output("true"))])),
 		),
 		flow: [
@@ -96,7 +102,10 @@ const arraysView = section("arrays-as-lists", {
 			line("view", "List<String> seatList = Arrays.asList(seats);"),
 			slot.optional("set", line("set", 'seatList.set(1, "exit row");')),
 			slot.optional("p", line("p", ["IO.println(seats[1]);", slot.optional("o1", output("exit row"))])),
-			slot.optional("add", line("add", ['seatList.add("lap");', slot.optional("o2", output("UnsupportedOperationException"))])),
+			slot.optional(
+				"add",
+				line("add", ['seatList.add("lap");', slot.optional("o2", output("UnsupportedOperationException"))]),
+			),
 		),
 		flow: [
 			on("odd").focus("arr"),
@@ -124,7 +133,10 @@ const factories = section("factories", {
 		animation: stack(
 			line("of", 'List<String> colors = List.of("red", "green");'),
 			line("map", 'Map<String, Integer> scores = Map.of("Ana", 3, "Ben", 5);'),
-			slot.optional("bad", line("bad", ['colors.add("blue");', slot.optional("o", output("UnsupportedOperationException"))])),
+			slot.optional(
+				"bad",
+				line("bad", ['colors.add("blue");', slot.optional("o", output("UnsupportedOperationException"))]),
+			),
 			slot.optional("copy", line("copy", 'List<String> paints = new ArrayList<>(List.of("red", "green"));')),
 			slot.optional("ok", line("ok", 'paints.add("blue");  // fine')),
 			slot.optional("freeze", line("freeze", "List<String> frozen = List.copyOf(paints);")),
@@ -152,7 +164,14 @@ const specificity = section("specificity", {
 	`,
 	code: {
 		animation: stack(
-			line("good", ["", slot("style", { good: "List<String> namesOver(Set<Integer> ids)", bad: "ArrayList<String> namesOver(HashSet<Integer> ids)" }), " {"]),
+			line("good", [
+				"",
+				slot("style", {
+					good: "List<String> namesOver(Set<Integer> ids)",
+					bad: "ArrayList<String> namesOver(HashSet<Integer> ids)",
+				}),
+				" {",
+			]),
 			line("body", "    ..."),
 			line("close", "}"),
 		),

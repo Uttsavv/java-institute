@@ -140,7 +140,10 @@ const libraries = section("libraries", {
 					line("a2", "    --add-modules ALL-MODULE-PATH \\"),
 					line("a3", "    src/Main.java"),
 				),
-				named: stack(line("a1", "$ java --module-path lemon.jar \\"), line("a3", "    bakery/src/bakery/shop/Main.java")),
+				named: stack(
+					line("a1", "$ java --module-path lemon.jar \\"),
+					line("a3", "    bakery/src/bakery/shop/Main.java"),
+				),
 				compile: stack(
 					line("a1", "$ javac -g -d output --module-path lemon.jar \\"),
 					line("a2", '    --module-source-path "./*/src" --module bakery'),

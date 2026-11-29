@@ -21,7 +21,10 @@ const declaration = section("declaration-and-usage", {
 			line("mEnd", "    }"),
 			line("end", "}"),
 			line("blank", ""),
-			slot.optional("call", line("call", ["IO.println(Convert.toFahrenheit(100));", slot.optional("out", output("212.0"))])),
+			slot.optional(
+				"call",
+				line("call", ["IO.println(Convert.toFahrenheit(100));", slot.optional("out", output("212.0"))]),
+			),
 		),
 		flow: [
 			on("static").nth(1).focus("sig", "body", "mEnd"),
@@ -110,11 +113,14 @@ const factories = section("factories", {
 			line("f", "    final double celsius;"),
 			line("ctor", "    Temperature(double celsius) { this.celsius = celsius; }"),
 			slot.optional("clash", line("clash", "    Temperature(double fahrenheit) { ... }  // error")),
-			slot.optional("fac", stack(
-				line("fsig", "    static Temperature fromFahrenheit(double f) {"),
-				line("fbody", "        return new Temperature((f - 32) * 5 / 9);"),
-				line("fend", "    }"),
-			)),
+			slot.optional(
+				"fac",
+				stack(
+					line("fsig", "    static Temperature fromFahrenheit(double f) {"),
+					line("fbody", "        return new Temperature((f - 32) * 5 / 9);"),
+					line("fend", "    }"),
+				),
+			),
 			line("end", "}"),
 			line("blank", ""),
 			slot.optional("use", line("use", "Temperature hot = Temperature.fromFahrenheit(98.6);")),
@@ -122,8 +128,16 @@ const factories = section("factories", {
 		flow: [
 			on("factory").nth(1).focus("class", "end"),
 			on("constructor").nth(1).focus("ctor"),
-			on("clash").slots({ clash: "shown" }).focus("ctor", "clash").squiggle("Temperature(double fahrenheit)").sound("error"),
-			on("names").nth(1).slots({ clash: "hidden", fac: "shown" }).focus("fsig", "fbody", "fend").cursor("fromFahrenheit"),
+			on("clash")
+				.slots({ clash: "shown" })
+				.focus("ctor", "clash")
+				.squiggle("Temperature(double fahrenheit)")
+				.sound("error"),
+			on("names")
+				.nth(1)
+				.slots({ clash: "hidden", fac: "shown" })
+				.focus("fsig", "fbody", "fend")
+				.cursor("fromFahrenheit"),
 			on("real").bright("new Temperature"),
 			on("Reading").slots({ use: "shown" }).focus("use").cursor("Temperature.fromFahrenheit"),
 		],

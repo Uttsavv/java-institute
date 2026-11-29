@@ -63,7 +63,7 @@ const yieldSection = section("yield", {
 			on("neater").focus.all(),
 			on("right").slots({ form: "expr" }).focus("decl").cursor("switch").sound("whoosh"),
 			on("yield").nth(1).focus("b1", "b2", "b3").cursor("yield", { nth: 1 }),
-			on("semicolon").focus("close").bright(";"),
+			on("semicolon").focus("close").bright(";", { nth: 5 }),
 			on("return").nth(1).focus("b2"),
 			on("evaluates").focus("decl").slots({ out: "shown" }),
 		],
@@ -121,7 +121,10 @@ const exhaustive = section("exhaustiveness", {
 				str: stack(
 					line("m", 'String month = IO.readln("Month: ");'),
 					line("decl", "int days = switch (month) {"),
-					line("feb", ['    case "February" -> 28;', slot.optional("err", output("error: not exhaustive"))]),
+					line("feb", [
+						'    case "February" -> 28;',
+						slot.optional("err", output("error: does not cover all possible input values")),
+					]),
 					slot.optional("def", line("def", "    default -> 30;")),
 					line("close", "};"),
 				),

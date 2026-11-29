@@ -90,7 +90,15 @@ const usage = section("growable-usage", {
 			slot.optional("a2", line("a2", "temps.add(15);")),
 			slot.optional("a3", line("a3", "temps.add(9);")),
 			slot.optional("for", line("for", "for (int i = 0; i < temps.size(); i++) {")),
-			slot.optional("print", line("print", ["    IO.println(temps.get(i));", slot.optional("o1", output("12")), slot.optional("o2", output("15")), slot.optional("o3", output("9"))])),
+			slot.optional(
+				"print",
+				line("print", [
+					"    IO.println(temps.get(i));",
+					slot.optional("o1", output("12")),
+					slot.optional("o2", output("15")),
+					slot.optional("o3", output("9")),
+				]),
+			),
 			slot.optional("end", line("end", "}")),
 		),
 		flow: [
@@ -166,7 +174,9 @@ const optimized = section("over-allocating", {
 			on("fills").focus("full"),
 			on("double").focus("grow").bright("data.length * 2"),
 			on("drop").focus("put", "bump"),
-			on("bounds").slots({ get: "shown", check: "shown", ret: "shown", endget: "shown" }).focus("get", "check", "ret", "endget"),
+			on("bounds")
+				.slots({ get: "shown", check: "shown", ret: "shown", endget: "shown" })
+				.focus("get", "check", "ret", "endget"),
 			on("IndexOutOfBoundsException").cursor("IndexOutOfBoundsException").sound("doom"),
 		],
 	},

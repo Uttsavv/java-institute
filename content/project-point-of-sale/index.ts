@@ -65,11 +65,14 @@ const extending = section("building-it-out", {
 			line("c2", "        return price * amount;"),
 			line("c3", "    }"),
 			line("clsEnd", "}"),
-			slot.optional("ideas", stack(
-				line("i1", "// Next: an end of day report"),
-				line("i2", "// Next: cashier log in"),
-				line("i3", "// Later: save sales to a file"),
-			)),
+			slot.optional(
+				"ideas",
+				stack(
+					line("i1", "// Next: an end of day report"),
+					line("i2", "// Next: cashier log in"),
+					line("i3", "// Later: save sales to a file"),
+				),
+			),
 		),
 		flow: [
 			on("class").focus("cls", "clsEnd"),

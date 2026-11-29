@@ -22,13 +22,16 @@ const declaring = section("grid-declaration", {
 					line("d3", "int[][][] cube;     // three dimensions"),
 				),
 			}),
-			slot.optional("init", stack(
+			slot.optional(
+				"init",
+				stack(
 					line("open", "String[][] seats = {"),
 					line("r0", '    { "Ana", "Ben", "Cy" },'),
 					line("r1", '    { "Dee", "Eli", "Fay" },'),
 					line("r2", '    { "Gus", "Hal", "Ivy" },'),
 					line("close", "};"),
-			)),
+				),
+			),
 		),
 		flow: [
 			on("arrays").nth(1).focus("d2"),
@@ -93,7 +96,10 @@ const withSize = section("grid-with-size", {
 		animation: stack(
 			line("decl", "int[][] board = new int[8][8];"),
 			slot.optional("p1", line("p1", ["IO.println(board[3][5]);", slot.optional("o1", output("0"))])),
-			slot.optional("p2", line("p2", ['String[][] names = new String[2][2];', slot.optional("o2", output("names[0][0] is null"))])),
+			slot.optional(
+				"p2",
+				line("p2", ["String[][] names = new String[2][2];", slot.optional("o2", output("names[0][0] is null"))]),
+			),
 			slot.optional("p3", line("p3", ["IO.println(board.length);", slot.optional("o3", output("8"))])),
 		),
 		flow: [
@@ -160,12 +166,15 @@ const ragged = section("ragged-arrays", {
 					line("close", "};"),
 				),
 			}),
-			slot.optional("byNew", stack(
+			slot.optional(
+				"byNew",
+				stack(
 					line("open", "int[][] stairs = new int[3][];"),
 					line("r0", "stairs[0] = new int[1];"),
 					line("r1", "stairs[1] = new int[2];"),
 					line("r2", "stairs[2] = new int[3];"),
-			)),
+				),
+			),
 		),
 		flow: [
 			on("length").nth(1).focus("r0", "r1", "r2"),

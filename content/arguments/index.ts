@@ -18,11 +18,7 @@ const declaringArguments = section("declaring-arguments", {
 	code: {
 		animation: stack(
 			line("sig", ["void order(String dish", slot.optional("second", ", int count"), ") {"]),
-			line("body", [
-				'    IO.println("Ordered: " + ',
-				slot.optional("cnt", 'count + " " + '),
-				"dish);",
-			]),
+			line("body", ['    IO.println("Ordered: " + ', slot.optional("cnt", 'count + " " + '), "dish);"]),
 			line("close", "}"),
 		),
 		flow: [
@@ -45,7 +41,7 @@ const callingWithArguments = section("calling-with-arguments", {
 		Or you can pass a variable, and the method receives whatever value it holds.
 
 		The values go in the same order as the declaration. The first value becomes \`count\`,
-		and the second becomes \`dish\`. Mix up the order, or pass the wrong types, and Java won't compile it.
+		and the second becomes \`dish\`. Swap them here, so the types don't match, and Java won't compile it.
 	`,
 	code: {
 		animation: stack(
@@ -69,7 +65,7 @@ const callingWithArguments = section("calling-with-arguments", {
 			on("declaration").focus("sig"),
 			on("first").bright("int count"),
 			on("second").bright("String dish"),
-			on("Mix").slots({ bad: "shown" }).focus("bad"),
+			on("Swap").slots({ bad: "shown" }).focus("bad"),
 			on("compile").squiggle('"soup", 1', { color: "red" }).sound("error"),
 		],
 	},
@@ -158,8 +154,8 @@ const overloading = section("overloading", {
 	`,
 	code: {
 		animation: stack(
-			line("a", "void show(int n) { IO.println(\"number \" + n); }"),
-			line("b", "void show(String s) { IO.println(\"text \" + s); }"),
+			line("a", 'void show(int n) { IO.println("number " + n); }'),
+			line("b", 'void show(String s) { IO.println("text " + s); }'),
 			line("c", "void show(int a, int b) { IO.println(a + b); }"),
 			line("blank", ""),
 			line("main", "void main() {"),
@@ -194,7 +190,12 @@ const noVar = section("argument-types-required", {
 		animation: stack(
 			line("local", 'var planet = "Mars";  // fine'),
 			line("blank", ""),
-			line("sig", ["void brew(", slot("t", { bad: "var", good: "double" }), " strength) {", slot.optional("err", "  // error!")]),
+			line("sig", [
+				"void brew(",
+				slot("t", { bad: "var", good: "double" }),
+				" strength) {",
+				slot.optional("err", "  // error!"),
+			]),
 			line("body", '    IO.println("Brewing at " + strength);'),
 			line("close", "}"),
 		),

@@ -64,7 +64,7 @@ const weirdValues = section("nan-and-infinity", {
 		Doubles have a few strange values.
 
 		Divide a positive number by zero and you get **Infinity**, bigger than any other number.
-		Divide by zero from the negative side and you get negative infinity.
+		Divide a negative number by zero and you get negative infinity.
 
 		And zero divided by zero gives \`NaN\`, which means **not a number**.
 		NaN is so strange that it isn't even equal to itself.

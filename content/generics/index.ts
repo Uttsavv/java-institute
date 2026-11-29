@@ -113,7 +113,7 @@ const soundness = section("generics-soundness", {
 const rawTypes = section("raw-types", {
 	transcript: `
 		If you leave the angle brackets off completely, you get a **raw type**.
-		Generics switch off, and every \`T\` acts like \`Object\`. Anything goes in, with no complaints.
+		Generics switch off, and every \`T\` acts like \`Object\`. Anything goes in, with nothing more than a warning.
 
 		Raw types exist mostly for history. Generics were added to Java later,
 		and old code that used these classes without brackets had to keep working.

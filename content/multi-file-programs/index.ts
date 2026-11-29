@@ -21,11 +21,14 @@ const srcFolder = section("the-src-folder-and-main", {
 			slot.optional("src", line("t2", "//   src/")),
 			slot.optional("mainFile", line("t3", "//     Main.java")),
 			line("blank", ""),
-			slot.optional("code", stack(
-				line("main", "void main() {"),
-				line("print", ['    IO.println("Hello, world!");', slot.optional("out", output("Hello, world!"))]),
-				line("close", "}"),
-			)),
+			slot.optional(
+				"code",
+				stack(
+					line("main", "void main() {"),
+					line("print", ['    IO.println("Hello, world!");', slot.optional("out", output("Hello, world!"))]),
+					line("close", "}"),
+				),
+			),
 			slot.optional("cmd", line("cmd", "// $ java src/Main.java")),
 		),
 		flow: [
@@ -107,7 +110,8 @@ const anonymousMain = section("the-anonymous-main-class", {
 		Here's a surprise. Everything in Java lives inside a class. Even the code in Main.java.
 
 		All this time, you've been writing inside the **anonymous main class**.
-		Anonymous, because you never gave it a name. Java only lets you skip the name for the class that starts the program,
+		Anonymous, because you never gave it a name. The official term is an **implicitly declared class**.
+		Java only lets you skip the name for the class that starts the program,
 		and that class needs a main method.
 
 		Wrap your code in class Main, and it still works exactly the same.

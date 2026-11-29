@@ -126,7 +126,7 @@ const enums = section("enums-need-default", {
 	transcript: `
 		There's a wrinkle with enums. Say your colon switch covers every value of an enum, and every case returns.
 
-		Java still isn't convinced. It doesn't check colon switches for exhaustiveness, so it thinks the method
+		Java still isn't convinced. It doesn't check switch statements over enums for exhaustiveness, so it thinks the method
 		could reach the end without returning anything. That's a compile error.
 
 		The fix is a default label. Usually it throws an exception, since it should never actually happen.

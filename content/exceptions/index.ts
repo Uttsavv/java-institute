@@ -17,7 +17,10 @@ const whatIs = section("what-is-an-exception", {
 			line("main", "void main() {"),
 			line("a", "    int slices = 8;"),
 			line("b", "    int people = 0;"),
-			line("div", ["    int each = slices / people;", slot.optional("out", output("ArithmeticException: / by zero"))]),
+			line("div", [
+				"    int each = slices / people;",
+				slot.optional("out", output("java.lang.ArithmeticException: / by zero")),
+			]),
 			line("print", '    IO.println("Everyone gets " + each);'),
 			line("close", "}"),
 		),
@@ -52,7 +55,11 @@ const throwing = section("throw", {
 			line("main", "void main() {"),
 			line("c1", "    checkAge(30);"),
 			line("p1", ['    IO.println("First check passed");', slot.optional("o1", output("First check passed"))]),
-			line("c2", ["    checkAge(-5);", slot.optional("o2", output("RuntimeException")), slot.optional("o3", output("RuntimeException: Age can't be negative"))]),
+			line("c2", [
+				"    checkAge(-5);",
+				slot.optional("o2", output("java.lang.RuntimeException")),
+				slot.optional("o3", output("java.lang.RuntimeException: Age can't be negative")),
+			]),
 			line("p2", '    IO.println("Never printed");'),
 			line("close", "}"),
 		),
@@ -64,7 +71,7 @@ const throwing = section("throw", {
 			on("first").slots({ o1: "shown" }).focus("c1", "p1"),
 			on("second").slots({ o2: "shown" }).focus("c2").sound("doom"),
 			on("last").squiggle('IO.println("Never printed")'),
-			on("message").slots({ msg: "shown" }).focus("throw").cursor("\"Age can't be negative\""),
+			on("message").slots({ msg: "shown" }).focus("throw").cursor('"Age can\'t be negative"'),
 			on("crash").nth(2).slots({ o2: "hidden", o3: "shown" }).focus("c2"),
 		],
 	},
@@ -91,12 +98,15 @@ const stackTraces = section("stack-traces", {
 			line("m1", "void main() {"),
 			line("m2", "    load();"),
 			line("m3", "}"),
-			slot.optional("trace", stack(
-				line("t0", "// Exception in thread \"main\" RuntimeException: bad data"),
-				line("t1", "//     at Main.parse(Main.java:2)"),
-				line("t2", "//     at Main.load(Main.java:5)"),
-				line("t3", "//     at Main.main(Main.java:8)"),
-			)),
+			slot.optional(
+				"trace",
+				stack(
+					line("t0", '// Exception in thread "main" java.lang.RuntimeException: bad data'),
+					line("t1", "//     at Main.parse(Main.java:2)"),
+					line("t2", "//     at Main.load(Main.java:5)"),
+					line("t3", "//     at Main.main(Main.java:8)"),
+				),
+			),
 		),
 		flow: [
 			on("stack").nth(1).slots({ trace: "shown" }).focus("t0", "t1", "t2", "t3"),
@@ -119,9 +129,11 @@ const tryCatch = section("try-catch", {
 
 		Put the risky code inside a try block. After it, write catch, and in parentheses,
 		the kind of exception and a name for it, usually just e.
+		If you never use that name, modern Java lets you write an underscore instead.
 		The catch block runs only if something in the try block throws.
 
-		You can't have a catch without a try, or a try without a catch, just like you can't have an else without an if.
+		You can't have a catch without a try, just like you can't have an else without an if.
+		And for now, every try needs a catch after it.
 	`,
 	code: {
 		animation: stack(
@@ -149,9 +161,6 @@ const tryCatch = section("try-catch", {
 export default chapter(
 	"exceptions",
 	"Exceptions",
-	[
-		group("throwing", "Throwing", [whatIs, throwing, stackTraces]),
-		group("catching", "Catching", [tryCatch]),
-	],
+	[group("throwing", "Throwing", [whatIs, throwing, stackTraces]), group("catching", "Catching", [tryCatch])],
 	{ description: "throw, messages, stack traces and try/catch", order: 29 },
 )

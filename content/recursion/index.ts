@@ -48,7 +48,7 @@ const baseCase = section("base-case", {
 			line("if", "    if (n <= 0) {"),
 			line("base", '        IO.println("Liftoff!");'),
 			line("else", "    } else {"),
-			line("print", '        IO.println(n);'),
+			line("print", "        IO.println(n);"),
 			line("call", "        launch(n - 1);"),
 			line("endif", "    }"),
 			line("close", "}"),

@@ -89,7 +89,7 @@ const enumsAndCombining = section("enums-and-combining-cases", {
 		without the enum's name in front of it.
 
 		When several values should be handled the same way, put them in a single case, separated by commas.
-		Here, Saturday and Sunday share one case, and every other day falls through to the default.
+		Here, Saturday and Sunday share one case, and every other day ends up at the default.
 	`,
 	code: {
 		animation: stack(
@@ -108,7 +108,7 @@ const enumsAndCombining = section("enums-and-combining-cases", {
 			on("enums").focus("enum", "sw"),
 			on("variant").focus("c1").cursor("SAT", { nth: 2 }),
 			on("front").bright("Day.SUN"),
-			on("commas").slots({ sun: "shown" }).cursor(", SUN"),
+			on("commas").slots({ sun: "shown" }).cursor(", SUN", { nth: 2 }),
 			on("Sunday").slots({ out: "shown" }).focus("decl", "c1", "b1"),
 			on("default").focus("c2", "b2", "e2"),
 		],

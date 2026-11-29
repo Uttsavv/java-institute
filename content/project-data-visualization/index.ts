@@ -51,7 +51,7 @@ const goal = section("data-viz-goal", {
 			line("counts", "    int[] counts = new int[10];"),
 			line("loop", "    // for each char: if it's a digit, counts[digit]++"),
 			line("header", '    String ppm = "P3\\n" + width + " " + height + "\\n255\\n";'),
-			line("pixels", "    // add an \"r g b\" line for every pixel, row by row"),
+			line("pixels", '    // add an "r g b" line for every pixel, row by row'),
 			line("write", '    Files.writeString(Path.of("chart.ppm"), ppm);'),
 			line("close", "}"),
 			slot.optional("next", line("next", "// Next: other charts, CSV input, a --chart flag")),

@@ -50,11 +50,10 @@ const usage = section("using-enums", {
 			line("decl", "enum Weather { SUNNY, CLOUDY, RAINY }"),
 			line("var", "Weather today = Weather.RAINY;"),
 			line("print", ['IO.println("Today is " + today);', slot.optional("out", output("Today is RAINY"))]),
-			slot.optional("field", stack(
-				line("cls", "class Trip {"),
-				line("f", "    Weather forecast;"),
-				line("clsEnd", "}"),
-			)),
+			slot.optional(
+				"field",
+				stack(line("cls", "class Trip {"), line("f", "    Weather forecast;"), line("clsEnd", "}")),
+			),
 		),
 		flow: [
 			on("type").focus("var").cursor("Weather", { nth: 2 }),

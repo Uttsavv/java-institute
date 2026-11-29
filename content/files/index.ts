@@ -8,23 +8,29 @@ const paths = section("paths", {
 		When your program ends, its variables vanish. **Files** are how information outlives a program run.
 
 		Every file and folder on your computer has a **path**, like music slash playlist dot text.
-		Java represents paths with the \`Path\` class, from the java dot nio dot file package, so you'll need an import.
+		Java represents paths with the \`Path\` class, from the java dot nio dot file package.
+		A file with a bare void main can use it straight away, but inside a named class you'll need an import.
 
 		Make one by giving a string to the static method \`Path.of\`.
+		Print it, and you get the path back as text.
 	`,
 	code: {
 		animation: stack(
 			slot.optional("imp", line("imp", "import java.nio.file.Path;")),
 			slot.optional("blank", line("blank", "")),
 			slot.optional("make", line("make", 'Path playlist = Path.of("music/playlist.txt");')),
-			slot.optional("print", line("print", ["IO.println(playlist);", slot.optional("out", output("music/playlist.txt"))])),
+			slot.optional(
+				"print",
+				line("print", ["IO.println(playlist);", slot.optional("out", output("music/playlist.txt"))]),
+			),
 		),
 		flow: [
 			on("path").nth(1).slots({ make: "shown" }).bright('"music/playlist.txt"'),
 			on("class").slots({ imp: "shown", blank: "shown" }).cursor("Path", { nth: 1 }),
 			on("import").focus("imp"),
-			on("static").focus("make").cursor("Path.of"),
-			on("string").slots({ print: "shown", out: "shown" }).focus("print"),
+			on("string").focus("make"),
+			on("static").cursor("Path.of"),
+			on("Print").slots({ print: "shown", out: "shown" }).focus("print"),
 		],
 	},
 })
@@ -38,14 +44,18 @@ const exceptions = section("ioexception", {
 		One choice is to declare it with throws on your method.
 
 		The other is to catch it and rethrow it wrapped in an \`UncheckedIOException\`,
-		the unchecked version made just for this. Both classes live in java dot io, so import them.
+		the unchecked version made just for this. Both classes live in java dot io, so a named class has to import them.
 	`,
 	code: {
 		animation: stack(
 			line("imp1", "import java.io.IOException;"),
 			slot.optional("imp2", line("imp2", "import java.io.UncheckedIOException;")),
 			slot("shape", {
-				throws: stack(line("sig", "void save() throws IOException {"), line("body", "    // file work"), line("close", "}")),
+				throws: stack(
+					line("sig", "void save() throws IOException {"),
+					line("body", "    // file work"),
+					line("close", "}"),
+				),
 				wrap: stack(
 					line("sig", "void save() {"),
 					line("try", "    try {"),
@@ -119,16 +129,26 @@ const reading = section("read-from-a-file", {
 			slot.optional("catch", line("catch", "} catch (IOException e) {")),
 			slot.optional("rethrow", line("rethrow", "    throw new UncheckedIOException(e);")),
 			slot.optional("end", line("end", "}")),
-			slot.optional("print", line("print", ["IO.println(text);", slot.optional("out", output("eggs milk rice"))])),
+			slot.optional(
+				"print",
+				line("print", [
+					"IO.println(text);",
+					slot.optional("o1", output("eggs")),
+					slot.optional("o2", output("milk")),
+					slot.optional("o3", output("rice")),
+				]),
+			),
 		),
 		flow: [
 			on("mirror").cursor("Files.readString"),
 			on("whole").bright("String text"),
 			on("there").squiggle("Files.readString(list)"),
-			on("catch").slots({ decl: "shown", try: "shown", catch: "shown", rethrow: "shown", end: "shown", indent: "inner" }).focus("decl"),
+			on("catch")
+				.slots({ decl: "shown", try: "shown", catch: "shown", rethrow: "shown", end: "shown", indent: "inner" })
+				.focus("decl"),
 			on("assign").focus("read"),
 			on("tiny").focus("try", "read", "catch", "rethrow", "end"),
-			on("after").slots({ print: "shown", out: "shown" }).focus("print").sound("success"),
+			on("after").slots({ print: "shown", o1: "shown", o2: "shown", o3: "shown" }).focus("print").sound("success"),
 		],
 	},
 })

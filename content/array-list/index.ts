@@ -76,7 +76,10 @@ const getSet = section("get-and-set", {
 			line("list", 'songs: ["Blue Moon", "Clair de Lune"]'),
 			slot.optional("get", line("get", ["IO.println(songs.get(0));", slot.optional("o1", output("Blue Moon"))])),
 			slot.optional("set", line("set", 'songs.set(1, "Moonlight Sonata");')),
-			slot.optional("p", line("p", ["IO.println(songs);", slot.optional("o2", output("[Blue Moon, Moonlight Sonata]"))])),
+			slot.optional(
+				"p",
+				line("p", ["IO.println(songs);", slot.optional("o2", output("[Blue Moon, Moonlight Sonata]"))]),
+			),
 			slot.optional("bad", line("bad", ["songs.get(5);", slot.optional("o3", output("IndexOutOfBoundsException"))])),
 		),
 		flow: [
@@ -103,7 +106,10 @@ const looping = section("loop-over-items", {
 		animation: stack(
 			line("for", "for (int i = 0; i < songs.size(); i++) {"),
 			line("get", "    String song = songs.get(i);"),
-			line("print", ['    IO.println("Now playing: " + song);', slot.optional("o", output("Now playing: Blue Moon ..."))]),
+			line("print", [
+				'    IO.println("Now playing: " + song);',
+				slot.optional("o", output("Now playing: Blue Moon ...")),
+			]),
 			line("close", "}"),
 		),
 		flow: [
@@ -127,8 +133,12 @@ const remove = section("remove-an-item", {
 	code: {
 		animation: stack(
 			line("list", 'songs: ["Blue Moon", "Clair de Lune", "Yesterday"]'),
-			line("r1", ['songs.remove(', slot("arg", { value: '"Clair de Lune"', index: "0" }), ");"]),
-			line("p", ["IO.println(songs);", slot.optional("o1", output("[Blue Moon, Yesterday]")), slot.optional("o2", output("[Clair de Lune, Yesterday]"))]),
+			line("r1", ["songs.remove(", slot("arg", { value: '"Clair de Lune"', index: "0" }), ");"]),
+			line("p", [
+				"IO.println(songs);",
+				slot.optional("o1", output("[Blue Moon, Yesterday]")),
+				slot.optional("o2", output("[Clair de Lune, Yesterday]")),
+			]),
 		),
 		flow: [
 			on("remove").nth(1).cursor("remove"),

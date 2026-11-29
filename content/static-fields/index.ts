@@ -5,7 +5,7 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 
 const declaration = section("declaration-and-usage", {
 	transcript: `
-		Last time you saw that global fields only reach the main class. To make a field truly global,
+		Earlier you saw that global fields only reach the main class. To make a field truly global,
 		mark it **static**.
 
 		A static field doesn't belong to any one object. There's exactly one copy, shared by the whole program.
@@ -54,11 +54,10 @@ const initialization = section("initialization", {
 			line("class", "class Settings {"),
 			line("vol", ["    static int volume", slot("vInit", { none: "", eq: " = 7" }), ";"]),
 			line("name", "    static String player;"),
-			slot.optional("block", stack(
-				line("b1", "    static {"),
-				line("b2", '        player = "Guest";'),
-				line("b3", "    }"),
-			)),
+			slot.optional(
+				"block",
+				stack(line("b1", "    static {"), line("b2", '        player = "Guest";'), line("b3", "    }")),
+			),
 			line("end", "}"),
 			slot.optional("comment", line("c", "// volume: 0, player: null")),
 		),
@@ -90,7 +89,10 @@ const constants = section("constants-and-naming", {
 			line("b", "    static final double TAX_RATE = 0.08;"),
 			line("end", "}"),
 			line("blank", ""),
-			slot.optional("use", line("use", ['IO.println("Up to " + Limits.MAX_PLAYERS);', slot.optional("out", output("Up to 4"))])),
+			slot.optional(
+				"use",
+				line("use", ['IO.println("Up to " + Limits.MAX_PLAYERS);', slot.optional("out", output("Up to 4"))]),
+			),
 		),
 		flow: [
 			on("constants").focus("a", "b"),
@@ -126,7 +128,11 @@ const controversy = section("controversy", {
 		flow: [
 			on("controversial").focus("field").cursor("static int"),
 			on("anywhere").focus("w1", "w2", "w3"),
-			on("hundred").squiggle("Counter.value", { nth: 1 }).squiggle("Counter.value", { nth: 2 }).squiggle("Counter.value", { nth: 3 }).sound("alarm"),
+			on("hundred")
+				.squiggle("Counter.value", { nth: 1 })
+				.squiggle("Counter.value", { nth: 2 })
+				.squiggle("Counter.value", { nth: 3 })
+				.sound("alarm"),
 			on("pushback").focus("field"),
 			on("Constants").slots({ const: "shown" }).focus("const").sound("success"),
 		],

@@ -42,7 +42,9 @@ const farewell = section("thank-you", {
 		JavaScript runs in every web browser. C sharp is big in game development.
 		And Kotlin powers Android apps and Gradle build scripts.
 
-		Everything in this course follows **Modern Java**, the free book by Ethan McCue.
+		Everything in this course follows **Modern Java**, the free book by Ethan McCue,
+		apart from a few extra chapters at the end on newer features:
+		pattern matching, sequenced collections, virtual threads, and the previews in Java twenty seven.
 		The course itself is built on Effect Institute, by Kit Langton.
 		Read the book's final chapter for links to everything we just mentioned.
 
@@ -52,8 +54,12 @@ const farewell = section("thank-you", {
 	code: {
 		animation: stack(
 			slot.optional("langs", line("langs", "// Next languages: JavaScript, C#, Kotlin")),
+			slot.optional("extra", line("extra", "// Extras: patterns, sequenced collections, virtual threads")),
 			line("main", "void main() {"),
-			line("p", ['    IO.println("Thanks for learning Java!");', slot.optional("o", output("Thanks for learning Java!"))]),
+			line("p", [
+				'    IO.println("Thanks for learning Java!");',
+				slot.optional("o", output("Thanks for learning Java!")),
+			]),
 			line("c", "}"),
 		),
 		flow: [
@@ -62,6 +68,8 @@ const farewell = section("thank-you", {
 			on("sharp").cursor("C#"),
 			on("Kotlin").cursor("Kotlin"),
 			on("Modern").focus("main", "p", "c"),
+			on("extra").slots({ extra: "shown" }).focus("extra"),
+			on("previews").focus("main", "p", "c"),
 			on("Thanks").slots({ o: "shown" }).sound("success"),
 		],
 	},
@@ -69,5 +77,5 @@ const farewell = section("thank-you", {
 
 export default chapter("what-now", "What Now?", [group("what-now-wrap-up", "Wrapping Up", [nextSteps, farewell])], {
 	description: "Where to go after this course",
-	order: 75,
+	order: 99,
 })

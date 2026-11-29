@@ -40,7 +40,7 @@ const fromString = section("integer-from-string", {
 	},
 })
 
-const toString = section("integer-to-string", {
+const intToString = section("integer-to-string", {
 	transcript: `
 		Going the other way, from an int to a \`String\`, there are two common options.
 
@@ -147,7 +147,7 @@ export default chapter(
 	"integers-ii",
 	"Integers II",
 	[
-		group("int-strings", "Integers and Strings", [fromString, toString]),
+		group("int-strings", "Integers and Strings", [fromString, intToString]),
 		group("int-hex", "Hex and Readable Literals", [hexLiterals, hexStrings, underscores]),
 	],
 	{ description: "Parse and print ints, base sixteen literals and strings, and underscores in literals", order: 47 },

@@ -89,7 +89,18 @@ const methods = section("methods", {
 		flow: [
 			on("simplest").focus("call"),
 			on("root").nth(1).cursor("Math.sqrt"),
-			on("clever").slots({ blank: "shown", sig: "shown", g: "shown", for: "shown", body: "shown", fc: "shown", ret: "shown", close: "shown" }).focus("g", "for", "body", "fc"),
+			on("clever")
+				.slots({
+					blank: "shown",
+					sig: "shown",
+					g: "shown",
+					for: "shown",
+					body: "shown",
+					fc: "shown",
+					ret: "shown",
+					close: "shown",
+				})
+				.focus("g", "for", "body", "fc"),
 			on("goes").focus("sig"),
 			on("comes").focus("ret"),
 			on("notice").focus("call"),
@@ -172,8 +183,11 @@ const leaky = section("leaky-abstractions", {
 		animation: stack(
 			line("rec", "record Person(String firstName, String lastName) {}"),
 			line("a", 'var ada = new Person("Ada", "Lovelace");'),
-			slot.optional("b", line("b", ['var plato = new Person("Plato", ', slot("missing", { q: "???", empty: '""' }), ");"])),
-			slot.optional("c", line("c", 'IO.println(plato.lastName().toUpperCase());  // careful now')),
+			slot.optional(
+				"b",
+				line("b", ['var plato = new Person("Plato", ', slot("missing", { q: "???", empty: '""' }), ");"]),
+			),
+			slot.optional("c", line("c", "IO.println(plato.lastName().toUpperCase());  // careful now")),
 		),
 		flow: [
 			on("leaky").focus("rec"),
@@ -199,10 +213,17 @@ const hiding = section("information-hiding", {
 	code: {
 		animation: stack(
 			line("cls", "class Total {"),
-			line("field", ["    private ", slot("impl", { list: "ArrayList<Integer> nums = new ArrayList<>();", sum: "int sum = 0;" })]),
+			line("field", [
+				"    private ",
+				slot("impl", { list: "ArrayList<Integer> nums = new ArrayList<>();", sum: "int sum = 0;" }),
+			]),
 			line("add", ["    void add(int n) { ", slot("impl", { list: "nums.add(n);", sum: "sum += n;" }), " }"]),
 			line("total", "    int total() { ... }"),
-			line("str", ['    public String toString() { return "Total" + ', slot("impl", { list: "nums", sum: "sum" }), "; }"]),
+			line("str", [
+				'    public String toString() { return "Total" + ',
+				slot("impl", { list: "nums", sum: "sum" }),
+				"; }",
+			]),
 			line("close", "}"),
 			slot.optional("use", line("use", ["IO.println(t);", slot.optional("o", output("Total[3, 2, 1]"))])),
 		),
@@ -226,5 +247,8 @@ export default chapter(
 		group("encapsulation-what", "Hiding Details", [details, implicit, methods, classes]),
 		group("encapsulation-tradeoffs", "Abstraction and Its Limits", [abstraction, leaky, hiding]),
 	],
-	{ description: "Implementation details, implicit interfaces, abstraction, coupling and information hiding", order: 60 },
+	{
+		description: "Implementation details, implicit interfaces, abstraction, coupling and information hiding",
+		order: 60,
+	},
 )

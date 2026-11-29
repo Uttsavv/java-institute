@@ -16,11 +16,7 @@ const aboutAsciiArt = section("about-ascii-art", {
 	`,
 	links: { project: "https://javabook.mccue.dev/projects/ascii_art" },
 	code: {
-		animation: stack(
-			line("a1", "  /\\_/\\"),
-			line("a2", " ( o.o )"),
-			line("a3", "  > ^ <"),
-		),
+		animation: stack(line("a1", "  /\\_/\\"), line("a2", " ( o.o )"), line("a3", "  > ^ <")),
 		flow: [on("cats").focus("a2").sound("pop"), on("loops").focus.all()],
 	},
 })

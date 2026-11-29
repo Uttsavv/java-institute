@@ -76,7 +76,10 @@ const populating = section("populating-arrays", {
 			slot.optional("for", line("for", "for (int i = 0; i < tens.length; i++) {")),
 			slot.optional("set", line("set", "    tens[i] = i * 10;")),
 			slot.optional("end", line("end", "}")),
-			slot.optional("p", line("p", ["IO.println(Arrays.toString(tens));", slot.optional("out", output("[0, 10, 20, 30, 40]"))])),
+			slot.optional(
+				"p",
+				line("p", ["IO.println(Arrays.toString(tens));", slot.optional("out", output("[0, 10, 20, 30, 40]"))]),
+			),
 		),
 		flow: [
 			on("defaults").focus("decl"),

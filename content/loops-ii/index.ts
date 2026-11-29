@@ -7,7 +7,7 @@ const forLoop = section("for-loops", {
 	transcript: `
 		Counting loops are so common that Java gives them their own syntax: the **for** loop.
 
-		Compare it to the while loop above. The three parts that were spread out
+		Compare it to the while loop you just saw. The three parts that were spread out
 		now sit together in the parentheses, separated by semicolons.
 		First the starting point, then the condition, then the step that runs after each pass.
 
@@ -55,7 +55,11 @@ const forArrays = section("for-over-arrays", {
 		animation: stack(
 			line("arr", "int[] scores = { 90, 72, 85 };"),
 			line("total", "int total = 0;"),
-			line("head", ["for (int i = ", slot("dir", { up: "0; i < scores.length; i++", down: "scores.length - 1; i >= 0; i--" }), ") {"]),
+			line("head", [
+				"for (int i = ",
+				slot("dir", { up: "0; i < scores.length; i++", down: "scores.length - 1; i >= 0; i--" }),
+				") {",
+			]),
 			line("body", "    total += scores[i];"),
 			line("close", "}"),
 			line("p", ["IO.println(total);", slot.optional("out", output("247"))]),

@@ -177,7 +177,7 @@ const layout = section("multi-module-layout", {
 		Inside each, put a src folder, with that module's module-info file at the top of it.
 		Then the packages go next to it, as usual.
 
-		This layout pays off soon. In the next chapter, the compiler builds every module in one go,
+		This layout pays off soon. In the compilation chapter, the compiler builds every module in one go,
 		just from this shape.
 	`,
 	code: {

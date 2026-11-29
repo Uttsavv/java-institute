@@ -12,6 +12,10 @@ const extendAClass = section("extend-a-class", {
 		If the superclass constructor needs arguments, the subclass constructor has to hand them over
 		by calling super. Here, a guitar is an instrument, and it passes the instrument's name up
 		to the constructor it extends.
+
+		Older Java insisted that super came first in the constructor.
+		Since Java twenty five, you may run statements before it, like checking an argument,
+		as long as they don't touch the object that's still being built.
 	`,
 	code: {
 		animation: stack(
@@ -22,6 +26,7 @@ const extendAClass = section("extend-a-class", {
 			line("g1", ["class Guitar", slot.optional("ext", " extends Instrument"), " {"]),
 			line("g2", "    int strings;"),
 			line("g3", "    Guitar(int strings) {"),
+			slot.optional("chk", line("chk", "        if (strings < 1) throw new IllegalArgumentException();")),
 			slot.optional("sup", line("sup", '        super("guitar");')),
 			line("g4", "        this.strings = strings;"),
 			line("g5", "    }"),
@@ -34,6 +39,9 @@ const extendAClass = section("extend-a-class", {
 			on("arguments").focus("i3").cursor("String name", { after: "Instrument(" }),
 			on("calling").slots({ sup: "shown" }).focus("sup").cursor("super"),
 			on("passes").bright('"guitar"'),
+			on("insisted").focus("g3", "sup"),
+			on("checking").slots({ chk: "shown" }).focus("chk", "sup").cursor("if (strings < 1)"),
+			on("touch").focus("chk"),
 		],
 	},
 })
@@ -72,7 +80,10 @@ const inheritance = section("inheritance-and-override", {
 		flow: [
 			on("inherits").focus("i1", "i2", "i3"),
 			on("play").nth(1).slots({ o1: "shown" }).focus("call"),
-			on("override").nth(1).slots({ ov1: "shown", ov2: "shown", ov3: "shown", o1: "hidden", o2: "shown" }).focus("ov1", "ov2", "ov3"),
+			on("override")
+				.nth(1)
+				.slots({ ov1: "shown", ov2: "shown", ov3: "shown", o1: "hidden", o2: "shown" })
+				.focus("ov1", "ov2", "ov3"),
 			on("original").slots({ sup: "shown" }).focus("sup").cursor("super.play"),
 			on("flourish").slots({ o2: "hidden", o3: "shown" }).focus("call").sound("success"),
 		],
@@ -93,7 +104,11 @@ const finalAndProtected = section("final-and-protected", {
 	code: {
 		animation: stack(
 			line("i1", "class Instrument {"),
-			line("tune", ["    ", slot("mod", { plain: empty, fin: "final ", priv: "private " }), 'void tune() { IO.println("tuning"); }']),
+			line("tune", [
+				"    ",
+				slot("mod", { plain: empty, fin: "final ", priv: "private " }),
+				'void tune() { IO.println("tuning"); }',
+			]),
 			slot.optional("vol", line("vol", "    protected int volume;")),
 			line("i2", "}"),
 			line("g1", "class Guitar extends Instrument {"),

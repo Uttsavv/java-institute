@@ -51,7 +51,7 @@ const putGet = section("put-and-get", {
 			line("imp", "import java.util.HashMap;"),
 			line("decl", "HashMap<String, Integer> stock = new HashMap<>();"),
 			slot.optional("p1", line("p1", 'stock.put("apples", 12);')),
-			slot.optional("p2", line("p2", ["stock.put(\"pears\", ", slot("pears", { first: "4", second: "9" }), ");"])),
+			slot.optional("p2", line("p2", ['stock.put("pears", ', slot("pears", { first: "4", second: "9" }), ");"])),
 			slot.optional("g1", line("g1", ['IO.println(stock.get("pears"));', slot.optional("o1", output("9"))])),
 			slot.optional("g2", line("g2", ['IO.println(stock.get("kiwis"));', slot.optional("o2", output("null"))])),
 		),
@@ -105,9 +105,9 @@ const identity = section("identity", {
 		For a class you write yourself, both are based on **identity**. Two separate objects are different,
 		even if every field matches. Only the very same object counts as equal.
 
-		Strings, numbers, records and enums use **value based** identity instead.
+		Strings, numbers and records use **value based** identity instead.
 		Two strings with the same letters have the same hash code and are equal.
-		That's why they make such handy keys.
+		That's why they make such handy keys. Enums work well too, since each constant exists only once.
 	`,
 	code: {
 		animation: stack(

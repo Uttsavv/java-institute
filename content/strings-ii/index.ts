@@ -16,8 +16,16 @@ const changingCase = section("changing-case", {
 	code: {
 		animation: stack(
 			line("decl", 'String title = "Hello, World";'),
-			line("up", ["IO.println(title.toUpperCase(", slot.optional("loc", "Locale.US"), "));", slot.optional("o1", output("HELLO, WORLD"))]),
-			slot.optional("low", line("low", ["IO.println(title.toLowerCase());", slot.optional("o2", output("hello, world"))])),
+			line("up", [
+				"IO.println(title.toUpperCase(",
+				slot.optional("loc", "Locale.US"),
+				"));",
+				slot.optional("o1", output("HELLO, WORLD")),
+			]),
+			slot.optional(
+				"low",
+				line("low", ["IO.println(title.toLowerCase());", slot.optional("o2", output("hello, world"))]),
+			),
 			slot.optional("orig", line("orig", ["IO.println(title);", slot.optional("o3", output("Hello, World"))])),
 		),
 		flow: [

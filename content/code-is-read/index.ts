@@ -39,10 +39,7 @@ const implications = section("implications", {
 	`,
 	code: {
 		animation: stack(
-			line("calc", [
-				"int ",
-				slot("v", { short: "d = s * h;", long: "distanceKm = speedKmPerHour * hours;" }),
-			]),
+			line("calc", ["int ", slot("v", { short: "d = s * h;", long: "distanceKm = speedKmPerHour * hours;" })]),
 		),
 		flow: [
 			on("serve").cursor("d"),
@@ -118,7 +115,10 @@ const audience = section("audience", {
 			on("programmers").nth(1).focus("for"),
 			on("counter").cursor("i", { nth: 1 }),
 			on("pattern").bright("int i = 0; i < names.length; i++"),
-			on("explain").slots({ baby: "shown" }).focus("baby").squiggle("// start i at zero and add one until it reaches the length"),
+			on("explain")
+				.slots({ baby: "shown" })
+				.focus("baby")
+				.squiggle("// start i at zero and add one until it reaches the length"),
 			on("Save").slots({ baby: "hidden" }).focus.all(),
 		],
 	},

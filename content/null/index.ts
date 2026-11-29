@@ -105,7 +105,7 @@ const npe = section("null-pointer-exception", {
 		animation: stack(
 			line("decl", "String word = null;"),
 			line("len", "IO.println(word.length());"),
-			slot.optional("e1", line("e1", "// Exception: java.lang.NullPointerException:")),
+			slot.optional("e1", line("e1", '// Exception in thread "main" java.lang.NullPointerException:')),
 			slot.optional("e2", line("e2", '//   Cannot invoke "String.length()" because "word" is null')),
 		),
 		flow: [
@@ -123,9 +123,6 @@ const npe = section("null-pointer-exception", {
 export default chapter(
 	"null",
 	"null",
-	[
-		group("null-basics", "null", [nullIntro, nullMeanings]),
-		group("null-safety", "Working with null", [checking, npe]),
-	],
+	[group("null-basics", "null", [nullIntro, nullMeanings]), group("null-safety", "Working with null", [checking, npe])],
 	{ description: "The null value, what it means, checking for it, and NullPointerException", order: 21 },
 )

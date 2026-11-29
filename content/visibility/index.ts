@@ -8,7 +8,7 @@ const privateMethods = section("private-methods", {
 		When all your code sits in one file, everything is visible. Any method can call any other method.
 
 		Once you split code into files, you get a choice. Mark a method **private**,
-		and only code in the same file can call it.
+		and only code inside that class can call it.
 
 		The kettle uses this helper to decide when the water is boiling. Code in Main.java can't call it at all.
 
@@ -161,11 +161,7 @@ const gettersSetters = section("getters-and-setters", {
 					line("set", "    void setName(String name) { this.name = name; }"),
 					line("end", "}"),
 				),
-				plain: stack(
-					line("class", "class Person {"),
-					line("f", "    String name;"),
-					line("end", "}"),
-				),
+				plain: stack(line("class", "class Person {"), line("f", "    String name;"), line("end", "}")),
 			}),
 		),
 		flow: [

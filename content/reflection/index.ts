@@ -54,7 +54,11 @@ const fields = section("fields", {
 			line("f2", "    public int moons;"),
 			line("f3", "    private double mass;"),
 			line("end", "}"),
-			line("loop", ["for (Field f : Planet.class.", slot("getter", { pub: "getFields()", all: "getDeclaredFields()" }), ")"]),
+			line("loop", [
+				"for (Field f : Planet.class.",
+				slot("getter", { pub: "getFields()", all: "getDeclaredFields()" }),
+				")",
+			]),
 			line("print", [
 				"    IO.println(f.getName());",
 				slot.optional("o1", output("name, moons")),
@@ -82,9 +86,9 @@ const readWrite = section("read-and-write", {
 		To change a value, call \`set\` with the object and the new value.
 		Now Earth has two moons.
 
-		Two things can go wrong. Touching a field you aren't allowed to throws an \`IllegalAccessException\`.
-		And setting a value of the wrong type, like a string into an int field, throws an
-		\`IllegalArgumentException\`. The same happens if the field is final.
+		Two things can go wrong. Touching a field you aren't allowed to, like a private or final one,
+		throws an \`IllegalAccessException\`. And setting a value of the wrong type,
+		like a string into an int field, throws an \`IllegalArgumentException\`.
 	`,
 	code: {
 		animation: stack(
@@ -95,7 +99,10 @@ const readWrite = section("read-and-write", {
 			slot.optional("g2", line("g2", ["IO.println(moons.get(mars));", slot.optional("o2", output("2"))])),
 			slot.optional("set", line("set", "moons.set(earth, 2);")),
 			slot.optional("g3", line("g3", ["IO.println(moons.get(earth));", slot.optional("o3", output("2"))])),
-			slot.optional("bad", line("bad", ['moons.set(mars, "lots");', slot.optional("o4", output("IllegalArgumentException"))])),
+			slot.optional(
+				"bad",
+				line("bad", ['moons.set(mars, "lots");', slot.optional("o4", output("IllegalArgumentException"))]),
+			),
 		),
 		flow: [
 			on("tied").focus("field"),
@@ -169,7 +176,10 @@ const invoke = section("invoke", {
 			line("reset", '    public static void reset() { IO.println("reset!"); }'),
 			line("end", "}"),
 			line("getBeep", 'Method beep = Robot.class.getMethod("beep", int.class);'),
-			slot.optional("callBeep", line("callBeep", ["beep.invoke(new Robot(), 3);", slot.optional("o1", output("beep x3"))])),
+			slot.optional(
+				"callBeep",
+				line("callBeep", ["beep.invoke(new Robot(), 3);", slot.optional("o1", output("beep x3"))]),
+			),
 			slot.optional("getReset", line("getReset", 'Method reset = Robot.class.getMethod("reset");')),
 			slot.optional("callReset", line("callReset", ["reset.invoke(null);", slot.optional("o2", output("reset!"))])),
 		),
@@ -208,7 +218,13 @@ const constructors = section("constructors", {
 			line("get", "Constructor<Lamp> c = Lamp.class.getConstructor(boolean.class);"),
 			slot.optional("make", line("make", "Lamp lamp = c.newInstance(true);")),
 			slot.optional("show", line("show", ["IO.println(lamp.on);", slot.optional("o1", output("true"))])),
-			slot.optional("all", line("all", ["Constructor<?>[] all = Lamp.class.getConstructors();", slot.optional("o2", output("2 constructors"))])),
+			slot.optional(
+				"all",
+				line("all", [
+					"Constructor<?>[] all = Lamp.class.getConstructors();",
+					slot.optional("o2", output("2 constructors")),
+				]),
+			),
 		),
 		flow: [
 			on("pattern").focus("get"),

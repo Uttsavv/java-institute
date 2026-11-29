@@ -91,7 +91,10 @@ const longType = section("long", {
 		animation: stack(
 			line("big", ["long stars = ", slot("lit", { plain: "100000000000", suffixed: "100000000000L" }), ";"]),
 			slot.optional("days", line("days", "int days = 3;")),
-			slot.optional("total", line("total", ["long total = stars * days;", slot.optional("o1", output("300000000000"))])),
+			slot.optional(
+				"total",
+				line("total", ["long total = stars * days;", slot.optional("o1", output("300000000000"))]),
+			),
 			slot.optional("box", line("box", "Long maybe = null;")),
 			slot.optional("arr", line("arr", 'String[] moons = { "Io", "Europa" };')),
 			slot.optional("idx", line("idx", "long i = 1;  IO.println(moons[i]);")),
@@ -129,7 +132,10 @@ const unsigned = section("unsigned", {
 			slot.optional("p2", line("p2", ["IO.println(Byte.toUnsignedInt(b));", slot.optional("o2", output("255"))])),
 			slot.optional("i", line("i", "int i = -1;")),
 			slot.optional("cmp1", line("cmp1", ["IO.println(5 > i);", slot.optional("o3", output("true"))])),
-			slot.optional("cmp2", line("cmp2", ["IO.println(Integer.compareUnsigned(5, i) > 0);", slot.optional("o4", output("false"))])),
+			slot.optional(
+				"cmp2",
+				line("cmp2", ["IO.println(Integer.compareUnsigned(5, i) > 0);", slot.optional("o4", output("false"))]),
+			),
 		),
 		flow: [
 			on("signed").nth(1).focus.all(),

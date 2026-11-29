@@ -89,7 +89,11 @@ const map = section("map", {
 	code: {
 		animation: stack(
 			line("src", 'Stream<Integer> nums = List.of("1", "2", "3").stream()'),
-			line("m1", ["    .map(Integer::parseInt)", slot("t1", { end: ";", more: empty }), slot.optional("c1", "   // 1, 2, 3")]),
+			line("m1", [
+				"    .map(Integer::parseInt)",
+				slot("t1", { end: ";", more: empty }),
+				slot.optional("c1", "   // 1, 2, 3"),
+			]),
 			slot.optional("m2", line("m2", "    .map(x -> x * 2);   // 2, 4, 6")),
 		),
 		flow: [
@@ -111,6 +115,9 @@ const filter = section("filter", {
 
 		This test keeps only the odd numbers. One and three make it through, and two is left behind.
 		Like map, filter hands you back a new stream.
+
+		Those two cover most jobs. For fancier steps, Java twenty four added gather,
+		with ready made helpers in the Gatherers class, like grouping items into windows of two.
 	`,
 	code: {
 		animation: stack(
@@ -118,6 +125,7 @@ const filter = section("filter", {
 			line("f", ["    .filter(x -> x % 2 == 1);", slot.optional("c", "   // 1, 3")]),
 			slot.optional("t", line("t", "// 1 % 2 == 1   true  -> stays")),
 			slot.optional("ff", line("ff", "// 2 % 2 == 1   false -> dropped")),
+			slot.optional("g", line("g", "// .gather(Gatherers.windowFixed(2))  -> [1, 2], [3]")),
 		),
 		flow: [
 			on("Filter").nth(1).focus("f").cursor("filter"),
@@ -125,6 +133,8 @@ const filter = section("filter", {
 			on("stays").slots({ t: "shown" }).focus("t"),
 			on("dropped").slots({ ff: "shown" }).focus("ff"),
 			on("odd").slots({ c: "shown" }).focus("f").bright("// 1, 3").sound("success"),
+			on("gather").slots({ g: "shown" }).focus("g").cursor(".gather"),
+			on("windows").bright("windowFixed(2)"),
 		],
 	},
 })
@@ -145,7 +155,10 @@ const terminal = section("terminal-operations", {
 			line("src", 'Stream<String> cities = List.of("Seoul", "Lima", "Oslo").stream()'),
 			line("f", '    .filter(city -> !city.startsWith("S"));'),
 			slot.optional("fe", line("fe", ["cities.forEach(IO::println);", slot.optional("o", output("Lima  Oslo"))])),
-			slot.optional("again", line("again", ["cities.forEach(IO::println);", slot.optional("o2", output("IllegalStateException"))])),
+			slot.optional(
+				"again",
+				line("again", ["cities.forEach(IO::println);", slot.optional("o2", output("IllegalStateException"))]),
+			),
 		),
 		flow: [
 			on("intermediate").focus("f"),

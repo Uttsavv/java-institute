@@ -99,7 +99,13 @@ const multiple = section("return-multiple-values", {
 			line("ret", '    return new Deal("Skyway", 89);'),
 			line("close", "}"),
 			slot.optional("use", line("use", "var deal = cheapest();")),
-			slot.optional("print", line("print", ['IO.println(deal.airline() + " $" + deal.price());', slot.optional("out", output("Skyway $89"))])),
+			slot.optional(
+				"print",
+				line("print", [
+					'IO.println(deal.airline() + " $" + deal.price());',
+					slot.optional("out", output("Skyway $89")),
+				]),
+			),
 		),
 		flow: [
 			on("more").focus("sig"),

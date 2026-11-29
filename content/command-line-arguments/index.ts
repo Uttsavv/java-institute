@@ -43,7 +43,14 @@ const accessing = section("accessing-arguments", {
 		animation: stack(
 			line("main", ["void main(", slot("param", { none: "", args: "String[] args" }), ") {"]),
 			slot.optional("for", line("for", "    for (int i = 0; i < args.length; i++) {")),
-			slot.optional("print", line("print", ['        IO.println("I love " + args[i]);', slot.optional("o1", output("I love pizza")), slot.optional("o2", output("I love tacos"))])),
+			slot.optional(
+				"print",
+				line("print", [
+					'        IO.println("I love " + args[i]);',
+					slot.optional("o1", output("I love pizza")),
+					slot.optional("o2", output("I love tacos")),
+				]),
+			),
 			slot.optional("endfor", line("endfor", "    }")),
 			line("close", "}"),
 			slot.optional("run", line("run", "// $ java src/Main.java pizza tacos")),
@@ -73,7 +80,10 @@ const conventions = section("argument-conventions", {
 	`,
 	code: {
 		animation: stack(
-			line("run", ["// $ java src/Order.java ", slot("cmd", { long: "--size large", short: "-s large", help: "--help" })]),
+			line("run", [
+				"// $ java src/Order.java ",
+				slot("cmd", { long: "--size large", short: "-s large", help: "--help" }),
+			]),
 			line("decl", 'String size = "medium";'),
 			line("for", "for (int i = 0; i < args.length; i++) {"),
 			line("long", '    if (args[i].equals("--size") || args[i].equals("-s")) {'),

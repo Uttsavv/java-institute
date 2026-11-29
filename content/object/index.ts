@@ -42,7 +42,13 @@ const instanceOf = section("instanceof", {
 		animation: stack(
 			line("a", 'Object thing = "lantern";'),
 			line("if", ["if (thing instanceof String", slot.optional("name", " s"), ") {"]),
-			line("body", ["    IO.println(", slot("call", { plain: '"a string!"', len: "s.length()" }), ");", slot.optional("o1", output("a string!")), slot.optional("o2", output("7"))]),
+			line("body", [
+				"    IO.println(",
+				slot("call", { plain: '"a string!"', len: "s.length()" }),
+				");",
+				slot.optional("o1", output("a string!")),
+				slot.optional("o2", output("7")),
+			]),
 			line("close", "}"),
 		),
 		flow: [
@@ -74,7 +80,11 @@ const toStringSection = section("override-tostring", {
 			slot.optional("ret", line("ret", ['        return "Ticket[row=" + row + ", seat=" + seat + "]";'])),
 			slot.optional("tsend", line("tsend", "    }")),
 			line("close", "}"),
-			line("p", ["IO.println(new Ticket(4, 12));", slot.optional("o1", output("Ticket@1b6d3586")), slot.optional("o2", output("Ticket[row=4, seat=12]"))]),
+			line("p", [
+				"IO.println(new Ticket(4, 12));",
+				slot.optional("o1", output("Ticket@1b6d3586")),
+				slot.optional("o2", output("Ticket[row=4, seat=12]")),
+			]),
 		),
 		flow: [
 			on("Printing").focus("p"),
@@ -103,7 +113,7 @@ const overrideAnnotation = section("override-annotation", {
 			line("ts", ["public String toString(", slot("param", { ok: "", bad: "int width" }), ") {"]),
 			line("ret", '    return "Ticket[row=" + row + ", seat=" + seat + "]";'),
 			line("end", "}"),
-			slot.optional("err", line("err", "// error: method does not override a supertype method")),
+			slot.optional("err", line("err", "// method does not override or implement a method from a supertype")),
 		),
 		flow: [
 			on("above").nth(1).slots({ ann: "shown" }).cursor("@Override"),
@@ -132,7 +142,10 @@ const equalsHash = section("equals-and-hashcode", {
 			line("b", "var b = new Ticket(4, 12);"),
 			slot.optional("self", line("self", ["IO.println(a.equals(a));", slot.optional("o1", output("true"))])),
 			slot.optional("other", line("other", ["IO.println(a.equals(b));", slot.optional("o2", output("false"))])),
-			slot.optional("hash", line("hash", ["IO.println(a.hashCode() == b.hashCode());", slot.optional("o3", output("false"))])),
+			slot.optional(
+				"hash",
+				line("hash", ["IO.println(a.hashCode() == b.hashCode());", slot.optional("o3", output("false"))]),
+			),
 		),
 		flow: [
 			on("equals").nth(2).slots({ self: "shown", o1: "shown" }).focus("self"),
@@ -175,7 +188,10 @@ const overrideEquals = section("override-equals-and-hashcode", {
 			on("instanceof").focus("if").cursor("instanceof"),
 			on("false").focus("false"),
 			on("compare").focus("cmp"),
-			on("hash").nth(1).slots({ ann2: "shown", hc: "shown", hret: "shown", hend: "shown" }).focus("ann2", "hc", "hret", "hend"),
+			on("hash")
+				.nth(1)
+				.slots({ ann2: "shown", hc: "shown", hret: "shown", hend: "shown" })
+				.focus("ann2", "hc", "hret", "hend"),
 			on("easy").cursor("Objects.hash"),
 		],
 	},

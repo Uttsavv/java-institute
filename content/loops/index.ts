@@ -16,7 +16,12 @@ const whileLoop = section("while", {
 		animation: stack(
 			line("decl", "int count = 1;"),
 			line("while", "while (count <= 3) {"),
-			line("print", ["    IO.println(count);", slot.optional("o1", output("1")), slot.optional("o2", output("2")), slot.optional("o3", output("3"))]),
+			line("print", [
+				"    IO.println(count);",
+				slot.optional("o1", output("1")),
+				slot.optional("o2", output("2")),
+				slot.optional("o3", output("3")),
+			]),
 			line("inc", "    count++;"),
 			line("close", "}"),
 		),
@@ -93,14 +98,14 @@ const continueStatement = section("continue", {
 			line("if", "    if (n == 3) {"),
 			line("cont", "        continue;"),
 			line("endif", "    }"),
-			line("print", ["    IO.println(n);", slot.optional("out", output("1 2 4 5"))]),
+			line("print", ['    IO.print(n + " ");', slot.optional("out", output("1 2 4 5"))]),
 			line("close", "}"),
 		),
 		flow: [
 			on("continue").nth(1).cursor("continue"),
 			on("skips").nth(1).focus("cont", "while"),
 			on("three").nth(1).focus("if"),
-			on("never").squiggle("IO.println(n);").slots({ out: "shown" }),
+			on("never").squiggle('IO.print(n + " ");').slots({ out: "shown" }),
 		],
 	},
 })
@@ -174,7 +179,11 @@ const iteration = section("iteration", {
 			line("word", 'String word = "loop";'),
 			line("i", ["int i = ", slot("start", { up: "0", down: "word.length() - 1" }), ";"]),
 			line("while", ["while (", slot("cond", { up: "i < word.length()", down: "i >= 0" }), ") {"]),
-			line("print", ["    IO.println(word.charAt(i));", slot.optional("outUp", output("l o o p")), slot.optional("outDown", output("p o o l"))]),
+			line("print", [
+				"    IO.print(word.charAt(i));",
+				slot.optional("outUp", output("loop")),
+				slot.optional("outDown", output("pool")),
+			]),
 			line("step", ["    ", slot("step", { up: "i++", down: "i--" }), ";"]),
 			line("close", "}"),
 		),
@@ -182,7 +191,10 @@ const iteration = section("iteration", {
 			on("index").nth(1).cursor("i", { nth: 1 }),
 			on("character").nth(1).slots({ outUp: "shown" }).focus("print").cursor("charAt"),
 			on("length").bright("i < word.length()"),
-			on("down").nth(1).slots({ start: "down", cond: "down", step: "down", outUp: "hidden", outDown: "shown" }).sound("whoosh"),
+			on("down")
+				.nth(1)
+				.slots({ start: "down", cond: "down", step: "down", outUp: "hidden", outDown: "shown" })
+				.sound("whoosh"),
 			on("subtracting").cursor("i--"),
 		],
 	},

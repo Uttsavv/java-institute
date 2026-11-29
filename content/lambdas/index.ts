@@ -84,6 +84,8 @@ const argumentsAndReturn = section("arguments-and-return", {
 
 		And when the body is a single expression, skip both the return and the braces.
 		The expression's value is the result.
+
+		And if a lambda ignores its argument, you can name it with a single underscore.
 	`,
 	code: {
 		animation: stack(
@@ -99,6 +101,7 @@ const argumentsAndReturn = section("arguments-and-return", {
 			]),
 			slot("body", { block: stack(line("ret", "    return bill * 0.2;"), line("end", "};")), expr: stack() }),
 			line("p", ["IO.println(tip.compute(50.0));", slot.optional("out", output("10.0"))]),
+			slot.optional("flat", line("flat", "Tip flat = _ -> 5.0; // ignores the bill")),
 		),
 		base: { paren: "shown", type: "shown" },
 		flow: [
@@ -109,6 +112,7 @@ const argumentsAndReturn = section("arguments-and-return", {
 			on("leaves").focus("decl", "ret", "end"),
 			on("skip").slots({ body: "expr" }).focus("decl").bright("bill * 0.2"),
 			on("result").slots({ out: "shown" }).focus("p").sound("success"),
+			on("underscore").slots({ flat: "shown" }).focus("flat").cursor("_ ->"),
 		],
 	},
 })

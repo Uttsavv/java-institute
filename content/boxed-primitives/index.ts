@@ -17,13 +17,16 @@ const boxedIntro = section("why-boxed-primitives", {
 	code: {
 		animation: stack(
 			line("sig", ["void report(", slot("t", { prim: "int", boxed: "Integer" }), " temp) {"]),
-			slot.optional("body", stack(
-				line("if", "    if (temp == null) {"),
-				line("a", '        IO.println("No reading yet");'),
-				line("else", "    } else {"),
-				line("b", '        IO.println("It is " + temp + " degrees");'),
-				line("end", "    }"),
-			)),
+			slot.optional(
+				"body",
+				stack(
+					line("if", "    if (temp == null) {"),
+					line("a", '        IO.println("No reading yet");'),
+					line("else", "    } else {"),
+					line("b", '        IO.println("It is " + temp + " degrees");'),
+					line("end", "    }"),
+				),
+			),
 			line("close", "}"),
 		),
 		flow: [
@@ -54,7 +57,10 @@ const theFourBoxes = section("the-boxed-types", {
 			line("c", "Character initial = 'Q';"),
 			line("b", "Boolean done = null;"),
 			slot.optional("bad1", line("bad1", "Integer missing = null;")),
-			slot.optional("bad2", line("bad2", ["IO.println(missing + 1);", slot.optional("err", "  // NullPointerException")])),
+			slot.optional(
+				"bad2",
+				line("bad2", ["IO.println(missing + 1);", slot.optional("err", "  // NullPointerException")]),
+			),
 		),
 		flow: [
 			on("Integer").nth(1).focus("i"),
@@ -86,7 +92,10 @@ const conversions = section("boxing-and-unboxing", {
 			slot.optional("box", line("box", "Integer boxed = apples;")),
 			slot.optional("unbox", line("unbox", ["int total = boxed * 2;", slot.optional("o1", output("8"))])),
 			slot.optional("bool", line("bool", 'Boolean ready = true;  if (ready) IO.println("Go!");')),
-			slot.optional("bad", line("bad", ["Integer nothing = null;  int n = nothing;", slot.optional("err", "  // crash")])),
+			slot.optional(
+				"bad",
+				line("bad", ["Integer nothing = null;  int n = nothing;", slot.optional("err", "  // crash")]),
+			),
 		),
 		flow: [
 			on("automatically").focus("prim"),
@@ -112,7 +121,14 @@ const boxedArrays = section("arrays-of-boxed-primitives", {
 	code: {
 		animation: stack(
 			line("a", "int[] small = { 1, 2, 3 };"),
-			line("b", ["Integer[] big = ", slot.optional("nw", "new Integer["), "small", slot.optional("nw", ".length]"), ";", slot.optional("err", "  // error!")]),
+			line("b", [
+				"Integer[] big = ",
+				slot.optional("nw", "new Integer["),
+				"small",
+				slot.optional("nw", ".length]"),
+				";",
+				slot.optional("err", "  // error!"),
+			]),
 			slot.optional("for", line("for", "for (int i = 0; i < small.length; i++) {")),
 			slot.optional("set", line("set", "    big[i] = small[i];")),
 			slot.optional("end", line("end", "}")),

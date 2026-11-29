@@ -27,7 +27,10 @@ const defaultMethods = section("default-methods", {
 			slot.optional("c1", line("c1", "class Robot implements Greeter {")),
 			slot.optional("c2", line("c2", '    @Override public void greet() { IO.println("Hello, human."); }')),
 			slot.optional("c3", line("c3", "}")),
-			slot.optional("call", line("call", ["new Robot().greetTwice();", slot.optional("out", output("Hello, human. Hello, human."))])),
+			slot.optional(
+				"call",
+				line("call", ["new Robot().greetTwice();", slot.optional("out", output("Hello, human. Hello, human."))]),
+			),
 		),
 		flow: [
 			on("list").focus("abs"),
@@ -102,7 +105,13 @@ const interfaceExtension = section("interface-extension", {
 			slot.optional("use", line("use", "Greeter g = new Firefly();")),
 			slot.optional("call", line("call", ["g.greet();", slot.optional("o1", output("blink"))])),
 			slot.optional("bad", line("bad", "g.color(); // does not compile")),
-			slot.optional("rec", line("rec", ["if (g instanceof GlowingGreeter gg) IO.println(gg.color());", slot.optional("o2", output("yellow"))])),
+			slot.optional(
+				"rec",
+				line("rec", [
+					"if (g instanceof GlowingGreeter gg) IO.println(gg.color());",
+					slot.optional("o2", output("yellow")),
+				]),
+			),
 		),
 		flow: [
 			on("extend").nth(1).cursor("extends").focus("gg"),

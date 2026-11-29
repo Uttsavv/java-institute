@@ -17,7 +17,7 @@ const instant = section("instant", {
 		animation: stack(
 			line("imp", "import java.time.Instant;"),
 			line("now", "var now = Instant.now();"),
-			line("p1", ["IO.println(now);", slot.optional("o1", output("2026-11-29T14:03:12.481Z"))]),
+			line("p1", ["IO.println(now);", slot.optional("o1", output("2026-11-29T14:03:12.481925103Z"))]),
 			slot.optional("epoch", line("epoch", "var dayTwo = Instant.ofEpochMilli(86_400_000);")),
 			slot.optional("p2", line("p2", ["IO.println(dayTwo);", slot.optional("o2", output("1970-01-02T00:00:00Z"))])),
 		),
@@ -113,8 +113,14 @@ const zones = section("time-zones", {
 			slot.optional("tokyo", line("tokyo", 'var tokyo = ZoneId.of("Asia/Tokyo");')),
 			slot.optional("local", line("local", "var local = LocalDateTime.of(2026, 7, 4, 7, 30);")),
 			slot.optional("zoned", line("zoned", "var zoned = ZonedDateTime.of(local, tokyo);")),
-			slot.optional("pz", line("pz", ["IO.println(zoned);", slot.optional("o1", output("2026-07-04T07:30+09:00[Asia/Tokyo]"))])),
-			slot.optional("pi", line("pi", ["IO.println(zoned.toInstant());", slot.optional("o2", output("2026-07-03T22:30:00Z"))])),
+			slot.optional(
+				"pz",
+				line("pz", ["IO.println(zoned);", slot.optional("o1", output("2026-07-04T07:30+09:00[Asia/Tokyo]"))]),
+			),
+			slot.optional(
+				"pi",
+				line("pi", ["IO.println(zoned.toInstant());", slot.optional("o2", output("2026-07-03T22:30:00Z"))]),
+			),
 		),
 		flow: [
 			on("carved").focus("here"),
