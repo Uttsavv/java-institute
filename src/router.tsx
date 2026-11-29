@@ -1,4 +1,4 @@
-import { createRouter, type ErrorComponentProps, Link } from "@tanstack/react-router"
+import { createRouter, type ErrorComponentProps, Link, type RouterHistory } from "@tanstack/react-router"
 
 // Import the generated route tree
 import { routeTree } from "./routeTree.gen"
@@ -61,9 +61,10 @@ export function DefaultNotFoundComponent() {
 }
 
 // Create a new router instance
-export const getRouter = () => {
+export const getRouter = (options?: { history?: RouterHistory }) => {
 	const router = createRouter({
 		routeTree,
+		...(options?.history ? { history: options.history } : {}),
 		scrollRestoration: true,
 		defaultPreloadStaleTime: 0,
 		defaultErrorComponent: DefaultErrorComponent,

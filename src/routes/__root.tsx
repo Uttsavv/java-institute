@@ -1,4 +1,4 @@
-import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router"
+import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router"
 import { useAudioUnlock } from "@/hooks/useAudioUnlock"
 import { DefaultNotFoundComponent } from "../router"
 
@@ -133,7 +133,7 @@ export const Route = createRootRoute({
 		],
 	}),
 
-	shellComponent: RootDocument,
+	...(import.meta.env.VITE_SPA ? { component: SpaRoot } : { shellComponent: RootDocument }),
 	notFoundComponent: DefaultNotFoundComponent,
 })
 
@@ -152,4 +152,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 			</body>
 		</html>
 	)
+}
+
+/** Root for the static preview build: index.html already provides the document. */
+function SpaRoot() {
+	useAudioUnlock()
+	return <Outlet />
 }

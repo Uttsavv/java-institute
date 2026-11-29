@@ -63,3 +63,22 @@ export class AudioPreloader {
 		this.inFlight.clear()
 	}
 }
+
+const blobUrls = new Map<string, Promise<string>>()
+
+/**
+ * The static preview build runs in a sandboxed page whose content policy only allows blob: media,
+ * so audio is fetched and handed to the <audio> element as a blob URL there. Elsewhere the URL is used as is.
+ */
+export const toPlayableUrl = (url: string): Promise<string> => {
+	if (!import.meta.env.VITE_SPA) return Promise.resolve(url)
+	let pending = blobUrls.get(url)
+	if (!pending) {
+		pending = fetch(url)
+			.then((r) => r.blob())
+			.then((b) => URL.createObjectURL(new Blob([b], { type: "audio/webm" })))
+			.catch(() => url)
+		blobUrls.set(url, pending)
+	}
+	return pending
+}

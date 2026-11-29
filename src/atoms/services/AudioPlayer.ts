@@ -6,7 +6,7 @@
  */
 import { Context, Effect, Layer, type Stream, SubscriptionRef } from "effect"
 import { WebAudioFader } from "./audio-player/fader"
-import { AudioPreloader, buildAudioUrl } from "./audio-player/preloader"
+import { AudioPreloader, buildAudioUrl, toPlayableUrl } from "./audio-player/preloader"
 
 // =============================================================================
 // Types
@@ -395,7 +395,9 @@ export class AudioPlayer extends Context.Service<AudioPlayer, AudioPlayer.Servic
 
 					element.pause()
 					stopRaf()
-					element.src = url
+					const playable = yield* Effect.promise(() => toPlayableUrl(url))
+					if (loadId !== loadSequence) return
+					element.src = playable
 					element.preload = "auto"
 					element.playbackRate = currentRate
 					element.load()

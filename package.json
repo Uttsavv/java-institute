@@ -17,7 +17,8 @@
     "narrate": "bun src/lib/tooling/cli.ts",
     "og": "bun scripts/generate-og/main.ts",
     "narrate:kokoro": "bun scripts/kokoro/narrate.ts",
-    "setup:kokoro": "scripts/kokoro/setup.sh"
+    "setup:kokoro": "scripts/kokoro/setup.sh",
+    "build:spa": "bun narrate build --published && vite build --config vite.spa.config.ts"
   },
   "dependencies": {
     "@effect/atom-react": "4.1.7",

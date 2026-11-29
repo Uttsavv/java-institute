@@ -157,7 +157,7 @@ function ChapterPage() {
 		const now = Date.now()
 		if (now - lastSoundPlayedRef.current > 60_000) {
 			lastSoundPlayedRef.current = now
-			const audio = new Audio("/sounds/scroll-jacked.webm")
+			const audio = new Audio(import.meta.env.VITE_SPA ? "./sounds/scroll-jacked.webm" : "/sounds/scroll-jacked.webm")
 			audio.volume = volume * 0.5
 			audio.play().catch(() => {})
 		}

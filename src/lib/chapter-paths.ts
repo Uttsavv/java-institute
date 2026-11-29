@@ -2,7 +2,8 @@
  * Centralized URL generation for chapter assets.
  */
 
-const CONTENT_URL_BASE = "/content"
+/** The static preview build (vite.spa.config.ts) is served from a subpath, so it uses relative URLs. */
+const CONTENT_URL_BASE = import.meta.env.VITE_SPA ? "./content" : "/content"
 
 export const ChapterPaths = {
 	/** URL to audio file for a section (takes hashed filename from section JSON) */
