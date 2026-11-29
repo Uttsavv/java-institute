@@ -1,0 +1,1501 @@
+{
+	"id": "what-is-a-thread",
+	"text": "So far, every program you've written does one thing at a time, from top to bottom. That path through your code is called a thread. Your main method runs on the main thread. You can start more threads. Hand one a lambda, and it runs that code at the same time as main. Because the two run side by side, their messages can print in either order. Calling join makes main wait until the worker finishes. Waiting can be interrupted, so main has to declare that it throws an InterruptedException.",
+	"code": "void main() {\n    Thread worker = Thread.ofPlatform().start(() -> {\n        IO.println(\"worker says hi\");\n    });\n    IO.println(\"main says hi\");\n}",
+	"contentHash": "bb625bbb2be60ec9",
+	"wordTimings": [
+		{
+			"word": "So",
+			"start": 0,
+			"end": 0.245
+		},
+		{
+			"word": "far,",
+			"start": 0.245,
+			"end": 0.534
+		},
+		{
+			"word": "every",
+			"start": 0.712,
+			"end": 1.001
+		},
+		{
+			"word": "program",
+			"start": 1.001,
+			"end": 1.468
+		},
+		{
+			"word": "you've",
+			"start": 1.468,
+			"end": 1.713
+		},
+		{
+			"word": "written",
+			"start": 1.713,
+			"end": 2.002
+		},
+		{
+			"word": "does",
+			"start": 2.002,
+			"end": 2.247
+		},
+		{
+			"word": "one",
+			"start": 2.247,
+			"end": 2.492
+		},
+		{
+			"word": "thing",
+			"start": 2.492,
+			"end": 2.736
+		},
+		{
+			"word": "at",
+			"start": 2.736,
+			"end": 2.892
+		},
+		{
+			"word": "a",
+			"start": 2.892,
+			"end": 3.092
+		},
+		{
+			"word": "time,",
+			"start": 3.092,
+			"end": 3.382
+		},
+		{
+			"word": "from",
+			"start": 3.56,
+			"end": 3.804
+		},
+		{
+			"word": "top",
+			"start": 3.804,
+			"end": 4.094
+		},
+		{
+			"word": "to",
+			"start": 4.094,
+			"end": 4.294
+		},
+		{
+			"word": "bottom.",
+			"start": 4.294,
+			"end": 4.672
+		},
+		{
+			"word": "That",
+			"start": 4.992,
+			"end": 5.227
+		},
+		{
+			"word": "path",
+			"start": 5.227,
+			"end": 5.461
+		},
+		{
+			"word": "through",
+			"start": 5.461,
+			"end": 5.739
+		},
+		{
+			"word": "your",
+			"start": 5.739,
+			"end": 5.931
+		},
+		{
+			"word": "code",
+			"start": 5.931,
+			"end": 6.208
+		},
+		{
+			"word": "is",
+			"start": 6.208,
+			"end": 6.357
+		},
+		{
+			"word": "called",
+			"start": 6.357,
+			"end": 6.677
+		},
+		{
+			"word": "a",
+			"start": 6.677,
+			"end": 6.869
+		},
+		{
+			"word": "thread.",
+			"start": 6.869,
+			"end": 7.147,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "Your",
+			"start": 7.467,
+			"end": 7.688
+		},
+		{
+			"word": "main",
+			"start": 7.688,
+			"end": 8.007
+		},
+		{
+			"word": "method",
+			"start": 8.007,
+			"end": 8.376
+		},
+		{
+			"word": "runs",
+			"start": 8.376,
+			"end": 8.696
+		},
+		{
+			"word": "on",
+			"start": 8.696,
+			"end": 8.917
+		},
+		{
+			"word": "the",
+			"start": 8.917,
+			"end": 9.089
+		},
+		{
+			"word": "main",
+			"start": 9.089,
+			"end": 9.408
+		},
+		{
+			"word": "thread.",
+			"start": 9.408,
+			"end": 9.728
+		},
+		{
+			"word": "You",
+			"start": 10.378,
+			"end": 10.576,
+			"paragraphBreak": true
+		},
+		{
+			"word": "can",
+			"start": 10.576,
+			"end": 10.818
+		},
+		{
+			"word": "start",
+			"start": 10.818,
+			"end": 11.192
+		},
+		{
+			"word": "more",
+			"start": 11.192,
+			"end": 11.477
+		},
+		{
+			"word": "threads.",
+			"start": 11.477,
+			"end": 11.807
+		},
+		{
+			"word": "Hand",
+			"start": 12.127,
+			"end": 12.418
+		},
+		{
+			"word": "one",
+			"start": 12.418,
+			"end": 12.664
+		},
+		{
+			"word": "a",
+			"start": 12.664,
+			"end": 12.865
+		},
+		{
+			"word": "lambda,",
+			"start": 12.865,
+			"end": 13.2
+		},
+		{
+			"word": "and",
+			"start": 13.379,
+			"end": 13.58
+		},
+		{
+			"word": "it",
+			"start": 13.58,
+			"end": 13.736
+		},
+		{
+			"word": "runs",
+			"start": 13.736,
+			"end": 14.027
+		},
+		{
+			"word": "that",
+			"start": 14.027,
+			"end": 14.272
+		},
+		{
+			"word": "code",
+			"start": 14.272,
+			"end": 14.563
+		},
+		{
+			"word": "at",
+			"start": 14.563,
+			"end": 14.719
+		},
+		{
+			"word": "the",
+			"start": 14.719,
+			"end": 14.876
+		},
+		{
+			"word": "same",
+			"start": 14.876,
+			"end": 15.166
+		},
+		{
+			"word": "time",
+			"start": 15.166,
+			"end": 15.456
+		},
+		{
+			"word": "as",
+			"start": 15.456,
+			"end": 15.613
+		},
+		{
+			"word": "main.",
+			"start": 15.613,
+			"end": 15.903
+		},
+		{
+			"word": "Because",
+			"start": 16.223,
+			"end": 16.586
+		},
+		{
+			"word": "the",
+			"start": 16.586,
+			"end": 16.755
+		},
+		{
+			"word": "two",
+			"start": 16.755,
+			"end": 17.02
+		},
+		{
+			"word": "run",
+			"start": 17.02,
+			"end": 17.286
+		},
+		{
+			"word": "side",
+			"start": 17.286,
+			"end": 17.6
+		},
+		{
+			"word": "by",
+			"start": 17.6,
+			"end": 17.865
+		},
+		{
+			"word": "side,",
+			"start": 17.865,
+			"end": 18.179
+		},
+		{
+			"word": "their",
+			"start": 18.372,
+			"end": 18.59
+		},
+		{
+			"word": "messages",
+			"start": 18.59,
+			"end": 19.097
+		},
+		{
+			"word": "can",
+			"start": 19.097,
+			"end": 19.362
+		},
+		{
+			"word": "print",
+			"start": 19.362,
+			"end": 19.725
+		},
+		{
+			"word": "in",
+			"start": 19.725,
+			"end": 19.942
+		},
+		{
+			"word": "either",
+			"start": 19.942,
+			"end": 20.256
+		},
+		{
+			"word": "order.",
+			"start": 20.256,
+			"end": 20.618
+		},
+		{
+			"word": "Calling",
+			"start": 21.268,
+			"end": 21.681,
+			"paragraphBreak": true
+		},
+		{
+			"word": "join",
+			"start": 21.681,
+			"end": 22.046,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "makes",
+			"start": 22.046,
+			"end": 22.411
+		},
+		{
+			"word": "main",
+			"start": 22.411,
+			"end": 22.727
+		},
+		{
+			"word": "wait",
+			"start": 22.727,
+			"end": 23.043
+		},
+		{
+			"word": "until",
+			"start": 23.043,
+			"end": 23.407
+		},
+		{
+			"word": "the",
+			"start": 23.407,
+			"end": 23.577
+		},
+		{
+			"word": "worker",
+			"start": 23.577,
+			"end": 23.942
+		},
+		{
+			"word": "finishes.",
+			"start": 23.942,
+			"end": 24.404
+		},
+		{
+			"word": "Waiting",
+			"start": 24.724,
+			"end": 25.118
+		},
+		{
+			"word": "can",
+			"start": 25.118,
+			"end": 25.373
+		},
+		{
+			"word": "be",
+			"start": 25.373,
+			"end": 25.628
+		},
+		{
+			"word": "interrupted,",
+			"start": 25.628,
+			"end": 26.254
+		},
+		{
+			"word": "so",
+			"start": 26.439,
+			"end": 26.694
+		},
+		{
+			"word": "main",
+			"start": 26.694,
+			"end": 26.995
+		},
+		{
+			"word": "has",
+			"start": 26.995,
+			"end": 27.25
+		},
+		{
+			"word": "to",
+			"start": 27.25,
+			"end": 27.459
+		},
+		{
+			"word": "declare",
+			"start": 27.459,
+			"end": 27.853
+		},
+		{
+			"word": "that",
+			"start": 27.853,
+			"end": 28.108
+		},
+		{
+			"word": "it",
+			"start": 28.108,
+			"end": 28.27
+		},
+		{
+			"word": "throws",
+			"start": 28.27,
+			"end": 28.618
+		},
+		{
+			"word": "an",
+			"start": 28.618,
+			"end": 28.78
+		},
+		{
+			"word": "InterruptedException.",
+			"start": 28.78,
+			"end": 29.823
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"main": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "void",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "main",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "()",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"throws:shown/0": {
+							"tokens": [
+								{
+									"text": " throws InterruptedException",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false
+						},
+						"p1": {
+							"tokens": [
+								{
+									"text": " {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0",
+						"throws:shown/0",
+						"p1"
+					],
+					"brightBoundaries": [
+						{
+							"start": 12,
+							"end": 39
+						}
+					]
+				},
+				"start": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    Thread worker ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " Thread.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "ofPlatform",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "().",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "start",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(() ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "->",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 46,
+							"end": 53
+						}
+					]
+				},
+				"work": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"worker says hi\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ");",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o1:shown/0": {
+							"tokens": [
+								{
+									"text": "worker says hi",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o1:shown/0"
+					]
+				},
+				"endl": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    });",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"hi": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"main says hi\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ");",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o2:shown/0": {
+							"tokens": [
+								{
+									"text": "main says hi",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o2:shown/0"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"join": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    worker.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "join",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "();",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"done": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"all done\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ");",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o3:shown/0": {
+							"tokens": [
+								{
+									"text": "all done",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o3:shown/0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"main",
+					"start",
+					"work",
+					"endl",
+					"hi",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true,
+							"throws:shown/0": false,
+							"p1": true
+						},
+						"entering": true
+					},
+					"start": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"work": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false
+						},
+						"entering": true
+					},
+					"endl": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"hi": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": false
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"main",
+					"start",
+					"work",
+					"endl",
+					"hi",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true,
+							"throws:shown/0": false,
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"start": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"work": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false
+						}
+					},
+					"endl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"hi": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": false
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"main",
+					"start",
+					"work",
+					"endl",
+					"hi",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true,
+							"throws:shown/0": false,
+							"p1": true
+						}
+					},
+					"start": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"work": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false
+						},
+						"dimmed": true
+					},
+					"endl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hi": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"main",
+					"start",
+					"work",
+					"endl",
+					"hi",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true,
+							"throws:shown/0": false,
+							"p1": true
+						}
+					},
+					"start": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"work": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false
+						}
+					},
+					"endl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"hi": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": false
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 1,
+					"charOffset": 40,
+					"textLength": 5,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"main",
+					"start",
+					"work",
+					"endl",
+					"hi",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true,
+							"throws:shown/0": false,
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"start": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"work": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false
+						}
+					},
+					"endl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"hi": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 1,
+						"start": 46,
+						"end": 53
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"main",
+					"start",
+					"work",
+					"endl",
+					"hi",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true,
+							"throws:shown/0": false,
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"start": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"work": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false
+						}
+					},
+					"endl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hi": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": false
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"main",
+					"start",
+					"work",
+					"endl",
+					"hi",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true,
+							"throws:shown/0": false,
+							"p1": true
+						}
+					},
+					"start": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"work": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						}
+					},
+					"endl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"hi": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "pop"
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"main",
+					"start",
+					"work",
+					"endl",
+					"hi",
+					"join",
+					"done",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true,
+							"throws:shown/0": false,
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"start": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"work": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"endl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hi": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"join": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"done": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": false
+						},
+						"entering": true,
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 5,
+					"charOffset": 11,
+					"textLength": 4,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"main",
+					"start",
+					"work",
+					"endl",
+					"hi",
+					"join",
+					"done",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true,
+							"throws:shown/0": false,
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"start": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"work": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"endl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hi": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"join": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"done": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 9,
+				"lineOrder": [
+					"main",
+					"start",
+					"work",
+					"endl",
+					"hi",
+					"join",
+					"done",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true,
+							"throws:shown/0": true,
+							"p1": true
+						}
+					},
+					"start": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"work": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						}
+					},
+					"endl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"hi": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						}
+					},
+					"join": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"done": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 0,
+						"start": 12,
+						"end": 39
+					}
+				],
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "top",
+			"at": "top"
+		},
+		{
+			"name": "thread",
+			"at": "thread",
+			"nth": 1
+		},
+		{
+			"name": "more",
+			"at": "more"
+		},
+		{
+			"name": "lambda",
+			"at": "lambda"
+		},
+		{
+			"name": "same",
+			"at": "same"
+		},
+		{
+			"name": "either",
+			"at": "either"
+		},
+		{
+			"name": "join",
+			"at": "join"
+		},
+		{
+			"name": "finishes",
+			"at": "finishes"
+		},
+		{
+			"name": "declare",
+			"at": "declare"
+		}
+	],
+	"stepTimes": [
+		0,
+		3.654,
+		6.718999999999999,
+		11.042,
+		12.715,
+		14.725999999999999,
+		19.792,
+		21.531000000000002,
+		23.792,
+		27.309
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 90
+	},
+	"groupId": "threads",
+	"groupTitle": "Threads",
+	"isFirstInGroup": true,
+	"audioFile": "what-is-a-thread.2984e721.webm"
+}

@@ -1,0 +1,1397 @@
+{
+	"id": "argument-conventions",
+	"text": "Since args is just an array of strings, you decide what the words mean. Still, terminal tools share some habits. Named options start with two dashes, followed by a value, like dash dash size, then large. A short form often uses one dash and a single letter. And most importantly, if someone passes dash dash help, print a message explaining every option. Try running java with dash dash help to see what that looks like.",
+	"code": "// $ java src/Order.java --size large\nString size = \"medium\";\nfor (int i = 0; i < args.length; i++) {\n    if (args[i].equals(\"--size\") || args[i].equals(\"-s\")) {\n        size = args[i + 1];\n    } else if (args[i].equals(\"--help\")) {\n        IO.println(\"--size, -s   small, medium or large\");\n    }\n}",
+	"contentHash": "785bb82542c62f11",
+	"wordTimings": [
+		{
+			"word": "Since",
+			"start": 0,
+			"end": 0.301
+		},
+		{
+			"word": "args",
+			"start": 0.301,
+			"end": 0.649,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "is",
+			"start": 0.649,
+			"end": 0.811
+		},
+		{
+			"word": "just",
+			"start": 0.811,
+			"end": 1.159
+		},
+		{
+			"word": "an",
+			"start": 1.159,
+			"end": 1.321
+		},
+		{
+			"word": "array",
+			"start": 1.321,
+			"end": 1.622
+		},
+		{
+			"word": "of",
+			"start": 1.622,
+			"end": 1.784
+		},
+		{
+			"word": "strings,",
+			"start": 1.784,
+			"end": 2.178
+		},
+		{
+			"word": "you",
+			"start": 2.364,
+			"end": 2.572
+		},
+		{
+			"word": "decide",
+			"start": 2.572,
+			"end": 2.966
+		},
+		{
+			"word": "what",
+			"start": 2.966,
+			"end": 3.221
+		},
+		{
+			"word": "the",
+			"start": 3.221,
+			"end": 3.383
+		},
+		{
+			"word": "words",
+			"start": 3.383,
+			"end": 3.731
+		},
+		{
+			"word": "mean.",
+			"start": 3.731,
+			"end": 4.032
+		},
+		{
+			"word": "Still,",
+			"start": 4.682,
+			"end": 4.994,
+			"paragraphBreak": true
+		},
+		{
+			"word": "terminal",
+			"start": 5.186,
+			"end": 5.69
+		},
+		{
+			"word": "tools",
+			"start": 5.69,
+			"end": 6.05
+		},
+		{
+			"word": "share",
+			"start": 6.05,
+			"end": 6.314
+		},
+		{
+			"word": "some",
+			"start": 6.314,
+			"end": 6.578
+		},
+		{
+			"word": "habits.",
+			"start": 6.578,
+			"end": 6.986
+		},
+		{
+			"word": "Named",
+			"start": 7.306,
+			"end": 7.667
+		},
+		{
+			"word": "options",
+			"start": 7.667,
+			"end": 8.124
+		},
+		{
+			"word": "start",
+			"start": 8.124,
+			"end": 8.533
+		},
+		{
+			"word": "with",
+			"start": 8.533,
+			"end": 8.75
+		},
+		{
+			"word": "two",
+			"start": 8.75,
+			"end": 9.015
+		},
+		{
+			"word": "dashes,",
+			"start": 9.015,
+			"end": 9.376
+		},
+		{
+			"word": "followed",
+			"start": 9.568,
+			"end": 10.025
+		},
+		{
+			"word": "by",
+			"start": 10.025,
+			"end": 10.29
+		},
+		{
+			"word": "a",
+			"start": 10.29,
+			"end": 10.507
+		},
+		{
+			"word": "value,",
+			"start": 10.507,
+			"end": 10.916
+		},
+		{
+			"word": "like",
+			"start": 11.108,
+			"end": 11.421
+		},
+		{
+			"word": "dash",
+			"start": 11.421,
+			"end": 11.686
+		},
+		{
+			"word": "dash",
+			"start": 11.686,
+			"end": 11.951
+		},
+		{
+			"word": "size,",
+			"start": 11.951,
+			"end": 12.264
+		},
+		{
+			"word": "then",
+			"start": 12.456,
+			"end": 12.721
+		},
+		{
+			"word": "large.",
+			"start": 12.721,
+			"end": 13.13
+		},
+		{
+			"word": "A",
+			"start": 13.45,
+			"end": 13.663
+		},
+		{
+			"word": "short",
+			"start": 13.663,
+			"end": 14.017
+		},
+		{
+			"word": "form",
+			"start": 14.017,
+			"end": 14.372
+		},
+		{
+			"word": "often",
+			"start": 14.372,
+			"end": 14.679
+		},
+		{
+			"word": "uses",
+			"start": 14.679,
+			"end": 15.081
+		},
+		{
+			"word": "one",
+			"start": 15.081,
+			"end": 15.341
+		},
+		{
+			"word": "dash",
+			"start": 15.341,
+			"end": 15.601
+		},
+		{
+			"word": "and",
+			"start": 15.601,
+			"end": 15.814
+		},
+		{
+			"word": "a",
+			"start": 15.814,
+			"end": 16.026
+		},
+		{
+			"word": "single",
+			"start": 16.026,
+			"end": 16.428
+		},
+		{
+			"word": "letter.",
+			"start": 16.428,
+			"end": 16.735
+		},
+		{
+			"word": "And",
+			"start": 17.385,
+			"end": 17.602,
+			"paragraphBreak": true
+		},
+		{
+			"word": "most",
+			"start": 17.602,
+			"end": 17.964
+		},
+		{
+			"word": "importantly,",
+			"start": 17.964,
+			"end": 18.663
+		},
+		{
+			"word": "if",
+			"start": 18.855,
+			"end": 19.024
+		},
+		{
+			"word": "someone",
+			"start": 19.024,
+			"end": 19.434
+		},
+		{
+			"word": "passes",
+			"start": 19.434,
+			"end": 19.795
+		},
+		{
+			"word": "dash",
+			"start": 19.795,
+			"end": 20.06
+		},
+		{
+			"word": "dash",
+			"start": 20.06,
+			"end": 20.326
+		},
+		{
+			"word": "help,",
+			"start": 20.326,
+			"end": 20.639
+		},
+		{
+			"word": "print",
+			"start": 20.832,
+			"end": 21.193
+		},
+		{
+			"word": "a",
+			"start": 21.193,
+			"end": 21.41
+		},
+		{
+			"word": "message",
+			"start": 21.41,
+			"end": 21.82
+		},
+		{
+			"word": "explaining",
+			"start": 21.82,
+			"end": 22.422
+		},
+		{
+			"word": "every",
+			"start": 22.422,
+			"end": 22.736
+		},
+		{
+			"word": "option.",
+			"start": 22.736,
+			"end": 23.145
+		},
+		{
+			"word": "Try",
+			"start": 23.465,
+			"end": 23.769
+		},
+		{
+			"word": "running",
+			"start": 23.769,
+			"end": 24.12
+		},
+		{
+			"word": "java",
+			"start": 24.12,
+			"end": 24.517
+		},
+		{
+			"word": "with",
+			"start": 24.517,
+			"end": 24.727
+		},
+		{
+			"word": "dash",
+			"start": 24.727,
+			"end": 24.984
+		},
+		{
+			"word": "dash",
+			"start": 24.984,
+			"end": 25.242
+		},
+		{
+			"word": "help",
+			"start": 25.242,
+			"end": 25.545
+		},
+		{
+			"word": "to",
+			"start": 25.545,
+			"end": 25.756
+		},
+		{
+			"word": "see",
+			"start": 25.756,
+			"end": 26.013
+		},
+		{
+			"word": "what",
+			"start": 26.013,
+			"end": 26.27
+		},
+		{
+			"word": "that",
+			"start": 26.27,
+			"end": 26.527
+		},
+		{
+			"word": "looks",
+			"start": 26.527,
+			"end": 26.831
+		},
+		{
+			"word": "like.",
+			"start": 26.831,
+			"end": 27.135
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"run": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// $ java src/Order.java ",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"cmd:*/0": {
+							"tokens": [
+								{
+									"text": "--size large",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"--size large": [
+									{
+										"text": "--size large",
+										"type": "default",
+										"color": "#6A737D"
+									}
+								],
+								"-s large": [
+									{
+										"text": "-s large",
+										"type": "default",
+										"color": "#6A737D"
+									}
+								],
+								"--help": [
+									{
+										"text": "--help",
+										"type": "default",
+										"color": "#6A737D"
+									}
+								]
+							}
+						}
+					},
+					"partOrder": [
+						"p0",
+						"cmd:*/0"
+					]
+				},
+				"decl": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "String size ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"medium\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"for": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "for",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " i ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "; i ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " args.length; i",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "++",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": ") {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"long": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "if",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (args[i].",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "equals",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"--size\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ") ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "||",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " args[i].",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "equals",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"-s\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ")) {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"value": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        size ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " args[i ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "+",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "1",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "];",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 15,
+							"end": 26
+						}
+					]
+				},
+				"elif": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    } ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "else",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "if",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (args[i].",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "equals",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"--help\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ")) {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"help": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"--size, -s   small, medium or large\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ");",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"end": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    }",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"run",
+					"decl",
+					"for",
+					"long",
+					"value",
+					"elif",
+					"help",
+					"end",
+					"close"
+				],
+				"state": {
+					"run": {
+						"parts": {
+							"p0": true,
+							"cmd:*/0": "--size large"
+						},
+						"entering": true
+					},
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"long": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"value": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"elif": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"help": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"run",
+					"decl",
+					"for",
+					"long",
+					"value",
+					"elif",
+					"help",
+					"end",
+					"close"
+				],
+				"state": {
+					"run": {
+						"parts": {
+							"p0": true,
+							"cmd:*/0": "--size large"
+						},
+						"dimmed": true
+					},
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"long": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"value": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"elif": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"help": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"run",
+					"decl",
+					"for",
+					"long",
+					"value",
+					"elif",
+					"help",
+					"end",
+					"close"
+				],
+				"state": {
+					"run": {
+						"parts": {
+							"p0": true,
+							"cmd:*/0": "--size large"
+						}
+					},
+					"decl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"long": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"value": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"elif": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"help": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 3,
+					"charOffset": 24,
+					"textLength": 6,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"run",
+					"decl",
+					"for",
+					"long",
+					"value",
+					"elif",
+					"help",
+					"end",
+					"close"
+				],
+				"state": {
+					"run": {
+						"parts": {
+							"p0": true,
+							"cmd:*/0": "--size large"
+						},
+						"dimmed": true
+					},
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"long": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"value": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"elif": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"help": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 4,
+						"start": 15,
+						"end": 26
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"run",
+					"decl",
+					"for",
+					"long",
+					"value",
+					"elif",
+					"help",
+					"end",
+					"close"
+				],
+				"state": {
+					"run": {
+						"parts": {
+							"p0": true,
+							"cmd:*/0": "-s large"
+						}
+					},
+					"decl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"long": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"value": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"elif": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"help": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 3,
+					"charOffset": 51,
+					"textLength": 4,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"run",
+					"decl",
+					"for",
+					"long",
+					"value",
+					"elif",
+					"help",
+					"end",
+					"close"
+				],
+				"state": {
+					"run": {
+						"parts": {
+							"p0": true,
+							"cmd:*/0": "--help"
+						},
+						"dimmed": true
+					},
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"long": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"value": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"elif": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"help": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"run",
+					"decl",
+					"for",
+					"long",
+					"value",
+					"elif",
+					"help",
+					"end",
+					"close"
+				],
+				"state": {
+					"run": {
+						"parts": {
+							"p0": true,
+							"cmd:*/0": "--help"
+						}
+					},
+					"decl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"long": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"value": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"elif": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"help": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 6,
+					"charOffset": 8,
+					"textLength": 10,
+					"type": "hand"
+				},
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "decide",
+			"at": "decide"
+		},
+		{
+			"name": "two",
+			"at": "two"
+		},
+		{
+			"name": "large",
+			"at": "large"
+		},
+		{
+			"name": "short",
+			"at": "short"
+		},
+		{
+			"name": "help",
+			"at": "help",
+			"nth": 1
+		},
+		{
+			"name": "message",
+			"at": "message"
+		}
+	],
+	"stepTimes": [
+		0,
+		2.422,
+		8.6,
+		12.571,
+		13.513,
+		20.176000000000002,
+		21.26
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 75
+	},
+	"groupId": "cli-args",
+	"groupTitle": "Command Line Arguments",
+	"isFirstInGroup": false,
+	"audioFile": "argument-conventions.023fbf8b.webm"
+}

@@ -1,0 +1,1443 @@
+{
+	"id": "methods",
+	"text": "Methods work the same way. getMethods lists every public method, including the ones every class picks up from Object, like toString and equals. getDeclaredMethods lists only the ones written in the class itself, private ones included. Fetching a single method is trickier than a field, because methods can be overloaded. Two methods can share a name and differ only in what they take. So getMethod wants the name, followed by the class object of each parameter type. Ask for beep with no extras, or beep with int dot class, and you get two different methods. No match means a NoSuchMethodException.",
+	"code": "class Robot {\n    public void beep() {}\n    public void beep(int times) {}\n}\nRobot.class.getMethods()",
+	"contentHash": "148a26ad6eceb021",
+	"wordTimings": [
+		{
+			"word": "Methods",
+			"start": 0,
+			"end": 0.44
+		},
+		{
+			"word": "work",
+			"start": 0.44,
+			"end": 0.776
+		},
+		{
+			"word": "the",
+			"start": 0.776,
+			"end": 0.958
+		},
+		{
+			"word": "same",
+			"start": 0.958,
+			"end": 1.294
+		},
+		{
+			"word": "way.",
+			"start": 1.294,
+			"end": 1.579
+		},
+		{
+			"word": "getMethods",
+			"start": 1.899,
+			"end": 2.511,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "lists",
+			"start": 2.511,
+			"end": 2.91
+		},
+		{
+			"word": "every",
+			"start": 2.91,
+			"end": 3.256
+		},
+		{
+			"word": "public",
+			"start": 3.256,
+			"end": 3.708
+		},
+		{
+			"word": "method,",
+			"start": 3.708,
+			"end": 4.108
+		},
+		{
+			"word": "including",
+			"start": 4.32,
+			"end": 4.933
+		},
+		{
+			"word": "the",
+			"start": 4.933,
+			"end": 5.119
+		},
+		{
+			"word": "ones",
+			"start": 5.119,
+			"end": 5.465
+		},
+		{
+			"word": "every",
+			"start": 5.465,
+			"end": 5.811
+		},
+		{
+			"word": "class",
+			"start": 5.811,
+			"end": 6.157
+		},
+		{
+			"word": "picks",
+			"start": 6.157,
+			"end": 6.503
+		},
+		{
+			"word": "up",
+			"start": 6.503,
+			"end": 6.742
+		},
+		{
+			"word": "from",
+			"start": 6.742,
+			"end": 7.035
+		},
+		{
+			"word": "Object,",
+			"start": 7.035,
+			"end": 7.594,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "like",
+			"start": 7.807,
+			"end": 8.153
+		},
+		{
+			"word": "toString",
+			"start": 8.153,
+			"end": 8.658,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "and",
+			"start": 8.658,
+			"end": 8.898
+		},
+		{
+			"word": "equals.",
+			"start": 8.898,
+			"end": 9.403,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "getDeclaredMethods",
+			"start": 9.403,
+			"end": 10.441,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "lists",
+			"start": 10.441,
+			"end": 10.84
+		},
+		{
+			"word": "only",
+			"start": 10.84,
+			"end": 11.24
+		},
+		{
+			"word": "the",
+			"start": 11.24,
+			"end": 11.426
+		},
+		{
+			"word": "ones",
+			"start": 11.426,
+			"end": 11.772
+		},
+		{
+			"word": "written",
+			"start": 11.772,
+			"end": 12.118
+		},
+		{
+			"word": "in",
+			"start": 12.118,
+			"end": 12.357
+		},
+		{
+			"word": "the",
+			"start": 12.357,
+			"end": 12.544
+		},
+		{
+			"word": "class",
+			"start": 12.544,
+			"end": 12.89
+		},
+		{
+			"word": "itself,",
+			"start": 12.89,
+			"end": 13.342
+		},
+		{
+			"word": "private",
+			"start": 13.555,
+			"end": 14.061
+		},
+		{
+			"word": "ones",
+			"start": 14.061,
+			"end": 14.407
+		},
+		{
+			"word": "included.",
+			"start": 14.407,
+			"end": 15.019
+		},
+		{
+			"word": "Fetching",
+			"start": 15.669,
+			"end": 16.072,
+			"paragraphBreak": true
+		},
+		{
+			"word": "a",
+			"start": 16.072,
+			"end": 16.286
+		},
+		{
+			"word": "single",
+			"start": 16.286,
+			"end": 16.689
+		},
+		{
+			"word": "method",
+			"start": 16.689,
+			"end": 17.046
+		},
+		{
+			"word": "is",
+			"start": 17.046,
+			"end": 17.212
+		},
+		{
+			"word": "trickier",
+			"start": 17.212,
+			"end": 17.615
+		},
+		{
+			"word": "than",
+			"start": 17.615,
+			"end": 17.829
+		},
+		{
+			"word": "a",
+			"start": 17.829,
+			"end": 18.043
+		},
+		{
+			"word": "field,",
+			"start": 18.043,
+			"end": 18.399
+		},
+		{
+			"word": "because",
+			"start": 18.589,
+			"end": 18.945
+		},
+		{
+			"word": "methods",
+			"start": 18.945,
+			"end": 19.348
+		},
+		{
+			"word": "can",
+			"start": 19.348,
+			"end": 19.609
+		},
+		{
+			"word": "be",
+			"start": 19.609,
+			"end": 19.87
+		},
+		{
+			"word": "overloaded.",
+			"start": 19.87,
+			"end": 20.511
+		},
+		{
+			"word": "Two",
+			"start": 20.831,
+			"end": 21.075
+		},
+		{
+			"word": "methods",
+			"start": 21.075,
+			"end": 21.452
+		},
+		{
+			"word": "can",
+			"start": 21.452,
+			"end": 21.696
+		},
+		{
+			"word": "share",
+			"start": 21.696,
+			"end": 21.94
+		},
+		{
+			"word": "a",
+			"start": 21.94,
+			"end": 22.14
+		},
+		{
+			"word": "name",
+			"start": 22.14,
+			"end": 22.428
+		},
+		{
+			"word": "and",
+			"start": 22.428,
+			"end": 22.628
+		},
+		{
+			"word": "differ",
+			"start": 22.628,
+			"end": 22.916
+		},
+		{
+			"word": "only",
+			"start": 22.916,
+			"end": 23.249
+		},
+		{
+			"word": "in",
+			"start": 23.249,
+			"end": 23.449
+		},
+		{
+			"word": "what",
+			"start": 23.449,
+			"end": 23.693
+		},
+		{
+			"word": "they",
+			"start": 23.693,
+			"end": 23.892
+		},
+		{
+			"word": "take.",
+			"start": 23.892,
+			"end": 24.181
+		},
+		{
+			"word": "So",
+			"start": 24.501,
+			"end": 24.766
+		},
+		{
+			"word": "getMethod",
+			"start": 24.766,
+			"end": 25.272,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "wants",
+			"start": 25.272,
+			"end": 25.634
+		},
+		{
+			"word": "the",
+			"start": 25.634,
+			"end": 25.802
+		},
+		{
+			"word": "name,",
+			"start": 25.802,
+			"end": 26.116
+		},
+		{
+			"word": "followed",
+			"start": 26.309,
+			"end": 26.767
+		},
+		{
+			"word": "by",
+			"start": 26.767,
+			"end": 27.032
+		},
+		{
+			"word": "the",
+			"start": 27.032,
+			"end": 27.201
+		},
+		{
+			"word": "class",
+			"start": 27.201,
+			"end": 27.514
+		},
+		{
+			"word": "object",
+			"start": 27.514,
+			"end": 28.02
+		},
+		{
+			"word": "of",
+			"start": 28.02,
+			"end": 28.189
+		},
+		{
+			"word": "each",
+			"start": 28.189,
+			"end": 28.502
+		},
+		{
+			"word": "parameter",
+			"start": 28.502,
+			"end": 29.009
+		},
+		{
+			"word": "type.",
+			"start": 29.009,
+			"end": 29.322
+		},
+		{
+			"word": "Ask",
+			"start": 29.642,
+			"end": 29.888
+		},
+		{
+			"word": "for",
+			"start": 29.888,
+			"end": 30.133
+		},
+		{
+			"word": "beep",
+			"start": 30.133,
+			"end": 30.424
+		},
+		{
+			"word": "with",
+			"start": 30.424,
+			"end": 30.625
+		},
+		{
+			"word": "no",
+			"start": 30.625,
+			"end": 30.87
+		},
+		{
+			"word": "extras,",
+			"start": 30.87,
+			"end": 31.295
+		},
+		{
+			"word": "or",
+			"start": 31.474,
+			"end": 31.675
+		},
+		{
+			"word": "beep",
+			"start": 31.675,
+			"end": 31.965
+		},
+		{
+			"word": "with",
+			"start": 31.965,
+			"end": 32.166
+		},
+		{
+			"word": "int",
+			"start": 32.166,
+			"end": 32.412
+		},
+		{
+			"word": "dot",
+			"start": 32.412,
+			"end": 32.702
+		},
+		{
+			"word": "class,",
+			"start": 32.702,
+			"end": 32.992
+		},
+		{
+			"word": "and",
+			"start": 33.171,
+			"end": 33.372
+		},
+		{
+			"word": "you",
+			"start": 33.372,
+			"end": 33.573
+		},
+		{
+			"word": "get",
+			"start": 33.573,
+			"end": 33.819
+		},
+		{
+			"word": "two",
+			"start": 33.819,
+			"end": 34.065
+		},
+		{
+			"word": "different",
+			"start": 34.065,
+			"end": 34.489
+		},
+		{
+			"word": "methods.",
+			"start": 34.489,
+			"end": 34.869
+		},
+		{
+			"word": "No",
+			"start": 35.189,
+			"end": 35.452
+		},
+		{
+			"word": "match",
+			"start": 35.452,
+			"end": 35.763
+		},
+		{
+			"word": "means",
+			"start": 35.763,
+			"end": 36.122
+		},
+		{
+			"word": "a",
+			"start": 36.122,
+			"end": 36.337
+		},
+		{
+			"word": "NoSuchMethodException.",
+			"start": 36.337,
+			"end": 37.557,
+			"style": {
+				"code": true
+			}
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"cls": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "class",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "Robot",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": " {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"m1": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "public",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "void",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "beep",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "() {}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"m2": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "public",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "void",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "beep",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " times) {}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"end": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"all": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "Robot.class.",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"getter:*/0": {
+							"tokens": [
+								{
+									"text": "getMethods",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "()",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"getMethods()": [
+									{
+										"text": "getMethods",
+										"type": "default",
+										"color": "#B392F0"
+									},
+									{
+										"text": "()",
+										"type": "default",
+										"color": "#E1E4E8"
+									}
+								],
+								"getDeclaredMethods()": [
+									{
+										"text": "getDeclaredMethods",
+										"type": "default",
+										"color": "#B392F0"
+									},
+									{
+										"text": "()",
+										"type": "default",
+										"color": "#E1E4E8"
+									}
+								]
+							}
+						},
+						"o1:shown/0": {
+							"tokens": [
+								{
+									"text": "beep, beep, toString, equals, ...",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						},
+						"o2:shown/0": {
+							"tokens": [
+								{
+									"text": "beep, beep",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"getter:*/0",
+						"o1:shown/0",
+						"o2:shown/0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 36,
+							"end": 52
+						}
+					]
+				},
+				"a": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "Method plain ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " Robot.class.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "getMethod",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"beep\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ");",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"b": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "Method counted ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " Robot.class.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "getMethod",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"beep\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ", int.class);",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"cls",
+					"m1",
+					"m2",
+					"end",
+					"all"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"m1": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"m2": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"all": {
+						"parts": {
+							"p0": true,
+							"getter:*/0": "getMethods()",
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"cls",
+					"m1",
+					"m2",
+					"end",
+					"all"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"m1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"m2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"all": {
+						"parts": {
+							"p0": true,
+							"getter:*/0": "getMethods()",
+							"o1:shown/0": true,
+							"o2:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 4,
+					"charOffset": 12,
+					"textLength": 10,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"cls",
+					"m1",
+					"m2",
+					"end",
+					"all"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"m1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"m2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"all": {
+						"parts": {
+							"p0": true,
+							"getter:*/0": "getMethods()",
+							"o1:shown/0": true,
+							"o2:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 4,
+						"start": 36,
+						"end": 52
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"cls",
+					"m1",
+					"m2",
+					"end",
+					"all"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"m1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"m2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"all": {
+						"parts": {
+							"p0": true,
+							"getter:*/0": "getDeclaredMethods()",
+							"o1:shown/0": false,
+							"o2:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 4,
+					"charOffset": 12,
+					"textLength": 18,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"cls",
+					"m1",
+					"m2",
+					"end",
+					"all"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"m1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"m2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"all": {
+						"parts": {
+							"p0": true,
+							"getter:*/0": "getDeclaredMethods()",
+							"o1:shown/0": false,
+							"o2:shown/0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"cls",
+					"m1",
+					"m2",
+					"end",
+					"all",
+					"a"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"m1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"m2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"all": {
+						"parts": {
+							"p0": true,
+							"getter:*/0": "getDeclaredMethods()",
+							"o1:shown/0": false,
+							"o2:shown/0": true
+						}
+					},
+					"a": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 5,
+					"charOffset": 27,
+					"textLength": 9,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"cls",
+					"m1",
+					"m2",
+					"end",
+					"all",
+					"a"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"m1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"m2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"all": {
+						"parts": {
+							"p0": true,
+							"getter:*/0": "getDeclaredMethods()",
+							"o1:shown/0": false,
+							"o2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"a": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"cls",
+					"m1",
+					"m2",
+					"end",
+					"all",
+					"a",
+					"b"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"m1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"m2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"all": {
+						"parts": {
+							"p0": true,
+							"getter:*/0": "getDeclaredMethods()",
+							"o1:shown/0": false,
+							"o2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"a": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"b": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 6,
+					"charOffset": 47,
+					"textLength": 9,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"cls",
+					"m1",
+					"m2",
+					"end",
+					"all",
+					"a",
+					"b"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"m1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"m2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"all": {
+						"parts": {
+							"p0": true,
+							"getter:*/0": "getDeclaredMethods()",
+							"o1:shown/0": false,
+							"o2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"a": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"b": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "getMethods",
+			"at": "getMethods"
+		},
+		{
+			"name": "Object",
+			"at": "Object"
+		},
+		{
+			"name": "getDeclaredMethods",
+			"at": "getDeclaredMethods"
+		},
+		{
+			"name": "overloaded",
+			"at": "overloaded"
+		},
+		{
+			"name": "getMethod",
+			"at": "getMethod",
+			"nth": 2
+		},
+		{
+			"name": "extras",
+			"at": "extras"
+		},
+		{
+			"name": "dot",
+			"at": "dot"
+		},
+		{
+			"name": "different",
+			"at": "different"
+		}
+	],
+	"stepTimes": [
+		0,
+		1.749,
+		6.885,
+		9.253,
+		19.720000000000002,
+		24.616,
+		30.720000000000002,
+		32.262,
+		33.915
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 100
+	},
+	"groupId": "reflection-calls",
+	"groupTitle": "Methods and Constructors",
+	"isFirstInGroup": true,
+	"audioFile": "methods.12d19a6a.webm"
+}

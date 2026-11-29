@@ -1,0 +1,1686 @@
+{
+	"id": "music-maker-start",
+	"text": "Here's one way to begin. Each note is a frequency. For every sample, compute a sine wave at that frequency, and store it as a short. That's how sixteen bit audio records loudness. Then write a header that describes the format, followed by every sample as bytes. Get a single note playing first, then string notes together into the tune. When you've learned more, come back. Play other songs, read a song from a text file, or build a little keyboard that records whatever someone types.",
+	"code": "void main() {\n    int rate = 44100; // samples per second\n    double hz = 329.63; // the note E\n    short[] samples = new short[rate]; // one second\n    for (int i = 0; i < samples.length; i++) {\n        double t = (double) i / rate;\n        samples[i] = (short) (Math.sin(2 * Math.PI * hz * t) * 8000);\n    }\n    // TODO: write the WAV header, then the samples as bytes\n}",
+	"contentHash": "9795a83d18e37102",
+	"wordTimings": [
+		{
+			"word": "Here's",
+			"start": 0,
+			"end": 0.315
+		},
+		{
+			"word": "one",
+			"start": 0.315,
+			"end": 0.581
+		},
+		{
+			"word": "way",
+			"start": 0.581,
+			"end": 0.848
+		},
+		{
+			"word": "to",
+			"start": 0.848,
+			"end": 1.066
+		},
+		{
+			"word": "begin.",
+			"start": 1.066,
+			"end": 1.429
+		},
+		{
+			"word": "Each",
+			"start": 1.749,
+			"end": 2.047
+		},
+		{
+			"word": "note",
+			"start": 2.047,
+			"end": 2.345
+		},
+		{
+			"word": "is",
+			"start": 2.345,
+			"end": 2.506
+		},
+		{
+			"word": "a",
+			"start": 2.506,
+			"end": 2.712
+		},
+		{
+			"word": "frequency.",
+			"start": 2.712,
+			"end": 3.285
+		},
+		{
+			"word": "For",
+			"start": 3.605,
+			"end": 3.84
+		},
+		{
+			"word": "every",
+			"start": 3.84,
+			"end": 4.117
+		},
+		{
+			"word": "sample,",
+			"start": 4.117,
+			"end": 4.48
+		},
+		{
+			"word": "compute",
+			"start": 4.651,
+			"end": 5.099
+		},
+		{
+			"word": "a",
+			"start": 5.099,
+			"end": 5.291
+		},
+		{
+			"word": "sine",
+			"start": 5.291,
+			"end": 5.568
+		},
+		{
+			"word": "wave",
+			"start": 5.568,
+			"end": 5.845
+		},
+		{
+			"word": "at",
+			"start": 5.845,
+			"end": 5.995
+		},
+		{
+			"word": "that",
+			"start": 5.995,
+			"end": 6.229
+		},
+		{
+			"word": "frequency,",
+			"start": 6.229,
+			"end": 6.763
+		},
+		{
+			"word": "and",
+			"start": 6.933,
+			"end": 7.125
+		},
+		{
+			"word": "store",
+			"start": 7.125,
+			"end": 7.445
+		},
+		{
+			"word": "it",
+			"start": 7.445,
+			"end": 7.595
+		},
+		{
+			"word": "as",
+			"start": 7.595,
+			"end": 7.744
+		},
+		{
+			"word": "a",
+			"start": 7.744,
+			"end": 7.936
+		},
+		{
+			"word": "short.",
+			"start": 7.936,
+			"end": 8.256
+		},
+		{
+			"word": "That's",
+			"start": 8.576,
+			"end": 8.893
+		},
+		{
+			"word": "how",
+			"start": 8.893,
+			"end": 9.162
+		},
+		{
+			"word": "sixteen",
+			"start": 9.162,
+			"end": 9.674
+		},
+		{
+			"word": "bit",
+			"start": 9.674,
+			"end": 9.943
+		},
+		{
+			"word": "audio",
+			"start": 9.943,
+			"end": 10.407
+		},
+		{
+			"word": "records",
+			"start": 10.407,
+			"end": 10.822
+		},
+		{
+			"word": "loudness.",
+			"start": 10.822,
+			"end": 11.285
+		},
+		{
+			"word": "Then",
+			"start": 11.935,
+			"end": 12.196,
+			"paragraphBreak": true
+		},
+		{
+			"word": "write",
+			"start": 12.196,
+			"end": 12.505
+		},
+		{
+			"word": "a",
+			"start": 12.505,
+			"end": 12.718
+		},
+		{
+			"word": "header",
+			"start": 12.718,
+			"end": 13.027
+		},
+		{
+			"word": "that",
+			"start": 13.027,
+			"end": 13.288
+		},
+		{
+			"word": "describes",
+			"start": 13.288,
+			"end": 13.834
+		},
+		{
+			"word": "the",
+			"start": 13.834,
+			"end": 14
+		},
+		{
+			"word": "format,",
+			"start": 14,
+			"end": 14.45
+		},
+		{
+			"word": "followed",
+			"start": 14.64,
+			"end": 15.091
+		},
+		{
+			"word": "by",
+			"start": 15.091,
+			"end": 15.352
+		},
+		{
+			"word": "every",
+			"start": 15.352,
+			"end": 15.661
+		},
+		{
+			"word": "sample",
+			"start": 15.661,
+			"end": 16.064
+		},
+		{
+			"word": "as",
+			"start": 16.064,
+			"end": 16.23
+		},
+		{
+			"word": "bytes.",
+			"start": 16.23,
+			"end": 16.586
+		},
+		{
+			"word": "Get",
+			"start": 16.906,
+			"end": 17.15
+		},
+		{
+			"word": "a",
+			"start": 17.15,
+			"end": 17.349
+		},
+		{
+			"word": "single",
+			"start": 17.349,
+			"end": 17.726
+		},
+		{
+			"word": "note",
+			"start": 17.726,
+			"end": 18.014
+		},
+		{
+			"word": "playing",
+			"start": 18.014,
+			"end": 18.391
+		},
+		{
+			"word": "first,",
+			"start": 18.391,
+			"end": 18.723
+		},
+		{
+			"word": "then",
+			"start": 18.9,
+			"end": 19.144
+		},
+		{
+			"word": "string",
+			"start": 19.144,
+			"end": 19.476
+		},
+		{
+			"word": "notes",
+			"start": 19.476,
+			"end": 19.809
+		},
+		{
+			"word": "together",
+			"start": 19.809,
+			"end": 20.185
+		},
+		{
+			"word": "into",
+			"start": 20.185,
+			"end": 20.473
+		},
+		{
+			"word": "the",
+			"start": 20.473,
+			"end": 20.629
+		},
+		{
+			"word": "tune.",
+			"start": 20.629,
+			"end": 20.917
+		},
+		{
+			"word": "When",
+			"start": 21.567,
+			"end": 21.807,
+			"paragraphBreak": true
+		},
+		{
+			"word": "you've",
+			"start": 21.807,
+			"end": 22.048
+		},
+		{
+			"word": "learned",
+			"start": 22.048,
+			"end": 22.376
+		},
+		{
+			"word": "more,",
+			"start": 22.376,
+			"end": 22.66
+		},
+		{
+			"word": "come",
+			"start": 22.835,
+			"end": 23.075
+		},
+		{
+			"word": "back.",
+			"start": 23.075,
+			"end": 23.316
+		},
+		{
+			"word": "Play",
+			"start": 23.636,
+			"end": 23.938
+		},
+		{
+			"word": "other",
+			"start": 23.938,
+			"end": 24.194
+		},
+		{
+			"word": "songs,",
+			"start": 24.194,
+			"end": 24.496
+		},
+		{
+			"word": "read",
+			"start": 24.682,
+			"end": 24.985
+		},
+		{
+			"word": "a",
+			"start": 24.985,
+			"end": 25.194
+		},
+		{
+			"word": "song",
+			"start": 25.194,
+			"end": 25.45
+		},
+		{
+			"word": "from",
+			"start": 25.45,
+			"end": 25.705
+		},
+		{
+			"word": "a",
+			"start": 25.705,
+			"end": 25.915
+		},
+		{
+			"word": "text",
+			"start": 25.915,
+			"end": 26.263
+		},
+		{
+			"word": "file,",
+			"start": 26.263,
+			"end": 26.566
+		},
+		{
+			"word": "or",
+			"start": 26.752,
+			"end": 26.961
+		},
+		{
+			"word": "build",
+			"start": 26.961,
+			"end": 27.263
+		},
+		{
+			"word": "a",
+			"start": 27.263,
+			"end": 27.473
+		},
+		{
+			"word": "little",
+			"start": 27.473,
+			"end": 27.821
+		},
+		{
+			"word": "keyboard",
+			"start": 27.821,
+			"end": 28.31
+		},
+		{
+			"word": "that",
+			"start": 28.31,
+			"end": 28.565
+		},
+		{
+			"word": "records",
+			"start": 28.565,
+			"end": 28.961
+		},
+		{
+			"word": "whatever",
+			"start": 28.961,
+			"end": 29.356
+		},
+		{
+			"word": "someone",
+			"start": 29.356,
+			"end": 29.751
+		},
+		{
+			"word": "types.",
+			"start": 29.751,
+			"end": 30.1
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"main": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "void",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "main",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "() {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"rate": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " rate ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "44100",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "; ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "// samples per second",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"hz": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "double",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " hz ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "329.63",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "; ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "// the note E",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"arr": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "short",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "[] samples ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "short",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "[rate]; ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "// one second",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"for": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "for",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " i ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "; i ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " samples.length; i",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "++",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": ") {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"t": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "double",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " t ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "double",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": ") i ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "/",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " rate;",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"calc": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        samples[i] ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "short",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": ") (Math.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "sin",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "2",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "*",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " Math.PI ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "*",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " hz ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "*",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " t) ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "*",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "8000",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ");",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"forEnd": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    }",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"todo": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "// TODO: write the WAV header, then the samples as bytes",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"next": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "// Next: more notes, then a whole song",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"main",
+					"rate",
+					"hz",
+					"arr",
+					"for",
+					"t",
+					"calc",
+					"forEnd",
+					"todo",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"rate": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"hz": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"arr": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"t": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"calc": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"forEnd": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"todo": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"main",
+					"rate",
+					"hz",
+					"arr",
+					"for",
+					"t",
+					"calc",
+					"forEnd",
+					"todo",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rate": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hz": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"arr": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"t": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"calc": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"forEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"todo": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"main",
+					"rate",
+					"hz",
+					"arr",
+					"for",
+					"t",
+					"calc",
+					"forEnd",
+					"todo",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rate": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"hz": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"arr": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"t": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"calc": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"forEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"todo": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"main",
+					"rate",
+					"hz",
+					"arr",
+					"for",
+					"t",
+					"calc",
+					"forEnd",
+					"todo",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rate": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hz": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"arr": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"t": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"calc": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"forEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"todo": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 6,
+					"charOffset": 30,
+					"textLength": 8,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"main",
+					"rate",
+					"hz",
+					"arr",
+					"for",
+					"t",
+					"calc",
+					"forEnd",
+					"todo",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"rate": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"hz": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"arr": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"t": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"calc": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"forEnd": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"todo": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 6,
+					"charOffset": 21,
+					"textLength": 7,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"main",
+					"rate",
+					"hz",
+					"arr",
+					"for",
+					"t",
+					"calc",
+					"forEnd",
+					"todo",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rate": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hz": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"arr": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"t": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"calc": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"forEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"todo": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"main",
+					"rate",
+					"hz",
+					"arr",
+					"for",
+					"t",
+					"calc",
+					"forEnd",
+					"todo",
+					"next",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rate": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hz": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"arr": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"t": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"calc": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"forEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"todo": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"next": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"main",
+					"rate",
+					"hz",
+					"arr",
+					"for",
+					"t",
+					"calc",
+					"forEnd",
+					"todo",
+					"next",
+					"close"
+				],
+				"state": {
+					"main": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"rate": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"hz": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"arr": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"t": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"calc": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"forEnd": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"todo": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"next": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "frequency",
+			"at": "frequency",
+			"nth": 1
+		},
+		{
+			"name": "sample",
+			"at": "sample",
+			"nth": 1
+		},
+		{
+			"name": "sine",
+			"at": "sine"
+		},
+		{
+			"name": "short",
+			"at": "short"
+		},
+		{
+			"name": "header",
+			"at": "header"
+		},
+		{
+			"name": "together",
+			"at": "together"
+		},
+		{
+			"name": "learned",
+			"at": "learned"
+		}
+	],
+	"stepTimes": [
+		0,
+		2.5620000000000003,
+		3.967,
+		5.141,
+		7.786,
+		12.568,
+		19.659000000000002,
+		21.898
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 86
+	},
+	"groupId": "project",
+	"groupTitle": "Project",
+	"isFirstInGroup": false,
+	"audioFile": "music-maker-start.2142fee2.webm"
+}

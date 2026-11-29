@@ -1,0 +1,1482 @@
+{
+	"id": "lazy-constants",
+	"text": "The second preview is lazy constants. Sometimes a final value is costly to compute, like loading a big settings file, and you might not even need it. A lazy constant holds a recipe instead of a value. You make one with LazyConstant.of and a lambda. Nothing runs yet. The first time you call get, the lambda runs and its result is stored. Every call after that hands back the same stored value, without running the lambda again. This API was already renamed once, from stable values, so expect it to keep changing.",
+	"code": "final LazyConstant<String> theme = LazyConstant.of(() -> {\n    IO.println(\"loading...\");\n    return \"dark\";\n});\n\nvoid main() {\n    IO.println(theme.get());\n    IO.println(theme.get());\n}",
+	"contentHash": "807927e6607da3fc",
+	"wordTimings": [
+		{
+			"word": "The",
+			"start": 0,
+			"end": 0.175
+		},
+		{
+			"word": "second",
+			"start": 0.175,
+			"end": 0.601
+		},
+		{
+			"word": "preview",
+			"start": 0.601,
+			"end": 1.127
+		},
+		{
+			"word": "is",
+			"start": 1.127,
+			"end": 1.302
+		},
+		{
+			"word": "lazy",
+			"start": 1.302,
+			"end": 1.678,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "constants.",
+			"start": 1.678,
+			"end": 2.304,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "Sometimes",
+			"start": 2.624,
+			"end": 3.092
+		},
+		{
+			"word": "a",
+			"start": 3.092,
+			"end": 3.292
+		},
+		{
+			"word": "final",
+			"start": 3.292,
+			"end": 3.671
+		},
+		{
+			"word": "value",
+			"start": 3.671,
+			"end": 4.05
+		},
+		{
+			"word": "is",
+			"start": 4.05,
+			"end": 4.206
+		},
+		{
+			"word": "costly",
+			"start": 4.206,
+			"end": 4.585
+		},
+		{
+			"word": "to",
+			"start": 4.585,
+			"end": 4.785
+		},
+		{
+			"word": "compute,",
+			"start": 4.785,
+			"end": 5.253
+		},
+		{
+			"word": "like",
+			"start": 5.431,
+			"end": 5.721
+		},
+		{
+			"word": "loading",
+			"start": 5.721,
+			"end": 6.1
+		},
+		{
+			"word": "a",
+			"start": 6.1,
+			"end": 6.3
+		},
+		{
+			"word": "big",
+			"start": 6.3,
+			"end": 6.545
+		},
+		{
+			"word": "settings",
+			"start": 6.545,
+			"end": 6.924
+		},
+		{
+			"word": "file,",
+			"start": 6.924,
+			"end": 7.214
+		},
+		{
+			"word": "and",
+			"start": 7.392,
+			"end": 7.592
+		},
+		{
+			"word": "you",
+			"start": 7.592,
+			"end": 7.793
+		},
+		{
+			"word": "might",
+			"start": 7.793,
+			"end": 8.083
+		},
+		{
+			"word": "not",
+			"start": 8.083,
+			"end": 8.372
+		},
+		{
+			"word": "even",
+			"start": 8.372,
+			"end": 8.706
+		},
+		{
+			"word": "need",
+			"start": 8.706,
+			"end": 8.996
+		},
+		{
+			"word": "it.",
+			"start": 8.996,
+			"end": 9.152
+		},
+		{
+			"word": "A",
+			"start": 9.802,
+			"end": 10.005,
+			"paragraphBreak": true
+		},
+		{
+			"word": "lazy",
+			"start": 10.005,
+			"end": 10.342
+		},
+		{
+			"word": "constant",
+			"start": 10.342,
+			"end": 10.86
+		},
+		{
+			"word": "holds",
+			"start": 10.86,
+			"end": 11.243
+		},
+		{
+			"word": "a",
+			"start": 11.243,
+			"end": 11.446
+		},
+		{
+			"word": "recipe",
+			"start": 11.446,
+			"end": 11.919
+		},
+		{
+			"word": "instead",
+			"start": 11.919,
+			"end": 12.302
+		},
+		{
+			"word": "of",
+			"start": 12.302,
+			"end": 12.459
+		},
+		{
+			"word": "a",
+			"start": 12.459,
+			"end": 12.662
+		},
+		{
+			"word": "value.",
+			"start": 12.662,
+			"end": 13.045
+		},
+		{
+			"word": "You",
+			"start": 13.365,
+			"end": 13.583
+		},
+		{
+			"word": "make",
+			"start": 13.583,
+			"end": 13.898
+		},
+		{
+			"word": "one",
+			"start": 13.898,
+			"end": 14.165
+		},
+		{
+			"word": "with",
+			"start": 14.165,
+			"end": 14.384
+		},
+		{
+			"word": "LazyConstant.of",
+			"start": 14.384,
+			"end": 15.572,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "and",
+			"start": 15.572,
+			"end": 15.79
+		},
+		{
+			"word": "a",
+			"start": 15.79,
+			"end": 16.009
+		},
+		{
+			"word": "lambda.",
+			"start": 16.009,
+			"end": 16.373
+		},
+		{
+			"word": "Nothing",
+			"start": 16.693,
+			"end": 17.16
+		},
+		{
+			"word": "runs",
+			"start": 17.16,
+			"end": 17.566
+		},
+		{
+			"word": "yet.",
+			"start": 17.566,
+			"end": 17.909
+		},
+		{
+			"word": "The",
+			"start": 18.559,
+			"end": 18.719,
+			"paragraphBreak": true
+		},
+		{
+			"word": "first",
+			"start": 18.719,
+			"end": 19.061
+		},
+		{
+			"word": "time",
+			"start": 19.061,
+			"end": 19.358
+		},
+		{
+			"word": "you",
+			"start": 19.358,
+			"end": 19.564
+		},
+		{
+			"word": "call",
+			"start": 19.564,
+			"end": 19.861
+		},
+		{
+			"word": "get,",
+			"start": 19.861,
+			"end": 20.112
+		},
+		{
+			"word": "the",
+			"start": 20.294,
+			"end": 20.454
+		},
+		{
+			"word": "lambda",
+			"start": 20.454,
+			"end": 20.797
+		},
+		{
+			"word": "runs",
+			"start": 20.797,
+			"end": 21.094
+		},
+		{
+			"word": "and",
+			"start": 21.094,
+			"end": 21.299
+		},
+		{
+			"word": "its",
+			"start": 21.299,
+			"end": 21.505
+		},
+		{
+			"word": "result",
+			"start": 21.505,
+			"end": 21.893
+		},
+		{
+			"word": "is",
+			"start": 21.893,
+			"end": 22.053
+		},
+		{
+			"word": "stored.",
+			"start": 22.053,
+			"end": 22.441
+		},
+		{
+			"word": "Every",
+			"start": 22.761,
+			"end": 23.059
+		},
+		{
+			"word": "call",
+			"start": 23.059,
+			"end": 23.357
+		},
+		{
+			"word": "after",
+			"start": 23.357,
+			"end": 23.654
+		},
+		{
+			"word": "that",
+			"start": 23.654,
+			"end": 23.906
+		},
+		{
+			"word": "hands",
+			"start": 23.906,
+			"end": 24.249
+		},
+		{
+			"word": "back",
+			"start": 24.249,
+			"end": 24.501
+		},
+		{
+			"word": "the",
+			"start": 24.501,
+			"end": 24.662
+		},
+		{
+			"word": "same",
+			"start": 24.662,
+			"end": 24.959
+		},
+		{
+			"word": "stored",
+			"start": 24.959,
+			"end": 25.348
+		},
+		{
+			"word": "value,",
+			"start": 25.348,
+			"end": 25.738
+		},
+		{
+			"word": "without",
+			"start": 25.921,
+			"end": 26.31
+		},
+		{
+			"word": "running",
+			"start": 26.31,
+			"end": 26.653
+		},
+		{
+			"word": "the",
+			"start": 26.653,
+			"end": 26.814
+		},
+		{
+			"word": "lambda",
+			"start": 26.814,
+			"end": 27.157
+		},
+		{
+			"word": "again.",
+			"start": 27.157,
+			"end": 27.455
+		},
+		{
+			"word": "This",
+			"start": 27.775,
+			"end": 28.035
+		},
+		{
+			"word": "API",
+			"start": 28.035,
+			"end": 28.578
+		},
+		{
+			"word": "was",
+			"start": 28.578,
+			"end": 28.791
+		},
+		{
+			"word": "already",
+			"start": 28.791,
+			"end": 29.24
+		},
+		{
+			"word": "renamed",
+			"start": 29.24,
+			"end": 29.689
+		},
+		{
+			"word": "once,",
+			"start": 29.689,
+			"end": 29.996
+		},
+		{
+			"word": "from",
+			"start": 30.185,
+			"end": 30.445
+		},
+		{
+			"word": "stable",
+			"start": 30.445,
+			"end": 30.894
+		},
+		{
+			"word": "values,",
+			"start": 30.894,
+			"end": 31.344
+		},
+		{
+			"word": "so",
+			"start": 31.533,
+			"end": 31.793
+		},
+		{
+			"word": "expect",
+			"start": 31.793,
+			"end": 32.242
+		},
+		{
+			"word": "it",
+			"start": 32.242,
+			"end": 32.407
+		},
+		{
+			"word": "to",
+			"start": 32.407,
+			"end": 32.62
+		},
+		{
+			"word": "keep",
+			"start": 32.62,
+			"end": 32.927
+		},
+		{
+			"word": "changing.",
+			"start": 32.927,
+			"end": 33.471
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"decl": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "final",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " LazyConstant<",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "String",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "> theme ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " LazyConstant.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "of",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(() ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "->",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 51,
+							"end": 58
+						}
+					]
+				},
+				"load": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"loading...\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ");",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o1:shown/0": {
+							"tokens": [
+								{
+									"text": "loading...",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o1:shown/0"
+					]
+				},
+				"ret": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "return",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"dark\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"decle": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "});",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"auto-line-4": {
+					"parts": {
+						"auto-line-4-empty": {
+							"tokens": [],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"auto-line-4-empty"
+					]
+				},
+				"main": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "void",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "main",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "() {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"g1": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(theme.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "get",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "());",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o2:shown/0": {
+							"tokens": [
+								{
+									"text": "dark",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o2:shown/0"
+					]
+				},
+				"g2": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(theme.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "get",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "());",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o3:shown/0": {
+							"tokens": [
+								{
+									"text": "dark",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o3:shown/0"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"decl",
+					"load",
+					"ret",
+					"decle",
+					"auto-line-4",
+					"main",
+					"g1",
+					"g2",
+					"close"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"load": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false
+						},
+						"entering": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"decle": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"auto-line-4": {
+						"parts": {
+							"auto-line-4-empty": true
+						},
+						"entering": true
+					},
+					"main": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"g1": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": false
+						},
+						"entering": true
+					},
+					"g2": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": false
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"decl",
+					"load",
+					"ret",
+					"decle",
+					"auto-line-4",
+					"main",
+					"g1",
+					"g2",
+					"close"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"load": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false
+						}
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decle": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"auto-line-4": {
+						"parts": {
+							"auto-line-4-empty": true
+						}
+					},
+					"main": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"g1": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": false
+						}
+					},
+					"g2": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": false
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 0,
+					"charOffset": 6,
+					"textLength": 12,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"decl",
+					"load",
+					"ret",
+					"decle",
+					"auto-line-4",
+					"main",
+					"g1",
+					"g2",
+					"close"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"load": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false
+						}
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decle": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"auto-line-4": {
+						"parts": {
+							"auto-line-4-empty": true
+						},
+						"dimmed": true
+					},
+					"main": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"g1": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					},
+					"g2": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": false
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"decl",
+					"load",
+					"ret",
+					"decle",
+					"auto-line-4",
+					"main",
+					"g1",
+					"g2",
+					"close"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"load": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false
+						}
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decle": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"auto-line-4": {
+						"parts": {
+							"auto-line-4-empty": true
+						},
+						"dimmed": true
+					},
+					"main": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"g1": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					},
+					"g2": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": false
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"decl",
+					"load",
+					"ret",
+					"decle",
+					"auto-line-4",
+					"main",
+					"g1",
+					"g2",
+					"close"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"load": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false
+						}
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decle": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"auto-line-4": {
+						"parts": {
+							"auto-line-4-empty": true
+						}
+					},
+					"main": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"g1": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": false
+						}
+					},
+					"g2": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": false
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 0,
+						"start": 51,
+						"end": 58
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"decl",
+					"load",
+					"ret",
+					"decle",
+					"auto-line-4",
+					"main",
+					"g1",
+					"g2",
+					"close"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"load": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						}
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"decle": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"auto-line-4": {
+						"parts": {
+							"auto-line-4-empty": true
+						},
+						"dimmed": true
+					},
+					"main": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"g1": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						}
+					},
+					"g2": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": false
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"decl",
+					"load",
+					"ret",
+					"decle",
+					"auto-line-4",
+					"main",
+					"g1",
+					"g2",
+					"close"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"load": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"decle": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"auto-line-4": {
+						"parts": {
+							"auto-line-4-empty": true
+						},
+						"dimmed": true
+					},
+					"main": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"g1": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"g2": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"decl",
+					"load",
+					"ret",
+					"decle",
+					"auto-line-4",
+					"main",
+					"g1",
+					"g2",
+					"close"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"load": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						}
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decle": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"auto-line-4": {
+						"parts": {
+							"auto-line-4-empty": true
+						}
+					},
+					"main": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"g1": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						}
+					},
+					"g2": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "lazy",
+			"at": "lazy",
+			"nth": 1
+		},
+		{
+			"name": "loading",
+			"at": "loading"
+		},
+		{
+			"name": "recipe",
+			"at": "recipe"
+		},
+		{
+			"name": "Nothing",
+			"at": "Nothing"
+		},
+		{
+			"name": "get",
+			"at": "get",
+			"nth": 1
+		},
+		{
+			"name": "Every",
+			"at": "Every"
+		},
+		{
+			"name": "renamed",
+			"at": "renamed"
+		}
+	],
+	"stepTimes": [
+		0,
+		1.1520000000000001,
+		5.571,
+		11.296,
+		16.543000000000003,
+		19.711000000000002,
+		22.611,
+		29.09
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 92
+	},
+	"groupId": "previews-27",
+	"groupTitle": "Previews in Java 27",
+	"isFirstInGroup": false,
+	"audioFile": "lazy-constants.795bc874.webm"
+}

@@ -1,0 +1,929 @@
+{
+	"id": "concurrent-modifications",
+	"text": "Here's a rule to remember. While a for each loop is walking a list, don't remove items from that same list. The iterator notices the list changed underneath it, and throws a ConcurrentModificationException. If you need to remove items while looping through an ArrayList, use a regular index loop. After removing, step the index back by one, because everything after it just slid down a spot.",
+	"code": "for (String chore : chores) {\n    if (chore.equals(\"laundry\")) {\n        chores.remove(chore);\n    }\n}",
+	"contentHash": "df50675939eae89b",
+	"wordTimings": [
+		{
+			"word": "Here's",
+			"start": 0,
+			"end": 0.308
+		},
+		{
+			"word": "a",
+			"start": 0.308,
+			"end": 0.521
+		},
+		{
+			"word": "rule",
+			"start": 0.521,
+			"end": 0.83
+		},
+		{
+			"word": "to",
+			"start": 0.83,
+			"end": 1.043
+		},
+		{
+			"word": "remember.",
+			"start": 1.043,
+			"end": 1.493
+		},
+		{
+			"word": "While",
+			"start": 1.813,
+			"end": 2.075
+		},
+		{
+			"word": "a",
+			"start": 2.075,
+			"end": 2.256
+		},
+		{
+			"word": "for",
+			"start": 2.256,
+			"end": 2.477
+		},
+		{
+			"word": "each",
+			"start": 2.477,
+			"end": 2.739
+		},
+		{
+			"word": "loop",
+			"start": 2.739,
+			"end": 3
+		},
+		{
+			"word": "is",
+			"start": 3,
+			"end": 3.141
+		},
+		{
+			"word": "walking",
+			"start": 3.141,
+			"end": 3.483
+		},
+		{
+			"word": "a",
+			"start": 3.483,
+			"end": 3.664
+		},
+		{
+			"word": "list,",
+			"start": 3.664,
+			"end": 3.925
+		},
+		{
+			"word": "don't",
+			"start": 4.086,
+			"end": 4.388
+		},
+		{
+			"word": "remove",
+			"start": 4.388,
+			"end": 4.73
+		},
+		{
+			"word": "items",
+			"start": 4.73,
+			"end": 5.072
+		},
+		{
+			"word": "from",
+			"start": 5.072,
+			"end": 5.293
+		},
+		{
+			"word": "that",
+			"start": 5.293,
+			"end": 5.514
+		},
+		{
+			"word": "same",
+			"start": 5.514,
+			"end": 5.776
+		},
+		{
+			"word": "list.",
+			"start": 5.776,
+			"end": 6.037
+		},
+		{
+			"word": "The",
+			"start": 6.357,
+			"end": 6.526
+		},
+		{
+			"word": "iterator",
+			"start": 6.526,
+			"end": 7.079
+		},
+		{
+			"word": "notices",
+			"start": 7.079,
+			"end": 7.584
+		},
+		{
+			"word": "the",
+			"start": 7.584,
+			"end": 7.752
+		},
+		{
+			"word": "list",
+			"start": 7.752,
+			"end": 8.065
+		},
+		{
+			"word": "changed",
+			"start": 8.065,
+			"end": 8.569
+		},
+		{
+			"word": "underneath",
+			"start": 8.569,
+			"end": 9.123
+		},
+		{
+			"word": "it,",
+			"start": 9.123,
+			"end": 9.291
+		},
+		{
+			"word": "and",
+			"start": 9.483,
+			"end": 9.7
+		},
+		{
+			"word": "throws",
+			"start": 9.7,
+			"end": 10.06
+		},
+		{
+			"word": "a",
+			"start": 10.06,
+			"end": 10.277
+		},
+		{
+			"word": "ConcurrentModificationException.",
+			"start": 10.277,
+			"end": 12.032,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "If",
+			"start": 12.682,
+			"end": 12.839,
+			"paragraphBreak": true
+		},
+		{
+			"word": "you",
+			"start": 12.839,
+			"end": 13.042
+		},
+		{
+			"word": "need",
+			"start": 13.042,
+			"end": 13.334
+		},
+		{
+			"word": "to",
+			"start": 13.334,
+			"end": 13.536
+		},
+		{
+			"word": "remove",
+			"start": 13.536,
+			"end": 13.918
+		},
+		{
+			"word": "items",
+			"start": 13.918,
+			"end": 14.3
+		},
+		{
+			"word": "while",
+			"start": 14.3,
+			"end": 14.592
+		},
+		{
+			"word": "looping",
+			"start": 14.592,
+			"end": 14.975
+		},
+		{
+			"word": "through",
+			"start": 14.975,
+			"end": 15.267
+		},
+		{
+			"word": "an",
+			"start": 15.267,
+			"end": 15.424
+		},
+		{
+			"word": "ArrayList,",
+			"start": 15.424,
+			"end": 15.941
+		},
+		{
+			"word": "use",
+			"start": 16.121,
+			"end": 16.413
+		},
+		{
+			"word": "a",
+			"start": 16.413,
+			"end": 16.615
+		},
+		{
+			"word": "regular",
+			"start": 16.615,
+			"end": 17.042
+		},
+		{
+			"word": "index",
+			"start": 17.042,
+			"end": 17.424
+		},
+		{
+			"word": "loop.",
+			"start": 17.424,
+			"end": 17.717
+		},
+		{
+			"word": "After",
+			"start": 18.037,
+			"end": 18.34
+		},
+		{
+			"word": "removing,",
+			"start": 18.34,
+			"end": 18.831
+		},
+		{
+			"word": "step",
+			"start": 19.018,
+			"end": 19.322
+		},
+		{
+			"word": "the",
+			"start": 19.322,
+			"end": 19.486
+		},
+		{
+			"word": "index",
+			"start": 19.486,
+			"end": 19.883
+		},
+		{
+			"word": "back",
+			"start": 19.883,
+			"end": 20.14
+		},
+		{
+			"word": "by",
+			"start": 20.14,
+			"end": 20.397
+		},
+		{
+			"word": "one,",
+			"start": 20.397,
+			"end": 20.654
+		},
+		{
+			"word": "because",
+			"start": 20.841,
+			"end": 21.192
+		},
+		{
+			"word": "everything",
+			"start": 21.192,
+			"end": 21.682
+		},
+		{
+			"word": "after",
+			"start": 21.682,
+			"end": 21.986
+		},
+		{
+			"word": "it",
+			"start": 21.986,
+			"end": 22.15
+		},
+		{
+			"word": "just",
+			"start": 22.15,
+			"end": 22.5
+		},
+		{
+			"word": "slid",
+			"start": 22.5,
+			"end": 22.804
+		},
+		{
+			"word": "down",
+			"start": 22.804,
+			"end": 23.108
+		},
+		{
+			"word": "a",
+			"start": 23.108,
+			"end": 23.318
+		},
+		{
+			"word": "spot.",
+			"start": 23.318,
+			"end": 23.669
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"for": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "for",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " i ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "; i ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " chores.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "size",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(); i",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "++",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": ") {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"if": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "if",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (chores.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "get",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(i).",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "equals",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"laundry\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ")) {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"rm": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        chores.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "remove",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(i);",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"endif": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    }",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"back": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        i",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "--",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"for",
+					"if",
+					"rm",
+					"endif",
+					"close"
+				],
+				"state": {
+					"for": {
+						"parts": {
+							"p0": false
+						},
+						"entering": true
+					},
+					"if": {
+						"parts": {
+							"p0": false
+						},
+						"entering": true
+					},
+					"rm": {
+						"parts": {
+							"p0": false
+						},
+						"entering": true
+					},
+					"endif": {
+						"parts": {
+							"p0": false
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": false
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"for",
+					"if",
+					"rm",
+					"endif",
+					"close"
+				],
+				"state": {
+					"for": {
+						"parts": {
+							"p0": false
+						},
+						"dimmed": true
+					},
+					"if": {
+						"parts": {
+							"p0": false
+						},
+						"dimmed": true
+					},
+					"rm": {
+						"parts": {
+							"p0": false
+						}
+					},
+					"endif": {
+						"parts": {
+							"p0": false
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"for",
+					"if",
+					"rm",
+					"endif",
+					"close"
+				],
+				"state": {
+					"for": {
+						"parts": {
+							"p0": false
+						}
+					},
+					"if": {
+						"parts": {
+							"p0": false
+						}
+					},
+					"rm": {
+						"parts": {
+							"p0": false
+						}
+					},
+					"endif": {
+						"parts": {
+							"p0": false
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "doom"
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"for",
+					"if",
+					"rm",
+					"back",
+					"endif",
+					"close"
+				],
+				"state": {
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rm": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"back": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true,
+						"dimmed": true
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "whoosh"
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"for",
+					"if",
+					"rm",
+					"back",
+					"endif",
+					"close"
+				],
+				"state": {
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rm": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"back": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"for",
+					"if",
+					"rm",
+					"back",
+					"endif",
+					"close"
+				],
+				"state": {
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rm": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"back": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 3,
+					"charOffset": 8,
+					"textLength": 3,
+					"type": "hand"
+				},
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "remove",
+			"at": "remove",
+			"nth": 1
+		},
+		{
+			"name": "notices",
+			"at": "notices"
+		},
+		{
+			"name": "regular",
+			"at": "regular"
+		},
+		{
+			"name": "removing",
+			"at": "removing"
+		},
+		{
+			"name": "back",
+			"at": "back"
+		}
+	],
+	"stepTimes": [
+		0,
+		4.2379999999999995,
+		6.928999999999999,
+		16.465,
+		18.19,
+		19.733
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 66
+	},
+	"groupId": "loops-iii-under",
+	"groupTitle": "Under the Hood",
+	"isFirstInGroup": false,
+	"audioFile": "concurrent-modifications.b56bee7d.webm"
+}

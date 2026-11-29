@@ -1,0 +1,1373 @@
+{
+	"id": "rethrowing-exceptions",
+	"text": "When you catch an exception, you're allowed to throw one again. That's rethrowing. It's handy when you want to react to a problem, like printing a message, but still let the rest of the program know that something went wrong. You can also wrap it. Throw a new RuntimeException with the original inside. Now start doesn't need throws at all. That might feel like cheating. But a checked exception exists to make the caller choose. If crashing is an acceptable choice, wrapping is perfectly fine.",
+	"code": "void start() throws Exception {\n    try {\n        open();\n    } catch (Exception e) {\n        IO.println(\"Could not open the save\");\n        throw e;\n    }\n}",
+	"contentHash": "0a68a967785abe83",
+	"wordTimings": [
+		{
+			"word": "When",
+			"start": 0,
+			"end": 0.245
+		},
+		{
+			"word": "you",
+			"start": 0.245,
+			"end": 0.445
+		},
+		{
+			"word": "catch",
+			"start": 0.445,
+			"end": 0.734
+		},
+		{
+			"word": "an",
+			"start": 0.734,
+			"end": 0.89
+		},
+		{
+			"word": "exception,",
+			"start": 0.89,
+			"end": 1.358
+		},
+		{
+			"word": "you're",
+			"start": 1.536,
+			"end": 1.736
+		},
+		{
+			"word": "allowed",
+			"start": 1.736,
+			"end": 2.07
+		},
+		{
+			"word": "to",
+			"start": 2.07,
+			"end": 2.27
+		},
+		{
+			"word": "throw",
+			"start": 2.27,
+			"end": 2.559
+		},
+		{
+			"word": "one",
+			"start": 2.559,
+			"end": 2.804
+		},
+		{
+			"word": "again.",
+			"start": 2.804,
+			"end": 3.093
+		},
+		{
+			"word": "That's",
+			"start": 3.413,
+			"end": 3.821
+		},
+		{
+			"word": "rethrowing.",
+			"start": 3.821,
+			"end": 4.48,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "It's",
+			"start": 5.13,
+			"end": 5.32,
+			"paragraphBreak": true
+		},
+		{
+			"word": "handy",
+			"start": 5.32,
+			"end": 5.636
+		},
+		{
+			"word": "when",
+			"start": 5.636,
+			"end": 5.868
+		},
+		{
+			"word": "you",
+			"start": 5.868,
+			"end": 6.058
+		},
+		{
+			"word": "want",
+			"start": 6.058,
+			"end": 6.332
+		},
+		{
+			"word": "to",
+			"start": 6.332,
+			"end": 6.522
+		},
+		{
+			"word": "react",
+			"start": 6.522,
+			"end": 6.838
+		},
+		{
+			"word": "to",
+			"start": 6.838,
+			"end": 7.028
+		},
+		{
+			"word": "a",
+			"start": 7.028,
+			"end": 7.218
+		},
+		{
+			"word": "problem,",
+			"start": 7.218,
+			"end": 7.66
+		},
+		{
+			"word": "like",
+			"start": 7.829,
+			"end": 8.103
+		},
+		{
+			"word": "printing",
+			"start": 8.103,
+			"end": 8.504
+		},
+		{
+			"word": "a",
+			"start": 8.504,
+			"end": 8.694
+		},
+		{
+			"word": "message,",
+			"start": 8.694,
+			"end": 9.052
+		},
+		{
+			"word": "but",
+			"start": 9.221,
+			"end": 9.453
+		},
+		{
+			"word": "still",
+			"start": 9.453,
+			"end": 9.727
+		},
+		{
+			"word": "let",
+			"start": 9.727,
+			"end": 9.959
+		},
+		{
+			"word": "the",
+			"start": 9.959,
+			"end": 10.107
+		},
+		{
+			"word": "rest",
+			"start": 10.107,
+			"end": 10.381
+		},
+		{
+			"word": "of",
+			"start": 10.381,
+			"end": 10.528
+		},
+		{
+			"word": "the",
+			"start": 10.528,
+			"end": 10.676
+		},
+		{
+			"word": "program",
+			"start": 10.676,
+			"end": 11.119
+		},
+		{
+			"word": "know",
+			"start": 11.119,
+			"end": 11.351
+		},
+		{
+			"word": "that",
+			"start": 11.351,
+			"end": 11.583
+		},
+		{
+			"word": "something",
+			"start": 11.583,
+			"end": 11.941
+		},
+		{
+			"word": "went",
+			"start": 11.941,
+			"end": 12.215
+		},
+		{
+			"word": "wrong.",
+			"start": 12.215,
+			"end": 12.447
+		},
+		{
+			"word": "You",
+			"start": 13.097,
+			"end": 13.303,
+			"paragraphBreak": true
+		},
+		{
+			"word": "can",
+			"start": 13.303,
+			"end": 13.555
+		},
+		{
+			"word": "also",
+			"start": 13.555,
+			"end": 13.944
+		},
+		{
+			"word": "wrap",
+			"start": 13.944,
+			"end": 14.196
+		},
+		{
+			"word": "it.",
+			"start": 14.196,
+			"end": 14.356
+		},
+		{
+			"word": "Throw",
+			"start": 14.676,
+			"end": 15.033
+		},
+		{
+			"word": "a",
+			"start": 15.033,
+			"end": 15.279
+		},
+		{
+			"word": "new",
+			"start": 15.279,
+			"end": 15.581
+		},
+		{
+			"word": "RuntimeException",
+			"start": 15.581,
+			"end": 16.596
+		},
+		{
+			"word": "with",
+			"start": 16.596,
+			"end": 16.843
+		},
+		{
+			"word": "the",
+			"start": 16.843,
+			"end": 17.035
+		},
+		{
+			"word": "original",
+			"start": 17.035,
+			"end": 17.666
+		},
+		{
+			"word": "inside.",
+			"start": 17.666,
+			"end": 18.132
+		},
+		{
+			"word": "Now",
+			"start": 18.452,
+			"end": 18.702
+		},
+		{
+			"word": "start",
+			"start": 18.702,
+			"end": 19.089
+		},
+		{
+			"word": "doesn't",
+			"start": 19.089,
+			"end": 19.475
+		},
+		{
+			"word": "need",
+			"start": 19.475,
+			"end": 19.771
+		},
+		{
+			"word": "throws",
+			"start": 19.771,
+			"end": 20.112
+		},
+		{
+			"word": "at",
+			"start": 20.112,
+			"end": 20.271
+		},
+		{
+			"word": "all.",
+			"start": 20.271,
+			"end": 20.521
+		},
+		{
+			"word": "That",
+			"start": 21.171,
+			"end": 21.403,
+			"paragraphBreak": true
+		},
+		{
+			"word": "might",
+			"start": 21.403,
+			"end": 21.676
+		},
+		{
+			"word": "feel",
+			"start": 21.676,
+			"end": 21.949
+		},
+		{
+			"word": "like",
+			"start": 21.949,
+			"end": 22.223
+		},
+		{
+			"word": "cheating.",
+			"start": 22.223,
+			"end": 22.622
+		},
+		{
+			"word": "But",
+			"start": 22.942,
+			"end": 23.189
+		},
+		{
+			"word": "a",
+			"start": 23.189,
+			"end": 23.391
+		},
+		{
+			"word": "checked",
+			"start": 23.391,
+			"end": 23.728
+		},
+		{
+			"word": "exception",
+			"start": 23.728,
+			"end": 24.199
+		},
+		{
+			"word": "exists",
+			"start": 24.199,
+			"end": 24.626
+		},
+		{
+			"word": "to",
+			"start": 24.626,
+			"end": 24.828
+		},
+		{
+			"word": "make",
+			"start": 24.828,
+			"end": 25.119
+		},
+		{
+			"word": "the",
+			"start": 25.119,
+			"end": 25.277
+		},
+		{
+			"word": "caller",
+			"start": 25.277,
+			"end": 25.613
+		},
+		{
+			"word": "choose.",
+			"start": 25.613,
+			"end": 25.95
+		},
+		{
+			"word": "If",
+			"start": 26.27,
+			"end": 26.458
+		},
+		{
+			"word": "crashing",
+			"start": 26.458,
+			"end": 26.914
+		},
+		{
+			"word": "is",
+			"start": 26.914,
+			"end": 27.101
+		},
+		{
+			"word": "an",
+			"start": 27.101,
+			"end": 27.289
+		},
+		{
+			"word": "acceptable",
+			"start": 27.289,
+			"end": 27.959
+		},
+		{
+			"word": "choice,",
+			"start": 27.959,
+			"end": 28.362
+		},
+		{
+			"word": "wrapping",
+			"start": 28.576,
+			"end": 28.978
+		},
+		{
+			"word": "is",
+			"start": 28.978,
+			"end": 29.166
+		},
+		{
+			"word": "perfectly",
+			"start": 29.166,
+			"end": 29.783
+		},
+		{
+			"word": "fine.",
+			"start": 29.783,
+			"end": 30.131
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"sig": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "void",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "start",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "()",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"mode:rethrow/0": {
+							"tokens": [
+								{
+									"text": " throws Exception",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"p1": {
+							"tokens": [
+								{
+									"text": " {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0",
+						"mode:rethrow/0",
+						"p1"
+					]
+				},
+				"try": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "try",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"call": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "open",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "();",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"catch": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    } ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "catch",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (Exception ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "e",
+									"type": "default",
+									"color": "#FFAB70"
+								},
+								{
+									"text": ") {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"print": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"Could not open the save\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ");",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"throw": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        ",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"mode:*/0": {
+							"tokens": [
+								{
+									"text": "throw",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " e;",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"throw e;": [
+									{
+										"text": "throw",
+										"type": "default",
+										"color": "#F97583"
+									},
+									{
+										"text": " e;",
+										"type": "default",
+										"color": "#E1E4E8"
+									}
+								],
+								"throw new RuntimeException(e);": [
+									{
+										"text": "throw",
+										"type": "default",
+										"color": "#F97583"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#E1E4E8"
+									},
+									{
+										"text": "new",
+										"type": "default",
+										"color": "#F97583"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#E1E4E8"
+									},
+									{
+										"text": "RuntimeException",
+										"type": "default",
+										"color": "#B392F0"
+									},
+									{
+										"text": "(e);",
+										"type": "default",
+										"color": "#E1E4E8"
+									}
+								]
+							}
+						}
+					},
+					"partOrder": [
+						"p0",
+						"mode:*/0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 34,
+							"end": 37
+						}
+					]
+				},
+				"tclose": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    }",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"sig",
+					"try",
+					"call",
+					"catch",
+					"print",
+					"throw",
+					"tclose",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true,
+							"mode:rethrow/0": true,
+							"p1": true
+						},
+						"entering": true
+					},
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"call": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"catch": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"mode:*/0": "throw e;"
+						},
+						"entering": true
+					},
+					"tclose": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"sig",
+					"try",
+					"call",
+					"catch",
+					"print",
+					"throw",
+					"tclose",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true,
+							"mode:rethrow/0": true,
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"call": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"catch": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"mode:*/0": "throw e;"
+						},
+						"dimmed": true
+					},
+					"tclose": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"sig",
+					"try",
+					"call",
+					"catch",
+					"print",
+					"throw",
+					"tclose",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true,
+							"mode:rethrow/0": true,
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"call": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"catch": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"mode:*/0": "throw e;"
+						}
+					},
+					"tclose": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 5,
+					"charOffset": 8,
+					"textLength": 7,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"sig",
+					"try",
+					"call",
+					"catch",
+					"print",
+					"throw",
+					"tclose",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true,
+							"mode:rethrow/0": true,
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"call": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"catch": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"mode:*/0": "throw e;"
+						},
+						"dimmed": true
+					},
+					"tclose": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"sig",
+					"try",
+					"call",
+					"catch",
+					"print",
+					"throw",
+					"tclose",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true,
+							"mode:rethrow/0": false,
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"call": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"catch": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"mode:*/0": "throw new RuntimeException(e);"
+						}
+					},
+					"tclose": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "whoosh"
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"sig",
+					"try",
+					"call",
+					"catch",
+					"print",
+					"throw",
+					"tclose",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true,
+							"mode:rethrow/0": false,
+							"p1": true
+						}
+					},
+					"try": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"call": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"catch": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"mode:*/0": "throw new RuntimeException(e);"
+						}
+					},
+					"tclose": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 5,
+						"start": 34,
+						"end": 37
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"sig",
+					"try",
+					"call",
+					"catch",
+					"print",
+					"throw",
+					"tclose",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true,
+							"mode:rethrow/0": false,
+							"p1": true
+						}
+					},
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"call": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"catch": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"mode:*/0": "throw new RuntimeException(e);"
+						},
+						"dimmed": true
+					},
+					"tclose": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"sig",
+					"try",
+					"call",
+					"catch",
+					"print",
+					"throw",
+					"tclose",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true,
+							"mode:rethrow/0": false,
+							"p1": true
+						}
+					},
+					"try": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"call": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"catch": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"mode:*/0": "throw new RuntimeException(e);"
+						}
+					},
+					"tclose": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "catch",
+			"at": "catch",
+			"nth": 1
+		},
+		{
+			"name": "again",
+			"at": "again"
+		},
+		{
+			"name": "printing",
+			"at": "printing"
+		},
+		{
+			"name": "wrap",
+			"at": "wrap",
+			"nth": 1
+		},
+		{
+			"name": "original",
+			"at": "original"
+		},
+		{
+			"name": "doesn't",
+			"at": "doesn't"
+		},
+		{
+			"name": "choose",
+			"at": "choose"
+		}
+	],
+	"stepTimes": [
+		0,
+		0.29500000000000004,
+		2.654,
+		7.952999999999999,
+		13.794,
+		16.885,
+		18.939,
+		25.463
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 85
+	},
+	"groupId": "handling",
+	"groupTitle": "Passing Exceptions Along",
+	"isFirstInGroup": false,
+	"audioFile": "rethrowing-exceptions.65c3f5e9.webm"
+}
