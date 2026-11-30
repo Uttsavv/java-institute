@@ -1,14 +1,13 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { useCallback, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { NAV_BAR_HEIGHT } from "@/components/chapters/constants"
 import { FeedbackTicker } from "@/components/chapters/FeedbackTicker"
 import { FooterEffectLink } from "@/components/chapters/FooterEffectLink"
 import { IndexNavBar } from "@/components/chapters/header/IndexNavBar"
 import { FooterLinks } from "@/components/FooterLinks"
-import { ChapterList, findSelectableChapterIndex } from "@/components/home/ChapterList"
-import { HeroBadge } from "@/components/home/HeroBadge"
+import { ChapterList, type ContinueTarget, findSelectableChapterIndex } from "@/components/home/ChapterList"
+import { HomeDashboard } from "@/components/home/HomeDashboard"
 import { useHomeChapters } from "@/components/home/useHomeChapters"
-import { WelcomeBanner } from "@/components/home/WelcomeBanner"
 import { useClickSound } from "@/hooks/useClickSound"
 import { useHotkeys } from "@/hooks/useHotkeys"
 
@@ -26,7 +25,20 @@ function ChaptersIndexPage() {
 	const itemRefs = useRef<Map<number, HTMLElement>>(new Map())
 	const playClick = useClickSound()
 
-	const { chapters, chapterProgress, continueTarget, progressLoading, error } = useHomeChapters(setSelectedIndex)
+	const { chapters, chapterProgress, continueTarget, manifestByChapter, nextExcerpt, progressLoading, error } =
+		useHomeChapters(setSelectedIndex)
+
+	// The sticky header's Continue only appears once the dashboard's Resume button has scrolled away.
+	const ctaRef = useRef<HTMLDivElement>(null)
+	const listHeaderRef = useRef<HTMLDivElement>(null)
+	const [ctaVisible, setCtaVisible] = useState(true)
+	useEffect(() => {
+		const el = ctaRef.current
+		if (!el || typeof IntersectionObserver === "undefined") return
+		const observer = new IntersectionObserver(([entry]) => setCtaVisible(entry.isIntersecting), { threshold: 0 })
+		observer.observe(el)
+		return () => observer.disconnect()
+	}, [progressLoading])
 
 	const clickAnd = useCallback(
 		(action?: () => void) => {
@@ -34,6 +46,19 @@ function ChaptersIndexPage() {
 			playClick()
 		},
 		[playClick],
+	)
+
+	const openContinue = useCallback(
+		(target: ContinueTarget) => {
+			clickAnd(() =>
+				navigate({
+					to: "/chapters/$chapter",
+					params: { chapter: target.chapterId },
+					search: { section: target.sectionId },
+				}),
+			)
+		},
+		[clickAnd, navigate],
 	)
 
 	const registerItemRef = useCallback((index: number, el: HTMLElement | null) => {
@@ -66,7 +91,12 @@ function ChaptersIndexPage() {
 				return true
 			},
 			"home.openSelected": () => {
-				if (selectedIndex < 0) return false
+				if (selectedIndex < 0) {
+					// Nothing selected: Enter resumes where the learner left off.
+					if (!continueTarget || progressLoading) return false
+					openContinue(continueTarget)
+					return true
+				}
 				const chapter = chapters[selectedIndex]
 				if (!chapter || chapter.comingSoon) return false
 				clickAnd(() => navigate({ to: "/chapters/$chapter", params: { chapter: chapter.id } }))
@@ -99,9 +129,19 @@ function ChaptersIndexPage() {
 					</div>
 				</div>
 
-				<HeroBadge />
-
-				<WelcomeBanner />
+				<HomeDashboard
+					chapters={chapters}
+					chapterProgress={chapterProgress}
+					continueTarget={continueTarget}
+					manifestByChapter={manifestByChapter}
+					nextExcerpt={nextExcerpt}
+					loading={chapters.length === 0 || progressLoading}
+					showEnterHint={selectedIndex < 0}
+					ctaRef={ctaRef}
+					onContinue={openContinue}
+					onChapterClick={playClick}
+					onBrowseChapters={() => clickAnd(() => listHeaderRef.current?.scrollIntoView({ behavior: "smooth" }))}
+				/>
 
 				<ChapterList
 					chapters={chapters}
@@ -109,17 +149,11 @@ function ChaptersIndexPage() {
 					continueTarget={continueTarget}
 					isLoading={chapters.length === 0}
 					progressLoading={progressLoading}
+					showContinue={!ctaVisible}
+					headerRef={listHeaderRef}
 					selectedIndex={selectedIndex}
 					registerItemRef={registerItemRef}
-					onContinue={(target) => {
-						clickAnd(() =>
-							navigate({
-								to: "/chapters/$chapter",
-								params: { chapter: target.chapterId },
-								search: { section: target.sectionId },
-							}),
-						)
-					}}
+					onContinue={openContinue}
 					onChapterClick={playClick}
 				/>
 

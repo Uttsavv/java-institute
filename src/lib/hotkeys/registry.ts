@@ -99,7 +99,7 @@ export const hotkeyActionList: HotkeyAction[] = [
 	},
 	{
 		id: "home.openSelected",
-		label: "Open selected chapter",
+		label: "Open selected chapter (or resume)",
 		category: "Navigation",
 		contexts: ["home"],
 		customizable: false,

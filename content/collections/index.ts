@@ -68,6 +68,7 @@ const set = section("set", {
 		A **Set** is a collection that never holds duplicates. Add something that's already there, and nothing happens. No crash, just no second copy.
 
 		The usual implementation is **HashSet**. It uses hash codes and equals, the same machinery as a HashMap.
+		One catch: a HashSet keeps no particular order, so don't count on getting items back in the order you added them.
 		That makes asking whether a set contains something fast, even when the set is huge. A set is the right choice whenever you only care whether something is present, not how many times.
 	`,
 	code: {

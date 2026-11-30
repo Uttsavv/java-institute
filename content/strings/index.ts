@@ -99,7 +99,7 @@ const equality = section("string-equality", {
 
 		Do **not** use double equals for strings. Java allows it, but it asks a different question,
 		and it will sometimes say false for two strings that look identical.
-		For ints, doubles, and chars, double equals is fine. For strings, always use equals.
+		For ints and chars, double equals is fine. Doubles are the exception you met earlier: check that they're close enough. For strings, always use equals.
 	`,
 	code: {
 		animation: stack(

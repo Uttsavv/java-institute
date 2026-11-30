@@ -2,15 +2,18 @@ import { useAtom } from "@effect/atom-react"
 import { useEffect, useState } from "react"
 import { lastChapterAtom } from "@/atoms/narration"
 import { loadAllProgress } from "@/atoms/progress"
-import { fetchChapterManifestMap, fetchCourseManifest } from "@/lib/content/delivery"
-import type { ChapterMetadata } from "@/lib/tooling/types"
+import { fetchChapterManifestMap, fetchCourseManifest, fetchSectionData } from "@/lib/content/delivery"
+import type { ChapterManifest, ChapterMetadata } from "@/lib/tooling/types"
 import { type ChapterProgress, type ContinueTarget, computeChapterProgress } from "./ChapterList"
+import { sectionExcerpt } from "./dashboard"
 
 export function useHomeChapters(onRestoreSelection: (index: number) => void) {
 	const [lastChapter, setLastChapter] = useAtom(lastChapterAtom)
 	const [chapters, setChapters] = useState<ChapterMetadata[]>([])
 	const [chapterProgress, setChapterProgress] = useState<Map<string, ChapterProgress>>(new Map())
 	const [continueTarget, setContinueTarget] = useState<ContinueTarget | null>(null)
+	const [manifestByChapter, setManifestByChapter] = useState<ReadonlyMap<string, ChapterManifest>>(new Map())
+	const [nextExcerpt, setNextExcerpt] = useState<string | null>(null)
 	const [progressLoading, setProgressLoading] = useState(true)
 	const [error, setError] = useState<string | null>(null)
 
@@ -54,6 +57,7 @@ export function useHomeChapters(onRestoreSelection: (index: number) => void) {
 				if (!cancelled) {
 					setChapterProgress(computed.progressMap)
 					setContinueTarget(computed.continueTarget)
+					setManifestByChapter(manifestByChapter)
 					setProgressLoading(false)
 				}
 			} catch (err) {
@@ -70,8 +74,30 @@ export function useHomeChapters(onRestoreSelection: (index: number) => void) {
 		}
 	}, [chapters])
 
+	// Teaser for the "Up next" card: the first sentence of the next section's narration.
+	useEffect(() => {
+		setNextExcerpt(null)
+		if (!continueTarget) return
+		const entry = manifestByChapter
+			.get(continueTarget.chapterId)
+			?.sections.find((section) => section.id === continueTarget.sectionId)
+		if (!entry) return
+
+		let cancelled = false
+		fetchSectionData(continueTarget.chapterId, entry)
+			.then((data) => {
+				if (!cancelled) setNextExcerpt(sectionExcerpt(data.text))
+			})
+			.catch((err) => console.warn("[home] Failed to load next section teaser:", err))
+		return () => {
+			cancelled = true
+		}
+	}, [continueTarget, manifestByChapter])
+
 	return {
 		chapters,
+		manifestByChapter,
+		nextExcerpt,
 		chapterProgress,
 		continueTarget,
 		progressLoading,

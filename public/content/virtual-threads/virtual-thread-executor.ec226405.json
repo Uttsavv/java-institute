@@ -1,0 +1,1408 @@
+{
+	"id": "virtual-thread-executor",
+	"text": "Starting threads by hand means you also have to wait for them yourself. And virtual threads won't keep your program running once main ends. An executor handles that for you. The Executors class has a method, newVirtualThreadPerTaskExecutor, that gives you one which starts a fresh virtual thread for every task you submit. Open it with try with resources: the word try, then the executor in parentheses. When the block ends, the executor is closed, and closing waits for every task to finish. Ten thousand one second waits, and the whole thing takes about one second.",
+	"code": "try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {\n    for (int i = 0; i < 10_000; i++) {\n        executor.submit(() -> waitASecond());\n    }\n}\nIO.println(\"all done\");",
+	"contentHash": "80d5089dbaf10fba",
+	"wordTimings": [
+		{
+			"word": "Starting",
+			"start": 0,
+			"end": 0.476
+		},
+		{
+			"word": "threads",
+			"start": 0.476,
+			"end": 0.816
+		},
+		{
+			"word": "by",
+			"start": 0.816,
+			"end": 1.065
+		},
+		{
+			"word": "hand",
+			"start": 1.065,
+			"end": 1.36
+		},
+		{
+			"word": "means",
+			"start": 1.36,
+			"end": 1.699
+		},
+		{
+			"word": "you",
+			"start": 1.699,
+			"end": 1.903
+		},
+		{
+			"word": "also",
+			"start": 1.903,
+			"end": 2.289
+		},
+		{
+			"word": "have",
+			"start": 2.289,
+			"end": 2.538
+		},
+		{
+			"word": "to",
+			"start": 2.538,
+			"end": 2.742
+		},
+		{
+			"word": "wait",
+			"start": 2.742,
+			"end": 3.036
+		},
+		{
+			"word": "for",
+			"start": 3.036,
+			"end": 3.286
+		},
+		{
+			"word": "them",
+			"start": 3.286,
+			"end": 3.535
+		},
+		{
+			"word": "yourself.",
+			"start": 3.535,
+			"end": 4.011
+		},
+		{
+			"word": "And",
+			"start": 4.331,
+			"end": 4.537
+		},
+		{
+			"word": "virtual",
+			"start": 4.537,
+			"end": 5.065
+		},
+		{
+			"word": "threads",
+			"start": 5.065,
+			"end": 5.409
+		},
+		{
+			"word": "won't",
+			"start": 5.409,
+			"end": 5.753
+		},
+		{
+			"word": "keep",
+			"start": 5.753,
+			"end": 6.051
+		},
+		{
+			"word": "your",
+			"start": 6.051,
+			"end": 6.258
+		},
+		{
+			"word": "program",
+			"start": 6.258,
+			"end": 6.74
+		},
+		{
+			"word": "running",
+			"start": 6.74,
+			"end": 7.084
+		},
+		{
+			"word": "once",
+			"start": 7.084,
+			"end": 7.382
+		},
+		{
+			"word": "main",
+			"start": 7.382,
+			"end": 7.68
+		},
+		{
+			"word": "ends.",
+			"start": 7.68,
+			"end": 7.979
+		},
+		{
+			"word": "An",
+			"start": 8.629,
+			"end": 8.807,
+			"paragraphBreak": true
+		},
+		{
+			"word": "executor",
+			"start": 8.807,
+			"end": 9.445,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "handles",
+			"start": 9.445,
+			"end": 9.929
+		},
+		{
+			"word": "that",
+			"start": 9.929,
+			"end": 10.209
+		},
+		{
+			"word": "for",
+			"start": 10.209,
+			"end": 10.49
+		},
+		{
+			"word": "you.",
+			"start": 10.49,
+			"end": 10.719
+		},
+		{
+			"word": "The",
+			"start": 11.039,
+			"end": 11.215
+		},
+		{
+			"word": "Executors",
+			"start": 11.215,
+			"end": 11.893
+		},
+		{
+			"word": "class",
+			"start": 11.893,
+			"end": 12.219
+		},
+		{
+			"word": "has",
+			"start": 12.219,
+			"end": 12.495
+		},
+		{
+			"word": "a",
+			"start": 12.495,
+			"end": 12.721
+		},
+		{
+			"word": "method,",
+			"start": 12.721,
+			"end": 13.097
+		},
+		{
+			"word": "newVirtualThreadPerTaskExecutor,",
+			"start": 13.298,
+			"end": 15.281,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "that",
+			"start": 15.482,
+			"end": 15.758
+		},
+		{
+			"word": "gives",
+			"start": 15.758,
+			"end": 16.084
+		},
+		{
+			"word": "you",
+			"start": 16.084,
+			"end": 16.31
+		},
+		{
+			"word": "one",
+			"start": 16.31,
+			"end": 16.586
+		},
+		{
+			"word": "which",
+			"start": 16.586,
+			"end": 16.912
+		},
+		{
+			"word": "starts",
+			"start": 16.912,
+			"end": 17.389
+		},
+		{
+			"word": "a",
+			"start": 17.389,
+			"end": 17.615
+		},
+		{
+			"word": "fresh",
+			"start": 17.615,
+			"end": 17.941
+		},
+		{
+			"word": "virtual",
+			"start": 17.941,
+			"end": 18.519
+		},
+		{
+			"word": "thread",
+			"start": 18.519,
+			"end": 18.845
+		},
+		{
+			"word": "for",
+			"start": 18.845,
+			"end": 19.121
+		},
+		{
+			"word": "every",
+			"start": 19.121,
+			"end": 19.447
+		},
+		{
+			"word": "task",
+			"start": 19.447,
+			"end": 19.773
+		},
+		{
+			"word": "you",
+			"start": 19.773,
+			"end": 19.999
+		},
+		{
+			"word": "submit.",
+			"start": 19.999,
+			"end": 20.426
+		},
+		{
+			"word": "Open",
+			"start": 21.076,
+			"end": 21.446,
+			"paragraphBreak": true
+		},
+		{
+			"word": "it",
+			"start": 21.446,
+			"end": 21.618
+		},
+		{
+			"word": "with",
+			"start": 21.618,
+			"end": 21.84
+		},
+		{
+			"word": "try",
+			"start": 21.84,
+			"end": 22.16,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "with",
+			"start": 22.16,
+			"end": 22.382,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "resources:",
+			"start": 22.382,
+			"end": 22.949,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "the",
+			"start": 23.146,
+			"end": 23.319
+		},
+		{
+			"word": "word",
+			"start": 23.319,
+			"end": 23.639
+		},
+		{
+			"word": "try,",
+			"start": 23.639,
+			"end": 23.96
+		},
+		{
+			"word": "then",
+			"start": 24.157,
+			"end": 24.428
+		},
+		{
+			"word": "the",
+			"start": 24.428,
+			"end": 24.601
+		},
+		{
+			"word": "executor",
+			"start": 24.601,
+			"end": 25.217
+		},
+		{
+			"word": "in",
+			"start": 25.217,
+			"end": 25.439
+		},
+		{
+			"word": "parentheses.",
+			"start": 25.439,
+			"end": 26.153
+		},
+		{
+			"word": "When",
+			"start": 26.473,
+			"end": 26.727
+		},
+		{
+			"word": "the",
+			"start": 26.727,
+			"end": 26.888
+		},
+		{
+			"word": "block",
+			"start": 26.888,
+			"end": 27.234
+		},
+		{
+			"word": "ends,",
+			"start": 27.234,
+			"end": 27.534
+		},
+		{
+			"word": "the",
+			"start": 27.719,
+			"end": 27.88
+		},
+		{
+			"word": "executor",
+			"start": 27.88,
+			"end": 28.457
+		},
+		{
+			"word": "is",
+			"start": 28.457,
+			"end": 28.618
+		},
+		{
+			"word": "closed,",
+			"start": 28.618,
+			"end": 29.01
+		},
+		{
+			"word": "and",
+			"start": 29.195,
+			"end": 29.402
+		},
+		{
+			"word": "closing",
+			"start": 29.402,
+			"end": 29.841
+		},
+		{
+			"word": "waits",
+			"start": 29.841,
+			"end": 30.186
+		},
+		{
+			"word": "for",
+			"start": 30.186,
+			"end": 30.44
+		},
+		{
+			"word": "every",
+			"start": 30.44,
+			"end": 30.74
+		},
+		{
+			"word": "task",
+			"start": 30.74,
+			"end": 31.04
+		},
+		{
+			"word": "to",
+			"start": 31.04,
+			"end": 31.247
+		},
+		{
+			"word": "finish.",
+			"start": 31.247,
+			"end": 31.593
+		},
+		{
+			"word": "Ten",
+			"start": 31.913,
+			"end": 32.158
+		},
+		{
+			"word": "thousand",
+			"start": 32.158,
+			"end": 32.582
+		},
+		{
+			"word": "one",
+			"start": 32.582,
+			"end": 32.827
+		},
+		{
+			"word": "second",
+			"start": 32.827,
+			"end": 33.206
+		},
+		{
+			"word": "waits,",
+			"start": 33.206,
+			"end": 33.54
+		},
+		{
+			"word": "and",
+			"start": 33.719,
+			"end": 33.919
+		},
+		{
+			"word": "the",
+			"start": 33.919,
+			"end": 34.075
+		},
+		{
+			"word": "whole",
+			"start": 34.075,
+			"end": 34.365
+		},
+		{
+			"word": "thing",
+			"start": 34.365,
+			"end": 34.61
+		},
+		{
+			"word": "takes",
+			"start": 34.61,
+			"end": 34.944
+		},
+		{
+			"word": "about",
+			"start": 34.944,
+			"end": 35.279
+		},
+		{
+			"word": "one",
+			"start": 35.279,
+			"end": 35.524
+		},
+		{
+			"word": "second.",
+			"start": 35.524,
+			"end": 35.903
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"try": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "try",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "var",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " executor ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " Executors.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "newVirtualThreadPerTaskExecutor",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "()) {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 0,
+							"end": 5
+						},
+						{
+							"start": 5,
+							"end": 17
+						}
+					]
+				},
+				"for": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "for",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " i ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "; i ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "10_000",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "; i",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "++",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": ") {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"sub": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        executor.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "submit",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(() ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "->",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "waitASecond",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "());",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"forc": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    }",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"end": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"done": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"all done\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ");",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"out:shown/0": {
+							"tokens": [
+								{
+									"text": "all done",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"out:shown/0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"try",
+					"for",
+					"sub",
+					"forc",
+					"end",
+					"done"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"sub": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"forc": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"done": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"try",
+					"for",
+					"sub",
+					"forc",
+					"end",
+					"done"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"sub": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"forc": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"done": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"try",
+					"for",
+					"sub",
+					"forc",
+					"end",
+					"done"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sub": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"forc": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"done": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"try",
+					"for",
+					"sub",
+					"forc",
+					"end",
+					"done"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"sub": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"forc": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"done": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 0,
+					"charOffset": 30,
+					"textLength": 31,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"try",
+					"for",
+					"sub",
+					"forc",
+					"end",
+					"done"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sub": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"forc": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"done": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 2,
+					"charOffset": 17,
+					"textLength": 6,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"try",
+					"for",
+					"sub",
+					"forc",
+					"end",
+					"done"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sub": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"forc": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"done": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 0,
+						"start": 0,
+						"end": 5
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"try",
+					"for",
+					"sub",
+					"forc",
+					"end",
+					"done"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"sub": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"forc": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"done": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 0,
+						"start": 5,
+						"end": 17
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"try",
+					"for",
+					"sub",
+					"forc",
+					"end",
+					"done"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sub": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"forc": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"done": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"try",
+					"for",
+					"sub",
+					"forc",
+					"end",
+					"done"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sub": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"forc": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"done": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 9,
+				"lineOrder": [
+					"try",
+					"for",
+					"sub",
+					"forc",
+					"end",
+					"done"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"sub": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"forc": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"done": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "success"
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "hand",
+			"at": "hand"
+		},
+		{
+			"name": "executor",
+			"at": "executor",
+			"nth": 1
+		},
+		{
+			"name": "newVirtualThreadPerTaskExecutor",
+			"at": "newVirtualThreadPerTaskExecutor"
+		},
+		{
+			"name": "submit",
+			"at": "submit"
+		},
+		{
+			"name": "resources",
+			"at": "resources"
+		},
+		{
+			"name": "parentheses",
+			"at": "parentheses"
+		},
+		{
+			"name": "closed",
+			"at": "closed"
+		},
+		{
+			"name": "finish",
+			"at": "finish"
+		},
+		{
+			"name": "whole",
+			"at": "whole"
+		}
+	],
+	"stepTimes": [
+		0,
+		0.9149999999999999,
+		8.657,
+		13.148,
+		19.849,
+		22.232000000000003,
+		25.289,
+		28.468,
+		31.097,
+		33.925000000000004
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 95
+	},
+	"groupId": "virtual",
+	"groupTitle": "Virtual Threads",
+	"isFirstInGroup": false,
+	"audioFile": "virtual-thread-executor.862782eb.webm",
+	"since": {
+		"version": 21
+	}
+}

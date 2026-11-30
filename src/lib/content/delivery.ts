@@ -49,7 +49,7 @@ export function fetchChapterManifest(chapterId: string, options?: ContentDeliver
 	return fetchJson(ChapterPaths.chapterManifestUrl(chapterId), decodeChapterManifest, options)
 }
 
-function fetchSectionData(chapterId: string, entry: ManifestSectionEntry, options?: ContentDeliveryOptions) {
+export function fetchSectionData(chapterId: string, entry: ManifestSectionEntry, options?: ContentDeliveryOptions) {
 	return fetchJson(ChapterPaths.sectionJsonFileUrl(chapterId, entry.file), decodeSectionData, options)
 }
 

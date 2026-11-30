@@ -1,5 +1,6 @@
 import { ArrowRightIcon, CaretRightIcon, CheckIcon, ClockCountdownIcon } from "@phosphor-icons/react"
 import { Link } from "@tanstack/react-router"
+import type { Ref } from "react"
 import { NAV_BAR_HEIGHT } from "@/components/chapters/constants"
 import { ChapterProgressRing } from "@/components/chapters/progress/ChapterProgressRing"
 import { getPublishedSectionCount, getPublishedSectionIds } from "@/lib/content/manifest"
@@ -76,6 +77,9 @@ interface ChapterListProps {
 	continueTarget: ContinueTarget | null
 	isLoading: boolean
 	progressLoading: boolean
+	/** Show the header's Continue button (hidden while the dashboard's own call to action is on screen). */
+	showContinue?: boolean
+	headerRef?: Ref<HTMLDivElement>
 	selectedIndex: number
 	registerItemRef: (index: number, el: HTMLElement | null) => void
 	onContinue: (target: ContinueTarget) => void
@@ -88,6 +92,8 @@ export function ChapterList({
 	continueTarget,
 	isLoading,
 	progressLoading,
+	showContinue = true,
+	headerRef,
 	selectedIndex,
 	registerItemRef,
 	onContinue,
@@ -104,6 +110,7 @@ export function ChapterList({
 		<>
 			{/* Chapters header: sticky, so "Continue" stays in reach while scrolling a long course */}
 			<div
+				ref={headerRef}
 				className="sticky top-0 z-20 bg-black pl-5 border-y border-[var(--border-subtle)] -mb-px flex items-center justify-between gap-4"
 				style={{ height: NAV_BAR_HEIGHT }}
 			>
@@ -115,7 +122,7 @@ export function ChapterList({
 						</span>
 					)}
 				</h1>
-				{!isLoading && !progressLoading && (
+				{!isLoading && !progressLoading && showContinue && (
 					<button
 						type="button"
 						disabled={!continueTarget}

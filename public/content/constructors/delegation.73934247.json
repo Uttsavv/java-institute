@@ -1,0 +1,1887 @@
+{
+	"id": "delegation",
+	"text": "Overloads often do the same work, with the shorter one just filling in a default. That means any checks get copied too, and copies drift apart. Instead, one constructor can delegate to another. Write this, followed by arguments in parentheses. Here the short version hands over the name, plus a full battery of one hundred. Now the checking lives in exactly one place. The call to this used to be required as the very first line. Since Java twenty five, a few statements may come before it, like checking an argument, as long as they don't use the object that's still being built.",
+	"code": "class Robot {\n    final String name;  final int battery;\n    Robot(String name) {\n        if (name.length() == 0) throw new RuntimeException();\n        this.name = name;  this.battery = 100;\n    }\n    Robot(String name, int battery) {\n        if (name.length() == 0) throw new RuntimeException();\n        this.name = name;  this.battery = battery;\n    }\n}",
+	"contentHash": "57e113a82cb04a7b",
+	"wordTimings": [
+		{
+			"word": "Overloads",
+			"start": 0,
+			"end": 0.565
+		},
+		{
+			"word": "often",
+			"start": 0.565,
+			"end": 0.86
+		},
+		{
+			"word": "do",
+			"start": 0.86,
+			"end": 1.108
+		},
+		{
+			"word": "the",
+			"start": 1.108,
+			"end": 1.267
+		},
+		{
+			"word": "same",
+			"start": 1.267,
+			"end": 1.561
+		},
+		{
+			"word": "work,",
+			"start": 1.561,
+			"end": 1.855
+		},
+		{
+			"word": "with",
+			"start": 2.036,
+			"end": 2.239
+		},
+		{
+			"word": "the",
+			"start": 2.239,
+			"end": 2.398
+		},
+		{
+			"word": "shorter",
+			"start": 2.398,
+			"end": 2.782
+		},
+		{
+			"word": "one",
+			"start": 2.782,
+			"end": 3.031
+		},
+		{
+			"word": "just",
+			"start": 3.031,
+			"end": 3.37
+		},
+		{
+			"word": "filling",
+			"start": 3.37,
+			"end": 3.71
+		},
+		{
+			"word": "in",
+			"start": 3.71,
+			"end": 3.913
+		},
+		{
+			"word": "a",
+			"start": 3.913,
+			"end": 4.117
+		},
+		{
+			"word": "default.",
+			"start": 4.117,
+			"end": 4.501
+		},
+		{
+			"word": "That",
+			"start": 4.821,
+			"end": 5.059
+		},
+		{
+			"word": "means",
+			"start": 5.059,
+			"end": 5.383
+		},
+		{
+			"word": "any",
+			"start": 5.383,
+			"end": 5.621
+		},
+		{
+			"word": "checks",
+			"start": 5.621,
+			"end": 5.945
+		},
+		{
+			"word": "get",
+			"start": 5.945,
+			"end": 6.182
+		},
+		{
+			"word": "copied",
+			"start": 6.182,
+			"end": 6.55
+		},
+		{
+			"word": "too,",
+			"start": 6.55,
+			"end": 6.787
+		},
+		{
+			"word": "and",
+			"start": 6.96,
+			"end": 7.155
+		},
+		{
+			"word": "copies",
+			"start": 7.155,
+			"end": 7.522
+		},
+		{
+			"word": "drift",
+			"start": 7.522,
+			"end": 7.846
+		},
+		{
+			"word": "apart.",
+			"start": 7.846,
+			"end": 8.213
+		},
+		{
+			"word": "Instead,",
+			"start": 8.863,
+			"end": 9.29,
+			"paragraphBreak": true
+		},
+		{
+			"word": "one",
+			"start": 9.491,
+			"end": 9.767
+		},
+		{
+			"word": "constructor",
+			"start": 9.767,
+			"end": 10.394
+		},
+		{
+			"word": "can",
+			"start": 10.394,
+			"end": 10.67
+		},
+		{
+			"word": "delegate",
+			"start": 10.67,
+			"end": 11.248,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "to",
+			"start": 11.248,
+			"end": 11.474
+		},
+		{
+			"word": "another.",
+			"start": 11.474,
+			"end": 11.85
+		},
+		{
+			"word": "Write",
+			"start": 12.17,
+			"end": 12.449
+		},
+		{
+			"word": "this,",
+			"start": 12.449,
+			"end": 12.686
+		},
+		{
+			"word": "followed",
+			"start": 12.858,
+			"end": 13.266
+		},
+		{
+			"word": "by",
+			"start": 13.266,
+			"end": 13.503
+		},
+		{
+			"word": "arguments",
+			"start": 13.503,
+			"end": 14.126
+		},
+		{
+			"word": "in",
+			"start": 14.126,
+			"end": 14.32
+		},
+		{
+			"word": "parentheses.",
+			"start": 14.32,
+			"end": 14.943
+		},
+		{
+			"word": "Here",
+			"start": 15.263,
+			"end": 15.505
+		},
+		{
+			"word": "the",
+			"start": 15.505,
+			"end": 15.659
+		},
+		{
+			"word": "short",
+			"start": 15.659,
+			"end": 15.989
+		},
+		{
+			"word": "version",
+			"start": 15.989,
+			"end": 16.363
+		},
+		{
+			"word": "hands",
+			"start": 16.363,
+			"end": 16.693
+		},
+		{
+			"word": "over",
+			"start": 16.693,
+			"end": 16.979
+		},
+		{
+			"word": "the",
+			"start": 16.979,
+			"end": 17.133
+		},
+		{
+			"word": "name,",
+			"start": 17.133,
+			"end": 17.419
+		},
+		{
+			"word": "plus",
+			"start": 17.595,
+			"end": 17.881
+		},
+		{
+			"word": "a",
+			"start": 17.881,
+			"end": 18.079
+		},
+		{
+			"word": "full",
+			"start": 18.079,
+			"end": 18.321
+		},
+		{
+			"word": "battery",
+			"start": 18.321,
+			"end": 18.695
+		},
+		{
+			"word": "of",
+			"start": 18.695,
+			"end": 18.849
+		},
+		{
+			"word": "one",
+			"start": 18.849,
+			"end": 19.091
+		},
+		{
+			"word": "hundred.",
+			"start": 19.091,
+			"end": 19.509
+		},
+		{
+			"word": "Now",
+			"start": 20.159,
+			"end": 20.431,
+			"paragraphBreak": true
+		},
+		{
+			"word": "the",
+			"start": 20.431,
+			"end": 20.604
+		},
+		{
+			"word": "checking",
+			"start": 20.604,
+			"end": 21.025
+		},
+		{
+			"word": "lives",
+			"start": 21.025,
+			"end": 21.396
+		},
+		{
+			"word": "in",
+			"start": 21.396,
+			"end": 21.619
+		},
+		{
+			"word": "exactly",
+			"start": 21.619,
+			"end": 22.139
+		},
+		{
+			"word": "one",
+			"start": 22.139,
+			"end": 22.411
+		},
+		{
+			"word": "place.",
+			"start": 22.411,
+			"end": 22.783
+		},
+		{
+			"word": "The",
+			"start": 23.433,
+			"end": 23.601,
+			"paragraphBreak": true
+		},
+		{
+			"word": "call",
+			"start": 23.601,
+			"end": 23.913
+		},
+		{
+			"word": "to",
+			"start": 23.913,
+			"end": 24.129
+		},
+		{
+			"word": "this",
+			"start": 24.129,
+			"end": 24.393
+		},
+		{
+			"word": "used",
+			"start": 24.393,
+			"end": 24.754
+		},
+		{
+			"word": "to",
+			"start": 24.754,
+			"end": 24.97
+		},
+		{
+			"word": "be",
+			"start": 24.97,
+			"end": 25.234
+		},
+		{
+			"word": "required",
+			"start": 25.234,
+			"end": 25.738
+		},
+		{
+			"word": "as",
+			"start": 25.738,
+			"end": 25.906
+		},
+		{
+			"word": "the",
+			"start": 25.906,
+			"end": 26.075
+		},
+		{
+			"word": "very",
+			"start": 26.075,
+			"end": 26.387
+		},
+		{
+			"word": "first",
+			"start": 26.387,
+			"end": 26.747
+		},
+		{
+			"word": "line.",
+			"start": 26.747,
+			"end": 27.059
+		},
+		{
+			"word": "Since",
+			"start": 27.379,
+			"end": 27.658
+		},
+		{
+			"word": "Java",
+			"start": 27.658,
+			"end": 28.023
+		},
+		{
+			"word": "twenty",
+			"start": 28.023,
+			"end": 28.387
+		},
+		{
+			"word": "five,",
+			"start": 28.387,
+			"end": 28.666
+		},
+		{
+			"word": "a",
+			"start": 28.838,
+			"end": 29.031
+		},
+		{
+			"word": "few",
+			"start": 29.031,
+			"end": 29.309
+		},
+		{
+			"word": "statements",
+			"start": 29.309,
+			"end": 29.845
+		},
+		{
+			"word": "may",
+			"start": 29.845,
+			"end": 30.081
+		},
+		{
+			"word": "come",
+			"start": 30.081,
+			"end": 30.317
+		},
+		{
+			"word": "before",
+			"start": 30.317,
+			"end": 30.682
+		},
+		{
+			"word": "it,",
+			"start": 30.682,
+			"end": 30.832
+		},
+		{
+			"word": "like",
+			"start": 31.003,
+			"end": 31.282
+		},
+		{
+			"word": "checking",
+			"start": 31.282,
+			"end": 31.647
+		},
+		{
+			"word": "an",
+			"start": 31.647,
+			"end": 31.797
+		},
+		{
+			"word": "argument,",
+			"start": 31.797,
+			"end": 32.376
+		},
+		{
+			"word": "as",
+			"start": 32.547,
+			"end": 32.697
+		},
+		{
+			"word": "long",
+			"start": 32.697,
+			"end": 32.933
+		},
+		{
+			"word": "as",
+			"start": 32.933,
+			"end": 33.083
+		},
+		{
+			"word": "they",
+			"start": 33.083,
+			"end": 33.276
+		},
+		{
+			"word": "don't",
+			"start": 33.276,
+			"end": 33.598
+		},
+		{
+			"word": "use",
+			"start": 33.598,
+			"end": 33.877
+		},
+		{
+			"word": "the",
+			"start": 33.877,
+			"end": 34.027
+		},
+		{
+			"word": "object",
+			"start": 34.027,
+			"end": 34.477
+		},
+		{
+			"word": "that's",
+			"start": 34.477,
+			"end": 34.756
+		},
+		{
+			"word": "still",
+			"start": 34.756,
+			"end": 35.035
+		},
+		{
+			"word": "being",
+			"start": 35.035,
+			"end": 35.357
+		},
+		{
+			"word": "built.",
+			"start": 35.357,
+			"end": 35.635
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"class": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "class",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "Robot",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": " {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"fields": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "final",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " String name;  ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "final",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " battery;",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"c1": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "Robot",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(String name) {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"dup1": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "if",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (name.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "length",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "() ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "==",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ") ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "throw",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "RuntimeException",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "();",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"dup2": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "this",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ".name ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " name;  ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "this",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ".battery ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "100",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"c1End": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    }",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"c2": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "Robot",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(String name, ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " battery) {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"check": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "if",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (name.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "length",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "() ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "==",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ") ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "throw",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "RuntimeException",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "();",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"set": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "this",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ".name ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " name;  ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "this",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ".battery ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " battery;",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"c2End": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    }",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"del": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "this",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "(name, ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "100",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ");",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 8,
+							"end": 23
+						}
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"class",
+					"fields",
+					"c1",
+					"dup1",
+					"dup2",
+					"c1End",
+					"c2",
+					"check",
+					"set",
+					"c2End",
+					"close"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"fields": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"c1": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"dup1": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"dup2": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"c1End": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"c2": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"check": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"c2End": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"class",
+					"fields",
+					"c1",
+					"dup1",
+					"dup2",
+					"c1End",
+					"c2",
+					"check",
+					"set",
+					"c2End",
+					"close"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"fields": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"dup1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"dup2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c1End": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"check": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c2End": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"class",
+					"fields",
+					"c1",
+					"dup1",
+					"dup2",
+					"c1End",
+					"c2",
+					"check",
+					"set",
+					"c2End",
+					"close"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"fields": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"dup1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"dup2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c1End": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"check": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c2End": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [
+					{
+						"lineIndex": 3,
+						"start": 8,
+						"end": 61
+					}
+				],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"class",
+					"fields",
+					"c1",
+					"del",
+					"c1End",
+					"c2",
+					"check",
+					"set",
+					"c2End",
+					"close"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"fields": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"del": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"c1End": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"check": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c2End": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "whoosh"
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"class",
+					"fields",
+					"c1",
+					"del",
+					"c1End",
+					"c2",
+					"check",
+					"set",
+					"c2End",
+					"close"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"fields": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"del": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c1End": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"check": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c2End": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 3,
+					"charOffset": 8,
+					"textLength": 5,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"class",
+					"fields",
+					"c1",
+					"del",
+					"c1End",
+					"c2",
+					"check",
+					"set",
+					"c2End",
+					"close"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"fields": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"del": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c1End": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"check": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c2End": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 3,
+						"start": 8,
+						"end": 23
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"class",
+					"fields",
+					"c1",
+					"del",
+					"c1End",
+					"c2",
+					"check",
+					"set",
+					"c2End",
+					"close"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"fields": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"del": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c1End": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"check": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c2End": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "success"
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"class",
+					"fields",
+					"c1",
+					"del",
+					"c1End",
+					"c2",
+					"check",
+					"set",
+					"c2End",
+					"close"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"fields": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"del": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c1End": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"check": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c2End": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 3,
+					"charOffset": 8,
+					"textLength": 5,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"class",
+					"fields",
+					"c1",
+					"del",
+					"c1End",
+					"c2",
+					"check",
+					"set",
+					"c2End",
+					"close"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"fields": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"del": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c1End": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"check": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c2End": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 3,
+						"start": 8,
+						"end": 23
+					}
+				],
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "same",
+			"at": "same"
+		},
+		{
+			"name": "drift",
+			"at": "drift"
+		},
+		{
+			"name": "delegate",
+			"at": "delegate"
+		},
+		{
+			"name": "parentheses",
+			"at": "parentheses"
+		},
+		{
+			"name": "hands",
+			"at": "hands"
+		},
+		{
+			"name": "exactly",
+			"at": "exactly"
+		},
+		{
+			"name": "very",
+			"at": "very"
+		},
+		{
+			"name": "statements",
+			"at": "statements"
+		}
+	],
+	"stepTimes": [
+		0,
+		1.117,
+		7.372,
+		10.52,
+		14.17,
+		16.213,
+		21.469,
+		25.925,
+		29.159000000000002
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 103
+	},
+	"groupId": "ctor-rules",
+	"groupTitle": "Rules and Shortcuts",
+	"isFirstInGroup": false,
+	"audioFile": "delegation.0c2a1554.webm",
+	"since": {
+		"version": 25,
+		"feature": "Statements before this()",
+		"note": "Flexible constructor bodies: preview in 22 to 24, final in 25"
+	}
+}
