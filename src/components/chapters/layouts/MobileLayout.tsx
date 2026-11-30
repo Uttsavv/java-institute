@@ -18,6 +18,7 @@ import { CompletionRingPortal } from "../../narrated/CompletionRingPortal"
 import { CodePanel } from "../code-panel/CodePanel"
 import { GROUP_HEADER_HEIGHT, NAV_BAR_HEIGHT } from "../constants"
 import { ChapterTitleBar } from "../header/ChapterTitleBar"
+import { SinceTag } from "../SinceTag"
 import { GroupOutline } from "./GroupOutline"
 import { SectionIndicator } from "./SectionIndicator"
 
@@ -217,6 +218,7 @@ function MobileSectionRow({
 				onClick={isActive ? onToggle : onSelect}
 			>
 				<div className="px-5 py-6 relative">
+					{section.since && <SinceTag since={section.since} />}
 					<NarratedSection section={section} isActive={isActive} />
 				</div>
 			</div>

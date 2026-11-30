@@ -66,6 +66,7 @@ const ignoreCase = section("equals-ignore-case", {
 })
 
 const emptyBlank = section("empty-and-blank", {
+	since: { version: 11, feature: "isBlank", note: "isEmpty dates back to Java 6" },
 	transcript: `
 		An **empty** string has no characters at all. You could check that its length is zero,
 		but \`isEmpty\` says it more clearly.
@@ -95,6 +96,7 @@ const emptyBlank = section("empty-and-blank", {
 })
 
 const strip = section("strip", {
+	since: { version: 11, note: "strip, stripLeading and stripTrailing" },
 	transcript: `
 		People often type extra spaces by accident, at the start or the end of what they enter.
 

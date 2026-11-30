@@ -66,6 +66,7 @@ const changeDirectory = section("change-directory", {
 })
 
 const modulePath = section("jars-on-the-module-path", {
+	since: { version: 9, feature: "Module path", note: "The Java Platform Module System" },
 	transcript: `
 		A JAR goes on the module path exactly like a folder of classes did.
 		Point the module path at the JAR file, add all the modules, and name the main class.

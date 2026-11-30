@@ -4,6 +4,7 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 // Lesson text and examples are original.
 
 const list = section("list", {
+	since: { version: 21, feature: "getFirst / getLast", note: "Sequenced collections" },
 	transcript: `
 		Arrays, ArrayList and HashMap are all **collections**: objects that hold groups of other objects.
 		Java's set of collection types is known as the Collections Framework.
@@ -120,6 +121,7 @@ const arraysView = section("arrays-as-lists", {
 })
 
 const factories = section("factories", {
+	since: { version: 9, feature: "List.of", note: "List.of, Set.of and Map.of: Java 9. List.copyOf: Java 10" },
 	transcript: `
 		The fastest way to make a small collection is with \`of\`. List dot of, Set dot of, and Map dot of each build one in a single line.
 

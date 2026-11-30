@@ -4,6 +4,11 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 // Lesson text and examples are original.
 
 const paths = section("paths", {
+	since: {
+		version: 11,
+		feature: "Path.of",
+		note: "The Path class arrived in Java 7; Path.of was added in 11 (Paths.get before that)",
+	},
 	transcript: `
 		When your program ends, its variables vanish. **Files** are how information outlives a program run.
 
@@ -79,6 +84,7 @@ const exceptions = section("ioexception", {
 })
 
 const writing = section("write-to-a-file", {
+	since: { version: 11, feature: "Files.writeString" },
 	transcript: `
 		To write text into a file, use \`Files.writeString\`. The \`Files\` class lives right next to \`Path\`.
 
@@ -112,6 +118,7 @@ const writing = section("write-to-a-file", {
 })
 
 const reading = section("read-from-a-file", {
+	since: { version: 11, feature: "Files.readString" },
 	transcript: `
 		Reading is the mirror image. \`Files.readString\` takes a path and gives back the whole file as one string.
 

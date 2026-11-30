@@ -29,6 +29,11 @@ const subtypes = section("everything-is-an-object", {
 })
 
 const instanceOf = section("instanceof", {
+	since: {
+		version: 16,
+		feature: "instanceof patterns",
+		note: "Pattern matching for instanceof: preview in 14 and 15, final in 16. Plain instanceof is as old as Java",
+	},
 	transcript: `
 		Once something is stored as an \`Object\`, Java forgets what it really is.
 		You can't call string methods on it anymore, even if it is a string.

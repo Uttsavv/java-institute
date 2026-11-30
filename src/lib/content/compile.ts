@@ -24,7 +24,7 @@ import {
 } from "@/lib/animated-code/flow"
 import { normalizeWord } from "@/lib/text"
 import type { ChapterManifest, ManifestGroupEntry } from "@/lib/tooling/types"
-import type { AnimatedCodeFlow, ChapterDef, GroupDef, SectionDef } from "./dsl"
+import type { AnimatedCodeFlow, ChapterDef, GroupDef, SectionDef, SinceDef } from "./dsl"
 import { isAnimatedCodeFlow, isComponentFlow, isGroup } from "./dsl"
 import { parseTranscript, type WordStyle } from "./markdown"
 
@@ -55,6 +55,8 @@ export interface CompiledSection {
 	readonly isFirstInGroup?: boolean
 	/** Whether the group this section belongs to is a draft */
 	readonly groupDraft?: boolean
+	/** Java release that introduced the section's feature */
+	readonly since?: SinceDef
 }
 
 /** Compiled animation with step references */
@@ -195,6 +197,19 @@ const staticAnimation = (code: string): CompiledAnimation => ({
 	steps: [{ name: "start", at: "start" }],
 })
 
+/** Validate a section's `since` tag and copy only the fields the player reads. */
+function compileSince(sectionId: string, since: SinceDef): SinceDef {
+	if (!Number.isInteger(since.version) || since.version < 1 || since.version > 99) {
+		throw new Error(`Invalid since.version for section ${sectionId}: ${since.version}`)
+	}
+	return {
+		version: since.version,
+		...(since.status && { status: since.status }),
+		...(since.feature && { feature: since.feature }),
+		...(since.note && { note: since.note }),
+	}
+}
+
 /**
  * Compile a section definition to output format.
  */
@@ -288,6 +303,7 @@ export function compileSection(
 		...(componentFlowData && { componentFlow: componentFlowData }),
 		...(animationData && { animation: animationData }),
 		...(warnings && warnings.length > 0 && { warnings }),
+		...(def.since && { since: compileSince(def.id, def.since) }),
 		...(groupContext && {
 			groupId: groupContext.groupId,
 			groupTitle: groupContext.groupTitle,

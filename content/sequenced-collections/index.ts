@@ -5,6 +5,7 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 // Lesson text and examples are original.
 
 const firstAndLast = section("first-and-last", {
+	since: { version: 21, note: "Sequenced collections" },
 	transcript: `
 		Lists, ordered sets and deques all have a first item and a last item.
 		But for years, each one had its own way of asking for them.
@@ -42,6 +43,7 @@ const firstAndLast = section("first-and-last", {
 })
 
 const endsAndReversed = section("ends-and-reversed", {
+	since: { version: 21 },
 	transcript: `
 		The same methods let you change either end. \`addFirst\` puts an item at the front,
 		and \`removeLast\` takes one off the back.
@@ -80,6 +82,7 @@ const endsAndReversed = section("ends-and-reversed", {
 })
 
 const sequencedMaps = section("sequenced-maps", {
+	since: { version: 21 },
 	transcript: `
 		Maps get the same treatment. A LinkedHashMap remembers the order you put things in,
 		and a TreeMap keeps its keys sorted, so both are **sequenced maps**.
@@ -114,6 +117,7 @@ const sequencedMaps = section("sequenced-maps", {
 })
 
 const gatherers = section("gatherers", {
+	since: { version: 24, note: "Stream gatherers: preview in 22 and 23, final in 24" },
 	transcript: `
 		Streams come with plenty of built-in steps, like filter and map.
 		But some jobs never fit, such as splitting the items into chunks.
@@ -144,6 +148,7 @@ const gatherers = section("gatherers", {
 })
 
 const moreGatherers = section("more-gatherers", {
+	since: { version: 24 },
 	transcript: `
 		Two more gatherers are worth knowing.
 

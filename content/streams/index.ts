@@ -4,6 +4,7 @@ import { chapter, empty, group, line, on, output, section, slot, stack } from "@
 // Lesson text and examples are original.
 
 const whyStreams = section("why-streams", {
+	since: { version: 8, note: "The Stream API" },
 	transcript: `
 		Here's a common job: take a collection, keep some of its items, transform them, and gather the results.
 
@@ -172,6 +173,11 @@ const terminal = section("terminal-operations", {
 })
 
 const collectors = section("collectors", {
+	since: {
+		version: 16,
+		feature: "Stream.toList()",
+		note: "Collectors is from Java 8; the toList shortcut was added in 16",
+	},
 	transcript: `
 		The most common terminal operation is **collect**. It gathers the items into a new collection, using a collector.
 

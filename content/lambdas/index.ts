@@ -4,6 +4,7 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 // Lesson text and examples are original.
 
 const functionalInterfaces = section("functional-interfaces", {
+	since: { version: 8, feature: "@FunctionalInterface" },
 	transcript: `
 		An interface with exactly one method left to implement is called a **functional interface**.
 		You might also hear it called a single abstract method interface.
@@ -36,6 +37,7 @@ const functionalInterfaces = section("functional-interfaces", {
 })
 
 const lambdaExpressions = section("lambda-expressions", {
+	since: { version: 8 },
 	transcript: `
 		To make an Alarm, you don't need a whole class. You can write a **lambda expression**.
 
@@ -118,6 +120,7 @@ const argumentsAndReturn = section("arguments-and-return", {
 })
 
 const methodReferences = section("method-references", {
+	since: { version: 8 },
 	transcript: `
 		Sometimes the code you want already lives in a method.
 		Instead of wrapping it in a lambda, use a **method reference**: two colons between the owner and the method name.
@@ -191,6 +194,11 @@ const inference = section("inference", {
 })
 
 const builtIns = section("built-in-functional-interfaces", {
+	since: {
+		version: 8,
+		feature: "java.util.function",
+		note: "Supplier, Consumer, Function and friends. Runnable is older",
+	},
 	transcript: `
 		Java ships with a bunch of functional interfaces, ready to use.
 

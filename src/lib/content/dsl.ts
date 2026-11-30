@@ -52,6 +52,23 @@ export interface SectionDef {
 	readonly glossary?: Record<string, string>
 	/** Hyperlinks for words (word → URL) */
 	readonly links?: Record<string, string>
+	/** The Java release that introduced the feature this section teaches (shown as a tag) */
+	readonly since?: SinceDef
+}
+
+/**
+ * The Java release a feature arrived in.
+ *
+ * `version` is the feature release (8, 9, ... 27). `status: "preview"` marks a feature that is still
+ * a preview in that release (needs `--enable-preview`). `feature` names the part of the section the
+ * version applies to, when the section mixes it with older material (e.g. "Text blocks").
+ * `note` is extra history for the tooltip, such as "Preview in 14 and 15, final in 16".
+ */
+export interface SinceDef {
+	readonly version: number
+	readonly status?: "preview"
+	readonly feature?: string
+	readonly note?: string
 }
 
 // ============================================================================

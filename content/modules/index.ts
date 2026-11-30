@@ -4,6 +4,7 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 // Lesson text and examples are original.
 
 const declaration = section("module-declaration", {
+	since: { version: 9, note: "The Java Platform Module System" },
 	transcript: `
 		You've grouped classes into packages. Now go one level up: packages can be grouped into a **module**.
 
@@ -39,6 +40,7 @@ const declaration = section("module-declaration", {
 })
 
 const exportsSection = section("exports", {
+	since: { version: 9 },
 	transcript: `
 		By default, a module keeps its packages to itself. To let other modules use a package,
 		you **export** it, inside the module-info file.
@@ -73,6 +75,7 @@ const exportsSection = section("exports", {
 })
 
 const requiresSection = section("requires", {
+	since: { version: 9 },
 	transcript: `
 		The other side of the deal is **requires**.
 		A module can only use classes from its own packages, and from exported packages of modules it requires.
@@ -106,6 +109,7 @@ const requiresSection = section("requires", {
 })
 
 const moduleImports = section("module-imports", {
+	since: { version: 25, note: "Module import declarations: preview in 23 and 24, final in 25" },
 	transcript: `
 		You've seen imports of one class, and of a whole package with a star.
 		A **module import** goes further. It brings in every class from every package that module exports.
@@ -139,6 +143,7 @@ const moduleImports = section("module-imports", {
 })
 
 const unnamed = section("the-unnamed-module", {
+	since: { version: 9 },
 	transcript: `
 		So far, none of your code had a module-info file. Where did it live? In **the unnamed module**.
 
@@ -170,6 +175,7 @@ const unnamed = section("the-unnamed-module", {
 })
 
 const layout = section("multi-module-layout", {
+	since: { version: 9 },
 	transcript: `
 		Want several modules of your own in one project? There's a standard folder layout for that.
 

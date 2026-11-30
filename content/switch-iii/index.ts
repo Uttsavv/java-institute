@@ -155,6 +155,7 @@ const enums = section("enums-need-default", {
 })
 
 const yieldSection = section("yield", {
+	since: { version: 14, feature: "yield", note: "Switch expressions: preview in 12 and 13, final in 14" },
 	transcript: `
 		A colon switch can also be an **expression** that produces a value.
 		Instead of returning, each case uses **yield** to hand its value back to the switch.

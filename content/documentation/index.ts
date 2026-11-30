@@ -4,6 +4,11 @@ import { chapter, group, line, on, section, slot, stack } from "@/lib/content"
 // Lesson text and examples are original.
 
 const docComments = section("documentation-comments", {
+	since: {
+		version: 23,
+		feature: "/// comments",
+		note: "Markdown documentation comments. The /** */ style is as old as Java",
+	},
 	transcript: `
 		When you share a library, people need to know how to use it. If they can ask you, great.
 		But with millions of programmers out there, you can't answer everyone. So you write it down.
@@ -42,6 +47,7 @@ const docComments = section("documentation-comments", {
 })
 
 const format = section("markdown-format", {
+	since: { version: 23 },
 	transcript: `
 		Inside a documentation comment, you write **Markdown**: the same simple format used for readme files all over the web.
 

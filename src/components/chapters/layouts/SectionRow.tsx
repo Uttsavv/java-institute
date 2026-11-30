@@ -8,6 +8,7 @@ import { sectionPromptsFamily } from "@/atoms/sectionPrompts"
 import { DebugSectionBadge } from "@/components/chapters/debug/DebugSectionBadge"
 import { InlineGroupHeader } from "@/components/chapters/group-headers/InlineGroupHeader"
 import { NextChapterPrompt } from "@/components/chapters/NextChapterPrompt"
+import { SinceTag } from "@/components/chapters/SinceTag"
 import { SpacePrompt } from "@/components/chapters/SpacePrompt"
 import { NarratedSection } from "@/components/narrated/NarratedText"
 import { useClickSound } from "@/hooks/useClickSound"
@@ -155,6 +156,7 @@ export const SectionRow = memo(function SectionRow({
 				)}
 
 				<div className="p-8 max-w-[72ch] mx-auto relative">
+					{section.since && <SinceTag since={section.since} />}
 					<NarratedSection section={section} isActive={isActive} />
 				</div>
 			</div>

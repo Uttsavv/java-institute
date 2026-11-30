@@ -59,6 +59,7 @@ const terminal = section("the-terminal", {
 })
 
 const runJava = section("run-java-programs", {
+	since: { version: 11, feature: "java Main.java", note: "Running a single source file directly, without javac" },
 	transcript: `
 		Now for the payoff. Make a file called \`Main.java\` and put this program inside.
 

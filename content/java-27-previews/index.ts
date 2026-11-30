@@ -69,6 +69,7 @@ const previews = section("preview-features", {
 })
 
 const primitivePatterns = section("primitive-patterns", {
+	since: { version: 27, status: "preview", note: "First previewed in Java 23" },
 	transcript: `
 		The first preview in Java twenty seven is **primitive types in patterns**.
 		In standard Java, you can't use instanceof to test a plain int against another primitive type.
@@ -105,6 +106,7 @@ const primitivePatterns = section("primitive-patterns", {
 })
 
 const lazyConstants = section("lazy-constants", {
+	since: { version: 27, status: "preview", note: "First previewed in Java 25, as stable values" },
 	transcript: `
 		The second preview is **lazy constants**. Sometimes a final value is costly to compute,
 		like loading a big settings file, and you might not even need it.
@@ -141,6 +143,7 @@ const lazyConstants = section("lazy-constants", {
 })
 
 const structured = section("structured-concurrency", {
+	since: { version: 27, status: "preview", note: "Incubated in 19 and 20, a preview since 21" },
 	transcript: `
 		The third preview is **structured concurrency**. When one job splits into smaller tasks
 		that run at the same time, it treats them as a single unit of work.

@@ -26,6 +26,11 @@ const strings = section("string-literals", {
 })
 
 const escapes = section("string-escapes", {
+	since: {
+		version: 15,
+		feature: "Text blocks",
+		note: "Preview in 13 and 14, final in 15. Escape sequences are as old as Java",
+	},
 	transcript: `
 		Strings use the same escape sequences as chars.
 

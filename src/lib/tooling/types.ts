@@ -73,6 +73,14 @@ export class DebugInfo extends Schema.Class<DebugInfo>("DebugInfo")({
 
 // --- Section data ---
 
+/** The Java release a section's feature arrived in (see `SinceDef` in the content DSL). */
+export class SinceInfo extends Schema.Class<SinceInfo>("SinceInfo")({
+	version: Schema.Number,
+	status: Schema.optional(Schema.Literal("preview")),
+	feature: Schema.optional(Schema.String),
+	note: Schema.optional(Schema.String),
+}) {}
+
 export class SectionData extends Schema.Class<SectionData>("SectionData")({
 	id: SectionId,
 	text: Schema.String,
@@ -101,6 +109,8 @@ export class SectionData extends Schema.Class<SectionData>("SectionData")({
 	groupDraft: Schema.optional(Schema.Boolean),
 	/** Hashed audio filename (e.g., "welcome.a1b2c3d4.webm") for cache busting */
 	audioFile: Schema.optional(Schema.String),
+	/** Java release that introduced the section's feature, shown as a tag */
+	since: Schema.optional(SinceInfo),
 }) {}
 
 // --- Chapter types ---

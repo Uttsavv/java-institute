@@ -113,6 +113,7 @@ const longType = section("long", {
 })
 
 const unsigned = section("unsigned", {
+	since: { version: 8, feature: "Unsigned helpers", note: "Byte.toUnsignedInt, Integer.compareUnsigned and friends" },
 	transcript: `
 		Every number type in Java is **signed**, meaning it can go negative.
 		But sometimes you want a byte to mean zero to two hundred fifty five instead.

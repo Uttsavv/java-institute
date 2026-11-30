@@ -4,6 +4,7 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 // Lesson text and examples are original.
 
 const defaultMethods = section("default-methods", {
+	since: { version: 8 },
 	transcript: `
 		Interfaces usually just list methods for classes to fill in.
 		But an interface can also provide a **default** implementation.
@@ -127,6 +128,7 @@ const interfaceExtension = section("interface-extension", {
 })
 
 const staticMethods = section("static-methods", {
+	since: { version: 8, note: "Private interface methods: Java 9" },
 	transcript: `
 		Interfaces can have static methods too. Like static methods on a class,
 		you call them on the interface itself, with no object needed.

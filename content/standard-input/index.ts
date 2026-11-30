@@ -4,6 +4,7 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 // Lesson text and examples are original.
 
 const prompting = section("prompting", {
+	since: { version: 25, feature: "IO.readln", note: "java.lang.IO: preview in 23 and 24 (as java.io.IO), final in 25" },
 	transcript: `
 		So far our programs talk, but they never listen. Let's fix that.
 

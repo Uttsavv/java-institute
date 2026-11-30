@@ -4,6 +4,7 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 // Lesson text and examples are original.
 
 const globals = section("global-fields", {
+	since: { version: 25, note: "Fields outside a class need a compact source file: preview in 21 to 24, final in 25" },
 	transcript: `
 		So far, every field has lived inside a class. But you can also declare a field
 		out on its own, at the top of the file.

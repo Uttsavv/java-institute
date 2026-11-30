@@ -37,6 +37,7 @@ const forEach = section("for-each-loops", {
 })
 
 const arrays = section("arrays-and-var", {
+	since: { version: 10, feature: "var loop variables" },
 	transcript: `
 		Over an array, a for each loop does exactly what the index loop did. It's just shorter.
 

@@ -63,6 +63,7 @@ const classFiles = section("class-files", {
 })
 
 const multipleFiles = section("compile-multiple-files", {
+	since: { version: 9, feature: "--module-source-path", note: "The Java Platform Module System" },
 	transcript: `
 		Real programs have more than one file. You can list every file after javac, but that list grows, fast.
 
@@ -129,6 +130,7 @@ const cleanAndDebug = section("clean-and-debug-info", {
 })
 
 const running = section("running-compiled-code", {
+	since: { version: 9, feature: "--module-path", note: "The Java Platform Module System" },
 	transcript: `
 		To run compiled code, point java at the folder of class files instead of a source file.
 

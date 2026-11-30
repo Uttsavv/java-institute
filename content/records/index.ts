@@ -4,6 +4,7 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 // Lesson text and examples are original.
 
 const declaration = section("record-declaration", {
+	since: { version: 16, note: "Records: preview in 14 and 15, final in 16" },
 	transcript: `
 		Some classes exist only to carry data around. For those, Java has a shorter option: a **record**.
 
@@ -29,6 +30,7 @@ const declaration = section("record-declaration", {
 })
 
 const accessors = section("component-accessors", {
+	since: { version: 16 },
 	transcript: `
 		To read a component back out, call the method with the component's name.
 		A record named song with a title component has a \`title\` method, with empty parentheses.
@@ -56,6 +58,7 @@ const accessors = section("component-accessors", {
 })
 
 const printingEquality = section("record-printing-and-equality", {
+	since: { version: 16 },
 	transcript: `
 		Records also print nicely. Instead of a jumble of letters and numbers,
 		you see the record's name and each component with its value.
@@ -82,6 +85,7 @@ const printingEquality = section("record-printing-and-equality", {
 })
 
 const multiple = section("return-multiple-values", {
+	since: { version: 16 },
 	transcript: `
 		Records shine when a method needs to return **more than one value**.
 		Declare a small record that bundles them, and return that.

@@ -44,6 +44,11 @@ const srcFolder = section("the-src-folder-and-main", {
 })
 
 const secondFile = section("a-second-file", {
+	since: {
+		version: 22,
+		feature: "Multi-file source launch",
+		note: "Running a program spread over several source files with java Main.java. A single file: since 11",
+	},
 	transcript: `
 		Now add a second file next to Main, called Dice.java.
 
@@ -106,6 +111,7 @@ const fileNames = section("file-names", {
 })
 
 const anonymousMain = section("the-anonymous-main-class", {
+	since: { version: 25, note: "Implicitly declared classes: preview in 21 to 24, final in 25" },
 	transcript: `
 		Here's a surprise. Everything in Java lives inside a class. Even the code in Main.java.
 

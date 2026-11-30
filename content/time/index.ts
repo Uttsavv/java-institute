@@ -4,6 +4,7 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 // Lesson text and examples are original.
 
 const instant = section("instant", {
+	since: { version: 8, note: "The java.time package" },
 	transcript: `
 		Almost every real program has to deal with time. Java keeps its tools for that in a package called \`java.time\`.
 

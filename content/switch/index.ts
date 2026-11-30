@@ -4,6 +4,11 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 // Lesson text and examples are original.
 
 const caseAndDefault = section("case-and-default", {
+	since: {
+		version: 14,
+		feature: "Arrow labels",
+		note: "Arrow case labels: preview in 12 and 13, final in 14. switch itself is as old as Java",
+	},
 	transcript: `
 		A chain of if and else if gets long when all you're doing is comparing one variable against a list of values.
 		A **switch** does that job more neatly.
@@ -84,6 +89,7 @@ const intsAndOmitted = section("ints-and-omitted-default", {
 })
 
 const enumsAndCombining = section("enums-and-combining-cases", {
+	since: { version: 14, feature: "case A, B", note: "Several labels in one case: since Java 14" },
 	transcript: `
 		Switches really shine with enums. In each case, write just the variant name,
 		without the enum's name in front of it.
@@ -116,6 +122,11 @@ const enumsAndCombining = section("enums-and-combining-cases", {
 })
 
 const nullCase = section("null", {
+	since: {
+		version: 21,
+		feature: "case null",
+		note: "Arrived with pattern matching for switch: preview in 17 to 20, final in 21",
+	},
 	transcript: `
 		Be careful with null. Give a switch a null value, and it throws a \`NullPointerException\` straight away.
 		Even a default case won't catch it.

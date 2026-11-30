@@ -201,6 +201,7 @@ const finalVariables = section("final-variables", {
 })
 
 const inferredTypes = section("inferred-types", {
+	since: { version: 10, feature: "var", note: "Local variable type inference" },
 	transcript: `
 		Often, Java can work out the type by itself, by looking at the value.
 		In that case you can write \`var\` instead of the type.

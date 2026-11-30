@@ -94,6 +94,7 @@ const checking = section("checking-for-null", {
 })
 
 const npe = section("null-pointer-exception", {
+	since: { version: 15, feature: "Helpful NPE messages", note: "Added in 14 behind a flag, on by default since 15" },
 	transcript: `
 		Forget to check, and things go wrong. Asking a null for anything, like its length, crashes your program.
 

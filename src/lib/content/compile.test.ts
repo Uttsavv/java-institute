@@ -56,4 +56,26 @@ describe("publication compilation", () => {
 
 		expect(compileSection(animated).code).toBe("Effect<number>")
 	})
+
+	it("carries the since tag into the compiled section without touching the content hash", () => {
+		const plain = section("records", { transcript: "Records." })
+		const tagged = section("records", {
+			transcript: "Records.",
+			since: { version: 16, feature: "Records", note: "Preview in 14 and 15, final in 16" },
+		})
+
+		expect(compileSection(tagged).since).toEqual({
+			version: 16,
+			feature: "Records",
+			note: "Preview in 14 and 15, final in 16",
+		})
+		expect(compileSection(plain).since).toBeUndefined()
+		expect(compileSection(tagged).contentHash).toBe(compileSection(plain).contentHash)
+	})
+
+	it("rejects a since tag without a whole release number", () => {
+		const invalid = section("bad", { transcript: "Bad.", since: { version: 16.5 } })
+
+		expect(() => compileSection(invalid)).toThrow("Invalid since.version for section bad")
+	})
 })

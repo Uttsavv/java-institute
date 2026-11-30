@@ -5,6 +5,7 @@ import { chapter, empty, group, line, on, output, section, slot, stack } from "@
 // Lesson text and examples are original.
 
 const instanceofPatterns = section("instanceof-patterns", {
+	since: { version: 16, note: "Preview in 14 and 15, final in 16" },
 	transcript: `
 		Back in the Object chapter, you checked a type with **instanceof**, and put a name after the type.
 		This is the first of a few bonus chapters on newer Java, and it takes that idea much further.
@@ -36,6 +37,7 @@ const instanceofPatterns = section("instanceof-patterns", {
 })
 
 const switchPatterns = section("switch-type-patterns", {
+	since: { version: 21, note: "Pattern matching for switch: preview in 17 to 20, final in 21" },
 	transcript: `
 		A switch can match on types, too. Each case names a type and a pattern variable.
 		Java tries the cases from top to bottom, and runs the first one that fits.
@@ -77,6 +79,7 @@ const switchPatterns = section("switch-type-patterns", {
 })
 
 const recordPatterns = section("record-patterns", {
+	since: { version: 21, note: "Preview in 19 and 20, final in 21" },
 	transcript: `
 		Records hold data, and **record patterns** take that data back out.
 
@@ -126,6 +129,7 @@ const recordPatterns = section("record-patterns", {
 })
 
 const sealedTypes = section("sealed-and-exhaustive", {
+	since: { version: 17, feature: "Sealed types", note: "Preview in 15 and 16, final in 17" },
 	transcript: `
 		When you know every kind of value there will ever be, you can tell Java.
 		A **sealed** interface lists the only classes or records allowed to implement it, after the word \`permits\`.
@@ -162,6 +166,7 @@ const sealedTypes = section("sealed-and-exhaustive", {
 })
 
 const unnamed = section("unnamed-variables", {
+	since: { version: 22, note: "Preview in 21, final in 22" },
 	transcript: `
 		Sometimes a pattern hands you a variable you never use.
 		Since Java twenty two, you can write an underscore instead of a name.

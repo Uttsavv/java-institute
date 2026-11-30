@@ -101,6 +101,7 @@ const scope = section("inner-scope", {
 })
 
 const anonymousMain = section("anonymous-main-class", {
+	since: { version: 25, note: "Implicitly declared classes: preview in 21 to 24, final in 25" },
 	transcript: `
 		Think back to the classes you wrote next to a plain \`void main\`. They were sitting inside the
 		**anonymous main class** the whole time.

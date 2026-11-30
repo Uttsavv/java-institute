@@ -48,6 +48,7 @@ const assigning = section("assigning-in-a-switch", {
 })
 
 const yieldSection = section("yield", {
+	since: { version: 14, note: "Switch expressions: preview in 12 and 13, final in 14" },
 	transcript: `
 		There's a neater way. A switch can be used as an **expression**, something that produces a value.
 
@@ -71,6 +72,7 @@ const yieldSection = section("yield", {
 })
 
 const omitted = section("omitted-yield", {
+	since: { version: 14, note: "Switch expressions: preview in 12 and 13, final in 14" },
 	transcript: `
 		When a case does nothing except yield a value, you can leave out the yield,
 		along with the curly braces around it. Just write the value right after the arrow.
@@ -105,6 +107,7 @@ const omitted = section("omitted-yield", {
 })
 
 const exhaustive = section("exhaustiveness", {
+	since: { version: 14, note: "Switch expressions: preview in 12 and 13, final in 14" },
 	transcript: `
 		A switch expression must always produce a value, so it has to be **exhaustive**.
 		Every possible input needs a matching case.
@@ -150,6 +153,7 @@ const exhaustive = section("exhaustiveness", {
 })
 
 const returnSwitch = section("return-a-switch", {
+	since: { version: 14, note: "Switch expressions: preview in 12 and 13, final in 14" },
 	transcript: `
 		You don't have to store the result of a switch expression in a variable at all.
 		A method can **return** the switch directly.

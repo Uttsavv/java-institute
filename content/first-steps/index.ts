@@ -4,6 +4,7 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 // Lesson text is original.
 
 const helloWorld = section("hello-world", {
+	since: { version: 25, note: "Compact source files and instance main methods: preview in 21 to 24, final in 25" },
 	transcript: `
 		Here is a complete Java program. Every programmer's first program, in fact.
 
@@ -36,6 +37,11 @@ const helloWorld = section("hello-world", {
 })
 
 const printAndPrintln = section("print-and-println", {
+	since: {
+		version: 25,
+		feature: "IO.println",
+		note: "java.lang.IO: preview in 23 and 24 (as java.io.IO), final in 25",
+	},
 	transcript: `
 		That name, \`println\`, is short for **print line**.
 		It prints your text, and then moves to a new line.

@@ -223,6 +223,11 @@ const overloads = section("overloads", {
 })
 
 const delegation = section("delegation", {
+	since: {
+		version: 25,
+		feature: "Statements before this()",
+		note: "Flexible constructor bodies: preview in 22 to 24, final in 25",
+	},
 	transcript: `
 		Overloads often do the same work, with the shorter one just filling in a default.
 		That means any checks get copied too, and copies drift apart.

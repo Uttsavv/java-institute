@@ -79,6 +79,7 @@ const waiting = section("waiting-is-expensive", {
 })
 
 const virtualThreads = section("virtual-threads", {
+	since: { version: 21, note: "Preview in 19 and 20, final in 21" },
 	transcript: `
 		**Virtual threads** fix this. A virtual thread is managed by Java itself, not by the operating system,
 		so it's tiny and cheap to create. You make one with \`Thread.ofVirtual\`,
@@ -118,6 +119,7 @@ const virtualThreads = section("virtual-threads", {
 })
 
 const executor = section("virtual-thread-executor", {
+	since: { version: 21 },
 	transcript: `
 		Starting threads by hand means you also have to wait for them yourself.
 		And virtual threads won't keep your program running once main ends.
@@ -154,6 +156,7 @@ const executor = section("virtual-thread-executor", {
 })
 
 const whenToUse = section("when-to-use", {
+	since: { version: 21 },
 	transcript: `
 		Virtual threads shine when you have lots of tasks that spend their time waiting,
 		like a server handling thousands of requests, or a program downloading many files at once.
