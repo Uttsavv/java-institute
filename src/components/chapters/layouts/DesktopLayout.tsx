@@ -3,7 +3,7 @@ import { LinkIcon } from "@phosphor-icons/react"
 import { useNavigate } from "@tanstack/react-router"
 import { AnimatePresence, motion } from "motion/react"
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { playbackStateAtom } from "@/atoms/audioPlayer"
+import { activePlaybackStateAtom } from "@/atoms/activeAudio"
 import { hoverSessionAtom, optionHeldAtom, overrideTooltipAtom } from "@/atoms/cursor"
 import { activeIndexAtom, lastChapterAtom, type SectionData } from "@/atoms/narration"
 import { outlineModeAtom } from "@/atoms/outline"
@@ -50,7 +50,7 @@ export function DesktopLayout({
 	const [outlineMode, setOutlineMode] = useAtom(outlineModeAtom)
 	const navigate = useNavigate()
 	const playClick = useClickSound()
-	const playbackState = useAtomValue(playbackStateAtom)
+	const playbackState = useAtomValue(activePlaybackStateAtom)
 	const [, setHoverSession] = useAtom(hoverSessionAtom)
 
 	const hoveringSectionRef = useRef<number>(-1)

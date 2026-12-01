@@ -11,6 +11,7 @@ import { AudioPlayer, type PlaybackRate, type PlaybackState } from "./services"
 export {
 	AudioPlayer,
 	type AudioPlayerState,
+	audioKey,
 	PLAYBACK_RATES,
 	type PlaybackRate,
 	type PlaybackState,
@@ -66,6 +67,11 @@ export const loadedSectionIdAtom = Atom.map(audioStateAtom, (result) =>
 	Result.isSuccess(result) ? result.value.loadedSectionId : null,
 )
 
+/** `${chapter}/${sectionId}` of the loaded audio (see audioKey). */
+export const loadedKeyAtom = Atom.map(audioStateAtom, (result) =>
+	Result.isSuccess(result) ? result.value.loadedKey : null,
+)
+
 // =============================================================================
 // Per-Section Playback State (Atom.family)
 // =============================================================================
@@ -81,15 +87,15 @@ export const IDLE_PLAYBACK: SectionPlaybackState = Object.freeze({
 })
 
 /**
- * Per-section view of playback state using Atom.family.
- * Each section sees its own isolated state:
+ * Per-section view of playback state using Atom.family, keyed by audioKey(chapter, sectionId)
+ * (section ids repeat across chapters). Each section sees its own isolated state:
  * - If this section's audio is loaded: returns real playback state
  * - Otherwise: returns shared frozen IDLE_PLAYBACK (zero allocations per RAF tick)
  */
-export const sectionPlaybackAtom = Atom.family((sectionId: string) =>
+export const sectionPlaybackAtom = Atom.family((key: string) =>
 	Atom.readable((get): SectionPlaybackState => {
 		const result = get(audioStateAtom)
-		if (Result.isSuccess(result) && result.value.loadedSectionId === sectionId) {
+		if (Result.isSuccess(result) && result.value.loadedKey === key) {
 			return {
 				playbackState: result.value.playbackState,
 				currentTime: result.value.currentTime,
@@ -115,18 +121,32 @@ export const recentSeekAtom = Atom.make(false)
 // =============================================================================
 
 export const loadSectionAtom = frontendRuntime.fn(
-	(args: { sectionId: string; chapter: string; audioFile: string | undefined }) =>
+	(args: { sectionId: string; chapter: string; audioFile: string | undefined; autoplay?: boolean }) =>
 		Effect.gen(function* () {
 			const player = yield* AudioPlayer
-			yield* player.loadSection(args.sectionId, args.chapter, args.audioFile)
+			yield* player.loadSection(args.sectionId, args.chapter, args.audioFile, { autoplay: args.autoplay })
 		}),
 )
 
-export const preloadSectionAtom = frontendRuntime.fn((args: { chapter: string; audioFile: string }) =>
+/** Detach the audio and reset player state (leaving a chapter). */
+export const unloadAudioAtom = frontendRuntime.fn(() =>
 	Effect.gen(function* () {
 		const player = yield* AudioPlayer
-		yield* player.preload(args.chapter, args.audioFile)
+		yield* player.unload()
 	}),
+)
+
+/** Warm the caches for upcoming sections. All files are fetched in parallel and each call runs to completion. */
+export const preloadSectionsAtom = frontendRuntime.fn(
+	(args: { chapter: string; audioFiles: readonly string[] }) =>
+		Effect.gen(function* () {
+			const player = yield* AudioPlayer
+			yield* Effect.forEach(args.audioFiles, (audioFile) => player.preload(args.chapter, audioFile), {
+				concurrency: "unbounded",
+				discard: true,
+			})
+		}),
+	{ concurrent: true },
 )
 
 export const playAtom = frontendRuntime.fn(() =>

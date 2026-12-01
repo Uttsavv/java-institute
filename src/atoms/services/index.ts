@@ -6,6 +6,8 @@
 export {
 	AudioPlayer,
 	type AudioPlayerState,
+	audioKey,
+	type LoadSectionOptions,
 	PLAYBACK_RATES,
 	type PlaybackRate,
 	type PlaybackState,

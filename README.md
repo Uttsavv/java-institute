@@ -280,6 +280,8 @@ Other scripts:
 | `bun run build` | Published content, Worker bundle, and the dist check |
 | `bun run test` / `typecheck` / `lint` / `fix` | Vitest; TypeScript 7 through `effect-tsgo`, which adds Effect diagnostics; Biome check; Biome format and fix |
 | `bun scripts/deploy/cf-deploy.ts production --dry-run` | Build and check the production deploy without uploading |
+| `bun run build:spa` | Static single-page build in `dist-spa/` (memory routing, relative URLs); narration streams from its plain URL. Vercel runs this (`vercel.json`) |
+| `bun run build:artifact` | The same static build with `VITE_BLOB_AUDIO=1`: narration is fetched and played from `blob:` URLs, for hosts whose content policy only allows `blob:` media (the sandboxed artifact host) |
 
 ## License
 

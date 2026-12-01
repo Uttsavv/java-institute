@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import { lastChapterAtom } from "@/atoms/narration"
 import { loadAllProgress } from "@/atoms/progress"
 import { fetchChapterManifestMap, fetchCourseManifest, fetchSectionData } from "@/lib/content/delivery"
+import { readLastChapter, readLastSections } from "@/lib/last-read"
 import type { ChapterManifest, ChapterMetadata } from "@/lib/tooling/types"
 import { type ChapterProgress, type ContinueTarget, computeChapterProgress } from "./ChapterList"
 import { sectionExcerpt } from "./dashboard"
@@ -53,7 +54,10 @@ export function useHomeChapters(onRestoreSelection: (index: number) => void) {
 			try {
 				const completedByChapter = await loadAllProgress()
 				const manifestByChapter = await fetchChapterManifestMap(chapters)
-				const computed = computeChapterProgress(chapters, completedByChapter, manifestByChapter)
+				const computed = computeChapterProgress(chapters, completedByChapter, manifestByChapter, {
+					chapterId: readLastChapter(),
+					lastSections: readLastSections(),
+				})
 				if (!cancelled) {
 					setChapterProgress(computed.progressMap)
 					setContinueTarget(computed.continueTarget)

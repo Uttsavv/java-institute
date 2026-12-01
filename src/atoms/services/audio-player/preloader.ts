@@ -64,21 +64,105 @@ export class AudioPreloader {
 	}
 }
 
-const blobUrls = new Map<string, Promise<string>>()
+/**
+ * Whether narration audio is handed to the <audio> element as blob: URLs. Only the build for the
+ * sandboxed artifact host needs this (its content policy allows blob: media only); `bun run build:artifact`
+ * sets VITE_BLOB_AUDIO. Everywhere else (dev, SSR site, Vercel static build) audio streams from its plain URL.
+ */
+export const BLOB_AUDIO: boolean =
+	import.meta.env.VITE_BLOB_AUDIO === true || import.meta.env.VITE_BLOB_AUDIO === "true"
+
+const MAX_BLOB_URLS = 10
 
 /**
- * The static preview build runs in a sandboxed page whose content policy only allows blob: media,
- * so audio is fetched and handed to the <audio> element as a blob URL there. Elsewhere the URL is used as is.
+ * Small LRU of fetched narration blobs, keyed by audio URL. Failed fetches are not cached, and evicted
+ * object URLs are revoked. A blob URL is only evicted after ten newer sections were requested, so the
+ * one attached to the player (always among the most recent) stays valid.
  */
-export const toPlayableUrl = (url: string): Promise<string> => {
-	if (!import.meta.env.VITE_SPA) return Promise.resolve(url)
-	let pending = blobUrls.get(url)
-	if (!pending) {
-		pending = fetch(url)
-			.then((r) => r.blob())
-			.then((b) => URL.createObjectURL(new Blob([b], { type: "audio/webm" })))
-			.catch(() => url)
-		blobUrls.set(url, pending)
+export class BlobUrlCache {
+	private readonly entries = new Map<string, Promise<string>>()
+	private readonly resolved = new Map<string, string>()
+
+	constructor(
+		private readonly maxEntries = MAX_BLOB_URLS,
+		private readonly fetchBlob: (url: string) => Promise<Blob> = async (url) => {
+			const response = await fetch(url)
+			if (!response.ok) throw new Error(`${response.status} ${response.statusText}`)
+			return response.blob()
+		},
+	) {}
+
+	get(url: string): Promise<string> {
+		const existing = this.entries.get(url)
+		if (existing) {
+			// Refresh recency
+			this.entries.delete(url)
+			this.entries.set(url, existing)
+			return existing
+		}
+		const pending = this.fetchBlob(url).then(
+			(blob) => {
+				const objectUrl = URL.createObjectURL(new Blob([blob], { type: "audio/webm" }))
+				// Entries evicted while in flight are not tracked (and so never revoked): the caller may still use them.
+				if (this.entries.get(url) === pending) this.resolved.set(url, objectUrl)
+				return objectUrl
+			},
+			(error: unknown) => {
+				// Don't cache failures: the next request retries.
+				if (this.entries.get(url) === pending) this.entries.delete(url)
+				throw error
+			},
+		)
+		this.entries.set(url, pending)
+		this.evict()
+		return pending
 	}
-	return pending
+
+	has(url: string): boolean {
+		return this.entries.has(url)
+	}
+
+	get size(): number {
+		return this.entries.size
+	}
+
+	private evict(): void {
+		while (this.entries.size > this.maxEntries) {
+			const oldest = this.entries.keys().next().value
+			if (oldest === undefined) return
+			this.entries.delete(oldest)
+			const objectUrl = this.resolved.get(oldest)
+			if (objectUrl) {
+				this.resolved.delete(oldest)
+				URL.revokeObjectURL(objectUrl)
+			}
+		}
+	}
+
+	clear(): void {
+		for (const objectUrl of this.resolved.values()) URL.revokeObjectURL(objectUrl)
+		this.resolved.clear()
+		this.entries.clear()
+	}
+}
+
+const blobUrls = new BlobUrlCache()
+
+/**
+ * The URL to give the <audio> element. Plain builds return the URL itself, synchronously, so a play()
+ * in the same user gesture can start it. Blob builds fetch the file into an object URL (cached, see
+ * BlobUrlCache); if that fetch fails the plain URL is returned so the element reports the error.
+ */
+export const toPlayableUrl = (url: string): string | Promise<string> => {
+	if (!BLOB_AUDIO) return url
+	return blobUrls.get(url).catch(() => url)
+}
+
+/** Warm the blob cache for an upcoming section (blob builds only). */
+export const warmPlayableUrl = (url: string): Promise<void> | null => {
+	if (!BLOB_AUDIO) return null
+	return blobUrls.get(url).then(
+		() => undefined,
+		() => undefined,
+	)
 }

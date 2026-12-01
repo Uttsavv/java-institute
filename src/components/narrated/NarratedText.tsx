@@ -3,9 +3,9 @@ import { ArrowRightIcon, ArrowSquareOutIcon, BookOpenIcon } from "@phosphor-icon
 import { Atom, AsyncResult as Result } from "effect/reactivity"
 import { motion } from "motion/react"
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { audioStateAtom, recentSeekAtom, seekToAtom } from "@/atoms/audioPlayer"
+import { audioKey, audioStateAtom, recentSeekAtom, seekToAtom } from "@/atoms/audioPlayer"
 import { optionHeldAtom, overrideTooltipAtom } from "@/atoms/cursor"
-import type { SectionData } from "@/atoms/narration"
+import { chapterAtom, type SectionData } from "@/atoms/narration"
 import type { WordStyle, WordTiming } from "@/lib/tooling/types"
 
 export type { WordStyle, WordTiming }
@@ -372,6 +372,7 @@ const inactiveAudioAtom = Atom.make(() =>
 		playbackState: "idle" as const,
 		duration: 0,
 		loadedSectionId: null,
+		loadedKey: null,
 	}),
 )
 
@@ -462,8 +463,11 @@ export const NarratedSection = memo(function NarratedSection({ section, isActive
 	// Group words into blocks (paragraphs and list items)
 	const blocks = useTextBlocks(section.wordTimings)
 
-	// Extract values from result
-	const audioState = Result.isSuccess(audioResult) ? audioResult.value : null
+	// Extract values from result. Only this section's own audio drives highlighting: the player may
+	// still hold the previous section (or a same-named section of another chapter) while this one loads.
+	const chapter = useAtomValue(chapterAtom)
+	const ownKey = chapter ? audioKey(chapter, section.id) : null
+	const audioState = Result.isSuccess(audioResult) && audioResult.value.loadedKey === ownKey ? audioResult.value : null
 	const currentTime = audioState?.currentTime ?? 0
 	const isPlaying = audioState?.playbackState === "playing"
 

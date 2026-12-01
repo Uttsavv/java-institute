@@ -1,5 +1,5 @@
 import { Atom } from "effect/reactivity"
-import { isFinishedAtom, loadedSectionIdAtom } from "./audioPlayer"
+import { activeIsFinishedAtom } from "./activeAudio"
 import {
 	activeIndexAtom,
 	activeSectionAtom,
@@ -18,8 +18,9 @@ import {
  * using a ref, but all the complex condition logic is moved here.
  */
 export const completionTriggerAtom = Atom.make((get) => {
-	const isFinished = get(isFinishedAtom)
-	const loadedSectionId = get(loadedSectionIdAtom)
+	// Finished audio counts only when it is the active section's, keyed by chapter + section id
+	// (section ids repeat across chapters, so a finished section elsewhere can't complete this one).
+	const isFinished = get(activeIsFinishedAtom)
 	const activeSection = get(activeSectionAtom)
 	const progressHydrated = get(progressHydratedAtom)
 	const chapter = get(chapterAtom)
@@ -31,9 +32,6 @@ export const completionTriggerAtom = Atom.make((get) => {
 	if (!activeSection) return null
 	if (!chapter) return null
 	if (!progressHydrated) return null
-
-	// Audio must match active section (prevents stale triggers during navigation)
-	if (loadedSectionId !== activeSection.id) return null
 
 	// Section must not be already completed (prevents re-triggers on re-listens)
 	if (completedSections.has(activeIndex)) return null

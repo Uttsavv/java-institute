@@ -11,6 +11,7 @@ describe("WakeLockService", () => {
 				duration: 10,
 				currentTime: 0,
 				loadedSectionId: "s1",
+				loadedKey: "intro/s1",
 			})
 
 			const mockAudioLayer = Layer.succeed(
@@ -20,6 +21,7 @@ describe("WakeLockService", () => {
 					stateRef,
 					get: SubscriptionRef.get(stateRef),
 					loadSection: () => Effect.void,
+					unload: () => Effect.void,
 					preload: () => Effect.void,
 					play: () => Effect.void,
 					pause: () => Effect.void,

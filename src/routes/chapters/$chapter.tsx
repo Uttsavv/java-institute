@@ -3,11 +3,13 @@ import { HandEyeIcon } from "@phosphor-icons/react"
 import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router"
 import { AnimatePresence, motion } from "motion/react"
 import { useCallback, useEffect, useRef, useState } from "react"
-import { isFinishedAtom, pauseAtom, playbackStateAtom } from "@/atoms/audioPlayer"
+import { activeIsFinishedAtom, activePlaybackStateAtom } from "@/atoms/activeAudio"
+import { unloadAudioAtom } from "@/atoms/audioPlayer"
 import { hoverSessionAtom } from "@/atoms/cursor"
 import { debugModeAtom } from "@/atoms/debugMode"
 import {
 	activeSectionAtom,
+	applyLoadedSections,
 	chapterAtom,
 	completedSectionsFamily,
 	lastChapterAtom,
@@ -15,11 +17,9 @@ import {
 	lastSectionFamily,
 	narrationAtom,
 	progressHydratedFamily,
-	sectionParamAtom,
+	resetNarration,
 	sectionsAtom,
 	setActiveIndex,
-	setSections,
-	updateSections,
 } from "@/atoms/narration"
 import { loadChapterProgress } from "@/atoms/progress"
 import { responsiveSettingsAtom } from "@/atoms/responsiveSettings"
@@ -35,6 +35,7 @@ import { useChapterControls } from "@/hooks/useChapterControls"
 import { useNarrationHmr } from "@/hooks/useNarrationHmr"
 import { usePreloadComponents } from "@/hooks/usePreloadComponents"
 import { fetchChapterManifest, fetchChapterSections } from "@/lib/content/delivery"
+import { LAST_SECTION_PREFIX, writeLastChapter } from "@/lib/last-read"
 import type { ChapterManifest, SectionData } from "@/lib/tooling/types"
 
 const CHAPTER_OG_IMAGES = new Set(["intro", "basics"])
@@ -85,7 +86,7 @@ export const Route = createFileRoute("/chapters/$chapter")({
 // Cache lastSection values at module load time, BEFORE kvs atoms can overwrite them
 // (kvs has a bug where it writes default value while async load is pending)
 if (typeof window !== "undefined") {
-	const prefix = "java-institute:lastSection:"
+	const prefix = LAST_SECTION_PREFIX
 	for (const key of Object.keys(localStorage)) {
 		if (!key.startsWith(prefix)) continue
 		const chapter = key.slice(prefix.length)
@@ -108,7 +109,10 @@ function ChapterPage() {
 	const preloadedManifest = Route.useLoaderData()
 	const navigate = useNavigate()
 	const [error, setError] = useState<string | null>(null)
-	const [chapterTitle, setChapterTitle] = useState<string>(preloadedManifest?.title ?? "")
+	// Title from the route's loader data (follows the chapter param); dev re-fetches it for HMR.
+	const [devTitle, setDevTitle] = useState<{ chapter: string; title: string } | null>(null)
+	const chapterTitle =
+		(devTitle?.chapter === chapter ? devTitle.title : undefined) || preloadedManifest?.title || chapter
 	const [debugMode, setDebugMode] = useAtom(debugModeAtom)
 
 	const setLastChapter = useAtomSet(lastChapterAtom)
@@ -122,16 +126,16 @@ function ChapterPage() {
 	const sections = useAtomValue(sectionsAtom)
 	const activeSection = useAtomValue(activeSectionAtom)
 	const state = useAtomValue(narrationAtom)
-	const playbackState = useAtomValue(playbackStateAtom)
-	const isFinished = useAtomValue(isFinishedAtom)
+	const playbackState = useAtomValue(activePlaybackStateAtom)
+	const isFinished = useAtomValue(activeIsFinishedAtom)
 	const currentChapter = useAtomValue(chapterAtom)
 	const volume = useAtomValue(volumeAtom)
 
-	// URL param for active section (read-only, used only for initial navigation)
-	const urlSectionParam = useAtomValue(sectionParamAtom)
-	// The static SPA build routes in memory, so the deep link lives in router state, not window.location.
-	const routerSearch = useSearch({ strict: false }) as { section?: unknown }
-	const sectionParam = urlSectionParam || (typeof routerSearch.section === "string" ? routerSearch.section : undefined)
+	// One-time deep link (?section=<id>) and ?fresh (next chapter from the end prompt: start at section 1).
+	// Read from the router, not window.location: the static SPA build routes in memory.
+	const routerSearch = useSearch({ strict: false }) as { section?: unknown; fresh?: unknown }
+	const searchRef = useRef(routerSearch)
+	searchRef.current = routerSearch
 	// Persisted last section from localStorage (via kvs atom)
 	const lastSection = useAtomValue(lastSectionFamily(chapter))
 
@@ -141,7 +145,7 @@ function ChapterPage() {
 	usePreloadComponents(sections, activeIndex, 2)
 
 	// Controller for playback actions (audio service is singleton)
-	const controller = useAudioController()
+	const controller = useAudioController(chapter)
 
 	// Restart trigger for flashing the restart button
 	const [restartTrigger, setRestartTrigger] = useState(0)
@@ -201,64 +205,65 @@ function ChapterPage() {
 		return () => setHoverSession({ type: "inactive" })
 	}, [setHoverSession])
 
-	// Pause audio when navigating away
-	const pause = useAtomSet(pauseAtom)
+	// Entering / leaving a chapter: drop the previous chapter's audio and narration state, so nothing
+	// of it can play, complete or react to keys while this chapter loads.
+	const unloadAudio = useAtomSet(unloadAudioAtom)
+	/** Chapter whose sections were applied by the effect below (null until the first load). */
+	const loadedChapterRef = useRef<string | null>(null)
+	/** The start position came from ?fresh or ?section: late lastSection hydration must not override it. */
+	const explicitStartRef = useRef<string | null>(null)
 	useEffect(() => {
-		return () => pause()
-	}, [pause])
+		loadedChapterRef.current = null
+		explicitStartRef.current = null
+		unloadAudio()
+		setState(resetNarration())
+		writeLastChapter(chapter)
+		return () => {
+			unloadAudio()
+			setState(resetNarration(chapter))
+		}
+	}, [chapter, unloadAudio, setState])
 
 	const [sectionsVersion, setSectionsVersion] = useState(0)
 	const refreshSections = useCallback(() => setSectionsVersion((version) => version + 1), [])
 
-	// Load chapter title (only needed in dev mode - prod uses preloaded manifest)
+	// Load chapter title in dev mode (HMR); prod uses the route's loader data
 	useEffect(() => {
 		if (!import.meta.env.DEV) return
 		let ignore = false
 		fetchChapterManifest(chapter)
 			.then((manifest) => {
-				if (!ignore) setChapterTitle(manifest.title || chapter)
+				if (!ignore) setDevTitle({ chapter, title: manifest.title || chapter })
 			})
-			.catch(() => {
-				if (!ignore) setChapterTitle(chapter)
-			})
+			.catch(() => {})
 		return () => {
 			ignore = true
 		}
 	}, [chapter])
 
-	// Helper to determine start index from URL param (one-time deep link) or persisted atom
-	const getStartIndex = (sections: readonly SectionData[]) => {
-		// Check for fresh param (used when navigating from previous chapter)
-		const url = new URL(window.location.href)
-		const isFresh = url.searchParams.has("fresh")
-		if (isFresh) {
-			// Clear fresh param after using
-			url.searchParams.delete("fresh")
-			window.history.replaceState({}, "", url.toString())
-			return 0
-		}
+	const setLastSection = useAtomSet(lastSectionFamily(chapter))
 
-		// Priority: URL deep link (one-time) > persisted lastSection > 0
-		if (sectionParam) {
-			const idx = sections.findIndex((s) => s.id === sectionParam)
-			if (idx >= 0) {
-				// Clear URL param after using (one-time deep link)
-				if (url.searchParams.has("section")) {
-					url.searchParams.delete("section")
-					window.history.replaceState({}, "", url.toString())
-				}
-				return idx
-			}
+	/** Start index: ?fresh > ?section deep link > persisted lastSection > 0. Consumes the one-time params. */
+	const takeStartIndex = (sections: readonly SectionData[]): { index: number; explicit: boolean } => {
+		const search = searchRef.current
+		const fresh = search.fresh !== undefined && search.fresh !== null && search.fresh !== false
+		const deepLink = search.section !== undefined && search.section !== null ? String(search.section) : null
+		if (fresh || deepLink !== null) {
+			// Clear the one-time params (router state; the host page URL is never touched)
+			navigate({ to: "/chapters/$chapter", params: { chapter }, search: {}, replace: true })
+		}
+		if (fresh) return { index: 0, explicit: true }
+		if (deepLink !== null) {
+			const idx = sections.findIndex((s) => s.id === deepLink)
+			if (idx >= 0) return { index: idx, explicit: true }
 		}
 		// Use cached value from module load (before kvs could overwrite it)
 		const cachedSection = lastSectionCache.get(chapter)
 		if (cachedSection) {
 			const idx = sections.findIndex((s) => s.id === cachedSection)
-			if (idx >= 0) {
-				return idx
-			}
+			if (idx >= 0) return { index: idx, explicit: true }
 		}
-		return 0
+		return { index: 0, explicit: false }
 	}
 
 	// Load the manifest-selected chapter snapshot. In development, HMR bumps
@@ -278,12 +283,22 @@ function ChapterPage() {
 				})
 				if (ignore) return
 
-				const startIndex = getStartIndex(loadedSections)
-				setState((prev) =>
-					prev.sections.length === 0 || prev.chapter !== chapter
-						? setSections(chapter, loadedSections, startIndex)(prev)
-						: updateSections(loadedSections)(prev),
-				)
+				// HMR refresh of the chapter already on screen: keep the position. Otherwise (mount or
+				// chapter change) always start from the computed index, even if the narration state still
+				// holds this chapter from an earlier visit (Resume into the last-read chapter).
+				if (loadedChapterRef.current === chapter) {
+					setState(applyLoadedSections(chapter, loadedSections, { hmrRefresh: true, startIndex: 0 }))
+				} else {
+					const start = takeStartIndex(loadedSections)
+					loadedChapterRef.current = chapter
+					explicitStartRef.current = start.explicit ? chapter : null
+					setState(applyLoadedSections(chapter, loadedSections, { hmrRefresh: false, startIndex: start.index }))
+					const startSection = loadedSections[start.index]
+					if (startSection) {
+						lastSectionCache.set(chapter, startSection.id)
+						setLastSection(startSection.id)
+					}
+				}
 				setError(null)
 			} catch (err) {
 				if (!ignore) {
@@ -305,17 +320,25 @@ function ChapterPage() {
 	useEffect(() => {
 		// Only act if:
 		// 1. We have a hydrated lastSection value
-		// 2. Sections are loaded
+		// 2. This chapter's sections are loaded (not a previous chapter's still in the shared state)
 		// 3. We're at the default position (index 0)
 		// 4. We haven't already handled this for this chapter
-		if (lastSection && sections.length > 0 && activeIndex === 0 && initializedChapterRef.current !== chapter) {
+		// 5. The start wasn't chosen explicitly (?fresh, ?section deep link, cached last section)
+		if (
+			lastSection &&
+			sections.length > 0 &&
+			currentChapter === chapter &&
+			explicitStartRef.current !== chapter &&
+			activeIndex === 0 &&
+			initializedChapterRef.current !== chapter
+		) {
 			const idx = sections.findIndex((s) => s.id === lastSection)
 			if (idx > 0) {
 				setState(setActiveIndex(idx))
 				initializedChapterRef.current = chapter
 			}
 		}
-	}, [lastSection, sections, activeIndex, chapter, setState])
+	}, [lastSection, sections, activeIndex, chapter, currentChapter, setState])
 
 	// Load progress from storage when sections are ready
 	useEffect(() => {
@@ -357,7 +380,8 @@ function ChapterPage() {
 	}, [debugMode, setDebugMode])
 
 	useChapterControls({
-		controller,
+		// No controls until this chapter's narration is loaded (the previous chapter's may still be in state)
+		controller: currentChapter === chapter && sections.length > 0 ? controller : null,
 		sectionCount: sections.length,
 		onRestart: () => setRestartTrigger((prev) => prev + 1),
 		onToggleDebug: toggleDebugMode,
@@ -379,7 +403,7 @@ function ChapterPage() {
 	if (sections.length === 0 || currentChapter !== chapter) {
 		return (
 			<div className="min-h-screen bg-black">
-				<ChapterTitleBar title={chapterTitle || chapter} chapterId={chapter} />
+				<ChapterTitleBar title={chapterTitle} chapterId={chapter} />
 			</div>
 		)
 	}

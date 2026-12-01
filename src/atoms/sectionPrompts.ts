@@ -1,5 +1,5 @@
 import { Atom } from "effect/reactivity"
-import { isFinishedAtom, playbackStateAtom } from "./audioPlayer"
+import { activeIsFinishedAtom, activePlaybackStateAtom } from "./activeAudio"
 import { canGoNextChapterAtom, courseManifestLoadedAtom, nextChapterAtom } from "./course"
 import { activeIndexAtom, canGoNextAtom, completedSectionsAtom, progressHydratedAtom } from "./narration"
 
@@ -10,12 +10,12 @@ import { activeIndexAtom, canGoNextAtom, completedSectionsAtom, progressHydrated
 export const sectionPromptsFamily = Atom.family((sectionIndex: number) =>
 	Atom.make((get) => {
 		const activeIndex = get(activeIndexAtom)
-		const isFinished = get(isFinishedAtom)
+		const isFinished = get(activeIsFinishedAtom)
 		const canGoNext = get(canGoNextAtom)
 		const canGoNextChapter = get(canGoNextChapterAtom)
 		const completedSections = get(completedSectionsAtom)
 		const progressHydrated = get(progressHydratedAtom)
-		const playbackState = get(playbackStateAtom)
+		const playbackState = get(activePlaybackStateAtom)
 		const nextChapter = get(nextChapterAtom)
 		const courseManifestLoaded = get(courseManifestLoadedAtom)
 

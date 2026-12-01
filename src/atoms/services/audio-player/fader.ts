@@ -49,6 +49,20 @@ export class WebAudioFader {
 		return Effect.tryPromise(() => ctx.resume()).pipe(Effect.catch(() => Effect.void))
 	}
 
+	/** Start resuming a suspended context without waiting, so element.play() can stay inside the user gesture. */
+	resumeNow(): void {
+		const ctx = this.audioContext
+		if (ctx?.state === "suspended") void ctx.resume().catch(() => {})
+	}
+
+	/** Drop pending pause/seek fades and restore full gain (the media they targeted was detached). */
+	reset(): void {
+		this.clearPauseTimer()
+		this.clearSeekTimer()
+		this.seekSequence += 1
+		this.resetGain()
+	}
+
 	private canFadeTransport(): boolean {
 		if (!this.audioContext || !this.gainNode) return false
 		if (this.audioContext.state === "suspended") return false

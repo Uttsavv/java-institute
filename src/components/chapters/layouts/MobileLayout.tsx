@@ -2,7 +2,7 @@ import { useAtomSet, useAtomValue } from "@effect/atom-react"
 import { useNavigate } from "@tanstack/react-router"
 import { AnimatePresence } from "motion/react"
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { playbackStateAtom } from "@/atoms/audioPlayer"
+import { activePlaybackStateAtom } from "@/atoms/activeAudio"
 import { activeIndexAtom, lastChapterAtom, type SectionData } from "@/atoms/narration"
 import { outlineModeAtom } from "@/atoms/outline"
 import { responsiveSettingsAtom } from "@/atoms/responsiveSettings"
@@ -44,7 +44,7 @@ export function MobileLayout({
 	controller,
 }: MobileLayoutProps) {
 	const activeIndex = useAtomValue(activeIndexAtom)
-	const playbackState = useAtomValue(playbackStateAtom)
+	const playbackState = useAtomValue(activePlaybackStateAtom)
 	const outlineMode = useAtomValue(outlineModeAtom)
 	const setOutlineMode = useAtomSet(outlineModeAtom)
 	const setLastChapter = useAtomSet(lastChapterAtom)

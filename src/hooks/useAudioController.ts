@@ -3,16 +3,14 @@
  * Provides a unified controller interface for playback + navigation.
  * Audio state is managed entirely by AudioPlayer service.
  */
-import { useAtom, useAtomSet, useAtomValue } from "@effect/atom-react"
+import { RegistryContext, useAtom, useAtomSet, useAtomValue } from "@effect/atom-react"
 import { useNavigate } from "@tanstack/react-router"
-import { startTransition, useCallback, useEffect, useRef } from "react"
+import { startTransition, useCallback, useContext, useEffect, useRef } from "react"
+import { activeIsFinishedAtom, activePlaybackStateAtom } from "@/atoms/activeAudio"
 import {
 	effectivePlaybackRateAtom,
-	isFinishedAtom,
 	loadSectionAtom,
-	playAtom,
-	playbackStateAtom,
-	preloadSectionAtom,
+	preloadSectionsAtom,
 	restartAtom,
 	seekByAtom,
 	seekToAtom,
@@ -36,30 +34,33 @@ import {
 import {
 	activeIndexAtom,
 	activeSectionAtom,
-	canGoNextAtom,
-	canGoPrevAtom,
 	chapterAtom,
 	completedSectionsFamily,
 	goToSectionAtom,
 	lastChapterAtom,
 	markSectionCompleted,
+	narrationAtom,
+	type SectionTarget,
 	sectionsAtom,
 } from "@/atoms/narration"
 import { markCompletedAtom } from "@/atoms/progress"
 import { appSounds } from "@/sounds/AppSounds"
 
-export function useAudioController() {
+/**
+ * @param routeChapter The chapter in the URL. Narration state is shared and may still hold the
+ * previous chapter while the new one loads: until it holds routeChapter, every action is a no-op.
+ */
+export function useAudioController(routeChapter: string) {
 	const navigate = useNavigate()
+	const registry = useContext(RegistryContext)
 	const setGoToSection = useAtomSet(goToSectionAtom)
-	const chapter = useAtomValue(chapterAtom)
+	const narrationChapter = useAtomValue(chapterAtom)
+	const sections = useAtomValue(sectionsAtom)
+	const chapter = narrationChapter === routeChapter && sections.length > 0 ? narrationChapter : null
 	const [completedSections, setCompleted] = useAtom(completedSectionsFamily(chapter ?? "__none__"))
 	const activeSection = useAtomValue(activeSectionAtom)
 	const activeIndex = useAtomValue(activeIndexAtom)
-	const sections = useAtomValue(sectionsAtom)
-	const canGoNext = useAtomValue(canGoNextAtom)
-	const canGoPrev = useAtomValue(canGoPrevAtom)
-	const isFinished = useAtomValue(isFinishedAtom)
-	const playbackState = useAtomValue(playbackStateAtom)
+	const playbackState = useAtomValue(activePlaybackStateAtom)
 
 	// Cross-chapter navigation
 	const fetchCourseManifest = useAtomSet(fetchCourseManifestAtom)
@@ -68,13 +69,12 @@ export function useAudioController() {
 	const courseManifestLoaded = useAtomValue(courseManifestLoadedAtom)
 
 	// Audio action atoms
-	const toggle = useAtomSet(toggleAtom)
-	const play = useAtomSet(playAtom)
-	const restart = useAtomSet(restartAtom)
-	const seekTo = useAtomSet(seekToAtom)
-	const seekBy = useAtomSet(seekByAtom)
+	const toggleAudio = useAtomSet(toggleAtom)
+	const restartAudio = useAtomSet(restartAtom)
+	const seekToAudio = useAtomSet(seekToAtom)
+	const seekByAudio = useAtomSet(seekByAtom)
 	const loadSection = useAtomSet(loadSectionAtom)
-	const preloadSection = useAtomSet(preloadSectionAtom)
+	const preloadSections = useAtomSet(preloadSectionsAtom)
 	const effectiveRate = useAtomValue(effectivePlaybackRateAtom)
 	const setPlaybackRateAction = useAtomSet(setPlaybackRateAtom)
 	const markCompletedPersist = useAtomSet(markCompletedAtom)
@@ -91,13 +91,34 @@ export function useAudioController() {
 	const prevAudioKeyRef = useRef<string | null>(null)
 	// Glow timeout ref for cleanup
 	const glowTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-	const delayedPlayRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-	const cancelDelayedPlay = useCallback(() => {
-		if (delayedPlayRef.current) {
-			clearTimeout(delayedPlayRef.current)
-			delayedPlayRef.current = null
-		}
-	}, [])
+
+	// Transport actions do nothing until this chapter's narration is loaded (e.g. a key press on the
+	// next chapter's loading screen must not act on the previous chapter's audio).
+	// Checked against live atom state at call time, not this render's values.
+	const routeChapterRef = useRef(routeChapter)
+	routeChapterRef.current = routeChapter
+	const isReady = useCallback(() => {
+		const state = registry.get(narrationAtom)
+		return state.chapter === routeChapterRef.current && state.sections.length > 0
+	}, [registry])
+	const toggle = useCallback(() => {
+		if (isReady()) toggleAudio()
+	}, [isReady, toggleAudio])
+	const restart = useCallback(() => {
+		if (isReady()) restartAudio()
+	}, [isReady, restartAudio])
+	const seekTo = useCallback(
+		(timeSec: number) => {
+			if (isReady()) seekToAudio(timeSec)
+		},
+		[isReady, seekToAudio],
+	)
+	const seekBy = useCallback(
+		(deltaSec: number) => {
+			if (isReady()) seekByAudio(deltaSec)
+		},
+		[isReady, seekByAudio],
+	)
 
 	// Apply effective playback rate (considers temporary overrides)
 	useEffect(() => {
@@ -112,47 +133,40 @@ export function useAudioController() {
 
 	// Load audio when section or hashed audioFile changes
 	useEffect(() => {
-		if (!activeSection || !chapter) return
+		if (!activeSection || !chapter) {
+			prevAudioKeyRef.current = null
+			return
+		}
 
 		const audioKey = `${chapter}:${activeSection.id}:${activeSection.audioFile ?? ""}`
 		if (prevAudioKeyRef.current === audioKey) return
 		prevAudioKeyRef.current = audioKey
 
+		// Play after navigation if requested (Continue): the player starts it as soon as it is attached.
+		const autoplay = playAfterNavRef.current
+		playAfterNavRef.current = false
+
 		loadSection({
 			sectionId: activeSection.id,
 			chapter,
 			audioFile: activeSection.audioFile,
+			autoplay,
 		})
 
 		// Apply saved playback rate
 		setPlaybackRateAction(playbackRateRef.current)
-
-		// Play after navigation if requested
-		if (playAfterNavRef.current) {
-			playAfterNavRef.current = false
-			// Delay to let section transition + animation settle
-			cancelDelayedPlay()
-			delayedPlayRef.current = setTimeout(() => {
-				delayedPlayRef.current = null
-				play()
-			}, 300)
-		}
-	}, [activeSection, chapter, loadSection, play, setPlaybackRateAction, cancelDelayedPlay])
+	}, [activeSection, chapter, loadSection, setPlaybackRateAction])
 
 	useEffect(() => {
 		if (!chapter || sections.length === 0) return
 
-		const indices = [activeIndex - 1, activeIndex + 1, activeIndex + 2]
-		for (const index of indices) {
-			if (index < 0 || index >= sections.length) continue
-			const section = sections[index]
-			if (!section.audioFile) continue
-			preloadSection({
-				chapter,
-				audioFile: section.audioFile,
-			})
+		const audioFiles: string[] = []
+		for (const index of [activeIndex + 1, activeIndex - 1, activeIndex + 2]) {
+			const audioFile = sections[index]?.audioFile
+			if (audioFile) audioFiles.push(audioFile)
 		}
-	}, [chapter, sections, activeIndex, preloadSection])
+		if (audioFiles.length > 0) preloadSections({ chapter, audioFiles })
+	}, [chapter, sections, activeIndex, preloadSections])
 
 	// Mark section complete when audio finishes
 	// All condition logic is in completionTriggerAtom - effect just watches for null→non-null
@@ -188,66 +202,56 @@ export function useAudioController() {
 	useEffect(() => {
 		return () => {
 			if (glowTimeoutRef.current) clearTimeout(glowTimeoutRef.current)
-			cancelDelayedPlay()
 		}
-	}, [cancelDelayedPlay])
+	}, [])
 
-	// Navigation actions - uses goToSectionAtom which updates URL + state atomically
-	// Wrapped in startTransition to avoid blocking input during re-renders
-	const goToSection = useCallback(
-		(index: number) => {
-			cancelDelayedPlay()
-			playAfterNavRef.current = false
+	// Navigation actions - uses goToSectionAtom which updates URL + state atomically.
+	// Relative moves are resolved against the atom state at write time (not this render's activeIndex),
+	// so rapid presses are never lost. Wrapped in startTransition to avoid blocking input during re-renders.
+	const navigateTo = useCallback(
+		(target: SectionTarget, autoplay: boolean) => {
+			if (!isReady()) return
+			const state = registry.get(narrationAtom)
+			const index = typeof target === "number" ? target : state.activeIndex + target.delta
+			if (index < 0 || index >= state.sections.length || index === state.activeIndex) return
+			playAfterNavRef.current = autoplay
 			startTransition(() => setGoToSection(index))
 		},
-		[setGoToSection, cancelDelayedPlay],
+		[isReady, registry, setGoToSection],
 	)
 
-	const nextSection = useCallback(() => {
-		if (!canGoNext) return
-		cancelDelayedPlay()
-		playAfterNavRef.current = false
-		startTransition(() => setGoToSection(activeIndex + 1))
-	}, [canGoNext, activeIndex, setGoToSection, cancelDelayedPlay])
-
-	const continueToNext = useCallback(() => {
-		if (!canGoNext) return
-		cancelDelayedPlay()
-		playAfterNavRef.current = true
-		startTransition(() => setGoToSection(activeIndex + 1))
-	}, [canGoNext, activeIndex, setGoToSection, cancelDelayedPlay])
-
-	const prevSection = useCallback(() => {
-		if (!canGoPrev) return
-		cancelDelayedPlay()
-		playAfterNavRef.current = false
-		startTransition(() => setGoToSection(activeIndex - 1))
-	}, [canGoPrev, activeIndex, setGoToSection, cancelDelayedPlay])
+	const goToSection = useCallback((index: number) => navigateTo(index, false), [navigateTo])
+	const nextSection = useCallback(() => navigateTo({ delta: 1 }, false), [navigateTo])
+	const continueToNext = useCallback(() => navigateTo({ delta: 1 }, true), [navigateTo])
+	const prevSection = useCallback(() => navigateTo({ delta: -1 }, false), [navigateTo])
 
 	// Navigate to next chapter (fresh=1 bypasses localStorage restoration)
 	const goToNextChapter = useCallback(() => {
-		if (!nextChapter) return
-		cancelDelayedPlay()
+		if (!nextChapter || !isReady()) return
 		appSounds.playKeyPress()
 		navigate({
 			to: "/chapters/$chapter",
 			params: { chapter: nextChapter.id },
 			search: { fresh: "1" },
 		})
-	}, [nextChapter, navigate, cancelDelayedPlay])
+	}, [isReady, nextChapter, navigate])
 
 	const setLastChapter = useAtomSet(lastChapterAtom)
 	const goHome = useCallback(() => {
-		cancelDelayedPlay()
-		setLastChapter(chapter)
+		setLastChapter(routeChapter)
 		navigate({ to: "/" })
-	}, [navigate, chapter, setLastChapter, cancelDelayedPlay])
+	}, [navigate, routeChapter, setLastChapter])
 
 	// Combined action: if finished, advance and play; otherwise toggle
 	// Play sound only when a prompt is visible (begin, continue, next chapter, home)
 	const showBeginPrompt = activeIndex === 0 && completedSections.size === 0 && playbackState === "idle"
 
 	const spaceAction = useCallback(() => {
+		if (!isReady()) return
+		// Read the live state (not this render's): a j/k press just before Space may not have rendered yet.
+		const isFinished = registry.get(activeIsFinishedAtom)
+		const state = registry.get(narrationAtom)
+		const canGoNext = state.activeIndex < state.sections.length - 1
 		if (isFinished && canGoNext) {
 			appSounds.playKeyPress()
 			continueToNext()
@@ -267,8 +271,8 @@ export function useAudioController() {
 			toggle()
 		}
 	}, [
-		isFinished,
-		canGoNext,
+		isReady,
+		registry,
 		canGoNextChapter,
 		courseManifestLoaded,
 		continueToNext,
