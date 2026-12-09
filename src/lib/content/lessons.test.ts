@@ -12,10 +12,18 @@ import classExtensionChapter from "@content/class-extension/index.ts"
 import classesChapter from "@content/classes/index.ts"
 import codeIsReadChapter from "@content/code-is-read/index.ts"
 import collectionsChapter from "@content/collections/index.ts"
+import collectionsIiChapter from "@content/collections-ii/index.ts"
+import collectionsIiiChapter from "@content/collections-iii/index.ts"
 import commandLineArgumentsChapter from "@content/command-line-arguments/index.ts"
 import compilationChapter from "@content/compilation/index.ts"
 import constructorsChapter from "@content/constructors/index.ts"
 import documentationChapter from "@content/documentation/index.ts"
+import dsaGraphsChapter from "@content/dsa-graphs/index.ts"
+import dsaPatternsChapter from "@content/dsa-patterns/index.ts"
+import dsaPitfallsChapter from "@content/dsa-pitfalls/index.ts"
+import dsaSearchChapter from "@content/dsa-search/index.ts"
+import dsaToolkitChapter from "@content/dsa-toolkit/index.ts"
+import dynamicProgrammingChapter from "@content/dynamic-programming/index.ts"
 import encapsulationChapter from "@content/encapsulation/index.ts"
 import enumsChapter from "@content/enums/index.ts"
 import exceptionsChapter from "@content/exceptions/index.ts"
@@ -465,6 +473,65 @@ const expected: Record<string, string> = {
 	"visibility/getters-and-setters": "495d368b0f2cf44c",
 	"what-now/where-to-go-next": "ecbfd8fc839faf9e",
 	"what-now/thank-you": "dede9f716e08dd1e",
+	"collections-ii/interface-family": "bfbcc98d14101368",
+	"collections-ii/list-implementations": "5f41f5aa55d4b395",
+	"collections-ii/set-implementations": "e494a4f6175b55e9",
+	"collections-ii/map-implementations": "2fef84668fb512b5",
+	"collections-ii/good-keys": "45a4fd544b56a0e0",
+	"collections-ii/cheat-sheet": "0187888a5e480883",
+	"collections-iii/counting": "e60231050b4956e0",
+	"collections-iii/grouping": "ac6401e74923879a",
+	"collections-iii/tree-navigation": "abbf73b2b76fdc82",
+	"collections-iii/queues-and-stacks": "b1dcd92d20ce2f85",
+	"collections-iii/priority-queue": "dae4b9814cc103da",
+	"collections-iii/iteration-pitfalls": "b04a5db93e3632a8",
+	"collections-iii/immutable-vs-unmodifiable": "fb9254a4903fe6c1",
+	"dsa-toolkit/arrays-class": "21f7838da732f147",
+	"dsa-toolkit/aslist-and-binary-search": "39f65092713ca8bd",
+	"dsa-toolkit/collections-class": "b78d2f43a31b8542",
+	"dsa-toolkit/comparators": "0a0c1185482be6b5",
+	"dsa-toolkit/interval-comparators": "add61758230c6d54",
+	"dsa-toolkit/descending-primitives": "0b60720b35f48541",
+	"dsa-toolkit/string-builder": "b9a806861b688514",
+	"dsa-toolkit/chars-and-counts": "ee9577b4250196e1",
+	"dsa-pitfalls/fast-io": "ace944849cd362af",
+	"dsa-pitfalls/integer-overflow": "5b37534f2513cf58",
+	"dsa-pitfalls/overflow-traps": "eeac28ad881823ee",
+	"dsa-pitfalls/boxed-equality": "a1e7fece633c08d5",
+	"dsa-pitfalls/modulo": "19c57c7563d0625b",
+	"dsa-pitfalls/recursion-depth": "1d3f9ed53379423c",
+	"dsa-pitfalls/bit-operators": "2314f94c28000d58",
+	"dsa-pitfalls/bit-tricks": "665d665187d6a2a2",
+	"dsa-patterns/two-pointers": "068728c647c97e50",
+	"dsa-patterns/read-write-pointers": "f9d614088c2f92e0",
+	"dsa-patterns/variable-window": "99a44d65c9bdcf29",
+	"dsa-patterns/fixed-window": "1142e1ba6108dc1f",
+	"dsa-patterns/prefix-sums": "2d33ab6ab2a7580e",
+	"dsa-patterns/subarray-sum-k": "807467345068a620",
+	"dsa-patterns/monotonic-stack": "50c648c88bbf6cd9",
+	"dsa-search/classic-binary-search": "e4a7413c5063a8e0",
+	"dsa-search/lower-bound": "1b881878c9addf91",
+	"dsa-search/search-the-answer": "82bf7803fd76191d",
+	"dsa-search/hash-lookups": "154269e703d64b25",
+	"dsa-search/seen-set": "f4158dd87a0dc8ef",
+	"dsa-search/top-k": "ece3a9927ab2d57b",
+	"dsa-graphs/graph-representation": "26d0ddbd6b76e8cf",
+	"dsa-graphs/bfs-shortest-path": "b0aa422aef1d7ad6",
+	"dsa-graphs/dfs-islands": "b743f2dee3bf8d07",
+	"dsa-graphs/dfs-iterative-components": "2236a2bf0c6d1fda",
+	"dsa-graphs/binary-trees": "5085affda64028f0",
+	"dsa-graphs/level-order": "28dda6a561aa6b13",
+	"dsa-graphs/topological-sort": "4075470dd6cd9fe0",
+	"dsa-graphs/dijkstra": "bf45ada016050430",
+	"dsa-graphs/union-find": "9121d51ede8214a4",
+	"dynamic-programming/what-is-dp": "2ee52fd97d332c88",
+	"dynamic-programming/memoization": "67ed15eb99d0476f",
+	"dynamic-programming/tabulation": "a5b31c28ee497d8d",
+	"dynamic-programming/house-robber": "3d98953c40e15aba",
+	"dynamic-programming/lcs-2d": "17ece4834403141a",
+	"dynamic-programming/knapsack-2d": "a82ad0ce49b94656",
+	"dynamic-programming/knapsack-1d": "9c62df603c4472d2",
+	"dynamic-programming/dp-recipe": "fde7850c197f3ac5",
 }
 
 /** The render frame with overlays resolved to line IDs, so the comparison survives wire-format changes. */
@@ -580,6 +647,14 @@ const render = async () => {
 		virtualThreadsChapter,
 		visibilityChapter,
 		whatNowChapter,
+		collectionsIiChapter,
+		collectionsIiiChapter,
+		dsaToolkitChapter,
+		dsaPitfallsChapter,
+		dsaPatternsChapter,
+		dsaSearchChapter,
+		dsaGraphsChapter,
+		dynamicProgrammingChapter,
 	]) {
 		for (const section of compileSectionsWithGroups(chapter, { includeDrafts: true })) {
 			const slideshowData = section.animation && (await compileSlideshow(section.animation))

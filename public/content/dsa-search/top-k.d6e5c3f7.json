@@ -1,0 +1,2121 @@
+{
+	"id": "top-k",
+	"text": "To find the k largest items, or the kth largest, you don't need to sort everything. Keep a min heap of size k. Java's PriorityQueue is a min heap by default, so peek and poll give the smallest item. Offer each number. Whenever the heap grows past k, poll removes the smallest. What survives is the k largest seen so far, and the top of the heap, the smallest survivor, is the kth largest. Here that's seven. Each offer and poll costs O of log k, so the total is O of n log k, with O of k space, compared with O of n log n for sorting. Printing a heap doesn't show sorted order, so copy it into a list and sort that. For the k smallest, flip it: a max heap built with reverse order.",
+	"code": "int[] nums = { 5, 1, 9, 3, 7, 2, 8 };\nint k = 3;\nPriorityQueue<Integer> heap = new PriorityQueue<>();  // min-heap\nfor (int x : nums) {\n    heap.offer(x);\n    if (heap.size() > k) heap.poll();   // drop the smallest\n}",
+	"contentHash": "bd20bcd1d2a9a9bb",
+	"wordTimings": [
+		{
+			"word": "To",
+			"start": 0,
+			"end": 0.2
+		},
+		{
+			"word": "find",
+			"start": 0.2,
+			"end": 0.533
+		},
+		{
+			"word": "the",
+			"start": 0.533,
+			"end": 0.688
+		},
+		{
+			"word": "k",
+			"start": 0.688,
+			"end": 0.932
+		},
+		{
+			"word": "largest",
+			"start": 0.932,
+			"end": 1.443
+		},
+		{
+			"word": "items,",
+			"start": 1.443,
+			"end": 1.82
+		},
+		{
+			"word": "or",
+			"start": 1.997,
+			"end": 2.197
+		},
+		{
+			"word": "the",
+			"start": 2.197,
+			"end": 2.353
+		},
+		{
+			"word": "kth",
+			"start": 2.353,
+			"end": 2.996
+		},
+		{
+			"word": "largest,",
+			"start": 2.996,
+			"end": 3.507
+		},
+		{
+			"word": "you",
+			"start": 3.684,
+			"end": 3.884
+		},
+		{
+			"word": "don't",
+			"start": 3.884,
+			"end": 4.217
+		},
+		{
+			"word": "need",
+			"start": 4.217,
+			"end": 4.505
+		},
+		{
+			"word": "to",
+			"start": 4.505,
+			"end": 4.705
+		},
+		{
+			"word": "sort",
+			"start": 4.705,
+			"end": 5.038
+		},
+		{
+			"word": "everything.",
+			"start": 5.038,
+			"end": 5.504
+		},
+		{
+			"word": "Keep",
+			"start": 5.824,
+			"end": 6.112
+		},
+		{
+			"word": "a",
+			"start": 6.112,
+			"end": 6.312
+		},
+		{
+			"word": "min",
+			"start": 6.312,
+			"end": 6.555,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "heap",
+			"start": 6.555,
+			"end": 6.844,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "of",
+			"start": 6.844,
+			"end": 6.999
+		},
+		{
+			"word": "size",
+			"start": 6.999,
+			"end": 7.287
+		},
+		{
+			"word": "k.",
+			"start": 7.287,
+			"end": 7.531
+		},
+		{
+			"word": "Java's",
+			"start": 8.181,
+			"end": 8.634,
+			"paragraphBreak": true
+		},
+		{
+			"word": "PriorityQueue",
+			"start": 8.634,
+			"end": 9.468
+		},
+		{
+			"word": "is",
+			"start": 9.468,
+			"end": 9.635
+		},
+		{
+			"word": "a",
+			"start": 9.635,
+			"end": 9.849
+		},
+		{
+			"word": "min",
+			"start": 9.849,
+			"end": 10.112
+		},
+		{
+			"word": "heap",
+			"start": 10.112,
+			"end": 10.421
+		},
+		{
+			"word": "by",
+			"start": 10.421,
+			"end": 10.684
+		},
+		{
+			"word": "default,",
+			"start": 10.684,
+			"end": 11.089
+		},
+		{
+			"word": "so",
+			"start": 11.28,
+			"end": 11.542
+		},
+		{
+			"word": "peek",
+			"start": 11.542,
+			"end": 11.852
+		},
+		{
+			"word": "and",
+			"start": 11.852,
+			"end": 12.066
+		},
+		{
+			"word": "poll",
+			"start": 12.066,
+			"end": 12.376
+		},
+		{
+			"word": "give",
+			"start": 12.376,
+			"end": 12.638
+		},
+		{
+			"word": "the",
+			"start": 12.638,
+			"end": 12.805
+		},
+		{
+			"word": "smallest",
+			"start": 12.805,
+			"end": 13.306
+		},
+		{
+			"word": "item.",
+			"start": 13.306,
+			"end": 13.663
+		},
+		{
+			"word": "Offer",
+			"start": 13.983,
+			"end": 14.302
+		},
+		{
+			"word": "each",
+			"start": 14.302,
+			"end": 14.679
+		},
+		{
+			"word": "number.",
+			"start": 14.679,
+			"end": 15.114
+		},
+		{
+			"word": "Whenever",
+			"start": 15.434,
+			"end": 15.865
+		},
+		{
+			"word": "the",
+			"start": 15.865,
+			"end": 16.042
+		},
+		{
+			"word": "heap",
+			"start": 16.042,
+			"end": 16.371
+		},
+		{
+			"word": "grows",
+			"start": 16.371,
+			"end": 16.751
+		},
+		{
+			"word": "past",
+			"start": 16.751,
+			"end": 17.081
+		},
+		{
+			"word": "k,",
+			"start": 17.081,
+			"end": 17.359
+		},
+		{
+			"word": "poll",
+			"start": 17.562,
+			"end": 17.891
+		},
+		{
+			"word": "removes",
+			"start": 17.891,
+			"end": 18.373
+		},
+		{
+			"word": "the",
+			"start": 18.373,
+			"end": 18.55
+		},
+		{
+			"word": "smallest.",
+			"start": 18.55,
+			"end": 19.082
+		},
+		{
+			"word": "What",
+			"start": 19.402,
+			"end": 19.67
+		},
+		{
+			"word": "survives",
+			"start": 19.67,
+			"end": 20.133
+		},
+		{
+			"word": "is",
+			"start": 20.133,
+			"end": 20.304
+		},
+		{
+			"word": "the",
+			"start": 20.304,
+			"end": 20.475
+		},
+		{
+			"word": "k",
+			"start": 20.475,
+			"end": 20.743
+		},
+		{
+			"word": "largest",
+			"start": 20.743,
+			"end": 21.304
+		},
+		{
+			"word": "seen",
+			"start": 21.304,
+			"end": 21.621
+		},
+		{
+			"word": "so",
+			"start": 21.621,
+			"end": 21.889
+		},
+		{
+			"word": "far,",
+			"start": 21.889,
+			"end": 22.206
+		},
+		{
+			"word": "and",
+			"start": 22.401,
+			"end": 22.62
+		},
+		{
+			"word": "the",
+			"start": 22.62,
+			"end": 22.791
+		},
+		{
+			"word": "top",
+			"start": 22.791,
+			"end": 23.108
+		},
+		{
+			"word": "of",
+			"start": 23.108,
+			"end": 23.279
+		},
+		{
+			"word": "the",
+			"start": 23.279,
+			"end": 23.449
+		},
+		{
+			"word": "heap,",
+			"start": 23.449,
+			"end": 23.766
+		},
+		{
+			"word": "the",
+			"start": 23.961,
+			"end": 24.132
+		},
+		{
+			"word": "smallest",
+			"start": 24.132,
+			"end": 24.644
+		},
+		{
+			"word": "survivor,",
+			"start": 24.644,
+			"end": 25.107
+		},
+		{
+			"word": "is",
+			"start": 25.302,
+			"end": 25.473
+		},
+		{
+			"word": "the",
+			"start": 25.473,
+			"end": 25.644
+		},
+		{
+			"word": "kth",
+			"start": 25.644,
+			"end": 26.351
+		},
+		{
+			"word": "largest.",
+			"start": 26.351,
+			"end": 26.911
+		},
+		{
+			"word": "Here",
+			"start": 27.231,
+			"end": 27.544
+		},
+		{
+			"word": "that's",
+			"start": 27.544,
+			"end": 27.914
+		},
+		{
+			"word": "seven.",
+			"start": 27.914,
+			"end": 28.341
+		},
+		{
+			"word": "Each",
+			"start": 28.991,
+			"end": 29.316,
+			"paragraphBreak": true
+		},
+		{
+			"word": "offer",
+			"start": 29.316,
+			"end": 29.591
+		},
+		{
+			"word": "and",
+			"start": 29.591,
+			"end": 29.816
+		},
+		{
+			"word": "poll",
+			"start": 29.816,
+			"end": 30.141
+		},
+		{
+			"word": "costs",
+			"start": 30.141,
+			"end": 30.516
+		},
+		{
+			"word": "O",
+			"start": 30.516,
+			"end": 30.741
+		},
+		{
+			"word": "of",
+			"start": 30.741,
+			"end": 30.916
+		},
+		{
+			"word": "log",
+			"start": 30.916,
+			"end": 31.191
+		},
+		{
+			"word": "k,",
+			"start": 31.191,
+			"end": 31.466
+		},
+		{
+			"word": "so",
+			"start": 31.666,
+			"end": 31.941
+		},
+		{
+			"word": "the",
+			"start": 31.941,
+			"end": 32.116
+		},
+		{
+			"word": "total",
+			"start": 32.116,
+			"end": 32.541
+		},
+		{
+			"word": "is",
+			"start": 32.541,
+			"end": 32.716
+		},
+		{
+			"word": "O",
+			"start": 32.716,
+			"end": 32.942
+		},
+		{
+			"word": "of",
+			"start": 32.942,
+			"end": 33.117
+		},
+		{
+			"word": "n",
+			"start": 33.117,
+			"end": 33.342
+		},
+		{
+			"word": "log",
+			"start": 33.342,
+			"end": 33.617
+		},
+		{
+			"word": "k,",
+			"start": 33.617,
+			"end": 33.892
+		},
+		{
+			"word": "with",
+			"start": 34.092,
+			"end": 34.317
+		},
+		{
+			"word": "O",
+			"start": 34.317,
+			"end": 34.542
+		},
+		{
+			"word": "of",
+			"start": 34.542,
+			"end": 34.717
+		},
+		{
+			"word": "k",
+			"start": 34.717,
+			"end": 34.992
+		},
+		{
+			"word": "space,",
+			"start": 34.992,
+			"end": 35.367
+		},
+		{
+			"word": "compared",
+			"start": 35.567,
+			"end": 36.042
+		},
+		{
+			"word": "with",
+			"start": 36.042,
+			"end": 36.267
+		},
+		{
+			"word": "O",
+			"start": 36.267,
+			"end": 36.492
+		},
+		{
+			"word": "of",
+			"start": 36.492,
+			"end": 36.667
+		},
+		{
+			"word": "n",
+			"start": 36.667,
+			"end": 36.892
+		},
+		{
+			"word": "log",
+			"start": 36.892,
+			"end": 37.167
+		},
+		{
+			"word": "n",
+			"start": 37.167,
+			"end": 37.393
+		},
+		{
+			"word": "for",
+			"start": 37.393,
+			"end": 37.668
+		},
+		{
+			"word": "sorting.",
+			"start": 37.668,
+			"end": 38.143
+		},
+		{
+			"word": "Printing",
+			"start": 38.463,
+			"end": 38.84
+		},
+		{
+			"word": "a",
+			"start": 38.84,
+			"end": 39.018
+		},
+		{
+			"word": "heap",
+			"start": 39.018,
+			"end": 39.276
+		},
+		{
+			"word": "doesn't",
+			"start": 39.276,
+			"end": 39.613
+		},
+		{
+			"word": "show",
+			"start": 39.613,
+			"end": 39.831
+		},
+		{
+			"word": "sorted",
+			"start": 39.831,
+			"end": 40.208
+		},
+		{
+			"word": "order,",
+			"start": 40.208,
+			"end": 40.506
+		},
+		{
+			"word": "so",
+			"start": 40.665,
+			"end": 40.883
+		},
+		{
+			"word": "copy",
+			"start": 40.883,
+			"end": 41.18
+		},
+		{
+			"word": "it",
+			"start": 41.18,
+			"end": 41.319
+		},
+		{
+			"word": "into",
+			"start": 41.319,
+			"end": 41.577
+		},
+		{
+			"word": "a",
+			"start": 41.577,
+			"end": 41.756
+		},
+		{
+			"word": "list",
+			"start": 41.756,
+			"end": 42.014
+		},
+		{
+			"word": "and",
+			"start": 42.014,
+			"end": 42.192
+		},
+		{
+			"word": "sort",
+			"start": 42.192,
+			"end": 42.49
+		},
+		{
+			"word": "that.",
+			"start": 42.49,
+			"end": 42.708
+		},
+		{
+			"word": "For",
+			"start": 43.028,
+			"end": 43.276
+		},
+		{
+			"word": "the",
+			"start": 43.276,
+			"end": 43.434
+		},
+		{
+			"word": "k",
+			"start": 43.434,
+			"end": 43.682
+		},
+		{
+			"word": "smallest,",
+			"start": 43.682,
+			"end": 44.156
+		},
+		{
+			"word": "flip",
+			"start": 44.336,
+			"end": 44.629
+		},
+		{
+			"word": "it:",
+			"start": 44.629,
+			"end": 44.787
+		},
+		{
+			"word": "a",
+			"start": 44.968,
+			"end": 45.17
+		},
+		{
+			"word": "max",
+			"start": 45.17,
+			"end": 45.464
+		},
+		{
+			"word": "heap",
+			"start": 45.464,
+			"end": 45.757
+		},
+		{
+			"word": "built",
+			"start": 45.757,
+			"end": 46.05
+		},
+		{
+			"word": "with",
+			"start": 46.05,
+			"end": 46.253
+		},
+		{
+			"word": "reverse",
+			"start": 46.253,
+			"end": 46.636
+		},
+		{
+			"word": "order.",
+			"start": 46.636,
+			"end": 46.975
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"nums": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "[] nums ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " { ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "5",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "1",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "9",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "3",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "7",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "2",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "8",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": " };",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"k": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " k ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "3",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"heap": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "PriorityQueue<",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "Integer",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "> heap ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " PriorityQueue<>();  ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "// min-heap",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"for": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "for",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " x ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": ":",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " nums) {",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"offer": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    heap.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "offer",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(x);",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"poll": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "if",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (heap.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "size",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "() ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": ">",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " k) heap.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "poll",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "();   ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "// drop the smallest",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"peek": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(heap.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "peek",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "());",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o1:shown/0": {
+							"tokens": [
+								{
+									"text": "7",
+									"type": "default",
+									"color": "#79B8FF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o1:shown/0"
+					]
+				},
+				"cx": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// O(n log k) time, O(k) space",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"top": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "List<",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "Integer",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "> top ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ArrayList<>(heap);",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"sort": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "top.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "sort",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(Comparator.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "reverseOrder",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "());",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"p": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(top);",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o2:shown/0": {
+							"tokens": [
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "9",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "8",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "7",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "]",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o2:shown/0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"nums",
+					"k",
+					"heap",
+					"for",
+					"offer",
+					"poll",
+					"close"
+				],
+				"state": {
+					"nums": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"k": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"heap": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"offer": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"poll": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"nums",
+					"k",
+					"heap",
+					"for",
+					"offer",
+					"poll",
+					"close"
+				],
+				"state": {
+					"nums": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"k": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"heap": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"offer": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"poll": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"nums",
+					"k",
+					"heap",
+					"for",
+					"offer",
+					"poll",
+					"close"
+				],
+				"state": {
+					"nums": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"k": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"heap": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"offer": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"poll": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"nums",
+					"k",
+					"heap",
+					"for",
+					"offer",
+					"poll",
+					"close"
+				],
+				"state": {
+					"nums": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"k": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"heap": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"offer": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"poll": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 2,
+					"charOffset": 54,
+					"textLength": 11,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"nums",
+					"k",
+					"heap",
+					"for",
+					"offer",
+					"poll",
+					"close"
+				],
+				"state": {
+					"nums": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"k": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"heap": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"offer": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"poll": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 4,
+					"charOffset": 4,
+					"textLength": 13,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"nums",
+					"k",
+					"heap",
+					"for",
+					"offer",
+					"poll",
+					"close"
+				],
+				"state": {
+					"nums": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"k": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"heap": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"offer": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"poll": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 5,
+					"charOffset": 25,
+					"textLength": 11,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"nums",
+					"k",
+					"heap",
+					"for",
+					"offer",
+					"poll",
+					"close"
+				],
+				"state": {
+					"nums": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"k": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"heap": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"offer": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"poll": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"nums",
+					"k",
+					"heap",
+					"for",
+					"offer",
+					"poll",
+					"close",
+					"peek"
+				],
+				"state": {
+					"nums": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"k": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"heap": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"offer": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"poll": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"peek": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"nums",
+					"k",
+					"heap",
+					"for",
+					"offer",
+					"poll",
+					"close",
+					"peek",
+					"cx"
+				],
+				"state": {
+					"nums": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"k": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"heap": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"offer": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"poll": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"peek": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"cx": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 9,
+				"lineOrder": [
+					"nums",
+					"k",
+					"heap",
+					"for",
+					"offer",
+					"poll",
+					"close",
+					"peek",
+					"cx",
+					"top",
+					"sort",
+					"p"
+				],
+				"state": {
+					"nums": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"k": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"heap": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"offer": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"poll": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"peek": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"cx": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"top": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"sort": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"p": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 10,
+				"lineOrder": [
+					"nums",
+					"k",
+					"heap",
+					"for",
+					"offer",
+					"poll",
+					"close",
+					"peek",
+					"cx",
+					"top",
+					"sort",
+					"p"
+				],
+				"state": {
+					"nums": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"k": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"heap": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"offer": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"poll": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"peek": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						}
+					},
+					"cx": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"top": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"sort": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"p": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 10,
+					"charOffset": 9,
+					"textLength": 25,
+					"type": "hand"
+				},
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "largest",
+			"at": "largest",
+			"nth": 1
+		},
+		{
+			"name": "min",
+			"at": "min",
+			"nth": 1
+		},
+		{
+			"name": "PriorityQueue",
+			"at": "PriorityQueue"
+		},
+		{
+			"name": "Offer",
+			"at": "Offer",
+			"nth": 1
+		},
+		{
+			"name": "grows",
+			"at": "grows"
+		},
+		{
+			"name": "survives",
+			"at": "survives"
+		},
+		{
+			"name": "seven",
+			"at": "seven"
+		},
+		{
+			"name": "total",
+			"at": "total"
+		},
+		{
+			"name": "Printing",
+			"at": "Printing"
+		},
+		{
+			"name": "flip",
+			"at": "flip"
+		}
+	],
+	"stepTimes": [
+		0,
+		0.782,
+		6.162,
+		8.484,
+		13.833,
+		16.221,
+		19.520000000000003,
+		27.764000000000003,
+		31.966,
+		38.313,
+		44.186
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 138
+	},
+	"groupId": "dsa-search-heaps",
+	"groupTitle": "Top K",
+	"isFirstInGroup": true,
+	"audioFile": "top-k.c77d875e.webm"
+}

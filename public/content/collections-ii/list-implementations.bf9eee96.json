@@ -1,0 +1,2064 @@
+{
+	"id": "list-implementations",
+	"text": "Pick a List implementation by the operations your algorithm does most. An ArrayList stores items in one array. Reading by index is O of one: it jumps straight to the slot. Adding at the end is O of one amortized. Now and then the array fills up and gets copied into a bigger one, but averaged over many adds that cost is constant. Inserting or removing near the start or the middle is O of n, because every later item shifts over. A LinkedList is a chain of nodes. Removing at the very front is O of one. But get by index must walk the chain, so it's O of n, and inserting at an index walks there first. In practice, ArrayList wins almost every time. Its items sit side by side in memory, which the CPU cache loves.",
+	"code": "List<Integer> a = new ArrayList<>(List.of(10, 20, 30, 40));\nIO.println(a.get(2));    // O(1) jump to slot\na.add(50);               // O(1) amortized\na.add(1, 15);            // O(n) shift later items\na.remove(0);             // O(n) shift everything",
+	"contentHash": "f62d46b0972ada67",
+	"wordTimings": [
+		{
+			"word": "Pick",
+			"start": 0,
+			"end": 0.286
+		},
+		{
+			"word": "a",
+			"start": 0.286,
+			"end": 0.519
+		},
+		{
+			"word": "List",
+			"start": 0.519,
+			"end": 0.857
+		},
+		{
+			"word": "implementation",
+			"start": 0.857,
+			"end": 1.766
+		},
+		{
+			"word": "by",
+			"start": 1.766,
+			"end": 2.051
+		},
+		{
+			"word": "the",
+			"start": 2.051,
+			"end": 2.233
+		},
+		{
+			"word": "operations",
+			"start": 2.233,
+			"end": 2.986
+		},
+		{
+			"word": "your",
+			"start": 2.986,
+			"end": 3.22
+		},
+		{
+			"word": "algorithm",
+			"start": 3.22,
+			"end": 3.869
+		},
+		{
+			"word": "does",
+			"start": 3.869,
+			"end": 4.155
+		},
+		{
+			"word": "most.",
+			"start": 4.155,
+			"end": 4.544
+		},
+		{
+			"word": "An",
+			"start": 5.194,
+			"end": 5.368,
+			"paragraphBreak": true
+		},
+		{
+			"word": "ArrayList",
+			"start": 5.368,
+			"end": 5.94,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "stores",
+			"start": 5.94,
+			"end": 6.362
+		},
+		{
+			"word": "items",
+			"start": 6.362,
+			"end": 6.785
+		},
+		{
+			"word": "in",
+			"start": 6.785,
+			"end": 7.008
+		},
+		{
+			"word": "one",
+			"start": 7.008,
+			"end": 7.282
+		},
+		{
+			"word": "array.",
+			"start": 7.282,
+			"end": 7.605
+		},
+		{
+			"word": "Reading",
+			"start": 7.925,
+			"end": 8.29
+		},
+		{
+			"word": "by",
+			"start": 8.29,
+			"end": 8.526
+		},
+		{
+			"word": "index",
+			"start": 8.526,
+			"end": 8.891
+		},
+		{
+			"word": "is",
+			"start": 8.891,
+			"end": 9.041
+		},
+		{
+			"word": "O",
+			"start": 9.041,
+			"end": 9.234
+		},
+		{
+			"word": "of",
+			"start": 9.234,
+			"end": 9.384
+		},
+		{
+			"word": "one:",
+			"start": 9.384,
+			"end": 9.621
+		},
+		{
+			"word": "it",
+			"start": 9.792,
+			"end": 9.943
+		},
+		{
+			"word": "jumps",
+			"start": 9.943,
+			"end": 10.308
+		},
+		{
+			"word": "straight",
+			"start": 10.308,
+			"end": 10.673
+		},
+		{
+			"word": "to",
+			"start": 10.673,
+			"end": 10.866
+		},
+		{
+			"word": "the",
+			"start": 10.866,
+			"end": 11.016
+		},
+		{
+			"word": "slot.",
+			"start": 11.016,
+			"end": 11.338
+		},
+		{
+			"word": "Adding",
+			"start": 11.658,
+			"end": 11.995
+		},
+		{
+			"word": "at",
+			"start": 11.995,
+			"end": 12.177
+		},
+		{
+			"word": "the",
+			"start": 12.177,
+			"end": 12.359
+		},
+		{
+			"word": "end",
+			"start": 12.359,
+			"end": 12.644
+		},
+		{
+			"word": "is",
+			"start": 12.644,
+			"end": 12.826
+		},
+		{
+			"word": "O",
+			"start": 12.826,
+			"end": 13.059
+		},
+		{
+			"word": "of",
+			"start": 13.059,
+			"end": 13.241
+		},
+		{
+			"word": "one",
+			"start": 13.241,
+			"end": 13.527
+		},
+		{
+			"word": "amortized.",
+			"start": 13.527,
+			"end": 14.175
+		},
+		{
+			"word": "Now",
+			"start": 14.495,
+			"end": 14.758
+		},
+		{
+			"word": "and",
+			"start": 14.758,
+			"end": 14.973
+		},
+		{
+			"word": "then",
+			"start": 14.973,
+			"end": 15.235
+		},
+		{
+			"word": "the",
+			"start": 15.235,
+			"end": 15.402
+		},
+		{
+			"word": "array",
+			"start": 15.402,
+			"end": 15.712
+		},
+		{
+			"word": "fills",
+			"start": 15.712,
+			"end": 16.022
+		},
+		{
+			"word": "up",
+			"start": 16.022,
+			"end": 16.237
+		},
+		{
+			"word": "and",
+			"start": 16.237,
+			"end": 16.452
+		},
+		{
+			"word": "gets",
+			"start": 16.452,
+			"end": 16.762
+		},
+		{
+			"word": "copied",
+			"start": 16.762,
+			"end": 17.168
+		},
+		{
+			"word": "into",
+			"start": 17.168,
+			"end": 17.478
+		},
+		{
+			"word": "a",
+			"start": 17.478,
+			"end": 17.693
+		},
+		{
+			"word": "bigger",
+			"start": 17.693,
+			"end": 18.003
+		},
+		{
+			"word": "one,",
+			"start": 18.003,
+			"end": 18.265
+		},
+		{
+			"word": "but",
+			"start": 18.456,
+			"end": 18.719
+		},
+		{
+			"word": "averaged",
+			"start": 18.719,
+			"end": 19.172
+		},
+		{
+			"word": "over",
+			"start": 19.172,
+			"end": 19.482
+		},
+		{
+			"word": "many",
+			"start": 19.482,
+			"end": 19.792
+		},
+		{
+			"word": "adds",
+			"start": 19.792,
+			"end": 20.055
+		},
+		{
+			"word": "that",
+			"start": 20.055,
+			"end": 20.317
+		},
+		{
+			"word": "cost",
+			"start": 20.317,
+			"end": 20.628
+		},
+		{
+			"word": "is",
+			"start": 20.628,
+			"end": 20.795
+		},
+		{
+			"word": "constant.",
+			"start": 20.795,
+			"end": 21.343
+		},
+		{
+			"word": "Inserting",
+			"start": 21.993,
+			"end": 22.528,
+			"paragraphBreak": true
+		},
+		{
+			"word": "or",
+			"start": 22.528,
+			"end": 22.757
+		},
+		{
+			"word": "removing",
+			"start": 22.757,
+			"end": 23.292
+		},
+		{
+			"word": "near",
+			"start": 23.292,
+			"end": 23.572
+		},
+		{
+			"word": "the",
+			"start": 23.572,
+			"end": 23.75
+		},
+		{
+			"word": "start",
+			"start": 23.75,
+			"end": 24.183
+		},
+		{
+			"word": "or",
+			"start": 24.183,
+			"end": 24.412
+		},
+		{
+			"word": "the",
+			"start": 24.412,
+			"end": 24.59
+		},
+		{
+			"word": "middle",
+			"start": 24.59,
+			"end": 24.972
+		},
+		{
+			"word": "is",
+			"start": 24.972,
+			"end": 25.15
+		},
+		{
+			"word": "O",
+			"start": 25.15,
+			"end": 25.379
+		},
+		{
+			"word": "of",
+			"start": 25.379,
+			"end": 25.558
+		},
+		{
+			"word": "n,",
+			"start": 25.558,
+			"end": 25.787
+		},
+		{
+			"word": "because",
+			"start": 25.99,
+			"end": 26.372
+		},
+		{
+			"word": "every",
+			"start": 26.372,
+			"end": 26.703
+		},
+		{
+			"word": "later",
+			"start": 26.703,
+			"end": 27.085
+		},
+		{
+			"word": "item",
+			"start": 27.085,
+			"end": 27.467
+		},
+		{
+			"word": "shifts",
+			"start": 27.467,
+			"end": 27.849
+		},
+		{
+			"word": "over.",
+			"start": 27.849,
+			"end": 28.18
+		},
+		{
+			"word": "A",
+			"start": 28.83,
+			"end": 29.031,
+			"paragraphBreak": true
+		},
+		{
+			"word": "LinkedList",
+			"start": 29.031,
+			"end": 29.589,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "is",
+			"start": 29.589,
+			"end": 29.745
+		},
+		{
+			"word": "a",
+			"start": 29.745,
+			"end": 29.946
+		},
+		{
+			"word": "chain",
+			"start": 29.946,
+			"end": 30.28
+		},
+		{
+			"word": "of",
+			"start": 30.28,
+			"end": 30.437
+		},
+		{
+			"word": "nodes.",
+			"start": 30.437,
+			"end": 30.771
+		},
+		{
+			"word": "Removing",
+			"start": 31.091,
+			"end": 31.586
+		},
+		{
+			"word": "at",
+			"start": 31.586,
+			"end": 31.75
+		},
+		{
+			"word": "the",
+			"start": 31.75,
+			"end": 31.915
+		},
+		{
+			"word": "very",
+			"start": 31.915,
+			"end": 32.221
+		},
+		{
+			"word": "front",
+			"start": 32.221,
+			"end": 32.574
+		},
+		{
+			"word": "is",
+			"start": 32.574,
+			"end": 32.739
+		},
+		{
+			"word": "O",
+			"start": 32.739,
+			"end": 32.95
+		},
+		{
+			"word": "of",
+			"start": 32.95,
+			"end": 33.115
+		},
+		{
+			"word": "one.",
+			"start": 33.115,
+			"end": 33.374
+		},
+		{
+			"word": "But",
+			"start": 33.694,
+			"end": 33.942
+		},
+		{
+			"word": "get",
+			"start": 33.942,
+			"end": 34.19
+		},
+		{
+			"word": "by",
+			"start": 34.19,
+			"end": 34.438
+		},
+		{
+			"word": "index",
+			"start": 34.438,
+			"end": 34.822
+		},
+		{
+			"word": "must",
+			"start": 34.822,
+			"end": 35.115
+		},
+		{
+			"word": "walk",
+			"start": 35.115,
+			"end": 35.409
+		},
+		{
+			"word": "the",
+			"start": 35.409,
+			"end": 35.566
+		},
+		{
+			"word": "chain,",
+			"start": 35.566,
+			"end": 35.905
+		},
+		{
+			"word": "so",
+			"start": 36.085,
+			"end": 36.333
+		},
+		{
+			"word": "it's",
+			"start": 36.333,
+			"end": 36.536
+		},
+		{
+			"word": "O",
+			"start": 36.536,
+			"end": 36.74
+		},
+		{
+			"word": "of",
+			"start": 36.74,
+			"end": 36.897
+		},
+		{
+			"word": "n,",
+			"start": 36.897,
+			"end": 37.1
+		},
+		{
+			"word": "and",
+			"start": 37.281,
+			"end": 37.484
+		},
+		{
+			"word": "inserting",
+			"start": 37.484,
+			"end": 37.958
+		},
+		{
+			"word": "at",
+			"start": 37.958,
+			"end": 38.116
+		},
+		{
+			"word": "an",
+			"start": 38.116,
+			"end": 38.274
+		},
+		{
+			"word": "index",
+			"start": 38.274,
+			"end": 38.657
+		},
+		{
+			"word": "walks",
+			"start": 38.657,
+			"end": 38.995
+		},
+		{
+			"word": "there",
+			"start": 38.995,
+			"end": 39.244
+		},
+		{
+			"word": "first.",
+			"start": 39.244,
+			"end": 39.582
+		},
+		{
+			"word": "In",
+			"start": 40.232,
+			"end": 40.464,
+			"paragraphBreak": true
+		},
+		{
+			"word": "practice,",
+			"start": 40.464,
+			"end": 40.955
+		},
+		{
+			"word": "ArrayList",
+			"start": 41.161,
+			"end": 41.755
+		},
+		{
+			"word": "wins",
+			"start": 41.755,
+			"end": 42.091
+		},
+		{
+			"word": "almost",
+			"start": 42.091,
+			"end": 42.633
+		},
+		{
+			"word": "every",
+			"start": 42.633,
+			"end": 42.968
+		},
+		{
+			"word": "time.",
+			"start": 42.968,
+			"end": 43.304
+		},
+		{
+			"word": "Its",
+			"start": 43.624,
+			"end": 43.839
+		},
+		{
+			"word": "items",
+			"start": 43.839,
+			"end": 44.244
+		},
+		{
+			"word": "sit",
+			"start": 44.244,
+			"end": 44.506
+		},
+		{
+			"word": "side",
+			"start": 44.506,
+			"end": 44.816
+		},
+		{
+			"word": "by",
+			"start": 44.816,
+			"end": 45.078
+		},
+		{
+			"word": "side",
+			"start": 45.078,
+			"end": 45.388
+		},
+		{
+			"word": "in",
+			"start": 45.388,
+			"end": 45.602
+		},
+		{
+			"word": "memory,",
+			"start": 45.602,
+			"end": 46.008
+		},
+		{
+			"word": "which",
+			"start": 46.198,
+			"end": 46.508
+		},
+		{
+			"word": "the",
+			"start": 46.508,
+			"end": 46.675
+		},
+		{
+			"word": "CPU",
+			"start": 46.675,
+			"end": 47.319
+		},
+		{
+			"word": "cache",
+			"start": 47.319,
+			"end": 47.581
+		},
+		{
+			"word": "loves.",
+			"start": 47.581,
+			"end": 47.891
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"decl": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "List<",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "Integer",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "> a ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"impl:*/0": {
+							"tokens": [
+								{
+									"text": "ArrayList",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"ArrayList": [
+									{
+										"text": "ArrayList",
+										"type": "default",
+										"color": "#E1E4E8"
+									}
+								],
+								"LinkedList": [
+									{
+										"text": "LinkedList",
+										"type": "default",
+										"color": "#E1E4E8"
+									}
+								]
+							}
+						},
+						"p1": {
+							"tokens": [
+								{
+									"text": "<>(List.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "of",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "10",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "20",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "30",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "40",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "));",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0",
+						"impl:*/0",
+						"p1"
+					]
+				},
+				"get": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(a.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "get",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "2",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "));    ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "// ",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"impl:*/0": {
+							"tokens": [
+								{
+									"text": "O(1) jump to slot",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"O(1) jump to slot": [
+									{
+										"text": "O(1) jump to slot",
+										"type": "default",
+										"color": "#6A737D"
+									}
+								],
+								"O(n) walk the chain": [
+									{
+										"text": "O(n) walk the chain",
+										"type": "default",
+										"color": "#6A737D"
+									}
+								]
+							}
+						},
+						"o1:shown/0": {
+							"tokens": [
+								{
+									"text": "30",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"impl:*/0",
+						"o1:shown/0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 28,
+							"end": 40
+						},
+						{
+							"start": 28,
+							"end": 41
+						}
+					]
+				},
+				"add": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "a.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "add",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "50",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ");               ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "// O(1)",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"impl:*/0": {
+							"tokens": [
+								{
+									"text": " amortized",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								" amortized": [
+									{
+										"text": " amortized",
+										"type": "default",
+										"color": "#6A737D"
+									}
+								],
+								"": []
+							}
+						}
+					},
+					"partOrder": [
+						"p0",
+						"impl:*/0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 28,
+							"end": 42
+						}
+					]
+				},
+				"mid": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "a.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "add",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "1",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "15",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ");            ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "// O(n) ",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"impl:*/0": {
+							"tokens": [
+								{
+									"text": "shift later items",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"shift later items": [
+									{
+										"text": "shift later items",
+										"type": "default",
+										"color": "#6A737D"
+									}
+								],
+								"walk to index": [
+									{
+										"text": "walk to index",
+										"type": "default",
+										"color": "#6A737D"
+									}
+								]
+							}
+						}
+					},
+					"partOrder": [
+						"p0",
+						"impl:*/0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 33,
+							"end": 50
+						},
+						{
+							"start": 33,
+							"end": 46
+						}
+					]
+				},
+				"front": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "a.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "remove",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ");             ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "// ",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"impl:*/0": {
+							"tokens": [
+								{
+									"text": "O(n) shift everything",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"O(n) shift everything": [
+									{
+										"text": "O(n) shift everything",
+										"type": "default",
+										"color": "#6A737D"
+									}
+								],
+								"O(1) unlink head": [
+									{
+										"text": "O(1) unlink head",
+										"type": "default",
+										"color": "#6A737D"
+									}
+								]
+							}
+						}
+					},
+					"partOrder": [
+						"p0",
+						"impl:*/0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 28,
+							"end": 49
+						},
+						{
+							"start": 28,
+							"end": 44
+						}
+					]
+				},
+				"print": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(a);",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o2:shown/0": {
+							"tokens": [
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "15",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "20",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "30",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "40",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "50",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "]",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o2:shown/0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"decl",
+					"get",
+					"add",
+					"mid",
+					"front"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList",
+							"p1": true
+						},
+						"entering": true
+					},
+					"get": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) jump to slot",
+							"o1:shown/0": false
+						},
+						"entering": true
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": " amortized"
+						},
+						"entering": true
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "shift later items"
+						},
+						"entering": true
+					},
+					"front": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(n) shift everything"
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"decl",
+					"get",
+					"add",
+					"mid",
+					"front"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList",
+							"p1": true
+						}
+					},
+					"get": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) jump to slot",
+							"o1:shown/0": false
+						}
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": " amortized"
+						}
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "shift later items"
+						}
+					},
+					"front": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(n) shift everything"
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"decl",
+					"get",
+					"add",
+					"mid",
+					"front"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList",
+							"p1": true
+						}
+					},
+					"get": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) jump to slot",
+							"o1:shown/0": false
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": " amortized"
+						},
+						"dimmed": true
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "shift later items"
+						},
+						"dimmed": true
+					},
+					"front": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(n) shift everything"
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 0,
+					"charOffset": 22,
+					"textLength": 9,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"decl",
+					"get",
+					"add",
+					"mid",
+					"front"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"get": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) jump to slot",
+							"o1:shown/0": true
+						}
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": " amortized"
+						},
+						"dimmed": true
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "shift later items"
+						},
+						"dimmed": true
+					},
+					"front": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(n) shift everything"
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 1,
+						"start": 28,
+						"end": 40
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"decl",
+					"get",
+					"add",
+					"mid",
+					"front"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"get": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) jump to slot",
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": " amortized"
+						}
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "shift later items"
+						},
+						"dimmed": true
+					},
+					"front": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(n) shift everything"
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 2,
+						"start": 28,
+						"end": 42
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"decl",
+					"get",
+					"add",
+					"mid",
+					"front"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"get": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) jump to slot",
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": " amortized"
+						},
+						"dimmed": true
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "shift later items"
+						}
+					},
+					"front": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(n) shift everything"
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"decl",
+					"get",
+					"add",
+					"mid",
+					"front"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList",
+							"p1": true
+						}
+					},
+					"get": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) jump to slot",
+							"o1:shown/0": true
+						}
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": " amortized"
+						}
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "shift later items"
+						}
+					},
+					"front": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(n) shift everything"
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 3,
+						"start": 33,
+						"end": 50
+					},
+					{
+						"lineIndex": 4,
+						"start": 28,
+						"end": 49
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"decl",
+					"get",
+					"add",
+					"mid",
+					"front"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "LinkedList",
+							"p1": true
+						}
+					},
+					"get": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(n) walk the chain",
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": ""
+						},
+						"dimmed": true
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "walk to index"
+						},
+						"dimmed": true
+					},
+					"front": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) unlink head"
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 0,
+					"charOffset": 22,
+					"textLength": 10,
+					"type": "hand"
+				},
+				"bursts": [],
+				"sound": "whoosh"
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"decl",
+					"get",
+					"add",
+					"mid",
+					"front"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "LinkedList",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"get": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(n) walk the chain",
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": ""
+						},
+						"dimmed": true
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "walk to index"
+						},
+						"dimmed": true
+					},
+					"front": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) unlink head"
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 4,
+						"start": 28,
+						"end": 44
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 9,
+				"lineOrder": [
+					"decl",
+					"get",
+					"add",
+					"mid",
+					"front"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "LinkedList",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"get": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(n) walk the chain",
+							"o1:shown/0": true
+						}
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": ""
+						},
+						"dimmed": true
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "walk to index"
+						},
+						"dimmed": true
+					},
+					"front": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) unlink head"
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 1,
+						"start": 28,
+						"end": 41
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 10,
+				"lineOrder": [
+					"decl",
+					"get",
+					"add",
+					"mid",
+					"front"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "LinkedList",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"get": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(n) walk the chain",
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": ""
+						},
+						"dimmed": true
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "walk to index"
+						}
+					},
+					"front": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) unlink head"
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 3,
+						"start": 33,
+						"end": 46
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 11,
+				"lineOrder": [
+					"decl",
+					"get",
+					"add",
+					"mid",
+					"front",
+					"print"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList",
+							"p1": true
+						}
+					},
+					"get": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) jump to slot",
+							"o1:shown/0": true
+						}
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": " amortized"
+						}
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "shift later items"
+						}
+					},
+					"front": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(n) shift everything"
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 0,
+					"charOffset": 22,
+					"textLength": 9,
+					"type": "hand"
+				},
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "operations",
+			"at": "operations"
+		},
+		{
+			"name": "stores",
+			"at": "stores"
+		},
+		{
+			"name": "index",
+			"at": "index",
+			"nth": 1
+		},
+		{
+			"name": "amortized",
+			"at": "amortized"
+		},
+		{
+			"name": "middle",
+			"at": "middle"
+		},
+		{
+			"name": "shifts",
+			"at": "shifts"
+		},
+		{
+			"name": "chain",
+			"at": "chain",
+			"nth": 1
+		},
+		{
+			"name": "front",
+			"at": "front",
+			"nth": 1
+		},
+		{
+			"name": "walk",
+			"at": "walk"
+		},
+		{
+			"name": "walks",
+			"at": "walks"
+		},
+		{
+			"name": "practice",
+			"at": "practice"
+		}
+	],
+	"stepTimes": [
+		0,
+		2.083,
+		5.79,
+		8.376,
+		13.376999999999999,
+		24.44,
+		27.317,
+		29.796000000000003,
+		32.071,
+		34.965,
+		38.507,
+		40.314
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 139
+	},
+	"groupId": "collections-ii-lists-sets",
+	"groupTitle": "Interfaces, Lists and Sets",
+	"isFirstInGroup": false,
+	"audioFile": "list-implementations.30af11ca.webm"
+}

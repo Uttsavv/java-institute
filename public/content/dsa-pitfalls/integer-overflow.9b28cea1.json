@@ -1,0 +1,1330 @@
+{
+	"id": "integer-overflow",
+	"text": "An int tops out at Integer.MAX_VALUE, a bit over two point one billion. Problem limits like ten to the ninth blow past that the moment you multiply. Multiply fifty thousand by fifty thousand and the result wraps around to a negative number. No error, just a wrong answer. Storing it in a long doesn't help. The multiplication already happened in int arithmetic, before the assignment. The fix is to make one operand a long first. Writing one L times a times b promotes the whole expression to long, and you get two point five billion. When you'd rather fail loudly, Math.multiplyExact and addExact throw an ArithmeticException on overflow instead of wrapping.",
+	"code": "IO.println(Integer.MAX_VALUE);",
+	"contentHash": "61a76169bef7ff71",
+	"wordTimings": [
+		{
+			"word": "An",
+			"start": 0,
+			"end": 0.166
+		},
+		{
+			"word": "int",
+			"start": 0.166,
+			"end": 0.427
+		},
+		{
+			"word": "tops",
+			"start": 0.427,
+			"end": 0.782
+		},
+		{
+			"word": "out",
+			"start": 0.782,
+			"end": 1.043
+		},
+		{
+			"word": "at",
+			"start": 1.043,
+			"end": 1.209
+		},
+		{
+			"word": "Integer.MAX_VALUE,",
+			"start": 1.209,
+			"end": 2.228,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "a",
+			"start": 2.418,
+			"end": 2.631
+		},
+		{
+			"word": "bit",
+			"start": 2.631,
+			"end": 2.892
+		},
+		{
+			"word": "over",
+			"start": 2.892,
+			"end": 3.2
+		},
+		{
+			"word": "two",
+			"start": 3.2,
+			"end": 3.461
+		},
+		{
+			"word": "point",
+			"start": 3.461,
+			"end": 3.816
+		},
+		{
+			"word": "one",
+			"start": 3.816,
+			"end": 4.077
+		},
+		{
+			"word": "billion.",
+			"start": 4.077,
+			"end": 4.48
+		},
+		{
+			"word": "Problem",
+			"start": 4.8,
+			"end": 5.295
+		},
+		{
+			"word": "limits",
+			"start": 5.295,
+			"end": 5.696
+		},
+		{
+			"word": "like",
+			"start": 5.696,
+			"end": 6.003
+		},
+		{
+			"word": "ten",
+			"start": 6.003,
+			"end": 6.262
+		},
+		{
+			"word": "to",
+			"start": 6.262,
+			"end": 6.474
+		},
+		{
+			"word": "the",
+			"start": 6.474,
+			"end": 6.639
+		},
+		{
+			"word": "ninth",
+			"start": 6.639,
+			"end": 6.993
+		},
+		{
+			"word": "blow",
+			"start": 6.993,
+			"end": 7.299
+		},
+		{
+			"word": "past",
+			"start": 7.299,
+			"end": 7.606
+		},
+		{
+			"word": "that",
+			"start": 7.606,
+			"end": 7.865
+		},
+		{
+			"word": "the",
+			"start": 7.865,
+			"end": 8.03
+		},
+		{
+			"word": "moment",
+			"start": 8.03,
+			"end": 8.478
+		},
+		{
+			"word": "you",
+			"start": 8.478,
+			"end": 8.691
+		},
+		{
+			"word": "multiply.",
+			"start": 8.691,
+			"end": 9.28
+		},
+		{
+			"word": "Multiply",
+			"start": 9.93,
+			"end": 10.574,
+			"paragraphBreak": true
+		},
+		{
+			"word": "fifty",
+			"start": 10.574,
+			"end": 10.961
+		},
+		{
+			"word": "thousand",
+			"start": 10.961,
+			"end": 11.451
+		},
+		{
+			"word": "by",
+			"start": 11.451,
+			"end": 11.734
+		},
+		{
+			"word": "fifty",
+			"start": 11.734,
+			"end": 12.121
+		},
+		{
+			"word": "thousand",
+			"start": 12.121,
+			"end": 12.61
+		},
+		{
+			"word": "and",
+			"start": 12.61,
+			"end": 12.842
+		},
+		{
+			"word": "the",
+			"start": 12.842,
+			"end": 13.023
+		},
+		{
+			"word": "result",
+			"start": 13.023,
+			"end": 13.461
+		},
+		{
+			"word": "wraps",
+			"start": 13.461,
+			"end": 13.796
+		},
+		{
+			"word": "around",
+			"start": 13.796,
+			"end": 14.234
+		},
+		{
+			"word": "to",
+			"start": 14.234,
+			"end": 14.466
+		},
+		{
+			"word": "a",
+			"start": 14.466,
+			"end": 14.698
+		},
+		{
+			"word": "negative",
+			"start": 14.698,
+			"end": 15.239
+		},
+		{
+			"word": "number.",
+			"start": 15.239,
+			"end": 15.626
+		},
+		{
+			"word": "No",
+			"start": 15.946,
+			"end": 16.217
+		},
+		{
+			"word": "error,",
+			"start": 16.217,
+			"end": 16.488
+		},
+		{
+			"word": "just",
+			"start": 16.684,
+			"end": 17.054
+		},
+		{
+			"word": "a",
+			"start": 17.054,
+			"end": 17.275
+		},
+		{
+			"word": "wrong",
+			"start": 17.275,
+			"end": 17.546
+		},
+		{
+			"word": "answer.",
+			"start": 17.546,
+			"end": 17.866
+		},
+		{
+			"word": "Storing",
+			"start": 18.516,
+			"end": 18.936,
+			"paragraphBreak": true
+		},
+		{
+			"word": "it",
+			"start": 18.936,
+			"end": 19.09
+		},
+		{
+			"word": "in",
+			"start": 19.09,
+			"end": 19.289
+		},
+		{
+			"word": "a",
+			"start": 19.289,
+			"end": 19.488
+		},
+		{
+			"word": "long",
+			"start": 19.488,
+			"end": 19.731
+		},
+		{
+			"word": "doesn't",
+			"start": 19.731,
+			"end": 20.106
+		},
+		{
+			"word": "help.",
+			"start": 20.106,
+			"end": 20.393
+		},
+		{
+			"word": "The",
+			"start": 20.713,
+			"end": 20.884
+		},
+		{
+			"word": "multiplication",
+			"start": 20.884,
+			"end": 21.74
+		},
+		{
+			"word": "already",
+			"start": 21.74,
+			"end": 22.205
+		},
+		{
+			"word": "happened",
+			"start": 22.205,
+			"end": 22.62
+		},
+		{
+			"word": "in",
+			"start": 22.62,
+			"end": 22.84
+		},
+		{
+			"word": "int",
+			"start": 22.84,
+			"end": 23.109
+		},
+		{
+			"word": "arithmetic,",
+			"start": 23.109,
+			"end": 23.721
+		},
+		{
+			"word": "before",
+			"start": 23.916,
+			"end": 24.332
+		},
+		{
+			"word": "the",
+			"start": 24.332,
+			"end": 24.503
+		},
+		{
+			"word": "assignment.",
+			"start": 24.503,
+			"end": 25.065
+		},
+		{
+			"word": "The",
+			"start": 25.385,
+			"end": 25.546
+		},
+		{
+			"word": "fix",
+			"start": 25.546,
+			"end": 25.845
+		},
+		{
+			"word": "is",
+			"start": 25.845,
+			"end": 26.005
+		},
+		{
+			"word": "to",
+			"start": 26.005,
+			"end": 26.212
+		},
+		{
+			"word": "make",
+			"start": 26.212,
+			"end": 26.51
+		},
+		{
+			"word": "one",
+			"start": 26.51,
+			"end": 26.763
+		},
+		{
+			"word": "operand",
+			"start": 26.763,
+			"end": 27.291
+		},
+		{
+			"word": "a",
+			"start": 27.291,
+			"end": 27.498
+		},
+		{
+			"word": "long",
+			"start": 27.498,
+			"end": 27.75
+		},
+		{
+			"word": "first.",
+			"start": 27.75,
+			"end": 28.095
+		},
+		{
+			"word": "Writing",
+			"start": 28.415,
+			"end": 28.83
+		},
+		{
+			"word": "one",
+			"start": 28.83,
+			"end": 29.098
+		},
+		{
+			"word": "L",
+			"start": 29.098,
+			"end": 29.318
+		},
+		{
+			"word": "times",
+			"start": 29.318,
+			"end": 29.684
+		},
+		{
+			"word": "a",
+			"start": 29.684,
+			"end": 29.903
+		},
+		{
+			"word": "times",
+			"start": 29.903,
+			"end": 30.269
+		},
+		{
+			"word": "b",
+			"start": 30.269,
+			"end": 30.538
+		},
+		{
+			"word": "promotes",
+			"start": 30.538,
+			"end": 31.05
+		},
+		{
+			"word": "the",
+			"start": 31.05,
+			"end": 31.221
+		},
+		{
+			"word": "whole",
+			"start": 31.221,
+			"end": 31.538
+		},
+		{
+			"word": "expression",
+			"start": 31.538,
+			"end": 32.1
+		},
+		{
+			"word": "to",
+			"start": 32.1,
+			"end": 32.319
+		},
+		{
+			"word": "long,",
+			"start": 32.319,
+			"end": 32.588
+		},
+		{
+			"word": "and",
+			"start": 32.783,
+			"end": 33.003
+		},
+		{
+			"word": "you",
+			"start": 33.003,
+			"end": 33.222
+		},
+		{
+			"word": "get",
+			"start": 33.222,
+			"end": 33.491
+		},
+		{
+			"word": "two",
+			"start": 33.491,
+			"end": 33.759
+		},
+		{
+			"word": "point",
+			"start": 33.759,
+			"end": 34.125
+		},
+		{
+			"word": "five",
+			"start": 34.125,
+			"end": 34.442
+		},
+		{
+			"word": "billion.",
+			"start": 34.442,
+			"end": 34.857
+		},
+		{
+			"word": "When",
+			"start": 35.507,
+			"end": 35.814,
+			"paragraphBreak": true
+		},
+		{
+			"word": "you'd",
+			"start": 35.814,
+			"end": 36.121
+		},
+		{
+			"word": "rather",
+			"start": 36.121,
+			"end": 36.484
+		},
+		{
+			"word": "fail",
+			"start": 36.484,
+			"end": 36.846
+		},
+		{
+			"word": "loudly,",
+			"start": 36.846,
+			"end": 37.32
+		},
+		{
+			"word": "Math.multiplyExact",
+			"start": 37.543,
+			"end": 39.133,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "and",
+			"start": 39.133,
+			"end": 39.384
+		},
+		{
+			"word": "addExact",
+			"start": 39.384,
+			"end": 40.026,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "throw",
+			"start": 40.026,
+			"end": 40.388
+		},
+		{
+			"word": "an",
+			"start": 40.388,
+			"end": 40.584
+		},
+		{
+			"word": "ArithmeticException",
+			"start": 40.584,
+			"end": 41.783
+		},
+		{
+			"word": "on",
+			"start": 41.783,
+			"end": 42.034
+		},
+		{
+			"word": "overflow",
+			"start": 42.034,
+			"end": 42.676
+		},
+		{
+			"word": "instead",
+			"start": 42.676,
+			"end": 43.15
+		},
+		{
+			"word": "of",
+			"start": 43.15,
+			"end": 43.345
+		},
+		{
+			"word": "wrapping.",
+			"start": 43.345,
+			"end": 43.763
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"max": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(Integer.MAX_VALUE);",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o1:shown/0": {
+							"tokens": [
+								{
+									"text": "2147483647",
+									"type": "default",
+									"color": "#79B8FF"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o1:shown/0"
+					]
+				},
+				"ab": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " a ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "50_000",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", b ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "50_000",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"bad": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(a ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "*",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " b);",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o2:shown/0": {
+							"tokens": [
+								{
+									"text": "-",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "1794967296",
+									"type": "default",
+									"color": "#79B8FF"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o2:shown/0"
+					]
+				},
+				"still": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "long",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " still ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " a ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "*",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " b;      ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "// still -1794967296",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 13,
+							"end": 18
+						}
+					]
+				},
+				"good": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "1L",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "*",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " a ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "*",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " b);",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o3:shown/0": {
+							"tokens": [
+								{
+									"text": "2500000000",
+									"type": "default",
+									"color": "#79B8FF"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o3:shown/0"
+					]
+				},
+				"exact": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "Math.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "multiplyExact",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(a, b);  ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "// throws ArithmeticException",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"max"
+				],
+				"state": {
+					"max": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"max"
+				],
+				"state": {
+					"max": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 0,
+					"charOffset": 11,
+					"textLength": 17,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"max",
+					"ab",
+					"bad"
+				],
+				"state": {
+					"max": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"ab": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": false
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"max",
+					"ab",
+					"bad"
+				],
+				"state": {
+					"max": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						}
+					},
+					"ab": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "derp"
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"max",
+					"ab",
+					"bad",
+					"still"
+				],
+				"state": {
+					"max": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"ab": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"still": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 3,
+					"charOffset": 0,
+					"textLength": 4,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"max",
+					"ab",
+					"bad",
+					"still"
+				],
+				"state": {
+					"max": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						}
+					},
+					"ab": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						}
+					},
+					"still": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 3,
+						"start": 13,
+						"end": 18
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"max",
+					"ab",
+					"bad",
+					"still",
+					"good"
+				],
+				"state": {
+					"max": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"ab": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"still": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"good": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": false
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 4,
+					"charOffset": 11,
+					"textLength": 2,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"max",
+					"ab",
+					"bad",
+					"still",
+					"good"
+				],
+				"state": {
+					"max": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						}
+					},
+					"ab": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						}
+					},
+					"still": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"good": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "success"
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"max",
+					"ab",
+					"bad",
+					"still",
+					"good",
+					"exact"
+				],
+				"state": {
+					"max": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"ab": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"still": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"good": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": true
+						},
+						"dimmed": true
+					},
+					"exact": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 5,
+					"charOffset": 0,
+					"textLength": 18,
+					"type": "hand"
+				},
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "tops",
+			"at": "tops"
+		},
+		{
+			"name": "fifty",
+			"at": "fifty",
+			"nth": 1
+		},
+		{
+			"name": "negative",
+			"at": "negative"
+		},
+		{
+			"name": "Storing",
+			"at": "Storing"
+		},
+		{
+			"name": "happened",
+			"at": "happened"
+		},
+		{
+			"name": "operand",
+			"at": "operand"
+		},
+		{
+			"name": "billion",
+			"at": "billion",
+			"nth": 2
+		},
+		{
+			"name": "loudly",
+			"at": "loudly"
+		}
+	],
+	"stepTimes": [
+		0,
+		0.277,
+		10.424,
+		14.548,
+		18.366,
+		22.055,
+		26.613000000000003,
+		34.292,
+		36.696
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 111
+	},
+	"groupId": "dsa-pitfalls-numbers",
+	"groupTitle": "Numbers That Bite",
+	"isFirstInGroup": true,
+	"audioFile": "integer-overflow.952fda4b.webm"
+}

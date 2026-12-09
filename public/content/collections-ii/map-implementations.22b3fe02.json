@@ -1,0 +1,1837 @@
+{
+	"id": "map-implementations",
+	"text": "Maps follow the exact same pattern. In fact each hash set is really a map underneath: a HashSet is backed by a HashMap whose values it ignores. HashMap promises no order. LinkedHashMap keeps keys in insertion order. TreeMap keeps keys sorted. Here each word maps to its length. Putting apple a second time just overwrites its value, so there's still one apple key. For costs: put, get, remove and contains key are O of one on average in the hash maps, and O of log n in a TreeMap. Reach for HashMap by default, LinkedHashMap when you need to replay insertion order, and TreeMap when you need sorted keys, or the navigation tricks coming up next chapter.",
+	"code": "String[] words = { \"pear\", \"apple\", \"fig\", \"kiwi\", \"apple\" };\nMap<String, Integer> len = new HashMap<>();\nfor (String w : words) len.put(w, w.length());\nIO.println(len);",
+	"contentHash": "0dc444973ae07ca7",
+	"wordTimings": [
+		{
+			"word": "Maps",
+			"start": 0,
+			"end": 0.321
+		},
+		{
+			"word": "follow",
+			"start": 0.321,
+			"end": 0.741
+		},
+		{
+			"word": "the",
+			"start": 0.741,
+			"end": 0.914
+		},
+		{
+			"word": "exact",
+			"start": 0.914,
+			"end": 1.335
+		},
+		{
+			"word": "same",
+			"start": 1.335,
+			"end": 1.656
+		},
+		{
+			"word": "pattern.",
+			"start": 1.656,
+			"end": 2.027
+		},
+		{
+			"word": "In",
+			"start": 2.347,
+			"end": 2.571
+		},
+		{
+			"word": "fact",
+			"start": 2.571,
+			"end": 2.895
+		},
+		{
+			"word": "each",
+			"start": 2.895,
+			"end": 3.218
+		},
+		{
+			"word": "hash",
+			"start": 3.218,
+			"end": 3.492
+		},
+		{
+			"word": "set",
+			"start": 3.492,
+			"end": 3.766
+		},
+		{
+			"word": "is",
+			"start": 3.766,
+			"end": 3.94
+		},
+		{
+			"word": "really",
+			"start": 3.94,
+			"end": 4.314
+		},
+		{
+			"word": "a",
+			"start": 4.314,
+			"end": 4.538
+		},
+		{
+			"word": "map",
+			"start": 4.538,
+			"end": 4.812
+		},
+		{
+			"word": "underneath:",
+			"start": 4.812,
+			"end": 5.385
+		},
+		{
+			"word": "a",
+			"start": 5.584,
+			"end": 5.808
+		},
+		{
+			"word": "HashSet",
+			"start": 5.808,
+			"end": 6.281
+		},
+		{
+			"word": "is",
+			"start": 6.281,
+			"end": 6.455
+		},
+		{
+			"word": "backed",
+			"start": 6.455,
+			"end": 6.779
+		},
+		{
+			"word": "by",
+			"start": 6.779,
+			"end": 7.053
+		},
+		{
+			"word": "a",
+			"start": 7.053,
+			"end": 7.277
+		},
+		{
+			"word": "HashMap",
+			"start": 7.277,
+			"end": 7.75
+		},
+		{
+			"word": "whose",
+			"start": 7.75,
+			"end": 8.074
+		},
+		{
+			"word": "values",
+			"start": 8.074,
+			"end": 8.547
+		},
+		{
+			"word": "it",
+			"start": 8.547,
+			"end": 8.722
+		},
+		{
+			"word": "ignores.",
+			"start": 8.722,
+			"end": 9.195
+		},
+		{
+			"word": "HashMap",
+			"start": 9.845,
+			"end": 10.357,
+			"style": {
+				"bold": true
+			},
+			"paragraphBreak": true
+		},
+		{
+			"word": "promises",
+			"start": 10.357,
+			"end": 10.978
+		},
+		{
+			"word": "no",
+			"start": 10.978,
+			"end": 11.275
+		},
+		{
+			"word": "order.",
+			"start": 11.275,
+			"end": 11.679
+		},
+		{
+			"word": "LinkedHashMap",
+			"start": 11.999,
+			"end": 12.813,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "keeps",
+			"start": 12.813,
+			"end": 13.207
+		},
+		{
+			"word": "keys",
+			"start": 13.207,
+			"end": 13.548
+		},
+		{
+			"word": "in",
+			"start": 13.548,
+			"end": 13.785
+		},
+		{
+			"word": "insertion",
+			"start": 13.785,
+			"end": 14.336
+		},
+		{
+			"word": "order.",
+			"start": 14.336,
+			"end": 14.73
+		},
+		{
+			"word": "TreeMap",
+			"start": 15.05,
+			"end": 15.538,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "keeps",
+			"start": 15.538,
+			"end": 15.886
+		},
+		{
+			"word": "keys",
+			"start": 15.886,
+			"end": 16.188
+		},
+		{
+			"word": "sorted.",
+			"start": 16.188,
+			"end": 16.629
+		},
+		{
+			"word": "Here",
+			"start": 17.279,
+			"end": 17.525,
+			"paragraphBreak": true
+		},
+		{
+			"word": "each",
+			"start": 17.525,
+			"end": 17.816
+		},
+		{
+			"word": "word",
+			"start": 17.816,
+			"end": 18.107
+		},
+		{
+			"word": "maps",
+			"start": 18.107,
+			"end": 18.398
+		},
+		{
+			"word": "to",
+			"start": 18.398,
+			"end": 18.599
+		},
+		{
+			"word": "its",
+			"start": 18.599,
+			"end": 18.801
+		},
+		{
+			"word": "length.",
+			"start": 18.801,
+			"end": 19.092
+		},
+		{
+			"word": "Putting",
+			"start": 19.412,
+			"end": 19.753
+		},
+		{
+			"word": "apple",
+			"start": 19.753,
+			"end": 20.049
+		},
+		{
+			"word": "a",
+			"start": 20.049,
+			"end": 20.253
+		},
+		{
+			"word": "second",
+			"start": 20.253,
+			"end": 20.64
+		},
+		{
+			"word": "time",
+			"start": 20.64,
+			"end": 20.935
+		},
+		{
+			"word": "just",
+			"start": 20.935,
+			"end": 21.276
+		},
+		{
+			"word": "overwrites",
+			"start": 21.276,
+			"end": 21.845
+		},
+		{
+			"word": "its",
+			"start": 21.845,
+			"end": 22.049
+		},
+		{
+			"word": "value,",
+			"start": 22.049,
+			"end": 22.436
+		},
+		{
+			"word": "so",
+			"start": 22.618,
+			"end": 22.868
+		},
+		{
+			"word": "there's",
+			"start": 22.868,
+			"end": 23.163
+		},
+		{
+			"word": "still",
+			"start": 23.163,
+			"end": 23.459
+		},
+		{
+			"word": "one",
+			"start": 23.459,
+			"end": 23.709
+		},
+		{
+			"word": "apple",
+			"start": 23.709,
+			"end": 24.005
+		},
+		{
+			"word": "key.",
+			"start": 24.005,
+			"end": 24.255
+		},
+		{
+			"word": "For",
+			"start": 24.905,
+			"end": 25.178,
+			"paragraphBreak": true
+		},
+		{
+			"word": "costs:",
+			"start": 25.178,
+			"end": 25.55
+		},
+		{
+			"word": "put,",
+			"start": 25.749,
+			"end": 26.022
+		},
+		{
+			"word": "get,",
+			"start": 26.22,
+			"end": 26.493
+		},
+		{
+			"word": "remove",
+			"start": 26.692,
+			"end": 27.114
+		},
+		{
+			"word": "and",
+			"start": 27.114,
+			"end": 27.337
+		},
+		{
+			"word": "contains",
+			"start": 27.337,
+			"end": 27.859
+		},
+		{
+			"word": "key",
+			"start": 27.859,
+			"end": 28.132
+		},
+		{
+			"word": "are",
+			"start": 28.132,
+			"end": 28.355
+		},
+		{
+			"word": "O",
+			"start": 28.355,
+			"end": 28.578
+		},
+		{
+			"word": "of",
+			"start": 28.578,
+			"end": 28.752
+		},
+		{
+			"word": "one",
+			"start": 28.752,
+			"end": 29.025
+		},
+		{
+			"word": "on",
+			"start": 29.025,
+			"end": 29.249
+		},
+		{
+			"word": "average",
+			"start": 29.249,
+			"end": 29.671
+		},
+		{
+			"word": "in",
+			"start": 29.671,
+			"end": 29.894
+		},
+		{
+			"word": "the",
+			"start": 29.894,
+			"end": 30.068
+		},
+		{
+			"word": "hash",
+			"start": 30.068,
+			"end": 30.341
+		},
+		{
+			"word": "maps,",
+			"start": 30.341,
+			"end": 30.664
+		},
+		{
+			"word": "and",
+			"start": 30.862,
+			"end": 31.086
+		},
+		{
+			"word": "O",
+			"start": 31.086,
+			"end": 31.309
+		},
+		{
+			"word": "of",
+			"start": 31.309,
+			"end": 31.483
+		},
+		{
+			"word": "log",
+			"start": 31.483,
+			"end": 31.756
+		},
+		{
+			"word": "n",
+			"start": 31.756,
+			"end": 31.979
+		},
+		{
+			"word": "in",
+			"start": 31.979,
+			"end": 32.203
+		},
+		{
+			"word": "a",
+			"start": 32.203,
+			"end": 32.426
+		},
+		{
+			"word": "TreeMap.",
+			"start": 32.426,
+			"end": 32.947
+		},
+		{
+			"word": "Reach",
+			"start": 33.267,
+			"end": 33.626
+		},
+		{
+			"word": "for",
+			"start": 33.626,
+			"end": 33.888
+		},
+		{
+			"word": "HashMap",
+			"start": 33.888,
+			"end": 34.342
+		},
+		{
+			"word": "by",
+			"start": 34.342,
+			"end": 34.605
+		},
+		{
+			"word": "default,",
+			"start": 34.605,
+			"end": 35.011
+		},
+		{
+			"word": "LinkedHashMap",
+			"start": 35.202,
+			"end": 35.943
+		},
+		{
+			"word": "when",
+			"start": 35.943,
+			"end": 36.206
+		},
+		{
+			"word": "you",
+			"start": 36.206,
+			"end": 36.421
+		},
+		{
+			"word": "need",
+			"start": 36.421,
+			"end": 36.731
+		},
+		{
+			"word": "to",
+			"start": 36.731,
+			"end": 36.946
+		},
+		{
+			"word": "replay",
+			"start": 36.946,
+			"end": 37.4
+		},
+		{
+			"word": "insertion",
+			"start": 37.4,
+			"end": 37.902
+		},
+		{
+			"word": "order,",
+			"start": 37.902,
+			"end": 38.26
+		},
+		{
+			"word": "and",
+			"start": 38.451,
+			"end": 38.666
+		},
+		{
+			"word": "TreeMap",
+			"start": 38.666,
+			"end": 39.168
+		},
+		{
+			"word": "when",
+			"start": 39.168,
+			"end": 39.431
+		},
+		{
+			"word": "you",
+			"start": 39.431,
+			"end": 39.646
+		},
+		{
+			"word": "need",
+			"start": 39.646,
+			"end": 39.956
+		},
+		{
+			"word": "sorted",
+			"start": 39.956,
+			"end": 40.41
+		},
+		{
+			"word": "keys,",
+			"start": 40.41,
+			"end": 40.721
+		},
+		{
+			"word": "or",
+			"start": 40.912,
+			"end": 41.127
+		},
+		{
+			"word": "the",
+			"start": 41.127,
+			"end": 41.294
+		},
+		{
+			"word": "navigation",
+			"start": 41.294,
+			"end": 41.939
+		},
+		{
+			"word": "tricks",
+			"start": 41.939,
+			"end": 42.298
+		},
+		{
+			"word": "coming",
+			"start": 42.298,
+			"end": 42.656
+		},
+		{
+			"word": "up",
+			"start": 42.656,
+			"end": 42.871
+		},
+		{
+			"word": "next",
+			"start": 42.871,
+			"end": 43.229
+		},
+		{
+			"word": "chapter.",
+			"start": 43.229,
+			"end": 43.635
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"words": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "String",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "[] words ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " { ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"pear\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"apple\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"fig\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"kiwi\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "\"apple\"",
+									"type": "default",
+									"color": "#9ECBFF"
+								},
+								{
+									"text": " };",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 51,
+							"end": 58
+						}
+					]
+				},
+				"decl": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "Map<",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "String",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": ", ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "Integer",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "> len ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"impl:*/0": {
+							"tokens": [
+								{
+									"text": "HashMap",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"HashMap": [
+									{
+										"text": "HashMap",
+										"type": "default",
+										"color": "#E1E4E8"
+									}
+								],
+								"LinkedHashMap": [
+									{
+										"text": "LinkedHashMap",
+										"type": "default",
+										"color": "#E1E4E8"
+									}
+								],
+								"TreeMap": [
+									{
+										"text": "TreeMap",
+										"type": "default",
+										"color": "#E1E4E8"
+									}
+								]
+							}
+						},
+						"p1": {
+							"tokens": [
+								{
+									"text": "<>();",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0",
+						"impl:*/0",
+						"p1"
+					]
+				},
+				"loop": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "for",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " (String w ",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": ":",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": " words) len.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "put",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(w, w.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "length",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "());",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 34,
+							"end": 44
+						}
+					]
+				},
+				"print": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO.",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0"
+								},
+								{
+									"text": "(len);",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o1:shown/0": {
+							"tokens": [
+								{
+									"text": "{apple",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "5",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", pear",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "4",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", kiwi",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "4",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", fig",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "3",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						},
+						"o2:shown/0": {
+							"tokens": [
+								{
+									"text": "{pear",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "4",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", apple",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "5",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", fig",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "3",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", kiwi",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "4",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						},
+						"o3:shown/0": {
+							"tokens": [
+								{
+									"text": "{apple",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "5",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", fig",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "3",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", kiwi",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "4",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": ", pear",
+									"type": "default",
+									"color": "#E1E4E8"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583"
+								},
+								{
+									"text": "4",
+									"type": "default",
+									"color": "#79B8FF"
+								},
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o1:shown/0",
+						"o2:shown/0",
+						"o3:shown/0"
+					]
+				},
+				"cost": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// put, get, remove, containsKey: ",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"impl:*/0": {
+							"tokens": [
+								{
+									"text": "O(1) average",
+									"type": "default",
+									"color": "#6A737D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"O(1) average": [
+									{
+										"text": "O(1) average",
+										"type": "default",
+										"color": "#6A737D"
+									}
+								],
+								"O(log n)": [
+									{
+										"text": "O(log n)",
+										"type": "default",
+										"color": "#6A737D"
+									}
+								]
+							}
+						}
+					},
+					"partOrder": [
+						"p0",
+						"impl:*/0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 34,
+							"end": 46
+						},
+						{
+							"start": 34,
+							"end": 42
+						}
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"words",
+					"decl",
+					"loop",
+					"print"
+				],
+				"state": {
+					"words": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "HashMap",
+							"p1": true
+						},
+						"entering": true
+					},
+					"loop": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false,
+							"o3:shown/0": false
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"words",
+					"decl",
+					"loop",
+					"print"
+				],
+				"state": {
+					"words": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "HashMap",
+							"p1": true
+						}
+					},
+					"loop": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false,
+							"o3:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"words",
+					"decl",
+					"loop",
+					"print"
+				],
+				"state": {
+					"words": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "HashMap",
+							"p1": true
+						}
+					},
+					"loop": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false,
+							"o3:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 1,
+					"charOffset": 31,
+					"textLength": 7,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"words",
+					"decl",
+					"loop",
+					"print"
+				],
+				"state": {
+					"words": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "HashMap",
+							"p1": true
+						}
+					},
+					"loop": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true,
+							"o2:shown/0": false,
+							"o3:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"words",
+					"decl",
+					"loop",
+					"print"
+				],
+				"state": {
+					"words": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "LinkedHashMap",
+							"p1": true
+						}
+					},
+					"loop": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": true,
+							"o3:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 1,
+					"charOffset": 31,
+					"textLength": 13,
+					"type": "hand"
+				},
+				"bursts": [],
+				"sound": "whoosh"
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"words",
+					"decl",
+					"loop",
+					"print"
+				],
+				"state": {
+					"words": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "TreeMap",
+							"p1": true
+						}
+					},
+					"loop": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false,
+							"o3:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 1,
+					"charOffset": 31,
+					"textLength": 7,
+					"type": "hand"
+				},
+				"bursts": [],
+				"sound": "whoosh"
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"words",
+					"decl",
+					"loop",
+					"print"
+				],
+				"state": {
+					"words": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "TreeMap",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"loop": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false,
+							"o3:shown/0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 2,
+						"start": 34,
+						"end": 44
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"words",
+					"decl",
+					"loop",
+					"print"
+				],
+				"state": {
+					"words": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "TreeMap",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"loop": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false,
+							"o3:shown/0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 0,
+						"start": 51,
+						"end": 58
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"words",
+					"decl",
+					"loop",
+					"print",
+					"cost"
+				],
+				"state": {
+					"words": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "HashMap",
+							"p1": true
+						}
+					},
+					"loop": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false,
+							"o3:shown/0": false
+						},
+						"dimmed": true
+					},
+					"cost": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) average"
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 4,
+						"start": 34,
+						"end": 46
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 9,
+				"lineOrder": [
+					"words",
+					"decl",
+					"loop",
+					"print",
+					"cost"
+				],
+				"state": {
+					"words": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "TreeMap",
+							"p1": true
+						}
+					},
+					"loop": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false,
+							"o3:shown/0": false
+						}
+					},
+					"cost": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(log n)"
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 4,
+						"start": 34,
+						"end": 42
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 10,
+				"lineOrder": [
+					"words",
+					"decl",
+					"loop",
+					"print",
+					"cost"
+				],
+				"state": {
+					"words": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "HashMap",
+							"p1": true
+						}
+					},
+					"loop": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false,
+							"o3:shown/0": false
+						}
+					},
+					"cost": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(1) average"
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 1,
+					"charOffset": 31,
+					"textLength": 7,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 11,
+				"lineOrder": [
+					"words",
+					"decl",
+					"loop",
+					"print",
+					"cost"
+				],
+				"state": {
+					"words": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decl": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "TreeMap",
+							"p1": true
+						}
+					},
+					"loop": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false,
+							"o3:shown/0": false
+						}
+					},
+					"cost": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "O(log n)"
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 1,
+					"charOffset": 31,
+					"textLength": 7,
+					"type": "hand"
+				},
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "pattern",
+			"at": "pattern"
+		},
+		{
+			"name": "backed",
+			"at": "backed"
+		},
+		{
+			"name": "HashMap",
+			"at": "HashMap",
+			"nth": 2
+		},
+		{
+			"name": "LinkedHashMap",
+			"at": "LinkedHashMap",
+			"nth": 1
+		},
+		{
+			"name": "TreeMap",
+			"at": "TreeMap",
+			"nth": 1
+		},
+		{
+			"name": "length",
+			"at": "length"
+		},
+		{
+			"name": "overwrites",
+			"at": "overwrites"
+		},
+		{
+			"name": "costs",
+			"at": "costs"
+		},
+		{
+			"name": "TreeMap",
+			"at": "TreeMap",
+			"nth": 2
+		},
+		{
+			"name": "default",
+			"at": "default"
+		},
+		{
+			"name": "navigation",
+			"at": "navigation"
+		}
+	],
+	"stepTimes": [
+		0,
+		1.506,
+		6.305,
+		9.695,
+		11.849,
+		14.9,
+		18.651,
+		21.126,
+		25.028000000000002,
+		32.276,
+		34.455,
+		41.144
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 117
+	},
+	"groupId": "collections-ii-maps-keys",
+	"groupTitle": "Maps, Keys and Costs",
+	"isFirstInGroup": true,
+	"audioFile": "map-implementations.33b55d0a.webm"
+}
