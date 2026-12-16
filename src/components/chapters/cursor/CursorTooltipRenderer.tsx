@@ -121,10 +121,10 @@ export function CursorTooltipRenderer() {
 					exit={{ opacity: 0, scale: 0.9 }}
 					transition={{ duration: 0.1 }}
 				>
-					<div className="bg-neutral-900 text-white text-xs font-medium shadow-lg border border-[var(--border-subtle)] max-w-80 overflow-hidden">
+					<div className="bg-surface text-fg text-xs font-medium shadow-lg border border-[var(--border-subtle)] max-w-80 overflow-hidden">
 						{content.title ? (
 							<>
-								<div className="flex items-center gap-1.5 px-2.5 py-1.5 border-b border-[var(--border-subtle)] text-white/70">
+								<div className="flex items-center gap-1.5 px-2.5 py-1.5 border-b border-[var(--border-subtle)] text-fg-muted">
 									{content.icon && <span className="flex items-center shrink-0">{content.icon}</span>}
 									<span className="uppercase tracking-wide text-[10px]">{content.title}</span>
 								</div>
@@ -137,7 +137,7 @@ export function CursorTooltipRenderer() {
 								{content.icon && <span className="flex items-center shrink-0 mt-0.5">{content.icon}</span>}
 								<span>{content.label}</span>
 								{content.shortcut && (
-									<kbd className="px-1.5 py-0.5 bg-white/10 text-[10px] font-mono text-white/70">
+									<kbd className="px-1.5 py-0.5 bg-highlight text-[10px] font-mono text-fg-muted">
 										{content.shortcut}
 									</kbd>
 								)}

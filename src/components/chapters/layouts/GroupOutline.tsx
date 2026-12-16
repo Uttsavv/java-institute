@@ -21,7 +21,7 @@ interface GroupOutlineProps {
 
 // Colors matching RollingGroupHeader
 const EMERALD_REST = "var(--color-success)"
-const BG_INACTIVE = "rgba(255, 255, 255, 0.12)"
+const BG_INACTIVE = "rgba(192, 202, 245, 0.12)"
 
 export function GroupOutline({ groupBoundaries, sections, onSelectSection }: GroupOutlineProps) {
 	// Read from atoms instead of props
@@ -38,7 +38,7 @@ export function GroupOutline({ groupBoundaries, sections, onSelectSection }: Gro
 			onClick={() => setOutlineMode(false)}
 		>
 			{/* Dark overlay */}
-			<div className="absolute inset-0 bg-black/50" />
+			<div className="absolute inset-0 bg-canvas/50" />
 
 			{/* Group buttons with nested sections */}
 			<div className="relative flex-1 overflow-y-auto">
@@ -56,7 +56,7 @@ export function GroupOutline({ groupBoundaries, sections, onSelectSection }: Gro
 								className={`
 									w-full px-8 text-left text-sm font-medium tracking-wide uppercase
 									flex items-center justify-between cursor-default
-									${isGroupActive ? "bg-[var(--bg-active)] text-white" : "bg-black text-white/50 hover:bg-[var(--bg-hover)]"}
+									${isGroupActive ? "bg-[var(--bg-active)] text-fg" : "bg-canvas text-fg-subtle hover:bg-[var(--bg-hover)]"}
 								`}
 								style={{
 									height: GROUP_HEADER_HEIGHT,
@@ -71,7 +71,7 @@ export function GroupOutline({ groupBoundaries, sections, onSelectSection }: Gro
 								<span className="flex items-center gap-3">
 									{group.groupTitle}
 									{group.groupDraft && isDev && (
-										<span className="px-2 py-0.5 text-[10px] font-medium bg-amber-500/20 text-amber-400 border border-amber-500/30 uppercase tracking-wide">
+										<span className="px-2 py-0.5 text-[10px] font-medium bg-warning/20 text-warning border border-warning/30 uppercase tracking-wide">
 											Draft
 										</span>
 									)}
@@ -86,7 +86,7 @@ export function GroupOutline({ groupBoundaries, sections, onSelectSection }: Gro
 
 							{/* Nested section list - dev mode only */}
 							{isDev && (
-								<div className="bg-black" style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+								<div className="bg-canvas" style={{ borderBottom: "1px solid var(--border-subtle)" }}>
 									{groupSections.map((section, i) => {
 										const sectionIndex = group.firstIndex + i
 										const isActive = sectionIndex === activeIndex
@@ -99,7 +99,7 @@ export function GroupOutline({ groupBoundaries, sections, onSelectSection }: Gro
 												className={`
 													w-full pl-12 pr-8 py-2 text-left text-xs cursor-default
 													flex items-center gap-2
-													${isActive ? "text-white bg-white/8" : "text-white/40 hover:text-white/60 hover:bg-white/4"}
+													${isActive ? "text-fg bg-highlight" : "text-fg-subtle hover:text-fg-muted hover:bg-surface"}
 												`}
 												onClick={(e) => {
 													e.stopPropagation()

@@ -72,7 +72,7 @@ export function PixiEffectStage({ height, visible = true, children }: PixiEffect
 			canvasRef.current = appInstance.canvas as HTMLCanvasElement | null
 			setApp(appInstance)
 			if (canvasRef.current) {
-				canvasRef.current.style.background = "#000"
+				canvasRef.current.style.background = "#1f2335"
 				// Position canvas absolutely so it doesn't affect container sizing
 				// This allows the container to shrink and the ResizeObserver to fire
 				canvasRef.current.style.position = "absolute"

@@ -109,78 +109,78 @@ export function AuthoringBar({ chapter, sectionId }: AuthoringBarProps) {
 	}
 
 	return (
-		<div className="mr-auto flex h-full min-w-0 items-center gap-3 px-4 text-xs text-white/50">
+		<div className="mr-auto flex h-full min-w-0 items-center gap-3 px-4 text-xs text-fg-subtle">
 			{recorder.state === "recording" ? (
 				<>
 					<span className="flex items-center gap-1.5">
 						<span className="relative flex h-2 w-2">
-							<span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
-							<span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
+							<span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-danger opacity-75" />
+							<span className="relative inline-flex h-2 w-2 rounded-full bg-danger" />
 						</span>
-						<span className="uppercase tracking-wide text-white/70">Rec</span>
+						<span className="uppercase tracking-wide text-fg-muted">Rec</span>
 					</span>
 					{recorder.devices.length > 1 && (
 						<select
 							value={recorder.deviceId ?? ""}
 							onChange={(e) => recorder.setDeviceId(e.target.value)}
-							className="max-w-32 truncate border-none bg-transparent text-white/50 hover:text-white/70 focus:outline-none"
+							className="max-w-32 truncate border-none bg-transparent text-fg-subtle hover:text-fg-muted focus:outline-none"
 							title="Microphone (applies to the next take)"
 						>
 							{recorder.devices.map((d) => (
-								<option key={d.deviceId} value={d.deviceId} className="bg-black">
+								<option key={d.deviceId} value={d.deviceId} className="bg-canvas">
 									{d.label}
 								</option>
 							))}
 						</select>
 					)}
-					<span className="relative h-1 w-16 overflow-hidden rounded-full bg-white/10">
+					<span className="relative h-1 w-16 overflow-hidden rounded-full bg-highlight">
 						<span
 							className={`block h-full transition-all duration-75 ${levelColor(recorder.levelDb)}`}
 							style={{ width: `${Math.min(100, recorder.level * 100)}%` }}
 						/>
 					</span>
 					<span className="font-mono tabular-nums">{formatDuration(recorder.duration)}</span>
-					<span className="text-[10px] uppercase tracking-wide text-white/30">Enter save · Esc cancel</span>
+					<span className="text-[10px] uppercase tracking-wide text-fg-faint">Enter save · Esc cancel</span>
 				</>
 			) : busy ? (
 				<span className="flex items-center gap-1.5">
-					<span className="inline-block h-2.5 w-2.5 animate-spin rounded-full border border-white/30 border-t-white" />
-					<span className="uppercase tracking-wide text-white/70">{activity.label}</span>
+					<span className="inline-block h-2.5 w-2.5 animate-spin rounded-full border border-line-strong border-t-white" />
+					<span className="uppercase tracking-wide text-fg-muted">{activity.label}</span>
 				</span>
 			) : activity.type === "done" ? (
 				<span className="truncate" title={activity.notice ?? activity.message}>
-					<span className="uppercase tracking-wide text-emerald-400">✓ {activity.message}</span>
-					{activity.notice && <span className="ml-2 text-amber-300/80">{activity.notice}</span>}
+					<span className="uppercase tracking-wide text-success-fg">✓ {activity.message}</span>
+					{activity.notice && <span className="ml-2 text-warning/80">{activity.notice}</span>}
 				</span>
 			) : activity.type === "failed" ? (
-				<span className="truncate text-red-400" title={activity.message}>
+				<span className="truncate text-danger" title={activity.message}>
 					{activity.message}
 				</span>
 			) : (
-				<span className="flex items-center gap-1.5 text-white/35" title={`Record ${chapter}/${sectionId}`}>
+				<span className="flex items-center gap-1.5 text-fg-faint" title={`Record ${chapter}/${sectionId}`}>
 					<MicrophoneIcon size={12} />
 					<span className="uppercase tracking-wide">Ctrl+R record</span>
-					{status && !status.ffmpeg && <span className="text-red-400">ffmpeg not found</span>}
+					{status && !status.ffmpeg && <span className="text-danger">ffmpeg not found</span>}
 					{status?.ffmpeg && !status.elevenLabsKey && (
 						<span className="normal-case">· no ElevenLabs key: timings will be estimated</span>
 					)}
 				</span>
 			)}
 
-			{recorder.error && <span className="truncate text-red-400">{recorder.error}</span>}
+			{recorder.error && <span className="truncate text-danger">{recorder.error}</span>}
 
 			{debugMode && recorder.state !== "recording" && (
 				<span className="flex items-center gap-2">
-					<span className="uppercase tracking-wide text-white/35">Takes</span>
+					<span className="uppercase tracking-wide text-fg-faint">Takes</span>
 					<select
 						value={selectedTake}
 						onChange={(e) => setSelectedTake(e.target.value)}
 						disabled={takes.length === 0 || busy}
-						className="rounded-md border border-white/15 bg-transparent px-2 py-0.5 text-white/80"
+						className="rounded-md border border-line bg-transparent px-2 py-0.5 text-fg"
 					>
 						{takes.length === 0 && <option value="">None</option>}
 						{takes.map((take) => (
-							<option key={take.id} value={take.id} className="bg-black">
+							<option key={take.id} value={take.id} className="bg-canvas">
 								{formatTakeLabel(take.createdAt)}
 							</option>
 						))}
@@ -189,7 +189,7 @@ export function AuthoringBar({ chapter, sectionId }: AuthoringBarProps) {
 						type="button"
 						onClick={reprocessTake}
 						disabled={!selectedTake || busy}
-						className="uppercase tracking-wide text-white/70 hover:text-white disabled:opacity-40"
+						className="uppercase tracking-wide text-fg-muted hover:text-fg disabled:opacity-40"
 					>
 						Use
 					</button>

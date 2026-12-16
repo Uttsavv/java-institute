@@ -12,18 +12,18 @@ const STATUS_STYLES: Record<
 	}
 > = {
 	neutral: {
-		backgroundColor: "rgb(10,10,10)",
-		textClass: "text-neutral-100",
+		backgroundColor: "#24283b",
+		textClass: "text-fg",
 	},
 	success: {
-		backgroundColor: "rgb(12,29,18)",
-		textClass: "text-neutral-100",
-		borderColor: "rgba(34,197,94,0.35)",
+		backgroundColor: "#1f2f2e",
+		textClass: "text-fg",
+		borderColor: "rgba(158,206,106,0.4)",
 	},
 	error: {
-		backgroundColor: "rgb(34,20,20)",
-		textClass: "text-neutral-100",
-		borderColor: "rgba(248,113,113,0.35)",
+		backgroundColor: "#2f2232",
+		textClass: "text-fg",
+		borderColor: "rgba(247,118,142,0.4)",
 	},
 }
 

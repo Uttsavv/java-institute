@@ -34,16 +34,16 @@ export function HotkeyGroup({
 				style={{
 					height: NAV_BAR_HEIGHT / 2,
 					backgroundImage:
-						"repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(255,255,255,0.08) 12px, rgba(255,255,255,0.08) 13px)",
+						"repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(192, 202, 245,0.08) 12px, rgba(192, 202, 245,0.08) 13px)",
 				}}
 			/>
 			<div
-				className="px-5 flex items-center gap-2 border-b border-[var(--border-subtle)] bg-white/[0.04]"
+				className="px-5 flex items-center gap-2 border-b border-[var(--border-subtle)] bg-surface"
 				style={{ height: NAV_BAR_HEIGHT }}
 			>
-				<h2 className="text-xs uppercase tracking-[0.15em] text-white/50">{category}</h2>
+				<h2 className="text-xs uppercase tracking-[0.15em] text-fg-subtle">{category}</h2>
 			</div>
-			<div className="divide-y divide-white/10">
+			<div className="divide-y divide-line-subtle">
 				{actions.map((action) => (
 					<HotkeyRow
 						key={action.id}

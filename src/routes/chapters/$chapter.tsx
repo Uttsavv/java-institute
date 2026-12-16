@@ -394,7 +394,7 @@ function ChapterPage() {
 
 	if (error) {
 		return (
-			<div className="flex items-center justify-center min-h-screen bg-black text-red-400">
+			<div className="flex items-center justify-center min-h-screen bg-canvas text-danger">
 				Error loading narration: {error}
 			</div>
 		)
@@ -402,7 +402,7 @@ function ChapterPage() {
 
 	if (sections.length === 0 || currentChapter !== chapter) {
 		return (
-			<div className="min-h-screen bg-black">
+			<div className="min-h-screen bg-canvas">
 				<ChapterTitleBar title={chapterTitle} chapterId={chapter} />
 			</div>
 		)
@@ -441,12 +441,12 @@ function ChapterPage() {
 			<AnimatePresence>
 				{showScrollHint && (
 					<motion.div
-						initial={{ opacity: 0, y: -20, filter: "blur(0px)", backgroundColor: "rgba(40,40,40,0.95)" }}
+						initial={{ opacity: 0, y: -20, filter: "blur(0px)", backgroundColor: "rgba(47,53,79,0.95)" }}
 						animate={{
 							opacity: 1,
 							y: 0,
 							filter: "blur(0px)",
-							backgroundColor: "rgba(10,10,10,0.95)",
+							backgroundColor: "rgba(36,40,59,0.95)",
 							transition: {
 								backgroundColor: { duration: 2, ease: "linear" },
 								opacity: { duration: 0.2 },
@@ -454,18 +454,18 @@ function ChapterPage() {
 							},
 						}}
 						exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
-						className="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col border border-white/15"
+						className="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col border border-line"
 					>
-						<div className="flex items-center gap-2 px-3 py-2 border-b border-white/15 text-white/60 text-xs uppercase tracking-wider">
+						<div className="flex items-center gap-2 px-3 py-2 border-b border-line text-fg-muted text-xs uppercase tracking-wider">
 							<HandEyeIcon size={14} weight="fill" />
 							<span>Scroll-jacked!</span>
 						</div>
-						<div className="px-3 py-2 text-white/70 text-sm">
+						<div className="px-3 py-2 text-fg-muted text-sm">
 							Use{" "}
-							<kbd className="inline-flex items-center justify-center w-5 h-5 mx-0.5 bg-white/8 border border-white/15 text-xs">
+							<kbd className="inline-flex items-center justify-center w-5 h-5 mx-0.5 bg-highlight border border-line text-xs">
 								↑
 							</kbd>
-							<kbd className="inline-flex items-center justify-center w-5 h-5 mx-0.5 bg-white/8 border border-white/15 text-xs">
+							<kbd className="inline-flex items-center justify-center w-5 h-5 mx-0.5 bg-highlight border border-line text-xs">
 								↓
 							</kbd>{" "}
 							or click to navigate

@@ -15,7 +15,7 @@ function TaskIcon({ size, type }: { type: string; size: number }) {
 	const iconSize = size * 0.5
 	const iconProps = {
 		size: iconSize,
-		color: "rgba(255, 255, 255, 0.9)",
+		color: "rgba(192, 202, 245, 0.9)",
 	}
 
 	switch (type) {

@@ -33,7 +33,7 @@ export function StickyGroupHeader({
 			transition={{ duration: 0.15 }}
 		>
 			<motion.div
-				className="px-8 text-sm font-medium tracking-wide text-white/50 uppercase border-b border-[var(--border-subtle)] bg-black flex items-center relative overflow-hidden"
+				className="px-8 text-sm font-medium tracking-wide text-fg-subtle uppercase border-b border-[var(--border-subtle)] bg-canvas flex items-center relative overflow-hidden"
 				style={{ height: GROUP_HEADER_HEIGHT }}
 				initial={false}
 				animate={{
@@ -56,7 +56,7 @@ export function StickyGroupHeader({
 						lineHeight={GROUP_HEADER_HEIGHT}
 					/>
 					{group.draft && import.meta.env.DEV && (
-						<span className="px-2 py-0.5 text-[10px] font-medium bg-amber-500/20 text-amber-400 border border-amber-500/30 uppercase tracking-wide">
+						<span className="px-2 py-0.5 text-[10px] font-medium bg-warning/20 text-warning border border-warning/30 uppercase tracking-wide">
 							Draft
 						</span>
 					)}

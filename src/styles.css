@@ -10,31 +10,69 @@
   font-display: swap;
 }
 
+/*
+ * Design tokens: Tokyo Night Storm.
+ * Use the semantic names (bg-canvas, text-fg-muted, border-line...) in components, never raw colours.
+ * `white` and `black` are remapped to the theme too, so any leftover utility still fits the palette.
+ * See docs/design-tokens.md.
+ */
 @theme {
   --font-mono: 'Commit Mono', ui-monospace, monospace;
-  --color-accent: rgba(255, 255, 255, 0.1);
-  --color-accent-foreground: #f1efe8;
-  --color-muted-foreground: rgba(255, 255, 255, 0.45);
-  --color-destructive: oklch(0.704 0.191 22.216);
+
+  /* Surfaces, darkest to lightest */
+  --color-sunken: #1b1e2d;
+  --color-canvas: #1f2335;
+  --color-surface: #24283b;
+  --color-raised: #292e42;
+  --color-highlight: #2f354f;
+
+  /* Text, strongest to faintest */
+  --color-fg: #c0caf5;
+  --color-fg-muted: #a9b1d6;
+  --color-fg-subtle: #737aa2;
+  --color-fg-faint: #565f89;
+
+  /* Lines */
+  --color-line: #3b4261;
+  --color-line-subtle: #292e42;
+  --color-line-strong: #545c7e;
+
+  /* Accents */
+  --color-primary: #7aa2f7;
+  --color-primary-fg: #1b1e2d;
+  --color-info: #7dcfff;
+  --color-magenta: #bb9af7;
+  --color-warning: #e0af68;
+  --color-orange: #ff9e64;
+  --color-danger: #f7768e;
+  --color-success-fg: #9ece6a;
+
+  /* Legacy utility names, kept on the palette */
+  --color-white: #c0caf5;
+  --color-black: #1f2335;
+  --color-accent: rgba(192, 202, 245, 0.1);
+  --color-accent-foreground: #c0caf5;
+  --color-muted-foreground: #737aa2;
+  --color-destructive: #f7768e;
 }
 
 :root {
-  /* Border colors */
-  --border-active: #333333;
-  --border-inactive: #222222;
-  --border-subtle: #222222;
+  /* Borders */
+  --border-active: #3b4261;
+  --border-inactive: #292e42;
+  --border-subtle: #292e42;
 
-  /* Background colors */
-  --bg-hover: #080808;
-  --bg-active: #141414;
+  /* Backgrounds */
+  --bg-hover: #24283b;
+  --bg-active: #292e42;
 
-  /* Semantic colors - emerald for completion/success */
-  --color-success: rgb(34, 140, 100);
-  --color-success-mid: rgb(42, 175, 126);
-  --color-success-bright: rgb(52, 211, 153);
+  /* Completion / success: Tokyo Night teal and green */
+  --color-success: #41a6b5;
+  --color-success-mid: #73daca;
+  --color-success-bright: #9ece6a;
 
-  /* Text color - warm off-white */
-  --color-text: #f1efe8;
+  /* Body text */
+  --color-text: #c0caf5;
 }
 
 html {
@@ -62,7 +100,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.35);
+  outline: 2px solid rgba(122, 162, 247, 0.6);
   outline-offset: 2px;
 }
 
@@ -110,7 +148,7 @@ code {
     cursor: default;
   }
   body {
-    background-color: #000000;
+    background-color: var(--color-canvas);
     color: var(--color-text);
   }
   /* Override pointer cursor on all interactive elements */

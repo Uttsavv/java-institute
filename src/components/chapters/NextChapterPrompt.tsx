@@ -55,11 +55,11 @@ export function NextChapterPrompt({ chapterTitle, onClick, touch = false }: Next
 				animate={{ opacity: 1 }}
 				exit={{ opacity: 0 }}
 				transition={{ duration: 0.15 }}
-				className="w-full h-[44px] p-0 bg-black relative cursor-default hover:bg-[var(--bg-hover)] flex items-center justify-center"
+				className="w-full h-[44px] p-0 bg-canvas relative cursor-default hover:bg-[var(--bg-hover)] flex items-center justify-center"
 			>
 				{/* Pulse animation */}
 				<motion.div
-					className="absolute left-0 right-0 top-px bottom-0 pointer-events-none bg-white/5"
+					className="absolute left-0 right-0 top-px bottom-0 pointer-events-none bg-raised"
 					animate={{ opacity: [0, 1, 0] }}
 					transition={{
 						duration: 3,
@@ -70,16 +70,16 @@ export function NextChapterPrompt({ chapterTitle, onClick, touch = false }: Next
 
 				<div className="flex items-center gap-2 relative z-10">
 					{touch ? (
-						<span className="text-white/50 text-xs font-medium tracking-wide">Tap to continue to</span>
+						<span className="text-fg-subtle text-xs font-medium tracking-wide">Tap to continue to</span>
 					) : (
 						<>
-							<span className="text-white/50 text-xs font-medium tracking-wide">Press</span>
-							<kbd className="px-1.5 py-0.5 bg-white/10 text-white/60 text-[10px] font-medium">Space</kbd>
-							<span className="text-white/50 text-xs font-medium tracking-wide">to continue to</span>
+							<span className="text-fg-subtle text-xs font-medium tracking-wide">Press</span>
+							<kbd className="px-1.5 py-0.5 bg-highlight text-fg-muted text-[10px] font-medium">Space</kbd>
+							<span className="text-fg-subtle text-xs font-medium tracking-wide">to continue to</span>
 						</>
 					)}
-					<span className="text-white/70 text-xs font-medium">{chapterTitle}</span>
-					<ArrowRightIcon size={12} weight="bold" className="text-white/40" />
+					<span className="text-fg-muted text-xs font-medium">{chapterTitle}</span>
+					<ArrowRightIcon size={12} weight="bold" className="text-fg-subtle" />
 				</div>
 			</motion.button>
 		</motion.div>

@@ -183,20 +183,20 @@ function SettingsStage({ cursorState }: { cursorState: WelcomeFeedbackState["cur
 						y={BUTTON_CENTER - BUTTON_SIZE / 2}
 						width={BUTTON_SIZE}
 						height={BUTTON_SIZE}
-						fill="rgba(255,255,255,0.05)"
-						stroke="rgba(255,255,255,0.2)"
+						fill="rgba(192, 202, 245,0.05)"
+						stroke="rgba(192, 202, 245,0.2)"
 						strokeWidth={1}
 						animate={{
 							fill: isClicking
-								? "rgba(255,255,255,0.3)"
+								? "rgba(192, 202, 245,0.3)"
 								: isHovering
-									? "rgba(255,255,255,0.1)"
-									: "rgba(255,255,255,0.05)",
+									? "rgba(192, 202, 245,0.1)"
+									: "rgba(192, 202, 245,0.05)",
 							stroke: isClicking
-								? "rgba(255,255,255,0.8)"
+								? "rgba(192, 202, 245,0.8)"
 								: isHovering
-									? "rgba(255,255,255,0.5)"
-									: "rgba(255,255,255,0.2)",
+									? "rgba(192, 202, 245,0.5)"
+									: "rgba(192, 202, 245,0.2)",
 							scale: isClicking ? 0.92 : 1,
 						}}
 						style={{ transformOrigin: `${BUTTON_CENTER}px ${BUTTON_CENTER}px` }}
@@ -213,7 +213,7 @@ function SettingsStage({ cursorState }: { cursorState: WelcomeFeedbackState["cur
 						transition={isClicking ? CLICK_SPRING : SMOOTH_SPRING}
 					>
 						<foreignObject x={BUTTON_CENTER - 10} y={BUTTON_CENTER - 10} width={20} height={20}>
-							<div className="w-full h-full flex items-center justify-center text-white">
+							<div className="w-full h-full flex items-center justify-center text-fg">
 								<SlidersIcon size={18} weight="fill" />
 							</div>
 						</foreignObject>
@@ -222,7 +222,7 @@ function SettingsStage({ cursorState }: { cursorState: WelcomeFeedbackState["cur
 
 				{/* Cursor as HTML overlay - avoids Safari foreignObject transform bugs */}
 				<motion.div
-					className="absolute text-white pointer-events-none"
+					className="absolute text-fg pointer-events-none"
 					style={{
 						filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.5))",
 						left: -2,
@@ -260,14 +260,14 @@ function PlaybackStage({ selectedSpeed }: { selectedSpeed: WelcomeFeedbackState[
 				initial={{ scale: 0.8, opacity: 0 }}
 				animate={{ scale: 1, opacity: 1 }}
 				transition={{ ...BOUNCY_SPRING, delay: 0.1 }}
-				className="text-white/80"
+				className="text-fg"
 			>
 				<GaugeIcon size={24} weight="fill" />
 			</motion.div>
 
 			{/* Vertical speed list */}
 			<motion.div
-				className="border border-white/20 bg-white/5"
+				className="border border-line bg-raised"
 				initial={{ scale: 0.95, opacity: 0 }}
 				animate={{ scale: 1, opacity: 1 }}
 				transition={{ ...BOUNCY_SPRING, delay: 0.15 }}
@@ -280,14 +280,14 @@ function PlaybackStage({ selectedSpeed }: { selectedSpeed: WelcomeFeedbackState[
 							{isSelected && (
 								<motion.div
 									layoutId="playback-speed-bg"
-									className="absolute inset-0 bg-white"
+									className="absolute inset-0 bg-primary"
 									transition={SMOOTH_SPRING}
 								/>
 							)}
 							<motion.span
 								className="relative z-10"
 								animate={{
-									color: isSelected ? "rgba(0,0,0,1)" : "rgba(255,255,255,0.5)",
+									color: isSelected ? "#1b1e2d" : "rgba(192, 202, 245,0.5)",
 								}}
 								transition={SMOOTH_SPRING}
 							>
@@ -314,7 +314,7 @@ function FeedbackStage({ buttonPressed, sent }: { buttonPressed: boolean; sent: 
 				animate={{
 					scale: sent ? 1.1 : 1,
 					opacity: 1,
-					color: sent ? "rgba(52,211,153,1)" : "rgba(255,255,255,0.8)",
+					color: sent ? "rgba(158,206,106,1)" : "rgba(192, 202, 245,0.8)",
 				}}
 				transition={{ ...BOUNCY_SPRING, delay: 0.1 }}
 			>
@@ -329,13 +329,13 @@ function FeedbackStage({ buttonPressed, sent }: { buttonPressed: boolean; sent: 
 				transition={{ ...BOUNCY_SPRING, delay: 0.15 }}
 			>
 				<motion.div
-					className="border border-white/20 bg-white/5 px-4 py-3 min-w-[220px]"
+					className="border border-line bg-raised px-4 py-3 min-w-[220px]"
 					animate={{
-						borderColor: sent ? "rgba(52,211,153,0.5)" : "rgba(255,255,255,0.2)",
+						borderColor: sent ? "rgba(158,206,106,0.5)" : "rgba(192, 202, 245,0.2)",
 					}}
 					transition={SMOOTH_SPRING}
 				>
-					<span className="text-sm text-white/90">This website sucks</span>
+					<span className="text-sm text-fg">This website sucks</span>
 				</motion.div>
 
 				{/* Send button / status */}
@@ -348,7 +348,7 @@ function FeedbackStage({ buttonPressed, sent }: { buttonPressed: boolean; sent: 
 								animate={{ opacity: 1, y: 0 }}
 								exit={{ opacity: 0, y: -8 }}
 								transition={BOUNCY_SPRING}
-								className="flex items-center justify-center gap-2 text-emerald-400 text-xs"
+								className="flex items-center justify-center gap-2 text-success-fg text-xs"
 							>
 								<span>✓</span>
 								<span>sent</span>
@@ -365,9 +365,9 @@ function FeedbackStage({ buttonPressed, sent }: { buttonPressed: boolean; sent: 
 								<motion.div
 									className="px-3 py-1 text-xs border"
 									animate={{
-										backgroundColor: buttonPressed ? "rgba(255,255,255,0.25)" : "rgba(255,255,255,0.1)",
-										borderColor: buttonPressed ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.2)",
-										color: buttonPressed ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.7)",
+										backgroundColor: buttonPressed ? "rgba(192, 202, 245,0.25)" : "rgba(192, 202, 245,0.1)",
+										borderColor: buttonPressed ? "rgba(192, 202, 245,0.5)" : "rgba(192, 202, 245,0.2)",
+										color: buttonPressed ? "rgba(192, 202, 245,1)" : "rgba(192, 202, 245,0.7)",
 										scale: buttonPressed ? 0.95 : 1,
 										y: buttonPressed ? 1 : 0,
 									}}

@@ -142,7 +142,7 @@ export const SectionRow = memo(function SectionRow({
 				ref={(el) => {
 					sectionRefs.current[index] = el
 				}}
-				className="w-full cursor-default bg-black hover:bg-[var(--bg-hover)] relative"
+				className="w-full cursor-default bg-canvas hover:bg-[var(--bg-hover)] relative"
 				onContextMenu={handleContextMenu}
 				onMouseEnter={handleMouseEnter}
 				onMouseLeave={handleMouseLeave}

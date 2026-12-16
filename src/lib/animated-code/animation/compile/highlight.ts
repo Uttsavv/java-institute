@@ -1,5 +1,5 @@
 /**
- * Build-time TypeScript highlighting with Shiki (fine-grained core, JS regex engine, github-dark).
+ * Build-time TypeScript highlighting with Shiki (fine-grained core, JS regex engine, tokyo-night).
  *
  * @module
  */
@@ -7,7 +7,7 @@
 import { createHighlighterCore, type HighlighterCore } from "shiki/core"
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript"
 import java from "shiki/langs/java.mjs"
-import githubDark from "shiki/themes/github-dark.mjs"
+import tokyoNight from "shiki/themes/tokyo-night.mjs"
 import type { Token } from "@/lib/animated-code/slideshow"
 
 /** Tokens for one line of code */
@@ -21,7 +21,7 @@ let highlighterPromise: Promise<HighlighterCore> | null = null
 /** Load Shiki once, then highlight synchronously. Results are cached by text. */
 export async function typescriptHighlighter(): Promise<Highlight> {
 	const highlighter = await (highlighterPromise ??= createHighlighterCore({
-		themes: [githubDark],
+		themes: [tokyoNight],
 		langs: [java],
 		engine: createJavaScriptRegexEngine(),
 	}))
@@ -30,7 +30,7 @@ export async function typescriptHighlighter(): Promise<Highlight> {
 		const cached = cache.get(code)
 		if (cached) return cached
 		const tokens: Token[] = []
-		const lines = highlighter.codeToTokens(code, { lang: "java", theme: "github-dark" }).tokens
+		const lines = highlighter.codeToTokens(code, { lang: "java", theme: "tokyo-night" }).tokens
 		for (const [index, line] of lines.entries()) {
 			for (const token of line) {
 				tokens.push(

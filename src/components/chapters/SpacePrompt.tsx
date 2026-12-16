@@ -62,11 +62,11 @@ export function SpacePrompt({ variant, onClick, touch = false }: SpacePromptProp
 				animate={{ opacity: 1 }}
 				exit={{ opacity: 0 }}
 				transition={{ duration: 0.15 }}
-				className="w-full h-[44px] p-0 bg-black relative cursor-default hover:bg-[var(--bg-hover)] flex items-center justify-center"
+				className="w-full h-[44px] p-0 bg-canvas relative cursor-default hover:bg-[var(--bg-hover)] flex items-center justify-center"
 			>
 				{/* Initial flash that fades out */}
 				<motion.div
-					className={`absolute left-0 right-0 pointer-events-none bg-white/6 ${isBegin ? "top-0 bottom-px" : "top-px bottom-0"}`}
+					className={`absolute left-0 right-0 pointer-events-none bg-raised ${isBegin ? "top-0 bottom-px" : "top-px bottom-0"}`}
 					initial={{ opacity: 1 }}
 					animate={{ opacity: 0 }}
 					transition={{ type: "spring", visualDuration: 2, bounce: 0 }}
@@ -74,7 +74,7 @@ export function SpacePrompt({ variant, onClick, touch = false }: SpacePromptProp
 
 				{/* Subtle ongoing pulse */}
 				<motion.div
-					className={`absolute left-0 right-0 pointer-events-none bg-white/5 ${isBegin ? "top-0 bottom-px" : "top-px bottom-0"}`}
+					className={`absolute left-0 right-0 pointer-events-none bg-raised ${isBegin ? "top-0 bottom-px" : "top-px bottom-0"}`}
 					initial={{ opacity: 0 }}
 					animate={{ opacity: [0, 1, 0] }}
 					transition={{
@@ -87,21 +87,21 @@ export function SpacePrompt({ variant, onClick, touch = false }: SpacePromptProp
 
 				{touch ? (
 					<div className="flex items-center gap-2 relative z-10">
-						<span className="text-white/70 text-xs font-medium tracking-wide">Tap to {displayText}</span>
-						<ArrowDownIcon size={12} weight="bold" className="text-white/50" />
+						<span className="text-fg-muted text-xs font-medium tracking-wide">Tap to {displayText}</span>
+						<ArrowDownIcon size={12} weight="bold" className="text-fg-subtle" />
 					</div>
 				) : (
 					<div className="flex items-center gap-2 relative z-10">
-						<span className="text-white/60 text-xs font-medium tracking-wide">Press</span>
+						<span className="text-fg-muted text-xs font-medium tracking-wide">Press</span>
 						<motion.kbd
-							initial={{ backgroundColor: "rgba(255,255,255,0.25)" }}
-							animate={{ backgroundColor: "rgba(255,255,255,0.15)" }}
+							initial={{ backgroundColor: "rgba(192, 202, 245,0.25)" }}
+							animate={{ backgroundColor: "rgba(192, 202, 245,0.15)" }}
 							transition={{ type: "spring", visualDuration: 2, bounce: 0 }}
-							className="px-2 h-5 text-white/70 text-[11px] font-medium flex items-center justify-center border border-[var(--border-subtle)]"
+							className="px-2 h-5 text-fg-muted text-[11px] font-medium flex items-center justify-center border border-[var(--border-subtle)]"
 						>
 							SPACE
 						</motion.kbd>
-						<span className="text-white/60 text-xs font-medium tracking-wide">to {displayText}</span>
+						<span className="text-fg-muted text-xs font-medium tracking-wide">to {displayText}</span>
 					</div>
 				)}
 			</motion.button>

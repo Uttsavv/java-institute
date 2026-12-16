@@ -4,7 +4,7 @@ import { DefaultNotFoundComponent } from "../router"
 
 import "../styles.css"
 
-const criticalCss = `html,body{background:#000;margin:0;color:#f1efe8}`
+const criticalCss = `html,body{background:#1f2335;margin:0;color:#c0caf5}`
 
 export const Route = createRootRoute({
 	head: () => ({
@@ -18,7 +18,7 @@ export const Route = createRootRoute({
 			},
 			{
 				name: "theme-color",
-				content: "#000000",
+				content: "#1f2335",
 			},
 			{
 				title: "java.institute",
@@ -141,12 +141,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 	useAudioUnlock()
 
 	return (
-		<html lang="en" style={{ backgroundColor: "#000000" }} suppressHydrationWarning>
+		<html lang="en" style={{ backgroundColor: "#1f2335" }} suppressHydrationWarning>
 			<head>
 				<style dangerouslySetInnerHTML={{ __html: criticalCss }} suppressHydrationWarning />
 				<HeadContent />
 			</head>
-			<body style={{ backgroundColor: "#000000", color: "#f1efe8" }} suppressHydrationWarning>
+			<body style={{ backgroundColor: "#1f2335", color: "#c0caf5" }} suppressHydrationWarning>
 				{children}
 				<Scripts />
 			</body>

@@ -8,7 +8,7 @@ export function KeySequenceDisplay({ sequence, animated }: { sequence: KeySequen
 			<>
 				{sequence.map((combo, i) => (
 					<span key={i}>
-						{i > 0 && <span className="text-white/30 mx-1">then</span>}
+						{i > 0 && <span className="text-fg-faint mx-1">then</span>}
 						<KeyComboDisplay combo={combo} />
 					</span>
 				))}
@@ -27,7 +27,7 @@ export function KeySequenceDisplay({ sequence, animated }: { sequence: KeySequen
 					transition={{ type: "spring", visualDuration: 0.15, bounce: 0 }}
 					className="inline-flex items-center overflow-hidden whitespace-nowrap"
 				>
-					{i > 0 && <span className="text-white/30 mx-1">then</span>}
+					{i > 0 && <span className="text-fg-faint mx-1">then</span>}
 					<KeyComboDisplay combo={combo} />
 				</motion.span>
 			))}

@@ -16,7 +16,7 @@ export function KeyComboDisplay({ combo }: { combo: KeyCombo }) {
 		<>
 			{parts.map((part, i) => (
 				<span key={i}>
-					{i > 0 && <span className="text-white/30">+</span>}
+					{i > 0 && <span className="text-fg-faint">+</span>}
 					{KEY_ICONS[part] ?? part}
 				</span>
 			))}

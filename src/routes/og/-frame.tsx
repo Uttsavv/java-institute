@@ -12,18 +12,18 @@ export function OGFrame({ children }: { children: ReactNode }) {
 			style={{ width: `${WIDTH}px`, height: `${HEIGHT}px`, boxSizing: "border-box" }}
 		>
 			<div
-				className="relative flex h-full w-full flex-col overflow-hidden border border-white/20 text-[18px] uppercase tracking-[0.32em]"
+				className="relative flex h-full w-full flex-col overflow-hidden border border-line text-[18px] uppercase tracking-[0.32em]"
 				style={{ background: "#030405" }}
 			>
 				<div className="relative z-10 flex h-full flex-col justify-between">
 					{/* Header */}
-					<div className="grid grid-cols-2 border-b border-white/20">
+					<div className="grid grid-cols-2 border-b border-line">
 						<Cell>
 							<div className="flex items-center gap-3">
 								<span>JAVA.INSTITUTE</span>
 							</div>
 						</Cell>
-						<Cell className="justify-end text-white/60">
+						<Cell className="justify-end text-fg-muted">
 							<div className="flex items-center gap-3">
 								<span>SEMI-INTERACTIVE LESSONS</span>
 							</div>
@@ -33,9 +33,9 @@ export function OGFrame({ children }: { children: ReactNode }) {
 					{/* Center content - split layout */}
 					<div className="flex flex-1 overflow-hidden">
 						{/* Left - two stacked squares */}
-						<div className="flex flex-col border-r border-white/20" style={{ width: "220px" }}>
+						<div className="flex flex-col border-r border-line" style={{ width: "220px" }}>
 							<div
-								className="flex items-center justify-center border-b border-white/20 overflow-hidden"
+								className="flex items-center justify-center border-b border-line overflow-hidden"
 								style={{ width: "220px", height: "220px" }}
 							>
 								<svg width="218" height="218" viewBox="0 0 218 218" style={{ margin: "1px" }}>
@@ -76,12 +76,12 @@ export function OGFrame({ children }: { children: ReactNode }) {
 					</div>
 
 					{/* Footer with diagonal stripes */}
-					<div className="relative border-t border-white/20" style={{ height: "60px" }}>
+					<div className="relative border-t border-line" style={{ height: "60px" }}>
 						<div
 							className="absolute inset-0"
 							style={{
 								backgroundImage:
-									"repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(255,255,255,0.2) 12px, rgba(255,255,255,0.2) 13px)",
+									"repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(192, 202, 245,0.2) 12px, rgba(192, 202, 245,0.2) 13px)",
 								marginTop: "1px",
 							}}
 						/>
@@ -95,7 +95,7 @@ export function OGFrame({ children }: { children: ReactNode }) {
 type EffectState = "idle" | "success" | "failed" | "interrupted"
 
 const STATE_COLORS: Record<EffectState, { fill: string; border: string }> = {
-	idle: { fill: "#27272a", border: "rgba(255,255,255,0.15)" },
+	idle: { fill: "#27272a", border: "rgba(192, 202, 245,0.15)" },
 	success: { fill: "#16a34a", border: "rgba(74,222,128,0.7)" },
 	failed: { fill: "#dc2626", border: "rgba(248,113,113,0.7)" },
 	interrupted: { fill: "#ea580c", border: "rgba(251,146,60,0.7)" },
@@ -150,13 +150,13 @@ function EffectNode({
 					<path
 						d={icon.path}
 						fill="none"
-						stroke="rgba(255,255,255,0.9)"
+						stroke="rgba(192, 202, 245,0.9)"
 						strokeWidth={24}
 						strokeLinecap="round"
 						strokeLinejoin="round"
 					/>
 				) : (
-					<path d={icon.path} fill="rgba(255,255,255,0.9)" />
+					<path d={icon.path} fill="rgba(192, 202, 245,0.9)" />
 				)}
 			</g>
 		</g>
@@ -204,7 +204,7 @@ function Cell({
 	style?: CSSProperties
 }) {
 	return (
-		<div className={`flex items-center border-white/20 px-8 py-5 ${className}`} style={style}>
+		<div className={`flex items-center border-line px-8 py-5 ${className}`} style={style}>
 			{children}
 		</div>
 	)

@@ -52,7 +52,7 @@ export function HeaderMenu({ openFeedback }: HeaderMenuProps) {
 	return (
 		<DropdownMenu modal={false}>
 			<DropdownMenuTrigger asChild>
-				<NavIconButton aria-label="Open menu" className="text-white/60" onClick={playClick}>
+				<NavIconButton aria-label="Open menu" className="text-fg-muted" onClick={playClick}>
 					<SlidersIcon size={16} weight="fill" />
 				</NavIconButton>
 			</DropdownMenuTrigger>
@@ -60,11 +60,11 @@ export function HeaderMenu({ openFeedback }: HeaderMenuProps) {
 				{/* Speed submenu */}
 				<DropdownMenuSub open={speedOpen} onOpenChange={setSpeedOpen}>
 					<DropdownMenuSubTrigger
-						className="px-3 py-2 text-white/70 hover:text-white hover:bg-white/10 [&>svg:last-child]:hidden"
+						className="px-3 py-2 text-fg-muted hover:text-fg hover:bg-highlight [&>svg:last-child]:hidden"
 						onPointerEnter={() => setSpeedOpen(true)}
 					>
 						<span>Speed</span>
-						<span className="ml-auto tabular-nums text-white/50">{formatRate(playbackRate)}</span>
+						<span className="ml-auto tabular-nums text-fg-subtle">{formatRate(playbackRate)}</span>
 					</DropdownMenuSubTrigger>
 					<DropdownMenuSubContent>
 						{PLAYBACK_RATES.map((rate) => {
@@ -77,7 +77,7 @@ export function HeaderMenu({ openFeedback }: HeaderMenuProps) {
 										playClick()
 										handleRateChange(rate)
 									}}
-									className={`tabular-nums ${active ? "text-white bg-white/10" : "text-white/70 hover:text-white"}`}
+									className={`tabular-nums ${active ? "text-fg bg-highlight" : "text-fg-muted hover:text-fg"}`}
 								>
 									{formatRate(rate)}
 								</NavDropdownItem>
@@ -89,7 +89,7 @@ export function HeaderMenu({ openFeedback }: HeaderMenuProps) {
 				<DropdownMenuSeparator className="bg-[var(--border-subtle)]" />
 
 				{/* Volume slider */}
-				<DropdownMenuLabel className="px-3 pt-2 pb-1 text-[11px] uppercase tracking-[0.18em] text-white/50">
+				<DropdownMenuLabel className="px-3 pt-2 pb-1 text-[11px] uppercase tracking-[0.18em] text-fg-subtle">
 					Volume
 				</DropdownMenuLabel>
 				<div className="px-3 pb-3 pt-1">
@@ -97,7 +97,7 @@ export function HeaderMenu({ openFeedback }: HeaderMenuProps) {
 				</div>
 
 				<DropdownMenuSeparator className="bg-[var(--border-subtle)]" />
-				<NavDropdownItem asChild className="text-white/80 hover:text-white">
+				<NavDropdownItem asChild className="text-fg hover:text-fg">
 					<Link to="/hotkeys" onClick={playClick}>
 						<KeyboardIcon size={16} weight="bold" />
 						<span>Hotkeys</span>
@@ -108,12 +108,12 @@ export function HeaderMenu({ openFeedback }: HeaderMenuProps) {
 						playClick()
 						openFeedback()
 					}}
-					className="text-white/80 hover:text-white"
+					className="text-fg hover:text-fg"
 				>
 					<ChatCenteredDotsIcon size={16} weight="bold" />
 					<span>Feedback</span>
 				</NavDropdownItem>
-				<NavDropdownItem asChild className="text-white/80 hover:text-white">
+				<NavDropdownItem asChild className="text-fg hover:text-fg">
 					<a href={BOOK_URL} target="_blank" rel="noopener noreferrer" onClick={playClick}>
 						<BookOpenIcon size={16} weight="fill" />
 						<span>The book</span>
@@ -126,7 +126,7 @@ export function HeaderMenu({ openFeedback }: HeaderMenuProps) {
 						resetAllProgress()
 						clearCompletedSections(new Set())
 					}}
-					className="text-white/50 hover:text-red-300"
+					className="text-fg-subtle hover:text-danger"
 				>
 					<ArrowCounterClockwiseIcon size={16} weight="bold" />
 					<span>Reset progress</span>

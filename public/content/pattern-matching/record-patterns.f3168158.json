@@ -1,0 +1,1789 @@
+{
+	"id": "record-patterns",
+	"text": "Records hold data, and record patterns take that data back out. Instead of matching a Point and then calling its accessors, write the record's name with patterns for its components inside parentheses. Java checks the type and pulls out x and y in one go. That's called deconstruction. Patterns can nest. A Line holds two Points, so you can reach straight into both of them at once. Here each component uses var, which lets Java infer its type.",
+	"code": "record Point(int x, int y) {}\nObject shape = new Point(3, 4);\nif (shape instanceof Point(int x, int y)) {\n    IO.println(x + y);\n}",
+	"contentHash": "262abcb83a0c017f",
+	"wordTimings": [
+		{
+			"word": "Records",
+			"start": 0,
+			"end": 0.413
+		},
+		{
+			"word": "hold",
+			"start": 0.413,
+			"end": 0.778
+		},
+		{
+			"word": "data,",
+			"start": 0.778,
+			"end": 1.143
+		},
+		{
+			"word": "and",
+			"start": 1.338,
+			"end": 1.557
+		},
+		{
+			"word": "record",
+			"start": 1.557,
+			"end": 1.921,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "patterns",
+			"start": 1.921,
+			"end": 2.335,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "take",
+			"start": 2.335,
+			"end": 2.651
+		},
+		{
+			"word": "that",
+			"start": 2.651,
+			"end": 2.919
+		},
+		{
+			"word": "data",
+			"start": 2.919,
+			"end": 3.284
+		},
+		{
+			"word": "back",
+			"start": 3.284,
+			"end": 3.551
+		},
+		{
+			"word": "out.",
+			"start": 3.551,
+			"end": 3.819
+		},
+		{
+			"word": "Instead",
+			"start": 4.469,
+			"end": 4.89,
+			"paragraphBreak": true
+		},
+		{
+			"word": "of",
+			"start": 4.89,
+			"end": 5.064
+		},
+		{
+			"word": "matching",
+			"start": 5.064,
+			"end": 5.486
+		},
+		{
+			"word": "a",
+			"start": 5.486,
+			"end": 5.709
+		},
+		{
+			"word": "Point",
+			"start": 5.709,
+			"end": 6.081
+		},
+		{
+			"word": "and",
+			"start": 6.081,
+			"end": 6.304
+		},
+		{
+			"word": "then",
+			"start": 6.304,
+			"end": 6.577
+		},
+		{
+			"word": "calling",
+			"start": 6.577,
+			"end": 6.999
+		},
+		{
+			"word": "its",
+			"start": 6.999,
+			"end": 7.222
+		},
+		{
+			"word": "accessors,",
+			"start": 7.222,
+			"end": 7.694
+		},
+		{
+			"word": "write",
+			"start": 7.892,
+			"end": 8.215
+		},
+		{
+			"word": "the",
+			"start": 8.215,
+			"end": 8.388
+		},
+		{
+			"word": "record's",
+			"start": 8.388,
+			"end": 8.81
+		},
+		{
+			"word": "name",
+			"start": 8.81,
+			"end": 9.133
+		},
+		{
+			"word": "with",
+			"start": 9.133,
+			"end": 9.356
+		},
+		{
+			"word": "patterns",
+			"start": 9.356,
+			"end": 9.778
+		},
+		{
+			"word": "for",
+			"start": 9.778,
+			"end": 10.05
+		},
+		{
+			"word": "its",
+			"start": 10.05,
+			"end": 10.274
+		},
+		{
+			"word": "components",
+			"start": 10.274,
+			"end": 10.944
+		},
+		{
+			"word": "inside",
+			"start": 10.944,
+			"end": 11.365
+		},
+		{
+			"word": "parentheses.",
+			"start": 11.365,
+			"end": 12.085
+		},
+		{
+			"word": "Java",
+			"start": 12.405,
+			"end": 12.799
+		},
+		{
+			"word": "checks",
+			"start": 12.799,
+			"end": 13.148
+		},
+		{
+			"word": "the",
+			"start": 13.148,
+			"end": 13.31
+		},
+		{
+			"word": "type",
+			"start": 13.31,
+			"end": 13.612
+		},
+		{
+			"word": "and",
+			"start": 13.612,
+			"end": 13.821
+		},
+		{
+			"word": "pulls",
+			"start": 13.821,
+			"end": 14.123
+		},
+		{
+			"word": "out",
+			"start": 14.123,
+			"end": 14.378
+		},
+		{
+			"word": "x",
+			"start": 14.378,
+			"end": 14.634
+		},
+		{
+			"word": "and",
+			"start": 14.634,
+			"end": 14.843
+		},
+		{
+			"word": "y",
+			"start": 14.843,
+			"end": 15.098
+		},
+		{
+			"word": "in",
+			"start": 15.098,
+			"end": 15.307
+		},
+		{
+			"word": "one",
+			"start": 15.307,
+			"end": 15.563
+		},
+		{
+			"word": "go.",
+			"start": 15.563,
+			"end": 15.818
+		},
+		{
+			"word": "That's",
+			"start": 16.138,
+			"end": 16.459
+		},
+		{
+			"word": "called",
+			"start": 16.459,
+			"end": 16.83
+		},
+		{
+			"word": "deconstruction.",
+			"start": 16.83,
+			"end": 17.695
+		},
+		{
+			"word": "Patterns",
+			"start": 18.345,
+			"end": 18.858,
+			"paragraphBreak": true
+		},
+		{
+			"word": "can",
+			"start": 18.858,
+			"end": 19.19
+		},
+		{
+			"word": "nest.",
+			"start": 19.19,
+			"end": 19.583
+		},
+		{
+			"word": "A",
+			"start": 19.903,
+			"end": 20.081
+		},
+		{
+			"word": "Line",
+			"start": 20.081,
+			"end": 20.339
+		},
+		{
+			"word": "holds",
+			"start": 20.339,
+			"end": 20.677
+		},
+		{
+			"word": "two",
+			"start": 20.677,
+			"end": 20.895
+		},
+		{
+			"word": "Points,",
+			"start": 20.895,
+			"end": 21.233
+		},
+		{
+			"word": "so",
+			"start": 21.392,
+			"end": 21.61
+		},
+		{
+			"word": "you",
+			"start": 21.61,
+			"end": 21.789
+		},
+		{
+			"word": "can",
+			"start": 21.789,
+			"end": 22.007
+		},
+		{
+			"word": "reach",
+			"start": 22.007,
+			"end": 22.305
+		},
+		{
+			"word": "straight",
+			"start": 22.305,
+			"end": 22.643
+		},
+		{
+			"word": "into",
+			"start": 22.643,
+			"end": 22.901
+		},
+		{
+			"word": "both",
+			"start": 22.901,
+			"end": 23.159
+		},
+		{
+			"word": "of",
+			"start": 23.159,
+			"end": 23.298
+		},
+		{
+			"word": "them",
+			"start": 23.298,
+			"end": 23.516
+		},
+		{
+			"word": "at",
+			"start": 23.516,
+			"end": 23.655
+		},
+		{
+			"word": "once.",
+			"start": 23.655,
+			"end": 23.913
+		},
+		{
+			"word": "Here",
+			"start": 24.233,
+			"end": 24.502
+		},
+		{
+			"word": "each",
+			"start": 24.502,
+			"end": 24.819
+		},
+		{
+			"word": "component",
+			"start": 24.819,
+			"end": 25.429
+		},
+		{
+			"word": "uses",
+			"start": 25.429,
+			"end": 25.844
+		},
+		{
+			"word": "var,",
+			"start": 25.844,
+			"end": 26.161,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "which",
+			"start": 26.356,
+			"end": 26.673
+		},
+		{
+			"word": "lets",
+			"start": 26.673,
+			"end": 26.99
+		},
+		{
+			"word": "Java",
+			"start": 26.99,
+			"end": 27.405
+		},
+		{
+			"word": "infer",
+			"start": 27.405,
+			"end": 27.771
+		},
+		{
+			"word": "its",
+			"start": 27.771,
+			"end": 27.991
+		},
+		{
+			"word": "type.",
+			"start": 27.991,
+			"end": 28.308
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"rec": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "record",
+									"type": "default",
+									"color": "#9D7CD8"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "Point",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " x",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " y",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "{}",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"obj": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "Object",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "shape",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"m:l/0": {
+							"tokens": [
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "Line",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " Point",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#7AA2F7"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false
+						},
+						"p1": {
+							"tokens": [
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "Point",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "3",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "4",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false,
+							"versions": {
+								"new Point(3, 4)": [
+									{
+										"text": "new",
+										"type": "default",
+										"color": "#BB9AF7"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6"
+									},
+									{
+										"text": "Point",
+										"type": "default",
+										"color": "#7AA2F7"
+									},
+									{
+										"text": "(",
+										"type": "default",
+										"color": "#9ABDF5"
+									},
+									{
+										"text": "3",
+										"type": "default",
+										"color": "#FF9E64"
+									},
+									{
+										"text": ",",
+										"type": "default",
+										"color": "#89DDFF"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#7AA2F7"
+									},
+									{
+										"text": "4",
+										"type": "default",
+										"color": "#FF9E64"
+									},
+									{
+										"text": ")",
+										"type": "default",
+										"color": "#9ABDF5"
+									}
+								],
+								"new Point(3, 4)\u00001": [
+									{
+										"text": "new",
+										"type": "default",
+										"color": "#BB9AF7"
+									},
+									{
+										"text": " Point",
+										"type": "default",
+										"color": "#7AA2F7"
+									},
+									{
+										"text": "(",
+										"type": "default",
+										"color": "#9ABDF5"
+									},
+									{
+										"text": "3",
+										"type": "default",
+										"color": "#FF9E64"
+									},
+									{
+										"text": ",",
+										"type": "default",
+										"color": "#89DDFF"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#7AA2F7"
+									},
+									{
+										"text": "4",
+										"type": "default",
+										"color": "#FF9E64"
+									},
+									{
+										"text": ")",
+										"type": "default",
+										"color": "#9ABDF5"
+									}
+								]
+							}
+						},
+						"m:l/1": {
+							"tokens": [
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false
+						},
+						"p2": {
+							"tokens": [
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0",
+						"m:l/0",
+						"p1",
+						"m:l/1",
+						"p2"
+					]
+				},
+				"if": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "if",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "shape ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "instanceof",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"m:l/0": {
+							"tokens": [
+								{
+									"text": "Line",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false
+						},
+						"p1": {
+							"tokens": [
+								{
+									"text": "Point",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"m:*/0": {
+							"tokens": [
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " x",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " y",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"int x, int y)) {": [
+									{
+										"text": "int",
+										"type": "default",
+										"color": "#BB9AF7"
+									},
+									{
+										"text": " x",
+										"type": "default",
+										"color": "#7AA2F7"
+									},
+									{
+										"text": ",",
+										"type": "default",
+										"color": "#89DDFF"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#7AA2F7"
+									},
+									{
+										"text": "int",
+										"type": "default",
+										"color": "#BB9AF7"
+									},
+									{
+										"text": " y",
+										"type": "default",
+										"color": "#7AA2F7"
+									},
+									{
+										"text": ")",
+										"type": "default",
+										"color": "#9ABDF5"
+									},
+									{
+										"text": ")",
+										"type": "default",
+										"color": "#89DDFF"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6"
+									},
+									{
+										"text": "{",
+										"type": "default",
+										"color": "#9ABDF5"
+									}
+								],
+								"var x1, var y1),": [
+									{
+										"text": "var x1",
+										"type": "default",
+										"color": "#7AA2F7"
+									},
+									{
+										"text": ",",
+										"type": "default",
+										"color": "#89DDFF"
+									},
+									{
+										"text": " var y1",
+										"type": "default",
+										"color": "#7AA2F7"
+									},
+									{
+										"text": ")",
+										"type": "default",
+										"color": "#9ABDF5"
+									},
+									{
+										"text": ",",
+										"type": "default",
+										"color": "#89DDFF"
+									}
+								]
+							}
+						}
+					},
+					"partOrder": [
+						"p0",
+						"m:l/0",
+						"p1",
+						"m:*/0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 21,
+							"end": 40
+						}
+					]
+				},
+				"body": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "IO",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"m:*/0": {
+							"tokens": [
+								{
+									"text": "x ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "+",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " y",
+									"type": "default",
+									"color": "#A9B1D6"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"x + y": [
+									{
+										"text": "x ",
+										"type": "default",
+										"color": "#A9B1D6"
+									},
+									{
+										"text": "+",
+										"type": "default",
+										"color": "#89DDFF"
+									},
+									{
+										"text": " y",
+										"type": "default",
+										"color": "#A9B1D6"
+									}
+								],
+								"x2 - x1": [
+									{
+										"text": "x2 ",
+										"type": "default",
+										"color": "#A9B1D6"
+									},
+									{
+										"text": "-",
+										"type": "default",
+										"color": "#89DDFF"
+									},
+									{
+										"text": " x1",
+										"type": "default",
+										"color": "#A9B1D6"
+									}
+								]
+							}
+						},
+						"p1": {
+							"tokens": [
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o1:shown/0": {
+							"tokens": [
+								{
+									"text": "7",
+									"type": "default",
+									"color": "#FF9E64"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						},
+						"o2:shown/0": {
+							"tokens": [
+								{
+									"text": "3",
+									"type": "default",
+									"color": "#FF9E64"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"m:*/0",
+						"p1",
+						"o1:shown/0",
+						"o2:shown/0"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#A9B1D6"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"lineRec": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "record",
+									"type": "default",
+									"color": "#9D7CD8"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "Line",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "Point",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " start",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "Point",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " end",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "{}",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"if2": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "                     ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "Point",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "var x2",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " var y2",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": ")) ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"rec",
+					"obj",
+					"if",
+					"body",
+					"close"
+				],
+				"state": {
+					"rec": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"obj": {
+						"parts": {
+							"p0": true,
+							"m:l/0": false,
+							"p1": "new Point(3, 4)",
+							"m:l/1": false,
+							"p2": true
+						},
+						"entering": true
+					},
+					"if": {
+						"parts": {
+							"p0": true,
+							"m:l/0": false,
+							"p1": true,
+							"m:*/0": "int x, int y)) {"
+						},
+						"entering": true
+					},
+					"body": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "x + y",
+							"p1": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"rec",
+					"obj",
+					"if",
+					"body",
+					"close"
+				],
+				"state": {
+					"rec": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"obj": {
+						"parts": {
+							"p0": true,
+							"m:l/0": false,
+							"p1": "new Point(3, 4)",
+							"m:l/1": false,
+							"p2": true
+						},
+						"dimmed": true
+					},
+					"if": {
+						"parts": {
+							"p0": true,
+							"m:l/0": false,
+							"p1": true,
+							"m:*/0": "int x, int y)) {"
+						},
+						"dimmed": true
+					},
+					"body": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "x + y",
+							"p1": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"rec",
+					"obj",
+					"if",
+					"body",
+					"close"
+				],
+				"state": {
+					"rec": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"obj": {
+						"parts": {
+							"p0": true,
+							"m:l/0": false,
+							"p1": "new Point(3, 4)",
+							"m:l/1": false,
+							"p2": true
+						}
+					},
+					"if": {
+						"parts": {
+							"p0": true,
+							"m:l/0": false,
+							"p1": true,
+							"m:*/0": "int x, int y)) {"
+						}
+					},
+					"body": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "x + y",
+							"p1": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 2,
+						"start": 21,
+						"end": 40
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"rec",
+					"obj",
+					"if",
+					"body",
+					"close"
+				],
+				"state": {
+					"rec": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"obj": {
+						"parts": {
+							"p0": true,
+							"m:l/0": false,
+							"p1": "new Point(3, 4)",
+							"m:l/1": false,
+							"p2": true
+						},
+						"dimmed": true
+					},
+					"if": {
+						"parts": {
+							"p0": true,
+							"m:l/0": false,
+							"p1": true,
+							"m:*/0": "int x, int y)) {"
+						}
+					},
+					"body": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "x + y",
+							"p1": true,
+							"o1:shown/0": true,
+							"o2:shown/0": false
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"rec",
+					"lineRec",
+					"obj",
+					"if",
+					"if2",
+					"body",
+					"close"
+				],
+				"state": {
+					"rec": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"lineRec": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"obj": {
+						"parts": {
+							"p0": true,
+							"m:l/0": true,
+							"p1": "new Point(3, 4)\u00001",
+							"m:l/1": true,
+							"p2": true
+						}
+					},
+					"if": {
+						"parts": {
+							"p0": true,
+							"m:l/0": true,
+							"p1": true,
+							"m:*/0": "var x1, var y1),"
+						},
+						"dimmed": true
+					},
+					"if2": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true,
+						"dimmed": true
+					},
+					"body": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "x2 - x1",
+							"p1": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"rec",
+					"lineRec",
+					"obj",
+					"if",
+					"if2",
+					"body",
+					"close"
+				],
+				"state": {
+					"rec": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"lineRec": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"obj": {
+						"parts": {
+							"p0": true,
+							"m:l/0": true,
+							"p1": "new Point(3, 4)\u00001",
+							"m:l/1": true,
+							"p2": true
+						},
+						"dimmed": true
+					},
+					"if": {
+						"parts": {
+							"p0": true,
+							"m:l/0": true,
+							"p1": true,
+							"m:*/0": "var x1, var y1),"
+						}
+					},
+					"if2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"body": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "x2 - x1",
+							"p1": true,
+							"o1:shown/0": false,
+							"o2:shown/0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"rec",
+					"lineRec",
+					"obj",
+					"if",
+					"if2",
+					"body",
+					"close"
+				],
+				"state": {
+					"rec": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"lineRec": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"obj": {
+						"parts": {
+							"p0": true,
+							"m:l/0": true,
+							"p1": "new Point(3, 4)\u00001",
+							"m:l/1": true,
+							"p2": true
+						}
+					},
+					"if": {
+						"parts": {
+							"p0": true,
+							"m:l/0": true,
+							"p1": true,
+							"m:*/0": "var x1, var y1),"
+						}
+					},
+					"if2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"body": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "x2 - x1",
+							"p1": true,
+							"o1:shown/0": false,
+							"o2:shown/0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 3,
+					"charOffset": 32,
+					"textLength": 6,
+					"type": "hand"
+				},
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "Records",
+			"at": "Records"
+		},
+		{
+			"name": "parentheses",
+			"at": "parentheses"
+		},
+		{
+			"name": "pulls",
+			"at": "pulls"
+		},
+		{
+			"name": "nest",
+			"at": "nest"
+		},
+		{
+			"name": "both",
+			"at": "both"
+		},
+		{
+			"name": "var",
+			"at": "var"
+		}
+	],
+	"stepTimes": [
+		0,
+		0,
+		11.215,
+		13.671,
+		19.040000000000003,
+		22.751,
+		25.694000000000003
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 78
+	},
+	"groupId": "patterns",
+	"groupTitle": "Patterns",
+	"isFirstInGroup": false,
+	"audioFile": "record-patterns.c1567c17.webm",
+	"since": {
+		"version": 21,
+		"note": "Preview in 19 and 20, final in 21"
+	}
+}

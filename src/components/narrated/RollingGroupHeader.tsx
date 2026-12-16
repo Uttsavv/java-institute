@@ -18,8 +18,8 @@ const EMERALD_GLOW = "var(--color-success-bright)"
 const EMERALD_CURRENT = "var(--color-success-mid)"
 const EMERALD_REST = "var(--color-success)"
 // Background colors for incomplete sections
-const BG_INACTIVE = "rgba(255, 255, 255, 0.12)"
-const BG_CURRENT = "rgba(255, 255, 255, 0.22)"
+const BG_INACTIVE = "rgba(192, 202, 245, 0.12)"
+const BG_CURRENT = "rgba(192, 202, 245, 0.22)"
 
 export function GroupProgressSquares({
 	firstIndex,
@@ -74,7 +74,7 @@ export function GroupProgressSquares({
 						initial={false}
 						animate={{
 							backgroundColor: bgColor,
-							boxShadow: isGlowing ? "0 0 6px 1px rgba(52, 211, 153, 0.45)" : "0 0 0px 0px rgba(52, 211, 153, 0)",
+							boxShadow: isGlowing ? "0 0 6px 1px rgba(158, 206, 106, 0.45)" : "0 0 0px 0px rgba(158, 206, 106, 0)",
 						}}
 						transition={{
 							...gentleSpring,

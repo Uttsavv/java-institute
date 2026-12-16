@@ -136,13 +136,13 @@ function SoundboardPage() {
 	const soundNames = Object.keys(animationSounds) as AnimationSoundName[]
 
 	return (
-		<div className="min-h-screen bg-black text-white p-8">
+		<div className="min-h-screen bg-canvas text-fg p-8">
 			<div className="max-w-2xl mx-auto space-y-8">
 				<div>
 					<h1 className="text-2xl font-bold mb-2">🔊 Animation Soundboard</h1>
-					<p className="text-white/60 text-sm">
+					<p className="text-fg-muted text-sm">
 						Click any sound to play it. These are the sounds available for animation steps via{" "}
-						<code className="text-blue-400">.sound()</code>.
+						<code className="text-primary">.sound()</code>.
 					</p>
 				</div>
 
@@ -156,17 +156,17 @@ function SoundboardPage() {
 								relative p-4 rounded-lg border text-left transition-all
 								${
 									playing === name
-										? "bg-blue-600 border-blue-400 scale-95"
+										? "bg-primary border-primary scale-95"
 										: lastPlayed === name
-											? "bg-white/10 border-blue-500"
-											: "bg-white/5 border-white/20 hover:border-white/40 hover:bg-white/10"
+											? "bg-highlight border-primary"
+											: "bg-raised border-line hover:border-line-strong hover:bg-highlight"
 								}
 							`}
 						>
 							<div className="font-mono font-medium text-sm mb-1">{name}</div>
-							<div className="text-xs text-white/50">{soundDescriptions[name]}</div>
+							<div className="text-xs text-fg-subtle">{soundDescriptions[name]}</div>
 							{playing === name && (
-								<div className="absolute top-2 right-2 w-2 h-2 bg-blue-400 rounded-full animate-ping" />
+								<div className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full animate-ping" />
 							)}
 						</button>
 					))}
@@ -174,7 +174,7 @@ function SoundboardPage() {
 
 				{/* Doom Variations */}
 				<div>
-					<h2 className="text-lg font-semibold mb-3 text-white/80">💀 Doom Variations</h2>
+					<h2 className="text-lg font-semibold mb-3 text-fg">💀 Doom Variations</h2>
 					<div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
 						{doomVariations.map((v) => (
 							<button
@@ -184,17 +184,17 @@ function SoundboardPage() {
 									relative p-3 rounded-lg border text-left transition-all
 									${
 										playing === v.name
-											? "bg-red-600 border-red-400 scale-95"
+											? "bg-danger border-danger scale-95"
 											: lastPlayed === v.name
-												? "bg-white/10 border-red-500"
-												: "bg-white/5 border-white/20 hover:border-white/40 hover:bg-white/10"
+												? "bg-highlight border-danger"
+												: "bg-raised border-line hover:border-line-strong hover:bg-highlight"
 									}
 								`}
 							>
 								<div className="font-mono font-medium text-sm mb-1">{v.label}</div>
-								<div className="text-xs text-white/50">{v.description}</div>
+								<div className="text-xs text-fg-subtle">{v.description}</div>
 								{playing === v.name && (
-									<div className="absolute top-2 right-2 w-2 h-2 bg-red-400 rounded-full animate-ping" />
+									<div className="absolute top-2 right-2 w-2 h-2 bg-danger rounded-full animate-ping" />
 								)}
 							</button>
 						))}
@@ -203,7 +203,7 @@ function SoundboardPage() {
 
 				{/* Spooky Variations */}
 				<div>
-					<h2 className="text-lg font-semibold mb-3 text-white/80">👻 Spooky Variations</h2>
+					<h2 className="text-lg font-semibold mb-3 text-fg">👻 Spooky Variations</h2>
 					<div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
 						{spookyVariations.map((v) => (
 							<button
@@ -215,13 +215,13 @@ function SoundboardPage() {
 										playing === v.name
 											? "bg-purple-600 border-purple-400 scale-95"
 											: lastPlayed === v.name
-												? "bg-white/10 border-purple-500"
-												: "bg-white/5 border-white/20 hover:border-white/40 hover:bg-white/10"
+												? "bg-highlight border-purple-500"
+												: "bg-raised border-line hover:border-line-strong hover:bg-highlight"
 									}
 								`}
 							>
 								<div className="font-mono font-medium text-sm mb-1">{v.label}</div>
-								<div className="text-xs text-white/50">{v.description}</div>
+								<div className="text-xs text-fg-subtle">{v.description}</div>
 								{playing === v.name && (
 									<div className="absolute top-2 right-2 w-2 h-2 bg-purple-400 rounded-full animate-ping" />
 								)}
@@ -232,7 +232,7 @@ function SoundboardPage() {
 
 				{/* Orchestral Variations */}
 				<div>
-					<h2 className="text-lg font-semibold mb-3 text-white/80">🎻 Orchestral Swells</h2>
+					<h2 className="text-lg font-semibold mb-3 text-fg">🎻 Orchestral Swells</h2>
 					<div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
 						{orchestralVariations.map((v) => (
 							<button
@@ -242,17 +242,17 @@ function SoundboardPage() {
 									relative p-3 rounded-lg border text-left transition-all
 									${
 										playing === v.name
-											? "bg-amber-600 border-amber-400 scale-95"
+											? "bg-warning border-warning scale-95"
 											: lastPlayed === v.name
-												? "bg-white/10 border-amber-500"
-												: "bg-white/5 border-white/20 hover:border-white/40 hover:bg-white/10"
+												? "bg-highlight border-warning"
+												: "bg-raised border-line hover:border-line-strong hover:bg-highlight"
 									}
 								`}
 							>
 								<div className="font-mono font-medium text-sm mb-1">{v.label}</div>
-								<div className="text-xs text-white/50">{v.description}</div>
+								<div className="text-xs text-fg-subtle">{v.description}</div>
 								{playing === v.name && (
-									<div className="absolute top-2 right-2 w-2 h-2 bg-amber-400 rounded-full animate-ping" />
+									<div className="absolute top-2 right-2 w-2 h-2 bg-warning rounded-full animate-ping" />
 								)}
 							</button>
 						))}
@@ -261,8 +261,8 @@ function SoundboardPage() {
 
 				{/* Celebration Scale */}
 				<div>
-					<h2 className="text-lg font-semibold mb-3 text-white/80">🎉 Celebration Triads (Group Complete)</h2>
-					<p className="text-white/50 text-sm mb-3">Ascending major triads for group completion sequences.</p>
+					<h2 className="text-lg font-semibold mb-3 text-fg">🎉 Celebration Triads (Group Complete)</h2>
+					<p className="text-fg-subtle text-sm mb-3">Ascending major triads for group completion sequences.</p>
 					<div className="flex flex-wrap gap-2">
 						{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
 							<button
@@ -272,8 +272,8 @@ function SoundboardPage() {
 									px-3 py-2 rounded-lg border transition-all font-mono text-sm
 									${
 										playing === `celebration-${i}`
-											? "bg-emerald-600 border-emerald-400 scale-95"
-											: "bg-white/5 border-white/20 hover:border-white/40 hover:bg-white/10"
+											? "bg-success-fg border-success-fg scale-95"
+											: "bg-raised border-line hover:border-line-strong hover:bg-highlight"
 									}
 								`}
 							>
@@ -293,8 +293,8 @@ function SoundboardPage() {
 								px-4 py-2 rounded-lg border transition-all
 								${
 									playing === "celebration-all"
-										? "bg-emerald-600 border-emerald-400 scale-95"
-										: "bg-emerald-500/20 border-emerald-500 hover:bg-emerald-500/30"
+										? "bg-success-fg border-success-fg scale-95"
+										: "bg-success-fg/20 border-success-fg hover:bg-success-fg/30"
 								}
 							`}
 						>
@@ -305,8 +305,8 @@ function SoundboardPage() {
 
 				{/* Single Note Dings */}
 				<div>
-					<h2 className="text-lg font-semibold mb-3 text-white/80">🔔 Single Note Dings</h2>
-					<p className="text-white/50 text-sm mb-3">Simple one-note completion sounds. XP/level-up style.</p>
+					<h2 className="text-lg font-semibold mb-3 text-fg">🔔 Single Note Dings</h2>
+					<p className="text-fg-subtle text-sm mb-3">Simple one-note completion sounds. XP/level-up style.</p>
 					<div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
 						{COMPLETION_VARIANTS.filter((v) => v.key.startsWith("ding-")).map((v) => (
 							<button
@@ -316,17 +316,17 @@ function SoundboardPage() {
 									relative p-3 rounded-lg border text-left transition-all
 									${
 										playing === v.key
-											? "bg-yellow-600 border-yellow-400 scale-95"
+											? "bg-warning border-warning scale-95"
 											: lastPlayed === v.key
-												? "bg-white/10 border-yellow-500"
-												: "bg-white/5 border-white/20 hover:border-white/40 hover:bg-white/10"
+												? "bg-highlight border-warning"
+												: "bg-raised border-line hover:border-line-strong hover:bg-highlight"
 									}
 								`}
 							>
 								<div className="font-mono font-medium text-sm mb-1">{v.label}</div>
-								<div className="text-xs text-white/50">{v.description}</div>
+								<div className="text-xs text-fg-subtle">{v.description}</div>
 								{playing === v.key && (
-									<div className="absolute top-2 right-2 w-2 h-2 bg-yellow-400 rounded-full animate-ping" />
+									<div className="absolute top-2 right-2 w-2 h-2 bg-warning rounded-full animate-ping" />
 								)}
 							</button>
 						))}
@@ -335,8 +335,8 @@ function SoundboardPage() {
 
 				{/* Completion Sound Variants - Different synth settings */}
 				<div>
-					<h2 className="text-lg font-semibold mb-3 text-white/80">✅ Two-Note Completion Variants</h2>
-					<p className="text-white/50 text-sm mb-3">Ascending intervals for section completion.</p>
+					<h2 className="text-lg font-semibold mb-3 text-fg">✅ Two-Note Completion Variants</h2>
+					<p className="text-fg-subtle text-sm mb-3">Ascending intervals for section completion.</p>
 					<div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
 						{COMPLETION_VARIANTS.filter((v) => !v.key.startsWith("ding-")).map((v) => (
 							<button
@@ -346,17 +346,17 @@ function SoundboardPage() {
 									relative p-3 rounded-lg border text-left transition-all
 									${
 										playing === v.key
-											? "bg-green-600 border-green-400 scale-95"
+											? "bg-success-fg border-success-fg scale-95"
 											: lastPlayed === v.key
-												? "bg-white/10 border-green-500"
-												: "bg-white/5 border-white/20 hover:border-white/40 hover:bg-white/10"
+												? "bg-highlight border-success-fg"
+												: "bg-raised border-line hover:border-line-strong hover:bg-highlight"
 									}
 								`}
 							>
 								<div className="font-mono font-medium text-sm mb-1">{v.label}</div>
-								<div className="text-xs text-white/50">{v.description}</div>
+								<div className="text-xs text-fg-subtle">{v.description}</div>
 								{playing === v.key && (
-									<div className="absolute top-2 right-2 w-2 h-2 bg-green-400 rounded-full animate-ping" />
+									<div className="absolute top-2 right-2 w-2 h-2 bg-success-fg rounded-full animate-ping" />
 								)}
 							</button>
 						))}
@@ -365,15 +365,15 @@ function SoundboardPage() {
 
 				{/* Last played indicator */}
 				{lastPlayed && (
-					<div className="text-center text-white/40 text-sm">
-						Last played: <span className="font-mono text-white/60">{lastPlayed}</span>
+					<div className="text-center text-fg-subtle text-sm">
+						Last played: <span className="font-mono text-fg-muted">{lastPlayed}</span>
 					</div>
 				)}
 
 				{/* Usage hint */}
-				<div className="border border-[var(--border-subtle)] rounded-lg p-4 bg-white/5">
-					<h2 className="font-medium mb-2 text-white/80">Usage in DSL</h2>
-					<pre className="text-sm text-white/60 font-mono overflow-x-auto">
+				<div className="border border-[var(--border-subtle)] rounded-lg p-4 bg-raised">
+					<h2 className="font-medium mb-2 text-fg">Usage in DSL</h2>
+					<pre className="text-sm text-fg-muted font-mono overflow-x-auto">
 						{`on("word")
   .slots({ type: "error" })
   .sound("${lastPlayed || "doom"}")`}

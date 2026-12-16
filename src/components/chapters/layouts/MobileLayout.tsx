@@ -91,7 +91,7 @@ export function MobileLayout({
 
 	return (
 		<div
-			className="h-dvh bg-black flex flex-col overflow-hidden relative"
+			className="h-dvh bg-canvas flex flex-col overflow-hidden relative"
 			style={
 				{
 					"--left-text-size": `${fontSize}px`,
@@ -212,7 +212,7 @@ function MobileSectionRow({
 			<div
 				ref={refCallback}
 				aria-current={isActive ? "step" : undefined}
-				className="w-full cursor-default bg-black active:bg-[var(--bg-hover)] relative"
+				className="w-full cursor-default bg-canvas active:bg-[var(--bg-hover)] relative"
 				// Scrolling to the first section of a group also brings its group header into view.
 				style={{ scrollMarginTop: section.isFirstInGroup ? GROUP_HEADER_HEIGHT : 0 }}
 				onClick={isActive ? onToggle : onSelect}

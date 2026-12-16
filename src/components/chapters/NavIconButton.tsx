@@ -14,7 +14,7 @@ export const NavIconButton = memo(
 			<button
 				ref={ref}
 				type={type ?? "button"}
-				className={cn("flex items-center justify-center hover:text-white hover:bg-white/6", className)}
+				className={cn("flex items-center justify-center hover:text-fg hover:bg-raised", className)}
 				style={{
 					width: NAV_BAR_HEIGHT,
 					height: NAV_BAR_HEIGHT - heightOffset,

@@ -9,7 +9,7 @@ export function CodeActionBar() {
 
 	return (
 		<div
-			className="absolute top-0 left-0 right-0 z-30 flex items-center bg-black border-b border-[var(--border-subtle)]"
+			className="absolute top-0 left-0 right-0 z-30 flex items-center bg-canvas border-b border-[var(--border-subtle)]"
 			style={{ height: NAV_BAR_HEIGHT }}
 		>
 			<RollingNotification height={NAV_BAR_HEIGHT} />
@@ -20,7 +20,7 @@ export function CodeActionBar() {
 				rel="noopener noreferrer"
 				onClick={playClick}
 				aria-label="GitHub repository"
-				className="flex items-center gap-1.5 px-3 h-full text-xs text-white/50 hover:text-white hover:bg-white/6 uppercase tracking-wide"
+				className="flex items-center gap-1.5 px-3 h-full text-xs text-fg-subtle hover:text-fg hover:bg-raised uppercase tracking-wide"
 			>
 				<GithubLogoIcon size={14} weight="fill" />
 				<span>GitHub</span>

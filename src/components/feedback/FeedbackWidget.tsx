@@ -145,7 +145,7 @@ export function FeedbackWidget({
 		<button
 			type="button"
 			onClick={open}
-			className="feedback-pill opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100 transition-opacity duration-200 ease-out absolute top-2 right-3 z-10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] bg-white/10 border border-white/15 text-white/80 hover:text-white hover:bg-white/15 hover:border-white/30 shadow-lg backdrop-blur"
+			className="feedback-pill opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100 transition-opacity duration-200 ease-out absolute top-2 right-3 z-10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] bg-highlight border border-line text-fg hover:text-fg hover:bg-line hover:border-line-strong shadow-lg backdrop-blur"
 		>
 			💬 Feedback
 		</button>
@@ -154,7 +154,7 @@ export function FeedbackWidget({
 			type="button"
 			onClick={open}
 			aria-label="Open feedback"
-			className="flex items-center justify-center h-8 w-8 text-white/70 hover:text-white hover:bg-white/10"
+			className="flex items-center justify-center h-8 w-8 text-fg-muted hover:text-fg hover:bg-highlight"
 		>
 			<ChatCenteredDotsIcon size={16} weight="bold" />
 		</button>
@@ -179,7 +179,7 @@ export function FeedbackWidget({
 										initial={{ opacity: 0 }}
 										animate={{ opacity: 1 }}
 										exit={{ opacity: 0 }}
-										className="absolute inset-0 bg-black/80"
+										className="absolute inset-0 bg-canvas/80"
 										onClick={close}
 									/>
 
@@ -191,18 +191,18 @@ export function FeedbackWidget({
 										exit={{ opacity: 0, scale: 0.96, y: 8 }}
 										transition={{ duration: 0.15, ease: "easeOut" }}
 										onAnimationComplete={() => modalRef.current?.focus()}
-										className="relative z-10 w-full max-w-md bg-black border border-[var(--border-subtle)] shadow-2xl outline-none"
+										className="relative z-10 w-full max-w-md bg-canvas border border-[var(--border-subtle)] shadow-2xl outline-none"
 										onPointerDownCapture={(e) => e.stopPropagation()}
 										onClick={(e) => e.stopPropagation()}
 									>
 										<div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-subtle)]">
-											<div className="text-[11px] uppercase tracking-[0.18em] text-white/50">
+											<div className="text-[11px] uppercase tracking-[0.18em] text-fg-subtle">
 												Feedback · {sectionId}
 											</div>
 											<button
 												type="button"
 												onClick={close}
-												className="text-white/40 hover:text-white p-1 hover:bg-white/6"
+												className="text-fg-subtle hover:text-fg p-1 hover:bg-raised"
 											>
 												<XIcon size={14} weight="bold" />
 											</button>
@@ -210,7 +210,7 @@ export function FeedbackWidget({
 
 										<div className="p-4 space-y-4">
 											<div className="space-y-2">
-												<div className="text-[11px] uppercase tracking-[0.18em] text-white/50">
+												<div className="text-[11px] uppercase tracking-[0.18em] text-fg-subtle">
 													How was this section?
 												</div>
 												<div className="flex gap-2">
@@ -223,8 +223,8 @@ export function FeedbackWidget({
 																onClick={() => setSentiment(option.key)}
 																className={`group flex-1 flex flex-col items-center gap-1 py-3 border ${
 																	isActive
-																		? "border-white/40 bg-white/10 text-white"
-																		: "border-[var(--border-subtle)] bg-transparent text-white/60 hover:border-white/25 hover:text-white/80"
+																		? "border-line-strong bg-highlight text-fg"
+																		: "border-[var(--border-subtle)] bg-transparent text-fg-muted hover:border-line hover:text-fg"
 																}`}
 															>
 																<span className="text-2xl">{option.emoji}</span>
@@ -236,16 +236,16 @@ export function FeedbackWidget({
 											</div>
 
 											<div className="space-y-2">
-												<div className="text-[11px] uppercase tracking-[0.18em] text-white/50">Tell us more</div>
+												<div className="text-[11px] uppercase tracking-[0.18em] text-fg-subtle">Tell us more</div>
 												<textarea
 													value={notes}
 													onChange={(e) => setNotes(e.target.value.slice(0, NOTES_MAX))}
 													placeholder="What could be improved?"
 													rows={4}
-													className="w-full resize-y min-h-[100px] bg-white/5 border border-[var(--border-subtle)] focus:border-white/25 focus:outline-none px-3 py-2 text-sm text-white placeholder:text-white/30"
+													className="w-full resize-y min-h-[100px] bg-raised border border-[var(--border-subtle)] focus:border-line focus:outline-none px-3 py-2 text-sm text-fg placeholder:text-fg-faint"
 												/>
 												{notes.length > NOTES_MAX - 200 && (
-													<div className="text-[11px] text-white/40 text-right">
+													<div className="text-[11px] text-fg-subtle text-right">
 														{notes.length} / {NOTES_MAX}
 													</div>
 												)}
@@ -256,7 +256,7 @@ export function FeedbackWidget({
 											<button
 												type="button"
 												onClick={close}
-												className="px-3 py-1.5 text-sm text-white/60 hover:text-white hover:bg-white/6"
+												className="px-3 py-1.5 text-sm text-fg-muted hover:text-fg hover:bg-raised"
 											>
 												Cancel
 											</button>
@@ -266,8 +266,8 @@ export function FeedbackWidget({
 												disabled={!canSubmit}
 												className={`inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium ${
 													canSubmit
-														? "bg-white text-black hover:bg-white/90"
-														: "bg-white/10 text-white/40 cursor-not-allowed"
+														? "bg-primary text-primary-fg hover:bg-primary/90"
+														: "bg-highlight text-fg-subtle cursor-not-allowed"
 												}`}
 											>
 												<span>Open on GitHub</span>

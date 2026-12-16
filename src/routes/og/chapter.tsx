@@ -108,18 +108,18 @@ function ChapterOGTemplate() {
 	return (
 		<OGFrame>
 			<div>
-				<h1 className="text-[56px] font-bold leading-[1.1] tracking-[0.04em] text-white uppercase line-clamp-2">
+				<h1 className="text-[56px] font-bold leading-[1.1] tracking-[0.04em] text-fg uppercase line-clamp-2">
 					{title}
 				</h1>
 				{description && (
-					<p className="mt-5 text-[22px] leading-[1.4] tracking-[0.02em] text-white/60 uppercase line-clamp-2">
+					<p className="mt-5 text-[22px] leading-[1.4] tracking-[0.02em] text-fg-muted uppercase line-clamp-2">
 						{description}
 					</p>
 				)}
 			</div>
-			<div className="flex items-center gap-6 text-[18px] tracking-[0.2em] text-white/40">
+			<div className="flex items-center gap-6 text-[18px] tracking-[0.2em] text-fg-subtle">
 				<span>CHAPTER {toRoman(chapterNumber)}</span>
-				<span className="flex-1 border-t border-white/20" />
+				<span className="flex-1 border-t border-line" />
 			</div>
 		</OGFrame>
 	)

@@ -57,8 +57,8 @@ export function formatTakeLabel(createdAt: string, now: Date = new Date()): stri
 
 /** Level meter color by short-term RMS in dBFS. */
 export function levelColor(levelDb: number): string {
-	if (levelDb > -6) return "bg-red-400"
-	if (levelDb > -12) return "bg-amber-300"
-	if (levelDb > -24) return "bg-emerald-300"
-	return "bg-white/40"
+	if (levelDb > -6) return "bg-danger"
+	if (levelDb > -12) return "bg-warning"
+	if (levelDb > -24) return "bg-success-fg"
+	return "bg-fg/40"
 }

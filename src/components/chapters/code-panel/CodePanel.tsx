@@ -39,14 +39,15 @@ export function CodePanel({ section, sectionIndex, compact = false }: CodePanelP
 			<div
 				className="absolute top-0 right-0 bottom-0 w-16 pointer-events-none z-10"
 				style={{
-					background: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.8) 100%)",
+					background:
+						"linear-gradient(to right, transparent 0%, color-mix(in srgb, var(--color-canvas) 80%, transparent) 100%)",
 				}}
 			/>
 			{/* Bottom gradient fade */}
 			<div
 				className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none z-10"
 				style={{
-					background: "linear-gradient(to bottom, transparent 0%, black 100%)",
+					background: "linear-gradient(to bottom, transparent 0%, var(--color-canvas) 100%)",
 				}}
 			/>
 		</div>

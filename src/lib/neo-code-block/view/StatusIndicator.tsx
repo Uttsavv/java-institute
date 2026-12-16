@@ -31,12 +31,12 @@ const iconAlign = "translate-y-[0px]"
 
 const icons: Record<Exclude<Status, "idle">, (size: Size) => ReactNode> = {
 	running: (size) => (
-		<CircleNotchIcon className={cn(sizeClasses[size], iconAlign, "animate-spin-fast text-blue-400")} weight="bold" />
+		<CircleNotchIcon className={cn(sizeClasses[size], iconAlign, "animate-spin-fast text-primary")} weight="bold" />
 	),
-	success: (size) => <CheckIcon className={cn(sizeClasses[size], iconAlign, "text-emerald-400")} weight="bold" />,
-	error: (size) => <XIcon className={cn(sizeClasses[size], iconAlign, "text-red-400")} weight="bold" />,
-	interrupted: (size) => <WarningIcon className={cn(sizeClasses[size], iconAlign, "text-amber-400")} weight="fill" />,
-	die: (size) => <SkullIcon className={cn(sizeClasses[size], iconAlign, "text-red-500")} weight="fill" />,
+	success: (size) => <CheckIcon className={cn(sizeClasses[size], iconAlign, "text-success-fg")} weight="bold" />,
+	error: (size) => <XIcon className={cn(sizeClasses[size], iconAlign, "text-danger")} weight="bold" />,
+	interrupted: (size) => <WarningIcon className={cn(sizeClasses[size], iconAlign, "text-warning")} weight="fill" />,
+	die: (size) => <SkullIcon className={cn(sizeClasses[size], iconAlign, "text-danger")} weight="fill" />,
 }
 
 export function StatusIndicator({ status, size = "md", className }: StatusIndicatorProps) {

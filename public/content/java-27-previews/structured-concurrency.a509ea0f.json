@@ -1,0 +1,1598 @@
+{
+	"id": "structured-concurrency",
+	"text": "The third preview is structured concurrency. When one job splits into smaller tasks that run at the same time, it treats them as a single unit of work. You open a scope in a try with resources, and fork each subtask. Each fork runs in its own virtual thread. Then join waits for all of them. If any subtask fails, the others are cancelled and join throws, so nothing is left running in the background. If they all succeed, get gives you each result. This preview has changed several times already, so check the current docs before you rely on it.",
+	"code": "try (var scope = StructuredTaskScope.open()) {\n    var user  = scope.fork(() -> findUser(id));\n    var order = scope.fork(() -> findOrder(id));\n    scope.join();\n    IO.println(user.get() + \" ordered \" + order.get());\n}",
+	"contentHash": "30d31d4bc5739d5d",
+	"wordTimings": [
+		{
+			"word": "The",
+			"start": 0,
+			"end": 0.168
+		},
+		{
+			"word": "third",
+			"start": 0.168,
+			"end": 0.479
+		},
+		{
+			"word": "preview",
+			"start": 0.479,
+			"end": 0.982
+		},
+		{
+			"word": "is",
+			"start": 0.982,
+			"end": 1.149
+		},
+		{
+			"word": "structured",
+			"start": 1.149,
+			"end": 1.7,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "concurrency.",
+			"start": 1.7,
+			"end": 2.347,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "When",
+			"start": 2.667,
+			"end": 2.922
+		},
+		{
+			"word": "one",
+			"start": 2.922,
+			"end": 3.177
+		},
+		{
+			"word": "job",
+			"start": 3.177,
+			"end": 3.525
+		},
+		{
+			"word": "splits",
+			"start": 3.525,
+			"end": 3.92
+		},
+		{
+			"word": "into",
+			"start": 3.92,
+			"end": 4.221
+		},
+		{
+			"word": "smaller",
+			"start": 4.221,
+			"end": 4.616
+		},
+		{
+			"word": "tasks",
+			"start": 4.616,
+			"end": 4.964
+		},
+		{
+			"word": "that",
+			"start": 4.964,
+			"end": 5.219
+		},
+		{
+			"word": "run",
+			"start": 5.219,
+			"end": 5.474
+		},
+		{
+			"word": "at",
+			"start": 5.474,
+			"end": 5.637
+		},
+		{
+			"word": "the",
+			"start": 5.637,
+			"end": 5.799
+		},
+		{
+			"word": "same",
+			"start": 5.799,
+			"end": 6.101
+		},
+		{
+			"word": "time,",
+			"start": 6.101,
+			"end": 6.402
+		},
+		{
+			"word": "it",
+			"start": 6.588,
+			"end": 6.75
+		},
+		{
+			"word": "treats",
+			"start": 6.75,
+			"end": 7.145
+		},
+		{
+			"word": "them",
+			"start": 7.145,
+			"end": 7.4
+		},
+		{
+			"word": "as",
+			"start": 7.4,
+			"end": 7.562
+		},
+		{
+			"word": "a",
+			"start": 7.562,
+			"end": 7.771
+		},
+		{
+			"word": "single",
+			"start": 7.771,
+			"end": 8.166
+		},
+		{
+			"word": "unit",
+			"start": 8.166,
+			"end": 8.56
+		},
+		{
+			"word": "of",
+			"start": 8.56,
+			"end": 8.722
+		},
+		{
+			"word": "work.",
+			"start": 8.722,
+			"end": 9.024
+		},
+		{
+			"word": "You",
+			"start": 9.674,
+			"end": 9.871,
+			"paragraphBreak": true
+		},
+		{
+			"word": "open",
+			"start": 9.871,
+			"end": 10.201
+		},
+		{
+			"word": "a",
+			"start": 10.201,
+			"end": 10.398
+		},
+		{
+			"word": "scope",
+			"start": 10.398,
+			"end": 10.727
+		},
+		{
+			"word": "in",
+			"start": 10.727,
+			"end": 10.925
+		},
+		{
+			"word": "a",
+			"start": 10.925,
+			"end": 11.122
+		},
+		{
+			"word": "try",
+			"start": 11.122,
+			"end": 11.407
+		},
+		{
+			"word": "with",
+			"start": 11.407,
+			"end": 11.605
+		},
+		{
+			"word": "resources,",
+			"start": 11.605,
+			"end": 12.11
+		},
+		{
+			"word": "and",
+			"start": 12.285,
+			"end": 12.483
+		},
+		{
+			"word": "fork",
+			"start": 12.483,
+			"end": 12.812
+		},
+		{
+			"word": "each",
+			"start": 12.812,
+			"end": 13.097
+		},
+		{
+			"word": "subtask.",
+			"start": 13.097,
+			"end": 13.514
+		},
+		{
+			"word": "Each",
+			"start": 13.834,
+			"end": 14.119
+		},
+		{
+			"word": "fork",
+			"start": 14.119,
+			"end": 14.448
+		},
+		{
+			"word": "runs",
+			"start": 14.448,
+			"end": 14.733
+		},
+		{
+			"word": "in",
+			"start": 14.733,
+			"end": 14.931
+		},
+		{
+			"word": "its",
+			"start": 14.931,
+			"end": 15.128
+		},
+		{
+			"word": "own",
+			"start": 15.128,
+			"end": 15.37
+		},
+		{
+			"word": "virtual",
+			"start": 15.37,
+			"end": 15.874
+		},
+		{
+			"word": "thread.",
+			"start": 15.874,
+			"end": 16.159
+		},
+		{
+			"word": "Then",
+			"start": 16.809,
+			"end": 17.044,
+			"paragraphBreak": true
+		},
+		{
+			"word": "join",
+			"start": 17.044,
+			"end": 17.364
+		},
+		{
+			"word": "waits",
+			"start": 17.364,
+			"end": 17.684
+		},
+		{
+			"word": "for",
+			"start": 17.684,
+			"end": 17.919
+		},
+		{
+			"word": "all",
+			"start": 17.919,
+			"end": 18.153
+		},
+		{
+			"word": "of",
+			"start": 18.153,
+			"end": 18.303
+		},
+		{
+			"word": "them.",
+			"start": 18.303,
+			"end": 18.537
+		},
+		{
+			"word": "If",
+			"start": 18.857,
+			"end": 19.031
+		},
+		{
+			"word": "any",
+			"start": 19.031,
+			"end": 19.303
+		},
+		{
+			"word": "subtask",
+			"start": 19.303,
+			"end": 19.774
+		},
+		{
+			"word": "fails,",
+			"start": 19.774,
+			"end": 20.145
+		},
+		{
+			"word": "the",
+			"start": 20.343,
+			"end": 20.516
+		},
+		{
+			"word": "others",
+			"start": 20.516,
+			"end": 20.838
+		},
+		{
+			"word": "are",
+			"start": 20.838,
+			"end": 21.061
+		},
+		{
+			"word": "cancelled",
+			"start": 21.061,
+			"end": 21.532
+		},
+		{
+			"word": "and",
+			"start": 21.532,
+			"end": 21.755
+		},
+		{
+			"word": "join",
+			"start": 21.755,
+			"end": 22.126
+		},
+		{
+			"word": "throws,",
+			"start": 22.126,
+			"end": 22.498
+		},
+		{
+			"word": "so",
+			"start": 22.696,
+			"end": 22.968
+		},
+		{
+			"word": "nothing",
+			"start": 22.968,
+			"end": 23.34
+		},
+		{
+			"word": "is",
+			"start": 23.34,
+			"end": 23.513
+		},
+		{
+			"word": "left",
+			"start": 23.513,
+			"end": 23.835
+		},
+		{
+			"word": "running",
+			"start": 23.835,
+			"end": 24.206
+		},
+		{
+			"word": "in",
+			"start": 24.206,
+			"end": 24.429
+		},
+		{
+			"word": "the",
+			"start": 24.429,
+			"end": 24.602
+		},
+		{
+			"word": "background.",
+			"start": 24.602,
+			"end": 25.172
+		},
+		{
+			"word": "If",
+			"start": 25.492,
+			"end": 25.65
+		},
+		{
+			"word": "they",
+			"start": 25.65,
+			"end": 25.854
+		},
+		{
+			"word": "all",
+			"start": 25.854,
+			"end": 26.102
+		},
+		{
+			"word": "succeed,",
+			"start": 26.102,
+			"end": 26.532
+		},
+		{
+			"word": "get",
+			"start": 26.713,
+			"end": 26.962
+		},
+		{
+			"word": "gives",
+			"start": 26.962,
+			"end": 27.256
+		},
+		{
+			"word": "you",
+			"start": 27.256,
+			"end": 27.459
+		},
+		{
+			"word": "each",
+			"start": 27.459,
+			"end": 27.753
+		},
+		{
+			"word": "result.",
+			"start": 27.753,
+			"end": 28.137
+		},
+		{
+			"word": "This",
+			"start": 28.787,
+			"end": 29.031,
+			"paragraphBreak": true
+		},
+		{
+			"word": "preview",
+			"start": 29.031,
+			"end": 29.495
+		},
+		{
+			"word": "has",
+			"start": 29.495,
+			"end": 29.738
+		},
+		{
+			"word": "changed",
+			"start": 29.738,
+			"end": 30.203
+		},
+		{
+			"word": "several",
+			"start": 30.203,
+			"end": 30.579
+		},
+		{
+			"word": "times",
+			"start": 30.579,
+			"end": 30.911
+		},
+		{
+			"word": "already,",
+			"start": 30.911,
+			"end": 31.331
+		},
+		{
+			"word": "so",
+			"start": 31.508,
+			"end": 31.751
+		},
+		{
+			"word": "check",
+			"start": 31.751,
+			"end": 32.039
+		},
+		{
+			"word": "the",
+			"start": 32.039,
+			"end": 32.193
+		},
+		{
+			"word": "current",
+			"start": 32.193,
+			"end": 32.614
+		},
+		{
+			"word": "docs",
+			"start": 32.614,
+			"end": 32.945
+		},
+		{
+			"word": "before",
+			"start": 32.945,
+			"end": 33.321
+		},
+		{
+			"word": "you",
+			"start": 33.321,
+			"end": 33.52
+		},
+		{
+			"word": "rely",
+			"start": 33.52,
+			"end": 33.852
+		},
+		{
+			"word": "on",
+			"start": 33.852,
+			"end": 34.051
+		},
+		{
+			"word": "it.",
+			"start": 34.051,
+			"end": 34.206
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"try": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "try",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "var",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "scope",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "StructuredTaskScope",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "open",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "())",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"f1": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "var",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "user",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": "  ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "scope",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "fork",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "()",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "->",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "findUser",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "id",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "))",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 27,
+							"end": 45
+						}
+					]
+				},
+				"f2": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "var",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "order",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "scope",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "fork",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "()",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "->",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "findOrder",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "id",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "))",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"join": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "scope",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "join",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "()",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"print": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "IO",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "user",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "get",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "()",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "+",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ordered ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "+",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "order",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "get",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "())",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#A9B1D6"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"try",
+					"f1",
+					"f2",
+					"join",
+					"print",
+					"close"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"f1": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"f2": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"join": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"try",
+					"f1",
+					"f2",
+					"join",
+					"print",
+					"close"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"f1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"f2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"join": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"try",
+					"f1",
+					"f2",
+					"join",
+					"print",
+					"close"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"f1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"f2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"join": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 0,
+					"charOffset": 17,
+					"textLength": 19,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"try",
+					"f1",
+					"f2",
+					"join",
+					"print",
+					"close"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"f1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"f2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"join": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 1,
+					"charOffset": 22,
+					"textLength": 4,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"try",
+					"f1",
+					"f2",
+					"join",
+					"print",
+					"close"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"f1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"f2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"join": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 1,
+						"start": 27,
+						"end": 45
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"try",
+					"f1",
+					"f2",
+					"join",
+					"print",
+					"close"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"f1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"f2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"join": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 3,
+					"charOffset": 10,
+					"textLength": 4,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"try",
+					"f1",
+					"f2",
+					"join",
+					"print",
+					"close"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"f1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"f2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"join": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [
+					{
+						"lineIndex": 2,
+						"start": 33,
+						"end": 46
+					}
+				],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"try",
+					"f1",
+					"f2",
+					"join",
+					"print",
+					"close"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"f1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"f2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"join": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 4,
+					"charOffset": 20,
+					"textLength": 3,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"try",
+					"f1",
+					"f2",
+					"join",
+					"print",
+					"close"
+				],
+				"state": {
+					"try": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"f1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"f2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"join": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "structured",
+			"at": "structured",
+			"nth": 1
+		},
+		{
+			"name": "open",
+			"at": "open"
+		},
+		{
+			"name": "fork",
+			"at": "fork",
+			"nth": 1
+		},
+		{
+			"name": "virtual",
+			"at": "virtual"
+		},
+		{
+			"name": "join",
+			"at": "join",
+			"nth": 1
+		},
+		{
+			"name": "fails",
+			"at": "fails"
+		},
+		{
+			"name": "get",
+			"at": "get",
+			"nth": 1
+		},
+		{
+			"name": "changed",
+			"at": "changed"
+		}
+	],
+	"stepTimes": [
+		0,
+		0.999,
+		9.721,
+		12.333,
+		15.219999999999999,
+		16.894000000000002,
+		19.624000000000002,
+		26.563000000000002,
+		29.588
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 101
+	},
+	"groupId": "previews-27",
+	"groupTitle": "Previews in Java 27",
+	"isFirstInGroup": false,
+	"audioFile": "structured-concurrency.7f3fd3ae.webm",
+	"since": {
+		"version": 27,
+		"status": "preview",
+		"note": "Incubated in 19 and 20, a preview since 21"
+	}
+}

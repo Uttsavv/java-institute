@@ -200,7 +200,7 @@ export function DesktopLayout({
 
 	return (
 		<div
-			className="h-screen bg-black flex justify-center"
+			className="h-screen bg-canvas flex justify-center"
 			style={
 				{
 					"--left-text-size": `${fontSize}px`,
@@ -308,7 +308,7 @@ export function DesktopLayout({
 					<div className="flex-1 flex flex-col min-h-0 relative">
 						<CodePanel section={activeSection} sectionIndex={activeIndex} />
 						<div
-							className="absolute bottom-0 left-0 right-0 flex items-center justify-end border-t border-[var(--border-subtle)] bg-black z-20"
+							className="absolute bottom-0 left-0 right-0 flex items-center justify-end border-t border-[var(--border-subtle)] bg-canvas z-20"
 							style={{ height: NAV_BAR_HEIGHT }}
 						>
 							{import.meta.env.DEV && AuthoringBar ? (

@@ -212,6 +212,6 @@ describe("compileSlideshow: TypeScript highlighting", () => {
 		const [placeholder] = linesOf(slideshow, 0)
 		expect(placeholder.map((t) => t.text).join("")).toBe("  // ...")
 		const [code] = linesOf(slideshow, 1)
-		expect(code.find((t) => t.text === "new")?.color).toBe("#F97583")
+		expect(code.find((t) => t.text === "new")?.color).toBe("#BB9AF7")
 	})
 })

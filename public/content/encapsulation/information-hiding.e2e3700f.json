@@ -1,0 +1,1854 @@
+{
+	"id": "information-hiding",
+	"text": "Encapsulation is really about information hiding. This Total class keeps its numbers in a private list, and only reveals their sum. That means it can later switch to a simple running total, and no caller has to change. But watch out for side channels. Its toString prints the whole list. With enough users, someone will pull the numbers back out of that text. Switch the implementation, and their code breaks. The information wasn't hidden after all. It leaked through a door you forgot about.",
+	"code": "class Total {\n    private ArrayList<Integer> nums = new ArrayList<>();\n    void add(int n) { nums.add(n); }\n    int total() { ... }\n    public String toString() { return \"Total\" + nums; }\n}",
+	"contentHash": "0884041083e570d6",
+	"wordTimings": [
+		{
+			"word": "Encapsulation",
+			"start": 0,
+			"end": 0.946
+		},
+		{
+			"word": "is",
+			"start": 0.946,
+			"end": 1.135
+		},
+		{
+			"word": "really",
+			"start": 1.135,
+			"end": 1.541
+		},
+		{
+			"word": "about",
+			"start": 1.541,
+			"end": 1.946
+		},
+		{
+			"word": "information",
+			"start": 1.946,
+			"end": 2.676,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "hiding.",
+			"start": 2.676,
+			"end": 3.136,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "This",
+			"start": 3.456,
+			"end": 3.708
+		},
+		{
+			"word": "Total",
+			"start": 3.708,
+			"end": 4.097
+		},
+		{
+			"word": "class",
+			"start": 4.097,
+			"end": 4.395
+		},
+		{
+			"word": "keeps",
+			"start": 4.395,
+			"end": 4.739
+		},
+		{
+			"word": "its",
+			"start": 4.739,
+			"end": 4.945
+		},
+		{
+			"word": "numbers",
+			"start": 4.945,
+			"end": 5.335
+		},
+		{
+			"word": "in",
+			"start": 5.335,
+			"end": 5.541
+		},
+		{
+			"word": "a",
+			"start": 5.541,
+			"end": 5.747
+		},
+		{
+			"word": "private",
+			"start": 5.747,
+			"end": 6.182
+		},
+		{
+			"word": "list,",
+			"start": 6.182,
+			"end": 6.48
+		},
+		{
+			"word": "and",
+			"start": 6.663,
+			"end": 6.87
+		},
+		{
+			"word": "only",
+			"start": 6.87,
+			"end": 7.213
+		},
+		{
+			"word": "reveals",
+			"start": 7.213,
+			"end": 7.648
+		},
+		{
+			"word": "their",
+			"start": 7.648,
+			"end": 7.855
+		},
+		{
+			"word": "sum.",
+			"start": 7.855,
+			"end": 8.107
+		},
+		{
+			"word": "That",
+			"start": 8.427,
+			"end": 8.655
+		},
+		{
+			"word": "means",
+			"start": 8.655,
+			"end": 8.966
+		},
+		{
+			"word": "it",
+			"start": 8.966,
+			"end": 9.112
+		},
+		{
+			"word": "can",
+			"start": 9.112,
+			"end": 9.34
+		},
+		{
+			"word": "later",
+			"start": 9.34,
+			"end": 9.651
+		},
+		{
+			"word": "switch",
+			"start": 9.651,
+			"end": 9.963
+		},
+		{
+			"word": "to",
+			"start": 9.963,
+			"end": 10.15
+		},
+		{
+			"word": "a",
+			"start": 10.15,
+			"end": 10.337
+		},
+		{
+			"word": "simple",
+			"start": 10.337,
+			"end": 10.689
+		},
+		{
+			"word": "running",
+			"start": 10.689,
+			"end": 11.001
+		},
+		{
+			"word": "total,",
+			"start": 11.001,
+			"end": 11.354
+		},
+		{
+			"word": "and",
+			"start": 11.52,
+			"end": 11.707
+		},
+		{
+			"word": "no",
+			"start": 11.707,
+			"end": 11.935
+		},
+		{
+			"word": "caller",
+			"start": 11.935,
+			"end": 12.246
+		},
+		{
+			"word": "has",
+			"start": 12.246,
+			"end": 12.475
+		},
+		{
+			"word": "to",
+			"start": 12.475,
+			"end": 12.662
+		},
+		{
+			"word": "change.",
+			"start": 12.662,
+			"end": 13.056
+		},
+		{
+			"word": "But",
+			"start": 13.706,
+			"end": 13.955,
+			"paragraphBreak": true
+		},
+		{
+			"word": "watch",
+			"start": 13.955,
+			"end": 14.295
+		},
+		{
+			"word": "out",
+			"start": 14.295,
+			"end": 14.545
+		},
+		{
+			"word": "for",
+			"start": 14.545,
+			"end": 14.794
+		},
+		{
+			"word": "side",
+			"start": 14.794,
+			"end": 15.089,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "channels.",
+			"start": 15.089,
+			"end": 15.519,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "Its",
+			"start": 15.839,
+			"end": 16.053
+		},
+		{
+			"word": "toString",
+			"start": 16.053,
+			"end": 16.506
+		},
+		{
+			"word": "prints",
+			"start": 16.506,
+			"end": 16.91
+		},
+		{
+			"word": "the",
+			"start": 16.91,
+			"end": 17.077
+		},
+		{
+			"word": "whole",
+			"start": 17.077,
+			"end": 17.386
+		},
+		{
+			"word": "list.",
+			"start": 17.386,
+			"end": 17.695
+		},
+		{
+			"word": "With",
+			"start": 18.015,
+			"end": 18.206
+		},
+		{
+			"word": "enough",
+			"start": 18.206,
+			"end": 18.482
+		},
+		{
+			"word": "users,",
+			"start": 18.482,
+			"end": 18.842
+		},
+		{
+			"word": "someone",
+			"start": 19.012,
+			"end": 19.372
+		},
+		{
+			"word": "will",
+			"start": 19.372,
+			"end": 19.606
+		},
+		{
+			"word": "pull",
+			"start": 19.606,
+			"end": 19.839
+		},
+		{
+			"word": "the",
+			"start": 19.839,
+			"end": 19.987
+		},
+		{
+			"word": "numbers",
+			"start": 19.987,
+			"end": 20.348
+		},
+		{
+			"word": "back",
+			"start": 20.348,
+			"end": 20.581
+		},
+		{
+			"word": "out",
+			"start": 20.581,
+			"end": 20.814
+		},
+		{
+			"word": "of",
+			"start": 20.814,
+			"end": 20.963
+		},
+		{
+			"word": "that",
+			"start": 20.963,
+			"end": 21.196
+		},
+		{
+			"word": "text.",
+			"start": 21.196,
+			"end": 21.514
+		},
+		{
+			"word": "Switch",
+			"start": 21.834,
+			"end": 22.185
+		},
+		{
+			"word": "the",
+			"start": 22.185,
+			"end": 22.349
+		},
+		{
+			"word": "implementation,",
+			"start": 22.349,
+			"end": 23.168
+		},
+		{
+			"word": "and",
+			"start": 23.356,
+			"end": 23.566
+		},
+		{
+			"word": "their",
+			"start": 23.566,
+			"end": 23.777
+		},
+		{
+			"word": "code",
+			"start": 23.777,
+			"end": 24.081
+		},
+		{
+			"word": "breaks.",
+			"start": 24.081,
+			"end": 24.479
+		},
+		{
+			"word": "The",
+			"start": 25.129,
+			"end": 25.316,
+			"paragraphBreak": true
+		},
+		{
+			"word": "information",
+			"start": 25.316,
+			"end": 26.036
+		},
+		{
+			"word": "wasn't",
+			"start": 26.036,
+			"end": 26.436
+		},
+		{
+			"word": "hidden",
+			"start": 26.436,
+			"end": 26.836
+		},
+		{
+			"word": "after",
+			"start": 26.836,
+			"end": 27.183
+		},
+		{
+			"word": "all.",
+			"start": 27.183,
+			"end": 27.476
+		},
+		{
+			"word": "It",
+			"start": 27.796,
+			"end": 27.935
+		},
+		{
+			"word": "leaked",
+			"start": 27.935,
+			"end": 28.232
+		},
+		{
+			"word": "through",
+			"start": 28.232,
+			"end": 28.489
+		},
+		{
+			"word": "a",
+			"start": 28.489,
+			"end": 28.668
+		},
+		{
+			"word": "door",
+			"start": 28.668,
+			"end": 28.925
+		},
+		{
+			"word": "you",
+			"start": 28.925,
+			"end": 29.103
+		},
+		{
+			"word": "forgot",
+			"start": 29.103,
+			"end": 29.44
+		},
+		{
+			"word": "about.",
+			"start": 29.44,
+			"end": 29.737
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"cls": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "class",
+									"type": "default",
+									"color": "#9D7CD8"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "Total",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"field": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "private",
+									"type": "default",
+									"color": "#9D7CD8"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"impl:*/0": {
+							"tokens": [
+								{
+									"text": "ArrayList",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "Integer",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": ">",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "nums",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "ArrayList",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": "<>();",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"ArrayList<Integer> nums = new ArrayList<>();": [
+									{
+										"text": "ArrayList",
+										"type": "default",
+										"color": "#BB9AF7"
+									},
+									{
+										"text": "<",
+										"type": "default",
+										"color": "#89DDFF"
+									},
+									{
+										"text": "Integer",
+										"type": "default",
+										"color": "#BB9AF7"
+									},
+									{
+										"text": ">",
+										"type": "default",
+										"color": "#89DDFF"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#9ECE6A"
+									},
+									{
+										"text": "nums",
+										"type": "default",
+										"color": "#C0CAF5"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#9ECE6A"
+									},
+									{
+										"text": "=",
+										"type": "default",
+										"color": "#89DDFF"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6"
+									},
+									{
+										"text": "new",
+										"type": "default",
+										"color": "#BB9AF7"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6"
+									},
+									{
+										"text": "ArrayList",
+										"type": "default",
+										"color": "#BB9AF7"
+									},
+									{
+										"text": "<>();",
+										"type": "default",
+										"color": "#89DDFF"
+									}
+								],
+								"int sum = 0;": [
+									{
+										"text": "int",
+										"type": "default",
+										"color": "#BB9AF7"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#9ECE6A"
+									},
+									{
+										"text": "sum",
+										"type": "default",
+										"color": "#C0CAF5"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#9ECE6A"
+									},
+									{
+										"text": "=",
+										"type": "default",
+										"color": "#89DDFF"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6"
+									},
+									{
+										"text": "0",
+										"type": "default",
+										"color": "#FF9E64"
+									},
+									{
+										"text": ";",
+										"type": "default",
+										"color": "#89DDFF"
+									}
+								]
+							}
+						}
+					},
+					"partOrder": [
+						"p0",
+						"impl:*/0"
+					]
+				},
+				"add": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "void",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "add",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " n",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"impl:*/0": {
+							"tokens": [
+								{
+									"text": "nums",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "add",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "n",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"nums.add(n);": [
+									{
+										"text": "nums",
+										"type": "default",
+										"color": "#C0CAF5"
+									},
+									{
+										"text": ".",
+										"type": "default",
+										"color": "#89DDFF"
+									},
+									{
+										"text": "add",
+										"type": "default",
+										"color": "#7AA2F7"
+									},
+									{
+										"text": "(",
+										"type": "default",
+										"color": "#9ABDF5"
+									},
+									{
+										"text": "n",
+										"type": "default",
+										"color": "#A9B1D6"
+									},
+									{
+										"text": ")",
+										"type": "default",
+										"color": "#9ABDF5"
+									},
+									{
+										"text": ";",
+										"type": "default",
+										"color": "#89DDFF"
+									}
+								],
+								"sum += n;": [
+									{
+										"text": "sum ",
+										"type": "default",
+										"color": "#A9B1D6"
+									},
+									{
+										"text": "+=",
+										"type": "default",
+										"color": "#89DDFF"
+									},
+									{
+										"text": " n",
+										"type": "default",
+										"color": "#A9B1D6"
+									},
+									{
+										"text": ";",
+										"type": "default",
+										"color": "#89DDFF"
+									}
+								]
+							}
+						},
+						"p1": {
+							"tokens": [
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0",
+						"impl:*/0",
+						"p1"
+					]
+				},
+				"total": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "total",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "()",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "...",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"str": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "public",
+									"type": "default",
+									"color": "#9D7CD8"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "String",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "toString",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "()",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "return",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "Total",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "+",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"impl:*/0": {
+							"tokens": [
+								{
+									"text": "nums",
+									"type": "default",
+									"color": "#A9B1D6"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"nums": [
+									{
+										"text": "nums",
+										"type": "default",
+										"color": "#A9B1D6"
+									}
+								],
+								"sum": [
+									{
+										"text": "sum",
+										"type": "default",
+										"color": "#A9B1D6"
+									}
+								]
+							}
+						},
+						"p1": {
+							"tokens": [
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0",
+						"impl:*/0",
+						"p1"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#A9B1D6"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"use": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "t",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o:shown/0": {
+							"tokens": [
+								{
+									"text": "Total",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "3",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "2",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "1",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": "]",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o:shown/0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 19,
+							"end": 28
+						}
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"cls",
+					"field",
+					"add",
+					"total",
+					"str",
+					"close"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"field": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList<Integer> nums = new ArrayList<>();"
+						},
+						"entering": true
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "nums.add(n);",
+							"p1": true
+						},
+						"entering": true
+					},
+					"total": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"str": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "nums",
+							"p1": true
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"cls",
+					"field",
+					"add",
+					"total",
+					"str",
+					"close"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"field": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList<Integer> nums = new ArrayList<>();"
+						}
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "nums.add(n);",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"total": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"str": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "nums",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"cls",
+					"field",
+					"add",
+					"total",
+					"str",
+					"close"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"field": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList<Integer> nums = new ArrayList<>();"
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "nums.add(n);",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"total": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"str": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "nums",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"cls",
+					"field",
+					"add",
+					"total",
+					"str",
+					"close"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"field": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "int sum = 0;"
+						}
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "sum += n;",
+							"p1": true
+						}
+					},
+					"total": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"str": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "sum",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "whoosh"
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"cls",
+					"field",
+					"add",
+					"total",
+					"str",
+					"close"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"field": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList<Integer> nums = new ArrayList<>();"
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "nums.add(n);",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"total": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"str": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "nums",
+							"p1": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"cls",
+					"field",
+					"add",
+					"total",
+					"str",
+					"close",
+					"use"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"field": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList<Integer> nums = new ArrayList<>();"
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "nums.add(n);",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"total": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"str": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "nums",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"o:shown/0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"cls",
+					"field",
+					"add",
+					"total",
+					"str",
+					"close",
+					"use"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"field": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "ArrayList<Integer> nums = new ArrayList<>();"
+						}
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "nums.add(n);",
+							"p1": true
+						}
+					},
+					"total": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"str": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "nums",
+							"p1": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"o:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 6,
+						"start": 19,
+						"end": 28
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"cls",
+					"field",
+					"add",
+					"total",
+					"str",
+					"close",
+					"use"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"field": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "int sum = 0;"
+						}
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "sum += n;",
+							"p1": true
+						}
+					},
+					"total": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"str": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "sum",
+							"p1": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"o:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [
+					{
+						"lineIndex": 4,
+						"start": 48,
+						"end": 51
+					}
+				],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "derp"
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"cls",
+					"field",
+					"add",
+					"total",
+					"str",
+					"close",
+					"use"
+				],
+				"state": {
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"field": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "int sum = 0;"
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "sum += n;",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"total": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"str": {
+						"parts": {
+							"p0": true,
+							"impl:*/0": "sum",
+							"p1": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"o:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "private",
+			"at": "private"
+		},
+		{
+			"name": "sum",
+			"at": "sum",
+			"nth": 1
+		},
+		{
+			"name": "running",
+			"at": "running"
+		},
+		{
+			"name": "side",
+			"at": "side"
+		},
+		{
+			"name": "whole",
+			"at": "whole"
+		},
+		{
+			"name": "pull",
+			"at": "pull"
+		},
+		{
+			"name": "Switch",
+			"at": "Switch",
+			"nth": 2
+		},
+		{
+			"name": "door",
+			"at": "door"
+		}
+	],
+	"stepTimes": [
+		0,
+		5.5969999999999995,
+		7.705,
+		10.539,
+		14.644,
+		16.927000000000003,
+		19.456000000000003,
+		21.684,
+		28.518
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 84
+	},
+	"groupId": "encapsulation-tradeoffs",
+	"groupTitle": "Abstraction and Its Limits",
+	"isFirstInGroup": false,
+	"audioFile": "information-hiding.0cfb577d.webm"
+}

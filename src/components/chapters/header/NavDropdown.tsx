@@ -9,7 +9,7 @@ export function NavDropdownContent({ className, ...props }: DropdownMenuContentP
 	return (
 		<DropdownMenuContent
 			{...props}
-			className={cn("bg-black border border-[var(--border-subtle)] shadow-xl p-0 rounded-none", className)}
+			className={cn("bg-canvas border border-[var(--border-subtle)] shadow-xl p-0 rounded-none", className)}
 		/>
 	)
 }
@@ -18,7 +18,7 @@ export function NavDropdownItem({ className, ...props }: DropdownMenuItemProps) 
 	return (
 		<DropdownMenuItem
 			{...props}
-			className={cn("px-3 py-2 text-sm text-white/70 hover:text-white flex items-center gap-2", className)}
+			className={cn("px-3 py-2 text-sm text-fg-muted hover:text-fg flex items-center gap-2", className)}
 		/>
 	)
 }

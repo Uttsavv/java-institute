@@ -278,36 +278,36 @@ function PixiComparisonPage() {
 	}, [currentStep.nodes])
 
 	return (
-		<div className="min-h-screen bg-black text-white p-8">
+		<div className="min-h-screen bg-canvas text-fg p-8">
 			<div className="max-w-6xl mx-auto space-y-6">
 				<div>
 					<h1 className="text-2xl font-bold mb-2">Pixi Effect Showcase</h1>
-					<p className="text-white/60 text-sm">Use ← → to step through the flow.</p>
+					<p className="text-fg-muted text-sm">Use ← → to step through the flow.</p>
 				</div>
 
 				{/* Step controls */}
-				<div className="flex items-center gap-4 border border-[var(--border-subtle)] bg-white/5 px-4 py-3 rounded">
-					<div className="text-sm text-white/60">
+				<div className="flex items-center gap-4 border border-[var(--border-subtle)] bg-raised px-4 py-3 rounded">
+					<div className="text-sm text-fg-muted">
 						{currentStep.description ?? "Linear progression through node states."}
 					</div>
 					<div className="flex items-center gap-2 ml-auto">
 						<button
 							onClick={() => setScenarioIndex((prev) => Math.max(0, prev - 1))}
 							disabled={scenarioIndex === 0}
-							className="px-3 py-1.5 text-sm bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed rounded"
+							className="px-3 py-1.5 text-sm bg-highlight hover:bg-line disabled:opacity-30 disabled:cursor-not-allowed rounded"
 						>
 							←
 						</button>
 						<div className="min-w-[180px] text-center">
-							<span className="text-xs text-white/50">
+							<span className="text-xs text-fg-subtle">
 								{scenarioIndex + 1}/{SHOWCASE_STEPS.length}
 							</span>
-							<span className="ml-2 text-sm text-white/90">{currentStep.label}</span>
+							<span className="ml-2 text-sm text-fg">{currentStep.label}</span>
 						</div>
 						<button
 							onClick={() => setScenarioIndex((prev) => Math.min(SHOWCASE_STEPS.length - 1, prev + 1))}
 							disabled={scenarioIndex === SHOWCASE_STEPS.length - 1}
-							className="px-3 py-1.5 text-sm bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed rounded"
+							className="px-3 py-1.5 text-sm bg-highlight hover:bg-line disabled:opacity-30 disabled:cursor-not-allowed rounded"
 						>
 							→
 						</button>
@@ -317,9 +317,9 @@ function PixiComparisonPage() {
 				<div className="grid grid-cols-1 gap-8">
 					{/* Showcase row */}
 					<div ref={rowRef} className="space-y-2">
-						<div className="text-xs uppercase tracking-wide text-white/40">Pixi (PixiEffectRow)</div>
+						<div className="text-xs uppercase tracking-wide text-fg-subtle">Pixi (PixiEffectRow)</div>
 						<div
-							className="relative border border-[var(--border-subtle)] bg-white/[0.02] rounded-lg"
+							className="relative border border-[var(--border-subtle)] bg-surface rounded-lg"
 							style={{ minHeight: rowHeight }}
 						>
 							<div className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-fuchsia-500/40" />
@@ -344,37 +344,37 @@ function PixiComparisonPage() {
 
 					{/* Hierarchical container example */}
 					<div className="space-y-2">
-						<div className="text-xs uppercase tracking-wide text-white/40">Hierarchical (Container)</div>
-						<div className="relative border border-[var(--border-subtle)] bg-white/[0.02] rounded-lg">
+						<div className="text-xs uppercase tracking-wide text-fg-subtle">Hierarchical (Container)</div>
+						<div className="relative border border-[var(--border-subtle)] bg-surface rounded-lg">
 							<HierarchicalEffectRow root={hierarchyRoot} collapsed={false} showBorder gap={nodeGap} />
 						</div>
 					</div>
 				</div>
 
 				{/* Node state reference */}
-				<div className="border border-[var(--border-subtle)] bg-white/5 rounded p-4 text-xs">
-					<div className="text-white/40 uppercase tracking-wide mb-2">Current node states</div>
+				<div className="border border-[var(--border-subtle)] bg-raised rounded p-4 text-xs">
+					<div className="text-fg-subtle uppercase tracking-wide mb-2">Current node states</div>
 					<div className="flex flex-wrap gap-4">
 						{currentStep.nodes.map((node, i) => (
 							<div key={`${node.id}-${i}`} className="flex items-center gap-2">
-								<span className="text-white/60 font-mono">{node.name}:</span>
+								<span className="text-fg-muted font-mono">{node.name}:</span>
 								<span
 									className={`font-medium ${
 										node.visualState === "completed"
-											? "text-emerald-400"
+											? "text-success-fg"
 											: node.visualState === "failed"
-												? "text-red-400"
+												? "text-danger"
 												: node.visualState === "running"
-													? "text-blue-400"
-													: "text-white/40"
+													? "text-primary"
+													: "text-fg-subtle"
 									}`}
 								>
 									{node.visualState}
 								</span>
-								{node.hidden && <span className="text-white/30">(hidden)</span>}
-								{node.result && <span className="text-white/40">= {node.result}</span>}
-								{node.error && <span className="text-red-400/60">err: {node.error}</span>}
-								{node.showLog && <span className="text-yellow-400/60">log: {node.logMessage}</span>}
+								{node.hidden && <span className="text-fg-faint">(hidden)</span>}
+								{node.result && <span className="text-fg-subtle">= {node.result}</span>}
+								{node.error && <span className="text-danger/60">err: {node.error}</span>}
+								{node.showLog && <span className="text-warning/60">log: {node.logMessage}</span>}
 							</div>
 						))}
 					</div>

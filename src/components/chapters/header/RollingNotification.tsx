@@ -94,7 +94,7 @@ export function RollingNotification({ height = 48 }: { height?: number }) {
 				{exiting && (
 					<motion.div
 						key={`exit-${exiting.id}`}
-						className="flex items-center text-xs text-white/60 whitespace-nowrap px-4"
+						className="flex items-center text-xs text-fg-muted whitespace-nowrap px-4"
 						style={{ gridArea: "1/1", height }}
 						initial={{ y: 0, opacity: 1 }}
 						animate={{ y: -height, opacity: 0 }}
@@ -109,7 +109,7 @@ export function RollingNotification({ height = 48 }: { height?: number }) {
 				{displayed && (
 					<motion.div
 						key={`curr-${displayed.id}`}
-						className="flex items-center text-xs text-white/60 whitespace-nowrap px-4"
+						className="flex items-center text-xs text-fg-muted whitespace-nowrap px-4"
 						style={{ gridArea: "1/1", height }}
 						initial={{ y: height, opacity: 0 }}
 						animate={{ y: 0, opacity: 1 }}

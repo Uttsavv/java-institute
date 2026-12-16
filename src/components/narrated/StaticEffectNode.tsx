@@ -120,7 +120,7 @@ export function LogBubble({ message }: LogBubbleProps) {
 
 			{/* Bubble content */}
 			<div
-				className="px-3 py-2 text-white font-mono text-sm whitespace-nowrap"
+				className="px-3 py-2 text-fg font-mono text-sm whitespace-nowrap"
 				style={{
 					background: "#3b82f6",
 					borderRadius: 0,

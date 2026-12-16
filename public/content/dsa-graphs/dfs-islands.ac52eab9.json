@@ -1,0 +1,3548 @@
+{
+	"id": "dfs-islands",
+	"text": "Depth first search goes as deep as it can down one path before backing up. Recursion gives you that for free, because the call stack remembers where to return. The classic use is counting islands: groups of connected land cells. Scan every cell. When you hit land, count one island, then call sink to flood the whole island so it never gets counted again. Inside sink, bail out if you're off the grid or not on land. Otherwise mark the cell, here by overwriting it with water, and recurse in all four directions. Mutating the input is a common trick. Use a separate boolean array if you must keep the grid. This map has two islands. Each cell is handled a constant number of times, so it's O of rows times columns. One caution: a huge grid can make the recursion deep enough to overflow the stack.",
+	"code": "int islands(char[][] g) {\n    int count = 0;\n    for (int r = 0; r < g.length; r++)\n        for (int c = 0; c < g[0].length; c++)\n            if (g[r][c] == '1') { count++; sink(g, r, c); }\n    return count;\n}\nvoid sink(char[][] g, int r, int c) {\n    if (r < 0 || c < 0 || r >= g.length || c >= g[0].length) return;\n    if (g[r][c] != '1') return;\n    g[r][c] = '0';                         // mark visited\n    for (int k = 0; k < 4; k++) sink(g, r + dr[k], c + dc[k]);\n}\nIO.println(islands(map));  // rows 110, 100, 011",
+	"contentHash": "98c935136cf876c9",
+	"wordTimings": [
+		{
+			"word": "Depth",
+			"start": 0,
+			"end": 0.317
+		},
+		{
+			"word": "first",
+			"start": 0.317,
+			"end": 0.682
+		},
+		{
+			"word": "search",
+			"start": 0.682,
+			"end": 1.047
+		},
+		{
+			"word": "goes",
+			"start": 1.047,
+			"end": 1.363
+		},
+		{
+			"word": "as",
+			"start": 1.363,
+			"end": 1.534
+		},
+		{
+			"word": "deep",
+			"start": 1.534,
+			"end": 1.85
+		},
+		{
+			"word": "as",
+			"start": 1.85,
+			"end": 2.021
+		},
+		{
+			"word": "it",
+			"start": 2.021,
+			"end": 2.191
+		},
+		{
+			"word": "can",
+			"start": 2.191,
+			"end": 2.459
+		},
+		{
+			"word": "down",
+			"start": 2.459,
+			"end": 2.776
+		},
+		{
+			"word": "one",
+			"start": 2.776,
+			"end": 3.043
+		},
+		{
+			"word": "path",
+			"start": 3.043,
+			"end": 3.311
+		},
+		{
+			"word": "before",
+			"start": 3.311,
+			"end": 3.725
+		},
+		{
+			"word": "backing",
+			"start": 3.725,
+			"end": 4.09
+		},
+		{
+			"word": "up.",
+			"start": 4.09,
+			"end": 4.309
+		},
+		{
+			"word": "Recursion",
+			"start": 4.629,
+			"end": 5.115
+		},
+		{
+			"word": "gives",
+			"start": 5.115,
+			"end": 5.415
+		},
+		{
+			"word": "you",
+			"start": 5.415,
+			"end": 5.623
+		},
+		{
+			"word": "that",
+			"start": 5.623,
+			"end": 5.877
+		},
+		{
+			"word": "for",
+			"start": 5.877,
+			"end": 6.132
+		},
+		{
+			"word": "free,",
+			"start": 6.132,
+			"end": 6.432
+		},
+		{
+			"word": "because",
+			"start": 6.617,
+			"end": 6.964
+		},
+		{
+			"word": "the",
+			"start": 6.964,
+			"end": 7.125
+		},
+		{
+			"word": "call",
+			"start": 7.125,
+			"end": 7.426
+		},
+		{
+			"word": "stack",
+			"start": 7.426,
+			"end": 7.726
+		},
+		{
+			"word": "remembers",
+			"start": 7.726,
+			"end": 8.212
+		},
+		{
+			"word": "where",
+			"start": 8.212,
+			"end": 8.466
+		},
+		{
+			"word": "to",
+			"start": 8.466,
+			"end": 8.674
+		},
+		{
+			"word": "return.",
+			"start": 8.674,
+			"end": 9.067
+		},
+		{
+			"word": "The",
+			"start": 9.717,
+			"end": 9.895,
+			"paragraphBreak": true
+		},
+		{
+			"word": "classic",
+			"start": 9.895,
+			"end": 10.327
+		},
+		{
+			"word": "use",
+			"start": 10.327,
+			"end": 10.658
+		},
+		{
+			"word": "is",
+			"start": 10.658,
+			"end": 10.836
+		},
+		{
+			"word": "counting",
+			"start": 10.836,
+			"end": 11.319
+		},
+		{
+			"word": "islands:",
+			"start": 11.319,
+			"end": 11.803,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "groups",
+			"start": 12.006,
+			"end": 12.439
+		},
+		{
+			"word": "of",
+			"start": 12.439,
+			"end": 12.617
+		},
+		{
+			"word": "connected",
+			"start": 12.617,
+			"end": 13.151
+		},
+		{
+			"word": "land",
+			"start": 13.151,
+			"end": 13.482
+		},
+		{
+			"word": "cells.",
+			"start": 13.482,
+			"end": 13.813
+		},
+		{
+			"word": "Scan",
+			"start": 14.133,
+			"end": 14.53
+		},
+		{
+			"word": "every",
+			"start": 14.53,
+			"end": 14.927
+		},
+		{
+			"word": "cell.",
+			"start": 14.927,
+			"end": 15.263
+		},
+		{
+			"word": "When",
+			"start": 15.583,
+			"end": 15.838
+		},
+		{
+			"word": "you",
+			"start": 15.838,
+			"end": 16.047
+		},
+		{
+			"word": "hit",
+			"start": 16.047,
+			"end": 16.302
+		},
+		{
+			"word": "land,",
+			"start": 16.302,
+			"end": 16.604
+		},
+		{
+			"word": "count",
+			"start": 16.789,
+			"end": 17.137
+		},
+		{
+			"word": "one",
+			"start": 17.137,
+			"end": 17.393
+		},
+		{
+			"word": "island,",
+			"start": 17.393,
+			"end": 17.787
+		},
+		{
+			"word": "then",
+			"start": 17.972,
+			"end": 18.228
+		},
+		{
+			"word": "call",
+			"start": 18.228,
+			"end": 18.529
+		},
+		{
+			"word": "sink",
+			"start": 18.529,
+			"end": 18.831,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "to",
+			"start": 18.831,
+			"end": 19.039
+		},
+		{
+			"word": "flood",
+			"start": 19.039,
+			"end": 19.341
+		},
+		{
+			"word": "the",
+			"start": 19.341,
+			"end": 19.503
+		},
+		{
+			"word": "whole",
+			"start": 19.503,
+			"end": 19.805
+		},
+		{
+			"word": "island",
+			"start": 19.805,
+			"end": 20.199
+		},
+		{
+			"word": "so",
+			"start": 20.199,
+			"end": 20.454
+		},
+		{
+			"word": "it",
+			"start": 20.454,
+			"end": 20.617
+		},
+		{
+			"word": "never",
+			"start": 20.617,
+			"end": 20.918
+		},
+		{
+			"word": "gets",
+			"start": 20.918,
+			"end": 21.22
+		},
+		{
+			"word": "counted",
+			"start": 21.22,
+			"end": 21.66
+		},
+		{
+			"word": "again.",
+			"start": 21.66,
+			"end": 21.962
+		},
+		{
+			"word": "Inside",
+			"start": 22.612,
+			"end": 22.996,
+			"paragraphBreak": true
+		},
+		{
+			"word": "sink,",
+			"start": 22.996,
+			"end": 23.29,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "bail",
+			"start": 23.471,
+			"end": 23.765
+		},
+		{
+			"word": "out",
+			"start": 23.765,
+			"end": 24.014
+		},
+		{
+			"word": "if",
+			"start": 24.014,
+			"end": 24.172
+		},
+		{
+			"word": "you're",
+			"start": 24.172,
+			"end": 24.375
+		},
+		{
+			"word": "off",
+			"start": 24.375,
+			"end": 24.579
+		},
+		{
+			"word": "the",
+			"start": 24.579,
+			"end": 24.737
+		},
+		{
+			"word": "grid",
+			"start": 24.737,
+			"end": 25.031
+		},
+		{
+			"word": "or",
+			"start": 25.031,
+			"end": 25.234
+		},
+		{
+			"word": "not",
+			"start": 25.234,
+			"end": 25.528
+		},
+		{
+			"word": "on",
+			"start": 25.528,
+			"end": 25.731
+		},
+		{
+			"word": "land.",
+			"start": 25.731,
+			"end": 26.025
+		},
+		{
+			"word": "Otherwise",
+			"start": 26.345,
+			"end": 26.847
+		},
+		{
+			"word": "mark",
+			"start": 26.847,
+			"end": 27.206
+		},
+		{
+			"word": "the",
+			"start": 27.206,
+			"end": 27.373
+		},
+		{
+			"word": "cell,",
+			"start": 27.373,
+			"end": 27.636
+		},
+		{
+			"word": "here",
+			"start": 27.828,
+			"end": 28.091
+		},
+		{
+			"word": "by",
+			"start": 28.091,
+			"end": 28.354
+		},
+		{
+			"word": "overwriting",
+			"start": 28.354,
+			"end": 28.999
+		},
+		{
+			"word": "it",
+			"start": 28.999,
+			"end": 29.166
+		},
+		{
+			"word": "with",
+			"start": 29.166,
+			"end": 29.382
+		},
+		{
+			"word": "water,",
+			"start": 29.382,
+			"end": 29.74
+		},
+		{
+			"word": "and",
+			"start": 29.932,
+			"end": 30.147
+		},
+		{
+			"word": "recurse",
+			"start": 30.147,
+			"end": 30.553
+		},
+		{
+			"word": "in",
+			"start": 30.553,
+			"end": 30.768
+		},
+		{
+			"word": "all",
+			"start": 30.768,
+			"end": 31.031
+		},
+		{
+			"word": "four",
+			"start": 31.031,
+			"end": 31.342
+		},
+		{
+			"word": "directions.",
+			"start": 31.342,
+			"end": 31.892
+		},
+		{
+			"word": "Mutating",
+			"start": 32.212,
+			"end": 32.808
+		},
+		{
+			"word": "the",
+			"start": 32.808,
+			"end": 32.975
+		},
+		{
+			"word": "input",
+			"start": 32.975,
+			"end": 33.333
+		},
+		{
+			"word": "is",
+			"start": 33.333,
+			"end": 33.5
+		},
+		{
+			"word": "a",
+			"start": 33.5,
+			"end": 33.715
+		},
+		{
+			"word": "common",
+			"start": 33.715,
+			"end": 34.121
+		},
+		{
+			"word": "trick.",
+			"start": 34.121,
+			"end": 34.431
+		},
+		{
+			"word": "Use",
+			"start": 34.751,
+			"end": 35.049
+		},
+		{
+			"word": "a",
+			"start": 35.049,
+			"end": 35.255
+		},
+		{
+			"word": "separate",
+			"start": 35.255,
+			"end": 35.645
+		},
+		{
+			"word": "boolean",
+			"start": 35.645,
+			"end": 36.081
+		},
+		{
+			"word": "array",
+			"start": 36.081,
+			"end": 36.379
+		},
+		{
+			"word": "if",
+			"start": 36.379,
+			"end": 36.54
+		},
+		{
+			"word": "you",
+			"start": 36.54,
+			"end": 36.746
+		},
+		{
+			"word": "must",
+			"start": 36.746,
+			"end": 37.044
+		},
+		{
+			"word": "keep",
+			"start": 37.044,
+			"end": 37.343
+		},
+		{
+			"word": "the",
+			"start": 37.343,
+			"end": 37.503
+		},
+		{
+			"word": "grid.",
+			"start": 37.503,
+			"end": 37.801
+		},
+		{
+			"word": "This",
+			"start": 38.451,
+			"end": 38.705,
+			"paragraphBreak": true
+		},
+		{
+			"word": "map",
+			"start": 38.705,
+			"end": 38.958
+		},
+		{
+			"word": "has",
+			"start": 38.958,
+			"end": 39.211
+		},
+		{
+			"word": "two",
+			"start": 39.211,
+			"end": 39.464
+		},
+		{
+			"word": "islands.",
+			"start": 39.464,
+			"end": 39.902
+		},
+		{
+			"word": "Each",
+			"start": 40.222,
+			"end": 40.52
+		},
+		{
+			"word": "cell",
+			"start": 40.52,
+			"end": 40.773
+		},
+		{
+			"word": "is",
+			"start": 40.773,
+			"end": 40.934
+		},
+		{
+			"word": "handled",
+			"start": 40.934,
+			"end": 41.37
+		},
+		{
+			"word": "a",
+			"start": 41.37,
+			"end": 41.577
+		},
+		{
+			"word": "constant",
+			"start": 41.577,
+			"end": 42.105
+		},
+		{
+			"word": "number",
+			"start": 42.105,
+			"end": 42.449
+		},
+		{
+			"word": "of",
+			"start": 42.449,
+			"end": 42.61
+		},
+		{
+			"word": "times,",
+			"start": 42.61,
+			"end": 42.954
+		},
+		{
+			"word": "so",
+			"start": 43.138,
+			"end": 43.39
+		},
+		{
+			"word": "it's",
+			"start": 43.39,
+			"end": 43.597
+		},
+		{
+			"word": "O",
+			"start": 43.597,
+			"end": 43.804
+		},
+		{
+			"word": "of",
+			"start": 43.804,
+			"end": 43.964
+		},
+		{
+			"word": "rows",
+			"start": 43.964,
+			"end": 44.263
+		},
+		{
+			"word": "times",
+			"start": 44.263,
+			"end": 44.607
+		},
+		{
+			"word": "columns.",
+			"start": 44.607,
+			"end": 45.043
+		},
+		{
+			"word": "One",
+			"start": 45.363,
+			"end": 45.621
+		},
+		{
+			"word": "caution:",
+			"start": 45.621,
+			"end": 46.019
+		},
+		{
+			"word": "a",
+			"start": 46.206,
+			"end": 46.417
+		},
+		{
+			"word": "huge",
+			"start": 46.417,
+			"end": 46.815
+		},
+		{
+			"word": "grid",
+			"start": 46.815,
+			"end": 47.119
+		},
+		{
+			"word": "can",
+			"start": 47.119,
+			"end": 47.377
+		},
+		{
+			"word": "make",
+			"start": 47.377,
+			"end": 47.681
+		},
+		{
+			"word": "the",
+			"start": 47.681,
+			"end": 47.845
+		},
+		{
+			"word": "recursion",
+			"start": 47.845,
+			"end": 48.337
+		},
+		{
+			"word": "deep",
+			"start": 48.337,
+			"end": 48.641
+		},
+		{
+			"word": "enough",
+			"start": 48.641,
+			"end": 48.946
+		},
+		{
+			"word": "to",
+			"start": 48.946,
+			"end": 49.157
+		},
+		{
+			"word": "overflow",
+			"start": 49.157,
+			"end": 49.695
+		},
+		{
+			"word": "the",
+			"start": 49.695,
+			"end": 49.859
+		},
+		{
+			"word": "stack.",
+			"start": 49.859,
+			"end": 50.163
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"sig": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "islands",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "char",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": "[][]",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " g",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"count": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "count",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"r": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "for",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "r",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " r ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "g",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "length",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " r",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "++)",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"c": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "for",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "c",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " c ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " g",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": "].",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "length",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " c",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "++)",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"hit": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "            ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "if",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "g",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "r",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "][",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "c",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "]",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "==",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "'",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "1",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "'",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": " count",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "++;",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "sink",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "g",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " r",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " c",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"ret": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "return",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " count",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"end": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#A9B1D6"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"sink": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "void",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "sink",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "char",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": "[][]",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " g",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " r",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " c",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#9ABDF5"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"oob": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "if",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "r ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "||",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " c ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "||",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " r ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": ">=",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "g",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "length",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "||",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " c ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": ">=",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " g",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": "].",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "length",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "return",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"land": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "if",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "g",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "r",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "][",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "c",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "]",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "!=",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "'",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "1",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "'",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "return",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"mark": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    g",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "r",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "][",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "c",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "]",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "'",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "'",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "                         ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "// mark visited",
+									"type": "default",
+									"color": "#51597D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 14,
+							"end": 17
+						}
+					]
+				},
+				"rec": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "for",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "k",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " k ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#BB9AF7"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "4",
+									"type": "default",
+									"color": "#FF9E64"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " k",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "++)",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "sink",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "g",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " r ",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "+",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " dr",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "k",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "],",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " c ",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "+",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": " dc",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "k",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "]",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"sinkEnd": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#A9B1D6"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"use": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO",
+									"type": "default",
+									"color": "#C0CAF5"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "islands",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": "map",
+									"type": "default",
+									"color": "#7AA2F7"
+								},
+								{
+									"text": "))",
+									"type": "default",
+									"color": "#9ABDF5"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF"
+								},
+								{
+									"text": "  ",
+									"type": "default",
+									"color": "#A9B1D6"
+								},
+								{
+									"text": "// rows 110, 100, 011",
+									"type": "default",
+									"color": "#51597D"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"out:shown/0": {
+							"tokens": [
+								{
+									"text": "2",
+									"type": "default",
+									"color": "#51597D"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"out:shown/0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"sig",
+					"count",
+					"r",
+					"c",
+					"hit",
+					"ret",
+					"end",
+					"sink",
+					"oob",
+					"land",
+					"mark",
+					"rec",
+					"sinkEnd",
+					"use"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"count": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"r": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"c": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"hit": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"sink": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"oob": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"land": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"mark": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"rec": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"sinkEnd": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"sig",
+					"count",
+					"r",
+					"c",
+					"hit",
+					"ret",
+					"end",
+					"sink",
+					"oob",
+					"land",
+					"mark",
+					"rec",
+					"sinkEnd",
+					"use"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"count": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"r": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hit": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sink": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"oob": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"land": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"mark": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rec": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"sinkEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"sig",
+					"count",
+					"r",
+					"c",
+					"hit",
+					"ret",
+					"end",
+					"sink",
+					"oob",
+					"land",
+					"mark",
+					"rec",
+					"sinkEnd",
+					"use"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"count": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"r": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hit": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sink": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"oob": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"land": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"mark": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rec": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sinkEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"sig",
+					"count",
+					"r",
+					"c",
+					"hit",
+					"ret",
+					"end",
+					"sink",
+					"oob",
+					"land",
+					"mark",
+					"rec",
+					"sinkEnd",
+					"use"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"count": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"r": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"hit": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sink": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"oob": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"land": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"mark": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rec": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sinkEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"sig",
+					"count",
+					"r",
+					"c",
+					"hit",
+					"ret",
+					"end",
+					"sink",
+					"oob",
+					"land",
+					"mark",
+					"rec",
+					"sinkEnd",
+					"use"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"count": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"r": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hit": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sink": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"oob": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"land": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"mark": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rec": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sinkEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 4,
+					"charOffset": 34,
+					"textLength": 7,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"sig",
+					"count",
+					"r",
+					"c",
+					"hit",
+					"ret",
+					"end",
+					"sink",
+					"oob",
+					"land",
+					"mark",
+					"rec",
+					"sinkEnd",
+					"use"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"count": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"r": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"hit": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"sink": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"oob": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"land": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"mark": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"rec": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"sinkEnd": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 4,
+					"charOffset": 43,
+					"textLength": 13,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"sig",
+					"count",
+					"r",
+					"c",
+					"hit",
+					"ret",
+					"end",
+					"sink",
+					"oob",
+					"land",
+					"mark",
+					"rec",
+					"sinkEnd",
+					"use"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"count": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"r": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hit": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sink": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"oob": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"land": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"mark": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rec": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sinkEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"sig",
+					"count",
+					"r",
+					"c",
+					"hit",
+					"ret",
+					"end",
+					"sink",
+					"oob",
+					"land",
+					"mark",
+					"rec",
+					"sinkEnd",
+					"use"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"count": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"r": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hit": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sink": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"oob": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"land": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"mark": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"rec": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sinkEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 10,
+					"charOffset": 14,
+					"textLength": 3,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"sig",
+					"count",
+					"r",
+					"c",
+					"hit",
+					"ret",
+					"end",
+					"sink",
+					"oob",
+					"land",
+					"mark",
+					"rec",
+					"sinkEnd",
+					"use"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"count": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"r": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hit": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sink": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"oob": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"land": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"mark": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rec": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"sinkEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 9,
+				"lineOrder": [
+					"sig",
+					"count",
+					"r",
+					"c",
+					"hit",
+					"ret",
+					"end",
+					"sink",
+					"oob",
+					"land",
+					"mark",
+					"rec",
+					"sinkEnd",
+					"use"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"count": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"r": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"c": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"hit": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"sink": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"oob": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"land": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"mark": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"rec": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"sinkEnd": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 10,
+						"start": 14,
+						"end": 17
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 10,
+				"lineOrder": [
+					"sig",
+					"count",
+					"r",
+					"c",
+					"hit",
+					"ret",
+					"end",
+					"sink",
+					"oob",
+					"land",
+					"mark",
+					"rec",
+					"sinkEnd",
+					"use"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"count": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"r": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hit": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sink": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"oob": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"land": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"mark": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rec": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sinkEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "success"
+			},
+			{
+				"id": 11,
+				"lineOrder": [
+					"sig",
+					"count",
+					"r",
+					"c",
+					"hit",
+					"ret",
+					"end",
+					"sink",
+					"oob",
+					"land",
+					"mark",
+					"rec",
+					"sinkEnd",
+					"use"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"count": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"r": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"c": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hit": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"end": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sink": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"oob": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"land": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"mark": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"rec": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"sinkEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"use": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "derp"
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "deep",
+			"at": "deep",
+			"nth": 1
+		},
+		{
+			"name": "islands",
+			"at": "islands",
+			"nth": 1
+		},
+		{
+			"name": "Scan",
+			"at": "Scan"
+		},
+		{
+			"name": "land",
+			"at": "land",
+			"nth": 2
+		},
+		{
+			"name": "flood",
+			"at": "flood"
+		},
+		{
+			"name": "bail",
+			"at": "bail"
+		},
+		{
+			"name": "overwriting",
+			"at": "overwriting"
+		},
+		{
+			"name": "recurse",
+			"at": "recurse"
+		},
+		{
+			"name": "Mutating",
+			"at": "Mutating"
+		},
+		{
+			"name": "map",
+			"at": "map"
+		},
+		{
+			"name": "caution",
+			"at": "caution"
+		}
+	],
+	"stepTimes": [
+		0,
+		1.3840000000000001,
+		11.169,
+		13.982999999999999,
+		16.152,
+		18.889000000000003,
+		23.321,
+		28.204,
+		29.997,
+		32.062000000000005,
+		38.555,
+		45.471000000000004
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 147
+	},
+	"groupId": "dsa-graph-search",
+	"groupTitle": "Graph Search",
+	"isFirstInGroup": false,
+	"audioFile": "dfs-islands.86067e73.webm"
+}

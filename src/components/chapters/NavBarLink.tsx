@@ -20,7 +20,7 @@ export function NavBarLink({ className, onClick, ...props }: NavBarLinkProps) {
 			<Link
 				{...props}
 				className={cn(
-					"flex items-center px-4 h-full text-xs font-bold text-white/60 hover:text-white/80 uppercase tracking-wide cursor-default",
+					"flex items-center px-4 h-full text-xs font-bold text-fg-muted hover:text-fg uppercase tracking-wide cursor-default",
 					className,
 				)}
 			/>

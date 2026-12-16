@@ -15,7 +15,7 @@ const ContextMenuContent = React.forwardRef<
 		<ContextMenuPrimitive.Content
 			ref={ref}
 			className={cn(
-				"z-50 min-w-[12rem] overflow-hidden rounded-none border border-[var(--border-subtle)] bg-black/95 p-1 text-white shadow-lg backdrop-blur",
+				"z-50 min-w-[12rem] overflow-hidden rounded-none border border-[var(--border-subtle)] bg-canvas/95 p-1 text-fg shadow-lg backdrop-blur",
 				"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
 				className,
 			)}
@@ -37,7 +37,7 @@ const ContextMenuItem = React.forwardRef<
 		data-variant={variant}
 		className={cn(
 			"relative flex cursor-default select-none items-center gap-2 rounded-none px-2 py-1.5 text-sm outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-			"focus:bg-white/10 data-[variant=destructive]:text-red-400 data-[variant=destructive]:focus:bg-red-500/15",
+			"focus:bg-highlight data-[variant=destructive]:text-danger data-[variant=destructive]:focus:bg-danger/15",
 			inset && "pl-8",
 			className,
 		)}
@@ -54,7 +54,7 @@ const ContextMenuLabel = React.forwardRef<
 >(({ className, inset, ...props }, ref) => (
 	<ContextMenuPrimitive.Label
 		ref={ref}
-		className={cn("px-3 py-2 text-xs uppercase tracking-[0.14em] text-white/50", inset && "pl-8", className)}
+		className={cn("px-3 py-2 text-xs uppercase tracking-[0.14em] text-fg-subtle", inset && "pl-8", className)}
 		{...props}
 	/>
 ))

@@ -20,7 +20,7 @@ export function DebugSectionBadge({ chapter, section }: DebugSectionBadgeProps) 
 
 	return (
 		<div className="px-8 py-1.5 flex items-center gap-2">
-			{duration > 0 && <span className="text-[10px] font-mono text-white/50">{formatDuration(duration)}</span>}
+			{duration > 0 && <span className="text-[10px] font-mono text-fg-subtle">{formatDuration(duration)}</span>}
 
 			<button
 				type="button"
@@ -28,20 +28,20 @@ export function DebugSectionBadge({ chapter, section }: DebugSectionBadgeProps) 
 					const filePath = `content/${chapter}/${section.id}.ts`
 					fetch(`/__open-in-editor?file=${encodeURIComponent(filePath)}`)
 				}}
-				className="px-2 py-0.5 text-[10px] font-mono text-white/50 hover:text-white/80 bg-white/5 hover:bg-white/10 border border-[var(--border-subtle)] hover:border-white/20 cursor-pointer"
+				className="px-2 py-0.5 text-[10px] font-mono text-fg-subtle hover:text-fg bg-raised hover:bg-highlight border border-[var(--border-subtle)] hover:border-line cursor-pointer"
 			>
 				{section.id}
 			</button>
 
 			{isMissingAudio && (
-				<div className="flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-medium text-white/40">
+				<div className="flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-medium text-fg-subtle">
 					<SpeakerSimpleSlashIcon size={12} weight="fill" />
 					Missing audio
 				</div>
 			)}
 
 			{timingsMismatched && (
-				<div className="flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-medium text-amber-400">
+				<div className="flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-medium text-warning">
 					<WarningIcon size={12} weight="fill" />
 					Timings mismatched
 				</div>

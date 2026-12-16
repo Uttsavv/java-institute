@@ -43,7 +43,7 @@ function SpeechBubble({ text }: { text: string }) {
 	return (
 		<motion.div
 			key={text}
-			className="absolute whitespace-nowrap rounded-xl rounded-tl-[3px] bg-white px-2.5 py-1 font-medium text-black"
+			className="absolute whitespace-nowrap rounded-xl rounded-tl-[3px] bg-primary px-2.5 py-1 font-medium text-primary-fg"
 			style={{
 				left: CURSOR_SIZE * 0.8,
 				top: CURSOR_SIZE * 0.95,

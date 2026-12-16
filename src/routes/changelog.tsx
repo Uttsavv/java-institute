@@ -47,7 +47,7 @@ function parseMarkdown(text: string): ReactNode[] {
 						href={match[2]}
 						target="_blank"
 						rel="noopener noreferrer"
-						className="text-white/90 underline underline-offset-2 hover:text-white"
+						className="text-fg underline underline-offset-2 hover:text-fg"
 					>
 						{match[1]}
 					</a>,
@@ -57,15 +57,15 @@ function parseMarkdown(text: string): ReactNode[] {
 					<Link
 						key={key++}
 						to={match[2]}
-						className="inline-flex items-center gap-1 text-white/90 hover:text-white bg-white/5 hover:bg-white/10 px-1.5 py-0.5 -my-0.5 text-xs font-medium"
+						className="inline-flex items-center gap-1 text-fg hover:text-fg bg-raised hover:bg-highlight px-1.5 py-0.5 -my-0.5 text-xs font-medium"
 					>
 						{match[1]}
-						<ArrowSquareOutIcon size={12} weight="bold" className="text-white/40" />
+						<ArrowSquareOutIcon size={12} weight="bold" className="text-fg-subtle" />
 					</Link>,
 				)
 			} else {
 				parts.push(
-					<Link key={key++} to={match[2]} className="text-white/90 underline underline-offset-2 hover:text-white">
+					<Link key={key++} to={match[2]} className="text-fg underline underline-offset-2 hover:text-fg">
 						{match[1]}
 					</Link>,
 				)
@@ -73,14 +73,14 @@ function parseMarkdown(text: string): ReactNode[] {
 		} else if (match[3]) {
 			// Bold: **text**
 			parts.push(
-				<strong key={key++} className="text-white/90 font-medium">
+				<strong key={key++} className="text-fg font-medium">
 					{match[3]}
 				</strong>,
 			)
 		} else if (match[4]) {
 			// Code: `text`
 			parts.push(
-				<code key={key++} className="text-white/80 bg-white/10 px-1 py-0.5 text-xs">
+				<code key={key++} className="text-fg bg-highlight px-1 py-0.5 text-xs">
 					{match[4]}
 				</code>,
 			)
@@ -98,9 +98,9 @@ function parseMarkdown(text: string): ReactNode[] {
 }
 
 const typeIcons: Record<string, { icon: typeof WrenchIcon; className: string }> = {
-	fix: { icon: WrenchIcon, className: "text-orange-400/60" },
-	improvement: { icon: SparkleIcon, className: "text-amber-400/60" },
-	feature: { icon: StarIcon, className: "text-emerald-400/60" },
+	fix: { icon: WrenchIcon, className: "text-orange/60" },
+	improvement: { icon: SparkleIcon, className: "text-warning/60" },
+	feature: { icon: StarIcon, className: "text-success-fg/60" },
 	content: { icon: BookOpenIcon, className: "text-purple-400/60" },
 }
 
@@ -143,7 +143,7 @@ function ChangelogPage() {
 	})
 
 	return (
-		<div className="min-h-dvh bg-black overflow-y-auto flex justify-center">
+		<div className="min-h-dvh bg-canvas overflow-y-auto flex justify-center">
 			<div className="max-w-2xl w-full sm:border-x border-[var(--border-subtle)] sm:mx-8 flex flex-col min-h-dvh">
 				{/* Nav bar */}
 				<div
@@ -152,17 +152,17 @@ function ChangelogPage() {
 				>
 					<Link
 						to="/"
-						className="flex items-center px-4 h-full text-white/30 hover:text-white/60 hover:bg-white/5 cursor-default"
+						className="flex items-center px-4 h-full text-fg-faint hover:text-fg-muted hover:bg-raised cursor-default"
 					>
 						<HouseIcon size={16} weight="fill" />
 					</Link>
-					<h1 className="text-xs uppercase tracking-[0.3em] text-white/40">Changelog</h1>
+					<h1 className="text-xs uppercase tracking-[0.3em] text-fg-subtle">Changelog</h1>
 					<a
 						href={REPO_URL}
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label="GitHub repository"
-						className="flex items-center px-4 h-full border-l border-[var(--border-subtle)] text-white/30 hover:text-white/60 hover:bg-white/5"
+						className="flex items-center px-4 h-full border-l border-[var(--border-subtle)] text-fg-faint hover:text-fg-muted hover:bg-raised"
 					>
 						<GithubLogoIcon size={16} weight="fill" />
 					</a>
@@ -173,13 +173,13 @@ function ChangelogPage() {
 					className="px-5 flex items-center border-b border-[var(--border-subtle)]"
 					style={{ height: NAV_BAR_HEIGHT }}
 				>
-					<h2 className="text-xs uppercase tracking-[0.2em] text-white/40">Updates</h2>
+					<h2 className="text-xs uppercase tracking-[0.2em] text-fg-subtle">Updates</h2>
 				</div>
 
 				{/* Content */}
 				<div className="flex-1">
 					{changelogData.releases.length === 0 ? (
-						<div className="p-5 text-white/40 text-sm">No changes yet.</div>
+						<div className="p-5 text-fg-subtle text-sm">No changes yet.</div>
 					) : (
 						changelogData.releases.map((release) => (
 							<div key={release.date}>
@@ -189,24 +189,24 @@ function ChangelogPage() {
 									style={{
 										height: NAV_BAR_HEIGHT / 2,
 										backgroundImage:
-											"repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(255,255,255,0.08) 12px, rgba(255,255,255,0.08) 13px)",
+											"repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(192, 202, 245,0.08) 12px, rgba(192, 202, 245,0.08) 13px)",
 									}}
 								/>
 
 								{/* Date header */}
 								<div
-									className="px-5 flex items-center gap-2 border-b border-[var(--border-subtle)] bg-white/[0.04]"
+									className="px-5 flex items-center gap-2 border-b border-[var(--border-subtle)] bg-surface"
 									style={{ height: NAV_BAR_HEIGHT }}
 								>
-									<CalendarBlankIcon size={14} weight="fill" className="text-white/30" />
-									<span className="text-xs uppercase tracking-[0.15em] text-white/50">
+									<CalendarBlankIcon size={14} weight="fill" className="text-fg-faint" />
+									<span className="text-xs uppercase tracking-[0.15em] text-fg-subtle">
 										{formatRelativeDate(release.date)}
 									</span>
 								</div>
 
 								{/* Changes */}
 								{release.changes.map((change, changeIdx) => {
-									const typeConfig = typeIcons[change.type] ?? { icon: SparkleIcon, className: "text-white/30" }
+									const typeConfig = typeIcons[change.type] ?? { icon: SparkleIcon, className: "text-fg-faint" }
 									const Icon = typeConfig.icon
 									return (
 										<div
@@ -218,9 +218,9 @@ function ChangelogPage() {
 												weight="fill"
 												className={`${typeConfig.className} flex-none relative top-[1px]`}
 											/>
-											<span className="text-sm text-white/70 leading-relaxed">
+											<span className="text-sm text-fg-muted leading-relaxed">
 												{parseMarkdown(change.text)}
-												{change.ref && <span className="ml-2 text-xs text-white/30">— via feedback</span>}
+												{change.ref && <span className="ml-2 text-xs text-fg-faint">— via feedback</span>}
 											</span>
 										</div>
 									)
@@ -232,7 +232,7 @@ function ChangelogPage() {
 
 				{/* Footer */}
 				<div
-					className="flex-none bg-black border-t border-[var(--border-subtle)] flex items-center justify-between mt-auto"
+					className="flex-none bg-canvas border-t border-[var(--border-subtle)] flex items-center justify-between mt-auto"
 					style={{ height: NAV_BAR_HEIGHT }}
 				>
 					<FooterEffectLink />

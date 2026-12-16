@@ -49,9 +49,9 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 	// Helper to flash a button (useCallback for stable identity)
 	const flashButton = useCallback((ref: React.RefObject<HTMLDivElement | null>) => {
 		if (!ref.current) return
-		animate(ref.current, { color: "#ffffff" }, { duration: 0.05 }).then(() => {
+		animate(ref.current, { color: "#c0caf5" }, { duration: 0.05 }).then(() => {
 			if (!ref.current) return
-			animate(ref.current, { color: "rgba(255,255,255,0.6)" }, { duration: 0.3 })
+			animate(ref.current, { color: "rgba(192, 202, 245,0.6)" }, { duration: 0.3 })
 		})
 	}, [])
 
@@ -138,7 +138,7 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 
 	return (
 		<div
-			className="absolute bottom-0 left-0 right-0 z-30 text-sm font-medium tracking-wide text-white/60 bg-black border-t border-[var(--border-subtle)] flex items-center justify-between"
+			className="absolute bottom-0 left-0 right-0 z-30 text-sm font-medium tracking-wide text-fg-muted bg-canvas border-t border-[var(--border-subtle)] flex items-center justify-between"
 			style={{ height: NAV_BAR_HEIGHT }}
 		>
 			{/* Restart and Play/Pause on the left */}
@@ -151,7 +151,7 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 					aria-label="Restart section"
 					{...restartTooltip}
 				>
-					<div ref={restartRef} style={{ color: "rgba(255,255,255,0.6)" }}>
+					<div ref={restartRef} style={{ color: "rgba(192, 202, 245,0.6)" }}>
 						<ArrowCounterClockwiseIcon size={16} weight="bold" />
 					</div>
 				</NavIconButton>
@@ -163,7 +163,7 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 					aria-label={isPlaying ? "Pause" : "Play"}
 					{...playPauseTooltip}
 				>
-					<div ref={playRef} style={{ color: "rgba(255,255,255,0.6)" }}>
+					<div ref={playRef} style={{ color: "rgba(192, 202, 245,0.6)" }}>
 						<AnimatePresence mode="popLayout" initial={false}>
 							{isPlaying ? (
 								<motion.div
@@ -196,7 +196,7 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 						</AnimatePresence>
 					</div>
 				</NavIconButton>
-				{isUnavailable && <span className="px-2 text-xs text-amber-400 whitespace-nowrap">Audio unavailable</span>}
+				{isUnavailable && <span className="px-2 text-xs text-warning whitespace-nowrap">Audio unavailable</span>}
 			</div>
 
 			{/* Section counter + nav on the right */}
@@ -209,7 +209,7 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 					aria-label="Previous section"
 					{...prevTooltip}
 				>
-					<div ref={prevRef} style={{ color: "rgba(255,255,255,0.6)" }}>
+					<div ref={prevRef} style={{ color: "rgba(192, 202, 245,0.6)" }}>
 						<ArrowUpIcon size={16} weight="bold" />
 					</div>
 				</NavIconButton>
@@ -236,7 +236,7 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 					aria-label="Next section"
 					{...nextTooltip}
 				>
-					<div ref={nextRef} style={{ color: "rgba(255,255,255,0.6)" }}>
+					<div ref={nextRef} style={{ color: "rgba(192, 202, 245,0.6)" }}>
 						<ArrowDownIcon size={16} weight="bold" />
 					</div>
 				</NavIconButton>

@@ -38,7 +38,7 @@ export const PulsingDotGrid = React.memo(function PulsingDotGrid({ className = "
 			const rows = Math.ceil(height / DOT_GRID.spacing) + 1
 			const opacity = baseOpacity ?? DOT_GRID.baseOpacity
 
-			ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`
+			ctx.fillStyle = `rgba(192, 202, 245, ${opacity})`
 			for (let row = 0; row < rows; row++) {
 				for (let col = 0; col < cols; col++) {
 					const x = col * DOT_GRID.spacing
@@ -108,7 +108,7 @@ export const PulsingDotGrid = React.memo(function PulsingDotGrid({ className = "
 
 					const opacity = base + influence * DOT_GRID.rippleOpacity
 
-					ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`
+					ctx.fillStyle = `rgba(192, 202, 245, ${opacity})`
 					ctx.fillRect(x - DOT_GRID.dotSize / 2, y - DOT_GRID.dotSize / 2, DOT_GRID.dotSize, DOT_GRID.dotSize)
 				}
 			}

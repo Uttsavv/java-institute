@@ -1,8 +1,8 @@
 export const theme = {
 	colors: {
-		textMuted: "rgba(255, 255, 255, 0.5)",
-		textSecondary: "rgba(255, 255, 255, 0.7)",
-		textPrimary: "rgba(255, 255, 255, 0.9)",
+		textMuted: "rgba(192, 202, 245, 0.5)",
+		textSecondary: "rgba(192, 202, 245, 0.7)",
+		textPrimary: "rgba(192, 202, 245, 0.9)",
 	},
 	spacing: {
 		sm: "8px",

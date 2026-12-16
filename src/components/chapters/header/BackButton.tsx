@@ -14,7 +14,7 @@ export const BackButton = React.memo(function BackButton() {
 		<Link
 			to="/"
 			onClick={handleClick}
-			className="flex items-center justify-center text-white/60 hover:text-white hover:bg-white/6 cursor-auto"
+			className="flex items-center justify-center text-fg-muted hover:text-fg hover:bg-raised cursor-auto"
 			style={{ width: NAV_BAR_HEIGHT, height: NAV_BAR_HEIGHT - 1 }}
 			aria-label="Back to home"
 		>

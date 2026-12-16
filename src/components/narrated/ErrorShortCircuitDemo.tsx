@@ -189,23 +189,23 @@ export function ErrorShortCircuitDemo({ state }: StepDrivenComponentProps<ErrorS
 							initial={false}
 							animate={{ opacity: inputError ? 1 : 0 }}
 							transition={SMOOTH_SPRING}
-							className="absolute -top-5 left-0 right-0 text-center text-xs text-red-400 font-medium"
+							className="absolute -top-5 left-0 right-0 text-center text-xs text-danger font-medium"
 						>
 							What are you doing?
 						</motion.div>
 						<div className="flex items-center gap-2">
-							<span className="text-sm text-white/60 font-mono">Age:</span>
+							<span className="text-sm text-fg-muted font-mono">Age:</span>
 							<motion.div
 								className="border px-3 py-1.5 min-w-[120px] font-mono text-sm"
 								animate={{
-									borderColor: inputError ? "rgba(239, 68, 68, 0.7)" : "rgba(255, 255, 255, 0.2)",
-									backgroundColor: inputError ? "rgba(239, 68, 68, 0.1)" : "rgba(255, 255, 255, 0.05)",
+									borderColor: inputError ? "rgba(239, 68, 68, 0.7)" : "rgba(192, 202, 245, 0.2)",
+									backgroundColor: inputError ? "rgba(239, 68, 68, 0.1)" : "rgba(192, 202, 245, 0.05)",
 								}}
 								transition={SMOOTH_SPRING}
 							>
-								<span className="text-white/90">{typedText}</span>
+								<span className="text-fg">{typedText}</span>
 								<motion.span
-									className="inline-block w-[2px] h-[14px] bg-white/60 ml-[1px] align-middle"
+									className="inline-block w-[2px] h-[14px] bg-fg/60 ml-[1px] align-middle"
 									animate={{ opacity: [1, 1, 0, 0] }}
 									transition={{ duration: 1, repeat: Infinity, times: [0, 0.5, 0.5, 1] }}
 								/>

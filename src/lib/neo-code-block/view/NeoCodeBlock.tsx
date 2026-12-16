@@ -74,10 +74,10 @@ function useLinePool(dataKey: unknown, lines: readonly FrameLine[], lineHeight: 
 /* ------------------------------------------------------------------ */
 
 const LINE_BACKGROUND_CLASSES = {
-	success: "bg-green-500/20",
-	error: "bg-red-500/20",
-	warning: "bg-yellow-500/20",
-	info: "bg-blue-500/20",
+	success: "bg-success-fg/20",
+	error: "bg-danger/20",
+	warning: "bg-warning/20",
+	info: "bg-primary/20",
 } as const
 
 interface CodeLineProps {
@@ -247,7 +247,7 @@ export function NeoCodeBlock({ data, snapshot, className, style }: NeoCodeBlockP
 		"code-block",
 		"font-[Commit_Mono,ui-monospace,monospace]",
 		"relative",
-		"text-slate-200",
+		"text-fg",
 		"w-full",
 		className,
 	]
@@ -352,7 +352,7 @@ export function NeoCodeBlock({ data, snapshot, className, style }: NeoCodeBlockP
 								lineId={frame.lines[squiggle.lineIndex]?.lineId ?? ""}
 								lineText={getLineText(squiggle.lineIndex)}
 								squiggle={squiggle}
-								color={squiggle.color ?? "#ef4444"}
+								color={squiggle.color ?? "#f7768e"}
 								codeBlockRef={codeBlockRef}
 							/>
 						))}

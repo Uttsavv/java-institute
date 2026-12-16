@@ -20,7 +20,7 @@ export function InlineGroupHeader({ title, draft, refCallback, firstIndex, lastI
 	return (
 		<div ref={refCallback} className="relative z-20">
 			<div
-				className="px-8 text-sm font-medium tracking-wide text-white/50 uppercase border-y border-[var(--border-subtle)] bg-black flex items-center relative overflow-hidden"
+				className="px-8 text-sm font-medium tracking-wide text-fg-subtle uppercase border-y border-[var(--border-subtle)] bg-canvas flex items-center relative overflow-hidden"
 				style={{ height: GROUP_HEADER_HEIGHT }}
 			>
 				{/* Content wrapper with dimming */}
@@ -38,7 +38,7 @@ export function InlineGroupHeader({ title, draft, refCallback, firstIndex, lastI
 						lineHeight={GROUP_HEADER_HEIGHT}
 					/>
 					{draft && import.meta.env.DEV && (
-						<span className="px-2 py-0.5 text-[10px] font-medium bg-amber-500/20 text-amber-400 border border-amber-500/30 uppercase tracking-wide">
+						<span className="px-2 py-0.5 text-[10px] font-medium bg-warning/20 text-warning border border-warning/30 uppercase tracking-wide">
 							Draft
 						</span>
 					)}

@@ -28,7 +28,7 @@ export function ChapterTitleBar({
 
 	return (
 		<div
-			className="absolute top-0 left-0 right-0 z-40 text-sm font-bold tracking-wide text-white/60 uppercase bg-black border-b border-[var(--border-subtle)] grid grid-cols-[auto_1fr_auto] items-center"
+			className="absolute top-0 left-0 right-0 z-40 text-sm font-bold tracking-wide text-fg-muted uppercase bg-canvas border-b border-[var(--border-subtle)] grid grid-cols-[auto_1fr_auto] items-center"
 			style={{ height: NAV_BAR_HEIGHT }}
 		>
 			<div className="flex items-center h-full">
@@ -36,7 +36,7 @@ export function ChapterTitleBar({
 			</div>
 			<button
 				type="button"
-				className="flex items-center justify-center h-full min-w-0 px-2 cursor-default hover:text-white/80 uppercase gap-2"
+				className="flex items-center justify-center h-full min-w-0 px-2 cursor-default hover:text-fg uppercase gap-2"
 				aria-label={`${title}: show chapter outline`}
 				onClick={() => {
 					playClick()

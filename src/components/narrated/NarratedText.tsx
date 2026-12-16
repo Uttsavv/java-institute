@@ -63,7 +63,7 @@ function StyledText({ segment }: { segment: StyledSegment }) {
 			<span
 				style={{
 					fontFamily: "var(--font-mono, monospace)",
-					backgroundColor: "rgba(255, 255, 255, 0.08)",
+					backgroundColor: "rgba(192, 202, 245, 0.08)",
 					padding: "0.1em 0.3em",
 					borderRadius: "0.25em",
 					fontSize: "0.9em",
@@ -95,7 +95,7 @@ function MarkdownText({ text }: { text: string }) {
 	return (
 		<>
 			{paragraphs.map((segments, pIndex) => (
-				<p key={pIndex} className="leading-relaxed font-medium tracking-wide text-white text-left">
+				<p key={pIndex} className="leading-relaxed font-medium tracking-wide text-fg text-left">
 					{segments.map((segment, sIndex) => (
 						<StyledText key={sIndex} segment={segment} />
 					))}
@@ -159,7 +159,7 @@ interface WordProps {
 const DEFINITION_STYLE = {
 	textDecoration: "underline",
 	textDecorationStyle: "dotted" as const,
-	textDecorationColor: "rgba(255, 255, 255, 0.6)",
+	textDecorationColor: "rgba(192, 202, 245, 0.6)",
 	textUnderlineOffset: "3px",
 }
 
@@ -167,7 +167,7 @@ const DEFINITION_STYLE = {
 const LINK_STYLE = {
 	textDecoration: "underline",
 	textDecorationStyle: "solid" as const,
-	textDecorationColor: "rgba(255, 255, 255, 0.7)",
+	textDecorationColor: "rgba(192, 202, 245, 0.7)",
 	textUnderlineOffset: "3px",
 	cursor: "pointer" as const,
 }
@@ -204,9 +204,9 @@ function WordContent({
 					style={{
 						fontFamily: "var(--font-mono, monospace)",
 						fontSize: "0.9em",
-						backgroundColor: "rgba(255, 255, 255, 0.08)",
+						backgroundColor: "rgba(192, 202, 245, 0.08)",
 						padding: "0.15em 0.4em",
-						border: "1px solid rgba(255, 255, 255, 0.15)",
+						border: "1px solid rgba(192, 202, 245, 0.15)",
 						...underlineStyle,
 					}}
 				>
@@ -325,7 +325,7 @@ const Word = memo(function Word({
 	// Glow on active word only while playing (never when inactive)
 	const glow = !inactive && isPlaying && wordState === "active" ? 0.8 : 0
 	const glowIntensity = glow * 12
-	const textShadow = glow > 0 ? `0 0 ${glowIntensity}px rgba(255, 255, 100, ${glow})` : "none"
+	const textShadow = glow > 0 ? `0 0 ${glowIntensity}px rgba(224, 175, 104, ${glow})` : "none"
 
 	// Use fast snap transition after seek, otherwise normal spring
 	const transition = recentSeek ? springSnap : wordState === "past" ? springPast : springActive
@@ -346,7 +346,7 @@ const Word = memo(function Word({
 				backfaceVisibility: "hidden",
 				fontWeight: word.style?.bold ? 700 : undefined,
 				fontStyle: word.style?.italic ? "italic" : undefined,
-				color: showSeekIndicator ? "rgb(250, 204, 21)" : undefined, // yellow-400 when seeking
+				color: showSeekIndicator ? "#e0af68" : undefined, // yellow-400 when seeking
 			}}
 		>
 			<WordContent
@@ -484,7 +484,7 @@ export const NarratedSection = memo(function NarratedSection({ section, isActive
 	if (blocks.length === 0 || section.wordTimings.length === 0) {
 		// Empty transcript: show placeholder
 		if (!section.text || section.text.trim().length === 0) {
-			return <div className="text-white/30 italic">No transcript</div>
+			return <div className="text-fg-faint italic">No transcript</div>
 		}
 		return (
 			<motion.div
@@ -543,8 +543,8 @@ export const NarratedSection = memo(function NarratedSection({ section, isActive
 					return (
 						<ul key={gIndex} className="space-y-2 list-none">
 							{group.blocks.map((block, bIndex) => (
-								<li key={bIndex} className="leading-relaxed font-medium tracking-wide text-white text-left flex gap-3">
-									<span className="text-white/40 select-none flex-shrink-0">-</span>
+								<li key={bIndex} className="leading-relaxed font-medium tracking-wide text-fg text-left flex gap-3">
+									<span className="text-fg-subtle select-none flex-shrink-0">-</span>
 									<span>{renderWords(block.words)}</span>
 								</li>
 							))}
@@ -554,7 +554,7 @@ export const NarratedSection = memo(function NarratedSection({ section, isActive
 
 				// Render as paragraphs
 				return group.blocks.map((block, bIndex) => (
-					<p key={`${gIndex}-${bIndex}`} className="leading-relaxed font-medium tracking-wide text-white text-left">
+					<p key={`${gIndex}-${bIndex}`} className="leading-relaxed font-medium tracking-wide text-fg text-left">
 						{renderWords(block.words)}
 					</p>
 				))

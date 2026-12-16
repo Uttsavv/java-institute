@@ -42,7 +42,7 @@ export function HotkeyRow({
 			key: `${action.id}-unbound`,
 			render: (leftGap) => (
 				<GapWrap key={`${action.id}-unbound`} leftGap={leftGap} width={unboundWidth}>
-					<span className="px-2 py-1 text-xs text-white/30 border border-white/10 bg-white/5 w-full box-border">
+					<span className="px-2 py-1 text-xs text-fg-faint border border-line-subtle bg-raised w-full box-border">
 						Unbound
 					</span>
 				</GapWrap>
@@ -90,7 +90,7 @@ export function HotkeyRow({
 					<button
 						type="button"
 						onClick={() => onAdd(action.id)}
-						className="inline-flex items-center justify-center text-xs border border-white/10 text-white/30 hover:border-emerald-400/50 hover:text-emerald-300 hover:bg-emerald-400/10 transition-colors overflow-hidden w-full box-border"
+						className="inline-flex items-center justify-center text-xs border border-line-subtle text-fg-faint hover:border-success-fg/50 hover:text-success-fg hover:bg-success-fg/10 transition-colors overflow-hidden w-full box-border"
 						style={{ height: IDLE_SIZE }}
 					>
 						<PlusIcon size={14} weight="bold" className="shrink-0" />
@@ -108,7 +108,7 @@ export function HotkeyRow({
 					<button
 						type="button"
 						onClick={() => onReset(action.id)}
-						className="inline-flex items-center justify-center text-xs border border-white/10 text-white/30 hover:border-amber-400/50 hover:text-amber-300 hover:bg-amber-400/10 transition-colors overflow-hidden w-full box-border"
+						className="inline-flex items-center justify-center text-xs border border-line-subtle text-fg-faint hover:border-warning/50 hover:text-warning hover:bg-warning/10 transition-colors overflow-hidden w-full box-border"
 						style={{ height: IDLE_SIZE }}
 						title="Reset to default"
 					>
@@ -122,21 +122,19 @@ export function HotkeyRow({
 	return (
 		<div className="relative px-5 py-4 flex items-start justify-between gap-6">
 			<div className="space-y-1">
-				<p className="text-sm text-white/70">{action.label}</p>
+				<p className="text-sm text-fg-muted">{action.label}</p>
 			</div>
 			<div className="flex flex-col items-end gap-2">
 				<span
 					ref={unboundMeasureRef}
-					className="absolute opacity-0 pointer-events-none whitespace-nowrap px-2 py-1 text-xs text-white/30 border border-white/10 bg-white/5"
+					className="absolute opacity-0 pointer-events-none whitespace-nowrap px-2 py-1 text-xs text-fg-faint border border-line-subtle bg-raised"
 				>
 					Unbound
 				</span>
 				<div className="flex flex-wrap justify-end">
 					<AnimatePresence>{items.map((item, index) => item.render(index === 0 ? 0 : GAP))}</AnimatePresence>
 				</div>
-				{conflicts.length > 0 && (
-					<span className="text-[10px] uppercase tracking-wide text-amber-300/70">Conflict</span>
-				)}
+				{conflicts.length > 0 && <span className="text-[10px] uppercase tracking-wide text-warning/70">Conflict</span>}
 			</div>
 		</div>
 	)

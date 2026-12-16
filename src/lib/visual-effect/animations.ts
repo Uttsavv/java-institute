@@ -112,18 +112,18 @@ export const timing = {
 // Color values for animations
 export const colors = {
 	// Flash colors
-	flash: "rgba(255, 255, 255, 0.8)",
+	flash: "rgba(192, 202, 245, 0.8)",
 
 	// Border colors
 	border: {
-		default: "rgba(255, 255, 255, 0.1)",
+		default: "rgba(192, 202, 245, 0.1)",
 		death: "rgba(220, 38, 38, 0.4)",
 	},
 
 	// Failure bubble colors
 	failureBubble: {
 		background: "rgba(239, 68, 68, 0.95)",
-		text: "text-red-50",
+		text: "text-danger",
 		shadow: "0 0px 16px rgba(0, 0, 0, 0.5)",
 	},
 

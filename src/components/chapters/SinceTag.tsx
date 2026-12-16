@@ -20,17 +20,17 @@ export function sinceDescription(since: SinceInfo): string {
 export function SinceTag({ since }: { since: SinceInfo }) {
 	const preview = since.status === "preview"
 	return (
-		<p className="mb-3 flex select-none font-mono text-[11px] leading-none text-white/45">
+		<p className="mb-3 flex select-none font-mono text-[11px] leading-none text-fg-subtle">
 			<span
 				className={`inline-flex flex-wrap items-center gap-x-1.5 gap-y-1 border px-1.5 py-1 ${
-					preview ? "border-amber-400/30 text-amber-300/75" : "border-white/15"
+					preview ? "border-warning/30 text-warning/75" : "border-line"
 				}`}
 				title={since.note}
 			>
 				<span aria-hidden="true" className="contents">
 					{since.feature && (
 						<>
-							<span className="text-white/60">{since.feature}</span>
+							<span className="text-fg-muted">{since.feature}</span>
 							<span>·</span>
 						</>
 					)}

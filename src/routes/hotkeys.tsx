@@ -169,7 +169,7 @@ function HotkeysPage() {
 	}, [captureTarget, captureSequence])
 
 	return (
-		<div className="min-h-dvh bg-black overflow-y-auto flex justify-center">
+		<div className="min-h-dvh bg-canvas overflow-y-auto flex justify-center">
 			<div className="max-w-2xl w-full sm:border-x border-[var(--border-subtle)] sm:mx-8 flex flex-col min-h-dvh">
 				{/* Nav bar */}
 				<div
@@ -178,17 +178,17 @@ function HotkeysPage() {
 				>
 					<Link
 						to="/"
-						className="flex items-center px-4 h-full text-white/30 hover:text-white/60 hover:bg-white/5 cursor-default"
+						className="flex items-center px-4 h-full text-fg-faint hover:text-fg-muted hover:bg-raised cursor-default"
 					>
 						<HouseIcon size={16} weight="fill" />
 					</Link>
-					<h1 className="text-xs uppercase tracking-[0.3em] text-white/40">Hotkeys</h1>
+					<h1 className="text-xs uppercase tracking-[0.3em] text-fg-subtle">Hotkeys</h1>
 					<a
 						href={REPO_URL}
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label="GitHub repository"
-						className="flex items-center px-4 h-full border-l border-[var(--border-subtle)] text-white/30 hover:text-white/60 hover:bg-white/5"
+						className="flex items-center px-4 h-full border-l border-[var(--border-subtle)] text-fg-faint hover:text-fg-muted hover:bg-raised"
 					>
 						<GithubLogoIcon size={16} weight="fill" />
 					</a>
@@ -197,14 +197,14 @@ function HotkeysPage() {
 				<div className="p-5 space-y-5">
 					<div className="flex items-start justify-between gap-4">
 						<div className="space-y-1">
-							<p className="text-sm text-white/70">Customize keyboard shortcuts.</p>
+							<p className="text-sm text-fg-muted">Customize keyboard shortcuts.</p>
 						</div>
 						<button
 							type="button"
 							onClick={resetAllHotkeys}
 							disabled={!hasOverrides}
 							className={`text-xs uppercase tracking-wide whitespace-nowrap shrink-0 transition-colors ${
-								hasOverrides ? "text-white/40 hover:text-white/70" : "text-white/20"
+								hasOverrides ? "text-fg-subtle hover:text-fg-muted" : "text-fg-faint"
 							}`}
 						>
 							Reset all
@@ -232,7 +232,7 @@ function HotkeysPage() {
 
 				{/* Footer */}
 				<div
-					className="flex-none bg-black border-t border-[var(--border-subtle)] flex items-center justify-between mt-auto"
+					className="flex-none bg-canvas border-t border-[var(--border-subtle)] flex items-center justify-between mt-auto"
 					style={{ height: NAV_BAR_HEIGHT }}
 				>
 					<FooterEffectLink />

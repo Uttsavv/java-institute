@@ -241,8 +241,8 @@ export const LineParts = React.memo(function LineParts({
 						// Arrow is added visually, not in source content
 						// This keeps source offsets = DOM text offsets for Range API measurement
 						return (
-							<span className="ml-2 inline-flex items-center bg-zinc-800/50 px-2 text-zinc-400 shadow-[inset_0_0_0_1px_rgba(63,63,70,0.5)]">
-								<ArrowRight weight="bold" className="mr-2 size-4 text-zinc-500" />
+							<span className="ml-2 inline-flex items-center bg-raised px-2 text-fg-subtle shadow-[inset_0_0_0_1px_var(--color-line)]">
+								<ArrowRight weight="bold" className="mr-2 size-4 text-fg-faint" />
 								{rendered}
 							</span>
 						)

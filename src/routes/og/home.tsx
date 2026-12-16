@@ -10,10 +10,10 @@ function HomeOGTemplate() {
 		<OGFrame>
 			<div>
 				<div className="flex items-center justify-between">
-					<span className="text-[80px] font-bold leading-[1] tracking-[0.02em] text-white uppercase">JAVA</span>
-					<span className="text-[80px] font-bold leading-[1] tracking-[0.02em] text-white uppercase">INSTITUTE</span>
+					<span className="text-[80px] font-bold leading-[1] tracking-[0.02em] text-fg uppercase">JAVA</span>
+					<span className="text-[80px] font-bold leading-[1] tracking-[0.02em] text-fg uppercase">INSTITUTE</span>
 				</div>
-				<div className="mt-6 flex flex-col gap-2 text-[26px] tracking-[0.15em] text-white/50 uppercase">
+				<div className="mt-6 flex flex-col gap-2 text-[26px] tracking-[0.15em] text-fg-subtle uppercase">
 					<div className="flex justify-between">
 						<span>VARIABLES</span>
 						<span>STRINGS</span>
@@ -34,10 +34,10 @@ function HomeOGTemplate() {
 					</div>
 				</div>
 			</div>
-			<div className="flex items-center gap-6 text-[18px] tracking-[0.2em] text-white/40">
-				<span className="flex-1 border-t border-white/20" />
+			<div className="flex items-center gap-6 text-[18px] tracking-[0.2em] text-fg-subtle">
+				<span className="flex-1 border-t border-line" />
 				<span>FOLLOWING THE BOOK MODERN JAVA</span>
-				<span className="flex-1 border-t border-white/20" />
+				<span className="flex-1 border-t border-line" />
 			</div>
 		</OGFrame>
 	)

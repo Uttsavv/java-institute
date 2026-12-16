@@ -37,8 +37,8 @@ export function BindingButton({ sequence, onRemove, isCapturing = false, idleSiz
 				onMouseLeave={() => setIsHovered(false)}
 				className={`group relative flex items-center justify-center border px-2 text-xs overflow-hidden transition-colors w-full box-border ${
 					isCapturing
-						? "border-amber-400/50 text-amber-100 bg-amber-400/10"
-						: "bg-white/5 border-white/10 text-white/70 hover:border-red-400/60 hover:text-white"
+						? "border-warning/50 text-warning bg-warning/10"
+						: "bg-raised border-line-subtle text-fg-muted hover:border-danger/60 hover:text-fg"
 				}`}
 				style={{ height: idleSize }}
 				aria-label={hasKeys ? `Remove ${formatKeySequence(sequence)}` : undefined}
@@ -80,7 +80,7 @@ export function BindingButton({ sequence, onRemove, isCapturing = false, idleSiz
 									transition={{ type: "spring", visualDuration: 0.15, bounce: 0 }}
 									className="inline-flex items-center overflow-hidden"
 								>
-									<XIcon size={12} className="text-red-200/90 shrink-0" />
+									<XIcon size={12} className="text-danger/90 shrink-0" />
 								</motion.span>
 							)}
 						</motion.span>
