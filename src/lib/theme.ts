@@ -19,22 +19,22 @@ export interface Appearance {
 	readonly mode: Mode
 }
 
-/** Canvas, surface, text and accent per pair: used for the swatches and the page background. */
+/** Canvas, surface, text and accent per pair (swatches, page background); `glow` is the RGB of the halo on the word being read (none in light mode). */
 export const PALETTES: Record<
 	ThemeId,
-	Record<Mode, { canvas: string; surface: string; fg: string; primary: string }>
+	Record<Mode, { canvas: string; surface: string; fg: string; primary: string; glow: string | null }>
 > = {
 	original: {
-		dark: { canvas: "#000000", surface: "#111111", fg: "#f1efe8", primary: "#f1efe8" },
-		light: { canvas: "#fbfaf7", surface: "#eae8e2", fg: "#1a1a1a", primary: "#111111" },
+		dark: { canvas: "#000000", surface: "#111111", fg: "#f1efe8", primary: "#f1efe8", glow: "255, 255, 100" },
+		light: { canvas: "#fbfaf7", surface: "#eae8e2", fg: "#1a1a1a", primary: "#111111", glow: null },
 	},
 	"tokyo-night": {
-		dark: { canvas: "#1f2335", surface: "#292e42", fg: "#c0caf5", primary: "#7aa2f7" },
-		light: { canvas: "#e1e2e7", surface: "#cfd2df", fg: "#343b58", primary: "#2e7de9" },
+		dark: { canvas: "#1f2335", surface: "#292e42", fg: "#c0caf5", primary: "#7aa2f7", glow: "224, 175, 104" },
+		light: { canvas: "#e1e2e7", surface: "#cfd2df", fg: "#343b58", primary: "#2e7de9", glow: null },
 	},
 	"night-owl": {
-		dark: { canvas: "#011627", surface: "#0e293f", fg: "#d6deeb", primary: "#82aaff" },
-		light: { canvas: "#fbfbfb", surface: "#ebebeb", fg: "#403f53", primary: "#4876d6" },
+		dark: { canvas: "#011627", surface: "#0e293f", fg: "#d6deeb", primary: "#82aaff", glow: "236, 196, 141" },
+		light: { canvas: "#fbfbfb", surface: "#ebebeb", fg: "#403f53", primary: "#4876d6", glow: null },
 	},
 }
 

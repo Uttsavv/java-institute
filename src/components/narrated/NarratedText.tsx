@@ -6,6 +6,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { audioKey, audioStateAtom, recentSeekAtom, seekToAtom } from "@/atoms/audioPlayer"
 import { optionHeldAtom, overrideTooltipAtom } from "@/atoms/cursor"
 import { chapterAtom, type SectionData } from "@/atoms/narration"
+import { PALETTES, useAppearance } from "@/lib/theme"
 import type { WordStyle, WordTiming } from "@/lib/tooling/types"
 
 export type { WordStyle, WordTiming }
@@ -307,28 +308,32 @@ const Word = memo(function Word({
 		}
 	}
 
-	// Word opacity: inactive sections use fixed dim opacity
-	const opacity = inactive
-		? OPACITY_INACTIVE
-		: isPlaying
-			? wordState === "active"
-				? OPACITY_ACTIVE
-				: wordState === "past"
-					? OPACITY_PAST
-					: OPACITY_UPCOMING
-			: wordState === "active"
-				? OPACITY_ACTIVE_PAUSED
-				: wordState === "past"
-					? OPACITY_PAST_PAUSED
-					: OPACITY_UPCOMING_PAUSED
+	const { theme, mode } = useAppearance()
+	const glowRgb = PALETTES[theme][mode].glow
+	// Word opacity: inactive sections use fixed dim opacity. Light pages lift the floor so
+	// upcoming text stays readable on a bright background.
+	const lift = (value: number) => (mode === "light" ? 1 - (1 - value) * 0.7 : value)
+	const opacity = lift(
+		inactive
+			? OPACITY_INACTIVE
+			: isPlaying
+				? wordState === "active"
+					? OPACITY_ACTIVE
+					: wordState === "past"
+						? OPACITY_PAST
+						: OPACITY_UPCOMING
+				: wordState === "active"
+					? OPACITY_ACTIVE_PAUSED
+					: wordState === "past"
+						? OPACITY_PAST_PAUSED
+						: OPACITY_UPCOMING_PAUSED,
+	)
 
-	// Glow on active word only while playing (never when inactive)
-	const glow = !inactive && isPlaying && wordState === "active" ? 0.8 : 0
+	// Glow on active word only while playing (never when inactive). Light mode has no glow: a soft
+	// halo on a pale page reads as a smudge, so it relies on the opacity contrast alone.
+	const glow = !inactive && isPlaying && wordState === "active" && glowRgb ? 0.8 : 0
 	const glowIntensity = glow * 12
-	const textShadow =
-		glow > 0
-			? `0 0 ${glowIntensity}px color-mix(in srgb, var(--color-warning) ${Math.round(glow * 100)}%, transparent)`
-			: "none"
+	const textShadow = glow > 0 ? `0 0 ${glowIntensity}px rgba(${glowRgb}, ${glow})` : "none"
 
 	// Use fast snap transition after seek, otherwise normal spring
 	const transition = recentSeek ? springSnap : wordState === "past" ? springPast : springActive

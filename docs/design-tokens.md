@@ -44,3 +44,14 @@ To add a theme:
 Then review it with the screenshot script described in the thread notes. Inline styles must use
 `var(--color-*)` or `color-mix(..., var(--color-fg) N%, transparent)`, never raw values, so that
 every theme stays legible.
+
+## Contrast rules
+
+`src/lib/contrast-rules.json` sets the minimum WCAG contrast for every text, line and accent token,
+measured against each surface it sits on. For example, `fg-subtle` needs 4.5:1 and `line` needs 1.7:1.
+`src/lib/contrast.test.ts` fails if any theme breaks a rule. `python3 scripts/tune-contrast.py`
+nudges colours until they pass.
+
+Menus and popovers use `bg-surface` with a `border-line-strong` edge and a shadow, so they stand out
+from the page in every theme. In light mode the word being read has no glow, and the words not yet
+read are dimmed less.

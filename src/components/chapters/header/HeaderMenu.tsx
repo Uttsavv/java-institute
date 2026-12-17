@@ -20,7 +20,7 @@ import { useVolumeControls } from "@/hooks/useVolumeControls"
 import { BOOK_URL } from "@/lib/site"
 import { NavIconButton } from "../NavIconButton"
 import { NavDropdownContent, NavDropdownItem } from "./NavDropdown"
-import { AppearanceSections, ResetSection, SETTINGS_MENU_WIDTH } from "./SettingsItems"
+import { CompactSettingsRows } from "./SettingsItems"
 
 interface HeaderMenuProps {
 	openFeedback: () => void
@@ -49,7 +49,7 @@ export function HeaderMenu({ openFeedback }: HeaderMenuProps) {
 					<SlidersIcon size={16} weight="fill" />
 				</NavIconButton>
 			</DropdownMenuTrigger>
-			<NavDropdownContent align="end" sideOffset={8} className={SETTINGS_MENU_WIDTH}>
+			<NavDropdownContent align="end" sideOffset={8} className="w-[240px]">
 				{/* Speed submenu */}
 				<DropdownMenuSub open={speedOpen} onOpenChange={setSpeedOpen}>
 					<DropdownMenuSubTrigger
@@ -112,8 +112,7 @@ export function HeaderMenu({ openFeedback }: HeaderMenuProps) {
 						<span>The book</span>
 					</a>
 				</NavDropdownItem>
-				<AppearanceSections />
-				<ResetSection onReset={() => clearCompletedSections(new Set())} />
+				<CompactSettingsRows onReset={() => clearCompletedSections(new Set())} />
 			</NavDropdownContent>
 		</DropdownMenu>
 	)

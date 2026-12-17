@@ -9,7 +9,10 @@ export function NavDropdownContent({ className, ...props }: DropdownMenuContentP
 	return (
 		<DropdownMenuContent
 			{...props}
-			className={cn("bg-canvas border border-[var(--border-subtle)] shadow-xl p-0 rounded-none", className)}
+			className={cn(
+				"bg-surface border border-line-strong shadow-[0_12px_32px_rgba(0,0,0,0.35)] p-0 rounded-none",
+				className,
+			)}
 		/>
 	)
 }
