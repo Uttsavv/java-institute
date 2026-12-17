@@ -4,12 +4,11 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 
 const whatIsDp = section("what-is-dp", {
 	transcript: `
-		Fibonacci numbers start with zero and one. Each next number is the two before it added up: zero, one, one, two, three, five.
+		Fibonacci numbers start with \`0\` and \`1\`. Each next number is the two before it added up: \`0, 1, 1, 2, 3, 5\`.
 
-		The recursive version is short, and it's correct. Fib of thirty prints eight hundred thirty two thousand and forty.
+		The recursive version is short, and it's correct. \`fib(30)\` prints \`832040\`.
 
-		But count the calls: almost two point seven million! Fib of five asks for fib of three.
-		So does fib of four, and each one works it out from scratch.
+		But count the calls: \`2692537\`! \`fib(5)\` asks for \`fib(3)\`. So does \`fib(4)\`, and each one works it out from scratch.
 
 		**Dynamic programming**, or DP, fixes exactly this. Solve each small problem once, and remember the answer.
 	`,
@@ -30,7 +29,7 @@ const whatIsDp = section("what-is-dp", {
 			on("recursive").focus("sig", "base", "rec", "end"),
 			on("prints").slots({ p1: "shown", o1: "shown" }).focus("p1"),
 			on("count").focus("calls", "inc"),
-			on("million").slots({ p2: "shown", o2: "shown" }).focus("p2").sound("doom"),
+			on("2692537").slots({ p2: "shown", o2: "shown" }).focus("p2").sound("doom"),
 			on("asks").focus("rec").bright("fib(n - 2)"),
 			on("scratch").sound("derp"),
 			on("Dynamic").focus.all(),
@@ -42,10 +41,11 @@ const memoization = section("memoization", {
 	transcript: `
 		The fix is a notebook. Before working anything out, check whether you already wrote the answer down.
 
-		Add an array called **memo**, where zero means not known yet. Check it first. If the answer is there, return it.
-		Otherwise work it out, write it down, and return it, all in one line.
+		Add an array called **memo**, where \`0\` means not known yet.
 
-		Now fib of thirty takes fifty nine calls instead of millions. Even fib of ninety is instant.
+		Check it first. If the answer is there, return it. Otherwise work it out, write it down, and return it, all in one line.
+
+		Now \`fib(30)\` takes \`59\` calls instead of millions. Even \`fib(90)\` is instant.
 
 		Remembering answers like this is called **memoization**. Yes, memo, with no r.
 	`,
@@ -68,8 +68,8 @@ const memoization = section("memoization", {
 			on("memo").nth(1).slots({ memo: "shown" }).focus("memo"),
 			on("Check").nth(2).slots({ check: "shown" }).focus("check").cursor("memo[n] != 0"),
 			on("write").nth(1).slots({ store: "shown" }).focus("rec").cursor("memo[n] ="),
-			on("fifty").slots({ slow: "hidden", fast: "shown" }).focus("p2").sound("success"),
-			on("ninety").slots({ p90: "shown", o90: "shown" }).focus("p90"),
+			on("59").slots({ slow: "hidden", fast: "shown" }).focus("p2").sound("success"),
+			on("Even").slots({ p90: "shown", o90: "shown" }).focus("p90"),
 			on("memoization").focus.all(),
 		],
 	},
@@ -77,15 +77,13 @@ const memoization = section("memoization", {
 
 const tabulation = section("tabulation", {
 	transcript: `
-		A new puzzle. You climb stairs one or two steps at a time. How many different ways can you reach step five?
+		A new puzzle. You climb stairs 1 or 2 steps at a time. How many different ways can you reach step \`5\`?
 
-		Think about your very last move. You came from one step below, or from two below.
-		So the ways to reach a step are those two counts added up.
+		Think about your very last move. You came from 1 step below, or from 2 below. So the ways to reach a step are those two counts added up.
 
-		Now fill a table from the bottom. Steps zero and one have one way each.
-		Then a loop builds every step from the two before it.
+		Now fill a table from the bottom. Steps \`0\` and \`1\` have 1 way each. Then a loop builds every step from the two before it.
 
-		Print it: eight ways. Building up from the smallest case, with no recursion, is called **tabulation**.
+		Print it: \`8\` ways. Building up from the smallest case, with no recursion, is called **tabulation**.
 	`,
 	code: {
 		animation: stack(
@@ -101,10 +99,10 @@ const tabulation = section("tabulation", {
 			on("last").focus("step"),
 			on("added").bright("ways[i - 1] + ways[i - 2]"),
 			on("table").focus("ways").cursor("new int[n + 1]"),
-			on("zero").focus("init"),
+			on("Steps").nth(2).focus("init"),
 			on("loop").focus("loop", "step"),
 			on("Print").slots({ out: "shown" }).focus("print"),
-			on("eight").sound("success"),
+			on("8").sound("success"),
 			on("tabulation").focus.all(),
 		],
 	},
@@ -112,13 +110,11 @@ const tabulation = section("tabulation", {
 
 const rolling = section("rolling-variables", {
 	transcript: `
-		Look at that loop again. Each step only ever reads the two steps right before it.
-		Everything older just sits in the table, unused.
+		Look at that loop again. Each step only ever reads the two steps right before it. Everything older just sits in the table, unused.
 
-		So drop the table and keep two variables, \`prev\` and \`cur\`.
-		Each round, the next count is their sum. Then both slide forward by one.
+		So drop the table and keep two variables, \`prev\` and \`cur\`. Each round, the next count is their sum. Then both slide forward by one.
 
-		Same answer, eight. But now it needs the same tiny bit of memory, no matter how many stairs there are.
+		Same answer, \`8\`. But now it needs the same tiny bit of memory, no matter how many stairs there are.
 	`,
 	code: {
 		animation: stack(
@@ -148,7 +144,7 @@ const rolling = section("rolling-variables", {
 			on("drop").slots({ form: "rolling" }).focus("init").sound("whoosh"),
 			on("sum").focus("step").cursor("prev + cur"),
 			on("slide").focus("slide"),
-			on("eight").slots({ or: "shown" }).focus("print").sound("success"),
+			on("8").slots({ or: "shown" }).focus("print").sound("success"),
 			on("memory").focus.all(),
 		],
 	},
@@ -158,13 +154,11 @@ const houseRobber = section("house-robber", {
 	transcript: `
 		In lots of DP problems, you make one choice at each spot.
 
-		A row of houses holds cash. You can rob any of them, but robbing two neighbors sets off the alarm.
-		What's the biggest haul?
+		A row of houses holds cash. You can rob any of them, but robbing two neighbors sets off the alarm. What's the biggest haul?
 
-		Let entry i be the best you can do with the first i houses. At each house, you either **skip** it and keep the best so far,
-		or **take** it and add its cash to the best from two houses back.
+		Let \`best[i]\` be the best you can do with the first \`i\` houses. At each house, you either **skip** it and keep the best so far, or **take** it and add its cash to the best from 2 houses back.
 
-		The table ends at twelve: two, nine and one. Take or skip shows up all over DP.
+		The table ends at \`12\`, from robbing \`2\`, \`9\` and \`1\`. Take or skip shows up all over DP.
 	`,
 	code: {
 		animation: stack(
@@ -180,10 +174,10 @@ const houseRobber = section("house-robber", {
 			on("choice").focus("skip", "take"),
 			on("cash").nth(1).focus("cash"),
 			on("alarm").sound("alarm"),
-			on("entry").focus("best").cursor("best"),
+			on("Let").focus("best").cursor("best"),
 			on("skip").nth(1).focus("skip").bright("best[i - 1]"),
 			on("take").nth(1).focus("take").bright("best[i - 2] + cash[i - 1]"),
-			on("twelve").slots({ out: "shown" }).focus("print").sound("success"),
+			on("12").slots({ out: "shown" }).focus("print").sound("success"),
 			on("over").focus.all(),
 		],
 	},
@@ -191,15 +185,13 @@ const houseRobber = section("house-robber", {
 
 const gridPaths = section("grid-paths", {
 	transcript: `
-		Now a robot sits in the top left corner of a grid. It can only move right or down.
-		How many different paths reach the bottom right corner?
+		Now a robot sits in the top left corner of a grid. It can only move right or down. How many different paths reach the bottom right corner?
 
-		Look at any cell. The robot arrived either from above or from the left.
-		So the count for this cell is those two counts added up.
+		Look at any cell. The robot arrived either from above or from the left. So the count for this cell is those two counts added up.
 
-		The top row and the left column are easy: one path each, in a straight line.
+		The top row and the left column are easy: 1 path each, in a straight line.
 
-		Fill the grid row by row, so both counts are always ready. The bottom row ends in ten.
+		Fill the grid row by row, so both counts are always ready. The bottom row ends in \`10\`.
 	`,
 	code: {
 		animation: stack(
@@ -218,23 +210,22 @@ const gridPaths = section("grid-paths", {
 			on("left").nth(2).bright("ways[r][c - 1]"),
 			on("column").focus("if").cursor("r == 0 || c == 0"),
 			on("Fill").focus("r", "c"),
-			on("ten").slots({ out: "shown" }).focus("print").sound("success"),
+			on("10").slots({ out: "shown" }).focus("print").sound("success"),
 		],
 	},
 })
 
 const lcs = section("lcs-2d", {
 	transcript: `
-		Now two words. A **subsequence** keeps some letters, in order, and skips the rest. So "ace" hides inside "abcde".
-		What's the longest one that two words share?
+		Now for two words. A **subsequence** keeps some letters, in order, and skips the rest, so \`"ace"\` hides inside \`"abcde"\`.
 
-		Build a grid. Entry i, j is the answer for the first i letters of one word and the first j of the other.
-		The extra zero row and column stand for an empty word.
+		What's the longest subsequence that two words share?
 
-		If the two current letters **match**, take the diagonal answer plus one.
-		If not, keep the bigger of the answer above or to the left.
+		Build a grid. Entry \`dp[i][j]\` is the answer for the first \`i\` letters of one word and the first \`j\` of the other. The extra \`0\` row and column stand for an empty word.
 
-		The last row ends in three: a, c, e.
+		If the two current letters **match**, take the diagonal answer plus 1. If not, keep the bigger of the answer above or to the left.
+
+		The last row ends in \`3\`: the letters \`a\`, \`c\` and \`e\`.
 	`,
 	code: {
 		animation: stack(
@@ -262,21 +253,20 @@ const lcs = section("lcs-2d", {
 			on("diagonal").bright("dp[i - 1][j - 1] + 1"),
 			on("not").focus("ul", "else", "max"),
 			on("bigger").cursor("Math.max"),
-			on("three").slots({ out: "shown" }).focus("print").sound("success"),
+			on("ends").slots({ out: "shown" }).focus("print").sound("success"),
 		],
 	},
 })
 
 const knapsack = section("knapsack-1d", {
 	transcript: `
-		You're packing a bag that holds four kilos. Each item has a weight and a value, and you have one of each.
+		You're packing a bag that holds 4 kilos. Each item has a weight and a value, and you have one of each.
+
 		What's the most value that fits? This is the classic **knapsack** problem.
 
-		Let entry c be the best value for a bag of size c. For each item, it's take or skip again.
-		Skip keeps the old best. Take adds the item's value to the best for the room left over.
+		Let \`dp[c]\` be the best value for a bag of size \`c\`. For each item, it's take or skip again. Skip keeps the old best. Take adds the item's value to the best for the room left over.
 
-		Notice the inner loop runs **backwards**, from big bags to small.
-		The best for four kilos is thirty five.
+		Notice the inner loop runs **backwards**, from big bags to small. The best for 4 kilos is \`35\`.
 	`,
 	code: {
 		animation: stack(
@@ -291,11 +281,11 @@ const knapsack = section("knapsack-1d", {
 		flow: [
 			on("packing").focus("cap"),
 			on("weight").focus("wv"),
-			on("entry").focus("dp"),
+			on("Let").focus("dp"),
 			on("Skip").nth(2).focus("upd").bright("dp[c],", { nth: 1 }),
 			on("Take").nth(2).bright("dp[c - w[i]] + v[i]"),
 			on("backwards").focus("c").cursor("c--"),
-			on("thirty").slots({ out: "shown" }).focus("print").sound("success"),
+			on("35").slots({ out: "shown" }).focus("print").sound("success"),
 		],
 	},
 })
@@ -304,13 +294,11 @@ const knapsackDirection = section("knapsack-direction", {
 	transcript: `
 		Why backwards? Flip the loop to run forwards and see what happens.
 
-		Now the small bags get updated first. When the loop reaches a bigger bag,
-		it reads a small bag that already holds this item, and packs it again.
+		Now the small bags get updated first. When the loop reaches a bigger bag, it reads a small bag that already holds this item, and packs it again.
 
-		The answer jumps to sixty: four copies of the one kilo item. Nice haul, but you only own one.
+		The answer jumps to \`60\`: 4 copies of the 1 kilo item. Nice haul, but you only own one.
 
-		Going backwards means every read comes from before this item was packed.
-		Forwards is right only when you have unlimited copies of each item.
+		Going backwards means every read comes from before this item was packed. Forwards is right only when you have unlimited copies of each item.
 	`,
 	code: {
 		animation: stack(
@@ -331,7 +319,7 @@ const knapsackDirection = section("knapsack-direction", {
 			on("Flip").slots({ dir: "fwd", o1: "hidden" }).cursor("c++").sound("whoosh"),
 			on("small").nth(1).focus("c", "upd"),
 			on("reads").squiggle("dp[c - w[i]]"),
-			on("sixty").slots({ o2: "shown" }).focus("print").sound("derp"),
+			on("60").slots({ o2: "shown" }).focus("print").sound("derp"),
 			on("backwards").nth(2).slots({ dir: "back", o2: "hidden", o1: "shown" }).focus("c").cursor("c--").sound("whoosh"),
 			on("unlimited").focus("c"),
 		],
@@ -340,16 +328,15 @@ const knapsackDirection = section("knapsack-direction", {
 
 const coinChange = section("coin-change", {
 	transcript: `
-		Your turn at the till. Coins come in one, two and five. What's the fewest coins that make eleven?
+		Your turn at the till. Coins come in \`1\`, \`2\` and \`5\`. What's the fewest coins that make \`11\`?
 
-		Make a table where entry i is the fewest coins for amount i. Zero needs zero coins.
+		Make a table where \`dp[i]\` is the fewest coins for amount \`i\`. Amount \`0\` needs no coins.
 
-		For every amount, try each coin as the last one you hand over.
-		That's one coin, plus the best answer for what's left. Keep the smallest.
+		For every amount, try each coin as the last one you hand over. That's 1 coin, plus the best answer for what's left. Keep the smallest.
 
-		Every entry starts at twelve, a stand in for impossible, since no answer needs that many.
+		Every entry starts at \`12\`, a stand-in for impossible, since no answer needs that many.
 
-		Eleven takes three coins: five, five and one.
+		\`11\` takes 3 coins: \`5\`, \`5\` and \`1\`.
 	`,
 	code: {
 		animation: stack(
@@ -365,11 +352,11 @@ const coinChange = section("coin-change", {
 		flow: [
 			on("till").focus("coins"),
 			on("table").focus("dp"),
-			on("Zero").focus("zero"),
+			on("Amount").nth(2).focus("zero"),
 			on("every").focus("i", "c"),
 			on("plus").focus("min").bright("dp[i - c] + 1"),
 			on("smallest").cursor("Math.min"),
-			on("twelve").focus("fill").bright("amount + 1", { nth: 2 }),
+			on("12").focus("fill").bright("amount + 1", { nth: 2 }),
 			on("takes").slots({ out: "shown" }).focus("ans").sound("success"),
 		],
 	},
@@ -377,11 +364,11 @@ const coinChange = section("coin-change", {
 
 const approach = section("dp-recipe", {
 	transcript: `
-		Every DP problem so far answered the same four questions. Ask them on new problems too.
+		Every DP problem so far answered the same 4 questions. Ask them on new problems too.
 
-		First, what does one entry mean? That's the **state**. Here, the fewest coins for amount i.
+		First, what does one entry mean? That's the **state**. Here, it's the fewest coins for amount \`i\`.
 
-		Second, what's the smallest case you just know? Zero coins for zero.
+		Second, what's the smallest case you just know? Amount \`0\` needs no coins.
 
 		Third, how does one entry come from earlier ones? That's the **rule**: try each coin, keep the minimum.
 

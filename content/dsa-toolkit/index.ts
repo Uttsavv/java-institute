@@ -5,15 +5,15 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 const stackSection = section("stack", {
 	transcript: `
 		Every editor has an undo button, and it always takes back your latest change first.
-		That's a **stack**: the last thing in is the first thing out.
+		That's a **stack**, a linear container you only touch at one end, the top. The last thing in is the first thing out.
 
 		Java's tool for it is \`ArrayDeque\`. The type is \`Deque\`, said like deck.
-		\`push\` puts a change on top. Type hi, make it bold, then, oops, delete everything.
+		\`push\` puts a change on top: "type hi", then "bold", then, oops, "delete all".
 
-		\`peek\` looks at the top without taking it: delete all. \`pop\` takes it off. Phew, your work is back.
-		Now the top is bold, \`size\` says two changes are left, and \`isEmpty\` says false.
+		\`peek\` looks at the top without taking it: "delete all". \`pop\` takes it off. Phew, your work is back.
+		Now the top is "bold", \`size\` says \`2\` changes are left, and \`isEmpty\` says \`false\`.
 
-		There's an old \`Stack\` class too, but reach for ArrayDeque. All of these are O of one.
+		There's an old \`Stack\` class too, but reach for ArrayDeque. All of these are \`O(1)\`.
 	`,
 	code: {
 		animation: stack(
@@ -40,7 +40,7 @@ const stackSection = section("stack", {
 			on("push").slots({ push: "shown" }).focus("p1", "p2", "p3").cursor("push"),
 			on("oops").bright('"delete all"').sound("derp"),
 			on("peek").slots({ pk: "shown" }).focus("pk").cursor("peek"),
-			on("all").slots({ r1: "shown" }).sound("pop"),
+			on("all").nth(2).slots({ r1: "shown" }).sound("pop"),
 			on("pop").slots({ pp: "shown" }).focus("pp").cursor("pop"),
 			on("Phew").slots({ r2: "shown" }).sound("whoosh"),
 			on("bold").nth(2).slots({ pk2: "shown", r3: "shown" }).focus("pk2"),
@@ -54,14 +54,14 @@ const stackSection = section("stack", {
 
 const queue = section("queue", {
 	transcript: `
-		A printer handles pages in the order they were sent. First in, first out. That's a **queue**.
+		A printer handles pages in the order they were sent. First in, first out. That's a **queue**, a linear container where items join at the back and leave from the front.
 
-		\`offer\` joins the back of the line. Send an essay, then a photo, then a cat meme. Priorities.
+		\`offer\` adds to the back. Send an essay, then a photo, then a cat meme. Priorities.
 
 		\`peek\` shows what's at the front: the essay. \`poll\` takes it out and prints it.
-		Now \`size\` says two are still waiting, and printing the whole queue shows photo, then cat meme.
+		Now \`size\` says \`2\` are still waiting, and printing the whole queue shows \`[photo, cat meme]\`.
 
-		It's the same \`ArrayDeque\` as the stack, just with \`Queue\` as the type. Again, every method here is O of one.
+		It's the same \`ArrayDeque\` as the stack, just with \`Queue\` as the type. Again, every method here is \`O(1)\`.
 	`,
 	code: {
 		animation: stack(
@@ -92,8 +92,8 @@ const queue = section("queue", {
 
 const deque = section("deque", {
 	transcript: `
-		A music app has two buttons: play next, and add to queue. That needs a line you can use from both ends.
-		Java calls it a **deque**, short for double ended queue.
+		A music app has two buttons: play next, and add to queue. That needs a linear container you can use from both ends.
+		Java calls it a **deque**, short for double-ended queue.
 
 		\`addLast\` adds to the back, like add to queue. Jazz, then rock.
 		\`addFirst\` jumps to the front, like play next. Polka goes first. Bold choice.
@@ -101,7 +101,7 @@ const deque = section("deque", {
 		\`peekFirst\` and \`peekLast\` look at each end: polka and rock.
 		\`pollLast\` takes from the back, so rock is gone. \`pollFirst\` takes polka. Only jazz is left.
 
-		Both ends cost O of one, so it's fast either way.
+		Both ends cost \`O(1)\`, so it's fast either way.
 	`,
 	code: {
 		animation: stack(
@@ -143,12 +143,12 @@ const emptyBehaviour = section("empty-behaviour", {
 	transcript: `
 		What happens when you ask an empty stack for something? It depends on the method.
 
-		\`peek\` shrugs and gives you null. \`poll\` does the same. No crash, but you have to check for null.
+		\`peek\` shrugs and gives you \`null\`. \`poll\` does the same. No crash, but you have to check for \`null\`.
 
-		\`pop\` is less polite. On an empty stack it throws a NoSuchElementException, and your program stops.
+		\`pop\` is less polite. On an empty stack it throws a \`NoSuchElementException\`, and your program stops.
 		\`remove\` throws too.
 
-		The safe habit is to ask \`isEmpty\` first, and only pop when there's something there.
+		The **safe** habit is to ask \`isEmpty\` first, and only \`pop\` when there's something there.
 	`,
 	code: {
 		animation: stack(
@@ -183,14 +183,14 @@ const emptyBehaviour = section("empty-behaviour", {
 
 const priorityQueue = section("priority-queue", {
 	transcript: `
-		You have homework due in five days, two days and nine days. Which do you start first? The one due soonest.
+		You have homework due in 5, 2 and 9 days. Which do you start first? The one due soonest.
 
 		A **PriorityQueue** always keeps the smallest item at the front. \`offer\` adds one.
-		\`peek\` shows the smallest: two. \`poll\` takes it out, and the next poll gives five.
+		\`peek\` shows the smallest: \`2\`. \`poll\` takes it out, and the next \`poll\` gives \`5\`.
 
-		Adding and removing cost **O of log n**. That means doubling the queue adds just one more step,
-		so a million items take only about twenty.
-		\`peek\` and \`size\` are O of one. One assignment left. Nine days. Future you's problem.
+		Adding and removing cost \`O(log n)\`. Doubling the queue adds just one more step, so 1,000,000 items take only about 20.
+
+		\`peek\` and \`size\` are \`O(1)\`. That leaves \`1\` assignment, due in 9 days. Future you's problem.
 	`,
 	code: {
 		animation: stack(
@@ -208,12 +208,12 @@ const priorityQueue = section("priority-queue", {
 			on("PriorityQueue").cursor("PriorityQueue"),
 			on("offer").focus("o5", "o2", "o9").cursor("offer"),
 			on("peek").slots({ pk: "shown" }).focus("pk").cursor("peek"),
-			on("two").nth(2).slots({ r1: "shown" }).sound("pop"),
+			on("smallest").nth(2).slots({ r1: "shown" }).sound("pop"),
 			on("poll").slots({ p1: "shown", r2: "shown" }).focus("p1").cursor("poll"),
 			on("next").slots({ p2: "shown" }).focus("p2"),
-			on("five").nth(2).slots({ r3: "shown" }).sound("pop"),
+			on("gives").slots({ r3: "shown" }).sound("pop"),
 			on("Adding").focus("o5", "o2", "o9", "p1", "p2").bright("O(log n)"),
-			on("million").focus.all(),
+			on("items").focus.all(),
 			on("size").slots({ sz: "shown" }).focus("pk", "sz").bright("O(1)"),
 			on("assignment").slots({ r4: "shown" }).sound("pop"),
 		],
@@ -223,10 +223,10 @@ const priorityQueue = section("priority-queue", {
 const maxHeap = section("max-heap", {
 	transcript: `
 		Sometimes you want the biggest first, like the top score in a game.
-		Out of the box, poll gives the smallest: forty. Not very champion like.
+		By default, \`poll\` gives the smallest: \`40\`. Not very champion-like.
 
 		Pass \`Comparator.reverseOrder\` when you make the queue. It flips the order, so big numbers come out first.
-		Now poll gives ninety five, then seventy.
+		Now \`poll\` gives \`95\`, then \`70\`.
 
 		People call this a **max heap**. Same methods, same speed, just standing on its head.
 	`,
@@ -248,8 +248,8 @@ const maxHeap = section("max-heap", {
 			on("poll").slots({ o1: "shown" }).focus("add", "p1").sound("pop"),
 			on("champion").sound("sad"),
 			on("Pass").slots({ rule: "rev", o1: "hidden" }).focus("mnew").cursor("Comparator.reverseOrder()").sound("whoosh"),
-			on("ninety").slots({ o2: "shown" }).focus("p1").sound("pop"),
-			on("seventy").slots({ p2: "shown", o3: "shown" }).focus("p1", "p2"),
+			on("95").slots({ o2: "shown" }).focus("p1").sound("pop"),
+			on("70").slots({ p2: "shown", o3: "shown" }).focus("p1", "p2"),
 			on("heap").focus.all().sound("success"),
 		],
 	},
@@ -260,11 +260,11 @@ const heapComparator = section("heap-with-comparator", {
 	transcript: `
 		A taxi app wants the closest driver. Each driver is a record with a name and a distance.
 
-		Make a plain PriorityQueue, offer a driver, and Java throws a ClassCastException.
+		Make a plain PriorityQueue, offer a driver, and Java throws a \`ClassCastException\`.
 		It has no idea what makes one driver smaller than another.
 
 		So give it a rule. \`Comparator.comparingInt\` builds one from a number, here the distance in kilometres.
-		Now poll gives Raj, two kilometres away, then Mei. Ana can finish her coffee.
+		Now \`poll\` gives Raj, 2 kilometres away, then Mei. Ana can finish her coffee.
 	`,
 	code: {
 		animation: stack(

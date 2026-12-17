@@ -4,15 +4,15 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 
 const hashsetBasics = section("hashset-basics", {
 	transcript: `
-		A birdwatcher keeps asking one question: have I seen this bird before? That's a job for a **HashSet**.
+		A birdwatcher keeps asking one question: have I seen this bird before? That's a job for a lookup container, the **HashSet**.
 
 		\`add\` does more than add. It tells you whether the item was new.
-		Robin: true. Crow: true. Robin again: false, already got one. That single line is your "seen it before" check.
+		Robin: \`true\`. Crow: \`true\`. Robin again: \`false\`, already got one. That single line is your "seen it before" check.
 
-		\`contains\` asks without adding: is the crow here? True. Then the crow flies off, so \`remove\` it.
-		\`size\` says one bird left, and \`isEmpty\` says false.
+		\`contains\` asks without adding: is the crow here? \`true\`. Then the crow flies off, so \`remove\` it.
+		\`size\` says \`1\` bird left, and \`isEmpty\` says \`false\`.
 
-		Every one of these is O of one, however many birds you've got.
+		Every one of these is \`O(1)\`, however many birds you've got.
 	`,
 	code: {
 		animation: stack(
@@ -51,14 +51,15 @@ const hashsetBasics = section("hashset-basics", {
 const mapBasics = section("map-basics", {
 	transcript: `
 		A phone book: you know a name, and you want the number.
-		That's a **Map**. The name is the **key**, and the number is the **value**.
+		That's a **Map**, another lookup container.
+		The name is the **key**, and the number is the **value**.
 
-		\`put\` stores Mia with two oh four, and Leo with three one seven. \`get\` of Mia hands back two oh four.
-		Ask for Zed, who never gave you his number, and you get null. Rude, but no crash.
+		\`put\` stores Mia with \`204\`, and Leo with \`317\`. \`get("Mia")\` hands back \`204\`.
+		Ask for Zed, who never gave you his number, and you get \`null\`. Rude, but no crash.
 
-		\`containsKey\` checks whether Leo is in there: true. \`remove\` deletes Leo, so \`size\` drops to one.
+		\`containsKey\` checks whether Leo is in there: \`true\`. \`remove\` deletes Leo, so \`size\` drops to \`1\`.
 
-		All of these are O of one, just like a HashSet.
+		All of these are \`O(1)\`, just like a HashSet.
 	`,
 	code: {
 		animation: stack(
@@ -78,7 +79,7 @@ const mapBasics = section("map-basics", {
 			on("value").nth(1).bright("Integer"),
 			on("put").focus("p1", "p2").cursor("put"),
 			on("get").nth(1).focus("g1").cursor("get"),
-			on("four").nth(2).slots({ o1: "shown" }).sound("pop"),
+			on("hands").slots({ o1: "shown" }).sound("pop"),
 			on("Zed").focus("g2"),
 			on("null").slots({ o2: "shown" }).sound("sad"),
 			on("containsKey").focus("ck").cursor("containsKey"),
@@ -95,10 +96,10 @@ const counting = section("counting", {
 		Lots of puzzles start by counting. Are two words made of the same letters? Which letter shows up most?
 		Let's count the letters in banana.
 
-		For each letter, read its count so far, add one, and put it back.
-		\`getOrDefault\` handles a brand new letter: no count yet means zero. The result: a three times, b once, n twice.
+		For each letter, read its count so far, add 1, and put it back.
+		\`getOrDefault\` handles a brand new letter: no count yet means \`0\`. The result is \`{a=3, b=1, n=2}\`.
 
-		Java has a shortcut for that whole line. \`merge\` stores a one for a new letter, and otherwise adds one to what's there.
+		Java has a **shortcut** for that whole line. \`merge\` stores a \`1\` for a new letter, and otherwise adds \`1\` to what's there.
 		Same answer, shorter line.
 	`,
 	code: {
@@ -122,7 +123,7 @@ const counting = section("counting", {
 			on("read").focus("body").cursor("getOrDefault"),
 			on("back").cursor("freq.put"),
 			on("brand").cursor("getOrDefault"),
-			on("zero").bright("0"),
+			on("0").bright("0"),
 			on("result").slots({ o1: "shown" }).focus("body", "print").sound("pop"),
 			on("shortcut").slots({ style: "merge", o1: "hidden" }).focus("body").cursor("merge").sound("whoosh"),
 			on("stores").bright("1"),
@@ -137,7 +138,7 @@ const grouping = section("grouping", {
 		Counting keeps a number for each key. Sometimes you want a whole list for each key instead.
 		Say you want to group words that are anagrams, made of the same letters.
 
-		The trick is the key: sort each word's letters. Eat, tea and ate all become a e t, so they land in the same group.
+		The trick is the **key**: sort each word's letters. "eat", "tea" and "ate" all become "aet", so they land in the same group.
 
 		\`computeIfAbsent\` does the bookkeeping. The first time it sees a key, it makes an empty list.
 		Then it hands you the list, so you can add the word right away.
@@ -170,16 +171,16 @@ const grouping = section("grouping", {
 
 const looping = section("looping-maps", {
 	transcript: `
-		A fruit stand tracks its stock: five apples, zero figs, two pears. At closing time, you want to walk through all of it.
+		A fruit stand tracks its stock: 5 apples, 0 figs, 2 pears. At closing time, you want to walk through all of it.
 
-		\`keySet\` gives just the keys: apple, pear, fig. Notice the order is scrambled. A HashMap never promises one.
+		\`keySet\` gives just the keys: \`apple pear fig\`. Notice the order is scrambled. A HashMap never promises one.
 
-		\`values\` gives just the numbers: five, two, zero.
+		\`values\` gives just the numbers: \`5 2 0\`.
 
 		When you need both, loop over the **entrySet**. Each entry holds one key with its value, like a name tag.
 		\`getKey\` and \`getValue\` read them, so you can spot what sold out. Of course it's the figs.
 
-		Each loop visits everything once, so O of n.
+		Each loop visits everything once, so it's \`O(n)\`.
 	`,
 	code: {
 		animation: stack(
@@ -196,10 +197,10 @@ const looping = section("looping-maps", {
 		flow: [
 			on("fruit").focus("decl", "put1", "put2"),
 			on("keySet").focus("kf", "kp").cursor("keySet"),
-			on("fig").nth(2).slots({ o1: "shown" }).sound("pop"),
+			on("Notice").slots({ o1: "shown" }).sound("pop"),
 			on("scrambled").bright("HashMap"),
 			on("values").focus("vf", "vp").cursor("values"),
-			on("zero").nth(2).slots({ o2: "shown" }).sound("pop"),
+			on("numbers").slots({ o2: "shown" }).sound("pop"),
 			on("entrySet").focus("ef", "ep").cursor("entrySet"),
 			on("tag").bright("Map.Entry<String, Integer> e"),
 			on("getKey").cursor("e.getKey()"),
@@ -214,11 +215,11 @@ const sortedSetsMaps = section("sorted-sets-and-maps", {
 	transcript: `
 		A HashSet is quick but messy. Sometimes you want your items sorted, like a leaderboard.
 
-		A **TreeSet** keeps them in order all the time. Add seventy, ninety five and forty, and it prints forty, seventy, ninety five.
+		A **TreeSet** keeps them in order all the time. Add \`70\`, \`95\` and \`40\`, and it prints \`[40, 70, 95]\`.
 		\`first\` gives the lowest, and \`last\` gives the highest.
 
-		The price is a little speed. Each add works like guessing a number from one to a hundred, where every guess halves what's left.
-		A million items take only about twenty steps. That's **O of log n**.
+		The price is a little speed. Each add works like guessing a number from 1 to 100, where every guess halves what's left.
+		Even 1,000,000 items take only about 20 steps. That's \`O(log n)\`.
 
 		A **TreeMap** does the same for map keys: Ali comes before Zoe.
 	`,
@@ -243,7 +244,11 @@ const sortedSetsMaps = section("sorted-sets-and-maps", {
 			on("last").nth(1).focus("l").cursor("last").slots({ o3: "shown" }),
 			on("price").focus("a1", "a2").cursor("scores.add(70)"),
 			on("halves").sound("pop"),
-			on("log").focus("a1", "f", "l").bright("O(log n)").bright("O(log n)", { nth: 2 }).bright("O(log n)", { nth: 3 }),
+			on("steps")
+				.focus("a1", "f", "l")
+				.bright("O(log n)")
+				.bright("O(log n)", { nth: 2 })
+				.bright("O(log n)", { nth: 3 }),
 			on("TreeMap").focus("md", "mp", "mpr").cursor("TreeMap"),
 			on("Ali").slots({ o4: "shown" }).sound("success"),
 		],
@@ -252,15 +257,15 @@ const sortedSetsMaps = section("sorted-sets-and-maps", {
 
 const treeNav = section("tree-navigation", {
 	transcript: `
-		A shop gives rewards by points: bronze from zero, silver from five hundred, gold from a thousand.
-		You have seven hundred thirty points. Which tier are you?
+		A shop gives rewards by points: bronze from \`0\`, silver from \`500\`, gold from \`1000\`.
+		You have \`730\` points. Which tier are you?
 
-		You want the biggest tier start at or below your points. A **TreeMap** keeps its keys sorted, so it can answer that.
-		\`floorKey\` of seven thirty gives five hundred: silver.
+		You want the highest tier that starts at or below your points. A **TreeMap** keeps its keys sorted, so it can answer that.
+		\`floorKey(730)\` gives \`500\`: silver.
 
-		\`ceilingKey\` looks the other way, for the smallest key at or above. That's a thousand, your next goal.
+		\`ceilingKey\` looks the other way, for the smallest key at or above. That's \`1000\`, your next goal.
 
-		Ask above the top tier, and there's nothing there, so you get null.
+		Ask above the top tier, and there's nothing there, so you get \`null\`.
 	`,
 	code: {
 		animation: stack(
@@ -295,7 +300,7 @@ const keepingOrder = section("keeping-order", {
 
 		Maps have the same trick. A **LinkedHashMap** remembers the order you put the keys in.
 
-		Both stay O of one. They just keep a little list on the side.
+		Both stay \`O(1)\`. They just keep a little list on the side.
 	`,
 	code: {
 		animation: stack(
@@ -336,10 +341,10 @@ const keys = section("good-keys", {
 		Sets are great for remembering where you've been, like squares on a game board.
 		Each square has a row and a column, so you make a small type for it.
 
-		Make it a **record**, and a brand new Cell with the same row and column counts as the same key. So contains says true.
+		Make it a **record**, and a brand new \`Cell\` with the same row and column counts as the same key. So \`contains\` says \`true\`.
 
 		Make it a plain class, and Java compares which object it is, not what's inside.
-		The new Cell is a stranger, so contains says false. Records compare what's inside for free.
+		The new \`Cell\` is a stranger, so \`contains\` says \`false\`. Records compare what's inside for free.
 	`,
 	code: {
 		animation: stack(
@@ -379,12 +384,12 @@ const pitfalls = section("iteration-pitfalls", {
 	since: { version: 9, feature: "List.of", note: "List.of, Set.of and Map.of: Java 9" },
 	transcript: `
 		Say you want to remove the even numbers from a list.
-		The obvious move is a for each loop that removes each even number as it finds it.
+		The obvious move is a for-each loop that removes each even number as it finds it.
 
-		Java stops you. The loop notices the list changed under its feet, and throws a ConcurrentModificationException.
+		Java stops you. The loop notices the list changed under its feet, and throws a \`ConcurrentModificationException\`.
 		A mouthful, but it just means "you changed this while I was walking through it".
 
-		The fix is one line, and you've met it: \`removeIf\` takes a rule and removes every match, safely. One and three survive.
+		The **fix** is a single line, and you've met it: \`removeIf\` takes a rule and removes every match, safely. \`1\` and \`3\` survive.
 	`,
 	code: {
 		animation: stack(
@@ -417,10 +422,10 @@ const immutable = section("immutable-vs-unmodifiable", {
 	since: { version: 10, feature: "List.copyOf", note: "List.of: Java 9. List.copyOf: Java 10" },
 	transcript: `
 		Sometimes you want to hand someone a list they can't change.
-		\`Collections.unmodifiableList\` does that, but it's only a read only **view**.
+		\`Collections.unmodifiableList\` does that, but it's only a read-only **view**.
 		Think of a shop window: customers can't touch, but the owner can still rearrange things behind the glass.
 
-		So when the original list gets a three, the view shows it too.
+		So when the original list gets a \`3\`, the view shows it too.
 
 		If you want a frozen photo instead, use \`List.copyOf\`. Later changes never reach it.
 		That matters when you save a list as an answer and then keep changing the original.

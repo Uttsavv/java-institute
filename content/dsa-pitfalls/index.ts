@@ -12,7 +12,7 @@ const fastIo = section("fast-io", {
 		Then a \`StringTokenizer\` chops that line into pieces at each space,
 		and \`Integer.parseInt\` turns each piece into a number.
 
-		Feed it three, then four five six, and it prints fifteen. More typing, much less waiting.
+		Feed it \`3\`, then \`4 5 6\`, and it prints \`15\`. More typing, much less waiting.
 	`,
 	code: {
 		animation: stack(
@@ -37,7 +37,7 @@ const fastIo = section("fast-io", {
 			on("chops").focus("st").cursor("StringTokenizer"),
 			on("turns").focus("for", "add").cursor("Integer.parseInt", { nth: 2 }),
 			on("Feed").nth(2).focus("n", "st").bright("// 3"),
-			on("fifteen").slots({ o: "shown" }).focus("p").sound("success"),
+			on("15").slots({ o: "shown" }).focus("p").sound("success"),
 		],
 	},
 })
@@ -46,9 +46,9 @@ const fastOutput = section("fast-output", {
 	transcript: `
 		Printing has the same problem. Each print sends its text out right away, and a million tiny trips add up.
 
-		A \`PrintWriter\` saves your output in a holding area called a buffer, then sends it out in big batches.
+		A \`PrintWriter\` saves your output in a holding area called a **buffer**, then sends it out in big batches.
 
-		There's one catch. Stop here, and your program prints nothing at all. Very relaxing, totally wrong.
+		There's one catch. If you stop now, your program prints nothing at all.
 		At the end, call \`flush\`. It pushes out whatever is still waiting, and there's your output.
 	`,
 	code: {
@@ -77,13 +77,13 @@ const fastOutput = section("fast-output", {
 
 const overflow = section("integer-overflow", {
 	transcript: `
-		An int is like an old car's mileage counter. It only has so many digits.
+		An \`int\` is like an old car's mileage counter. It only has so many digits.
 
-		The biggest int is just over two billion. Add one more, and it rolls over to the most negative number. No error, no warning.
+		The biggest \`int\` is just over 2 billion. Add \`1\`, and it **rolls over** to the most negative number. No error, no warning.
 
-		This bites when you multiply. Fifty thousand times fifty thousand is two and a half billion. Too big, so you get a weird negative.
-		Storing it in a \`long\` isn't enough, because the multiply already happened as an int.
-		Make one side a long first, and the answer comes out right.
+		This bites when you multiply. \`50_000\` times \`50_000\` is 2.5 billion. Too big, so you get a weird negative.
+		Storing it in a \`long\` isn't enough, because the multiply already happened as an \`int\`.
+		Make one side a \`long\` first, and the answer comes out right.
 	`,
 	code: {
 		animation: stack(
@@ -119,12 +119,12 @@ const overflow = section("integer-overflow", {
 
 const midpoint = section("overflow-midpoint", {
 	transcript: `
-		Binary search keeps finding the middle between two spots, low and high. The obvious way is to add them and halve.
+		Binary search keeps finding the middle between two spots, \`lo\` and \`hi\`. The obvious way is to add them and halve.
 
-		But say low is one and a half billion, and high is two billion.
-		Adding them rolls past the int limit before you ever halve, and the middle comes out negative.
+		But say \`lo\` is 1.5 billion, and \`hi\` is 2 billion.
+		Adding them rolls past the \`int\` limit before you ever halve, and the middle comes out negative.
 
-		The safe way: take the gap between them, halve that, and add it to low. Same middle, and nothing ever gets too big.
+		The safe way: take the **gap** between them, halve that, and add it to \`lo\`. Same middle, and nothing ever gets too big.
 	`,
 	code: {
 		animation: stack(
@@ -150,13 +150,13 @@ const midpoint = section("overflow-midpoint", {
 
 const boxedEquality = section("boxed-equality", {
 	transcript: `
-		Lists and maps can't hold a plain int. They hold an \`Integer\`, which is an int packed inside a little box.
+		Lists and maps can't hold a plain \`int\`. They hold an \`Integer\`, which is an \`int\` packed inside a little **box**.
 
-		Double equals on two boxes asks: is this the same box? It doesn't check the number inside.
+		\`==\` on two boxes asks whether they're the same box. It doesn't check the number inside.
 
-		Java keeps ready made boxes for small numbers, up to one twenty seven, and hands out the same one each time.
+		Java keeps ready-made boxes for small numbers, up to \`127\`, and hands out the same one each time.
 		So small numbers seem fine.
-		A thousand gets a fresh box every time, so double equals says false.
+		\`1000\` gets a fresh box every time, so \`==\` says \`false\`.
 
 		Compare boxes with \`equals\`.
 	`,
@@ -178,10 +178,10 @@ const boxedEquality = section("boxed-equality", {
 		),
 		flow: [
 			on("packed").focus("small").cursor("Integer"),
-			on("Double").focus("p1").cursor("=="),
+			on("==").nth(1).focus("p1").cursor("=="),
 			on("ready").bright("127", { nth: 1 }),
 			on("fine").slots({ o1: "shown" }).sound("pop"),
-			on("thousand").slots({ big: "shown" }).focus("big", "p2"),
+			on("1000").slots({ big: "shown" }).focus("big", "p2"),
 			on("false").slots({ o2: "shown" }).squiggle("c == d", { color: "red" }).sound("derp"),
 			on("Compare").slots({ cmp: "equals", o2: "hidden", o3: "shown" }).cursor("equals").sound("whoosh"),
 		],
@@ -191,12 +191,12 @@ const boxedEquality = section("boxed-equality", {
 const mapNull = section("map-get-null", {
 	transcript: `
 		Say you're counting letters with a map, and you ask for a letter you've never seen.
-		The map gives back null, which means nothing there.
+		The map gives back \`null\`, which means nothing there.
 
-		Now try to store that null in a plain int. There's no number to unpack, so Java throws a \`NullPointerException\`.
+		Now try to store that \`null\` in a plain \`int\`. There's no number to unpack, so Java throws a \`NullPointerException\`.
 
-		\`getOrDefault\` takes a backup value. If the key is missing, you get the backup instead of a crash.
-		Here that's zero.
+		\`getOrDefault\` takes a **backup value**. If the key is missing, you get the backup instead of a crash.
+		Here that's \`0\`.
 	`,
 	code: {
 		animation: stack(
@@ -216,24 +216,24 @@ const mapNull = section("map-get-null", {
 			on("store").bright("int n"),
 			on("throws").slots({ o1: "shown" }).squiggle("seen.get('z')", { color: "red" }).sound("error"),
 			on("backup").nth(1).slots({ g: "def", o1: "hidden" }).cursor("getOrDefault"),
-			on("zero").slots({ pn: "shown", o2: "shown" }).focus("get", "pn").sound("whoosh"),
+			on("0").slots({ pn: "shown", o2: "shown" }).focus("get", "pn").sound("whoosh"),
 		],
 	},
 })
 
 const modulo = section("modulo", {
 	transcript: `
-		Picture five seats around a round table, numbered zero to four.
-		You're on seat one, and you step back three. You should land on seat three.
+		Picture 5 seats around a round table, numbered \`0\` to \`4\`.
+		You're on seat \`1\`, and you step back 3. You should land on seat \`3\`.
 
-		Percent gives you the remainder, but Java keeps the minus sign. So you get minus two.
+		\`%\` gives you the **remainder**, but Java keeps the minus sign. So you get \`-2\`.
 		That's not a seat. That's the floor.
 
-		\`Math.floorMod\` always lands on a real seat. Minus two becomes three.
+		\`Math.floorMod\` always lands on a real seat. \`-2\` becomes \`3\`.
 
-		Remainders have a second job. Counting puzzles often have giant answers, so they ask for the answer modulo one billion and seven.
+		Remainders have a second job. Counting puzzles often have giant answers, so they ask for the answer modulo \`1_000_000_007\`.
 		Take the remainder after every multiply, and the number stays small.
-		Fifty factorial has sixty five digits. Now it fits in nine.
+		50 factorial has 65 digits. Now it fits in 9.
 	`,
 	code: {
 		animation: stack(
@@ -249,26 +249,26 @@ const modulo = section("modulo", {
 		flow: [
 			on("round").focus("seats"),
 			on("back").focus("back").cursor("at - 3"),
-			on("Percent").cursor("%"),
-			on("minus").nth(2).slots({ o1: "shown" }).focus("back", "p").sound("derp"),
+			on("%").cursor("%"),
+			on("-2").nth(1).slots({ o1: "shown" }).focus("back", "p").sound("derp"),
 			on("floor").squiggle("(at - 3) % seats", { color: "red" }),
 			on("always").slots({ m: "fm", o1: "hidden" }).cursor("Math.floorMod"),
 			on("becomes").slots({ o2: "shown" }).sound("whoosh"),
 			on("second").slots({ big: "shown" }).focus("mod", "ways", "for", "mul", "pw"),
-			on("billion").focus("mod").cursor("1_000_000_007"),
+			on("modulo").focus("mod").cursor("1_000_000_007"),
 			on("every").focus("for", "mul").cursor("% MOD"),
-			on("Fifty").focus("for", "mul", "pw"),
-			on("nine").slots({ o3: "shown" }).sound("success"),
+			on("factorial").focus("for", "mul", "pw"),
+			on("fits").slots({ o3: "shown" }).sound("success"),
 		],
 	},
 })
 
 const recursionDepth = section("recursion-depth", {
 	transcript: `
-		Every time a method calls itself, Java sets aside a little memory for that call, called a stack frame.
+		Every time a method calls itself, Java sets aside a little memory for that call, called a **stack frame**.
 		The frames pile up on the call stack, and that pile has a size limit.
 
-		Five thousand calls deep is fine. A million deep, and you get a \`StackOverflowError\`. The pile hit the ceiling.
+		5,000 calls deep is fine. 1,000,000 deep, and you get a \`StackOverflowError\`. The pile hit the ceiling.
 
 		The fix is to keep your own to-do pile in an \`ArrayDeque\`, used as a stack, and loop instead of calling yourself.
 		That pile can grow as big as you need.
@@ -299,8 +299,8 @@ const recursionDepth = section("recursion-depth", {
 		flow: [
 			on("itself").nth(1).focus("body").cursor("depth(n - 1)"),
 			on("pile").nth(1).focus("fn", "body", "close"),
-			on("Five").slots({ ok: "shown", o1: "shown" }).focus("ok").sound("pop"),
-			on("million").slots({ boom: "shown" }).focus("boom"),
+			on("5,000").slots({ ok: "shown", o1: "shown" }).focus("ok").sound("pop"),
+			on("1,000,000").slots({ boom: "shown" }).focus("boom"),
 			on("StackOverflowError").slots({ o2: "shown" }).squiggle("depth(1_000_000)", { color: "red" }).sound("error"),
 			on("fix").slots({ view: "iter" }).focus("dq", "push").cursor("ArrayDeque"),
 			on("loop").focus("while", "pop", "if", "wclose").cursor("todo.pop"),
@@ -312,10 +312,10 @@ const recursionDepth = section("recursion-depth", {
 const binary = section("binary-numbers", {
 	transcript: `
 		Computers store every number as **bits**, which are just ones and zeros.
-		Each place is worth double the one to its right. So one, then two, then four, then eight.
+		Each place is worth double the one to its right. So \`1\`, then \`2\`, then \`4\`, then \`8\`.
 
-		\`Integer.toBinaryString\` shows you the bits. Six is one one zero: a four plus a two.
-		Three is one one: a two plus a one.
+		\`Integer.toBinaryString\` shows you the bits. \`6\` is \`110\`: a 4 plus a 2.
+		\`3\` is \`11\`: a 2 plus a 1.
 
 		Why care? Some puzzles get much easier when you can test and combine single bits. That's the next few sections.
 	`,
@@ -334,8 +334,8 @@ const binary = section("binary-numbers", {
 			on("then").nth(2).slots({ b4: "shown", o4: "shown" }).focus("b4"),
 			on("then").nth(3).slots({ b8: "shown", o8: "shown" }).focus("b8").sound("pop"),
 			on("shows").focus.all().cursor("Integer.toBinaryString", { nth: 1 }),
-			on("Six").slots({ b6: "shown", o6: "shown" }).focus("b6", "b4", "b2"),
-			on("Three").slots({ b3: "shown", o3: "shown" }).focus("b3", "b2", "b1"),
+			on("6").slots({ b6: "shown", o6: "shown" }).focus("b6", "b4", "b2"),
+			on("3").slots({ b3: "shown", o3: "shown" }).focus("b3", "b2", "b1"),
 			on("combine").focus.all(),
 		],
 	},
@@ -343,14 +343,14 @@ const binary = section("binary-numbers", {
 
 const bitOps = section("bit-operators", {
 	transcript: `
-		Now let's combine two numbers, bit by bit. We'll use six and three again.
+		Now let's combine two numbers, bit by bit. We'll use \`6\` and \`3\` again.
 
-		The ampersand keeps a bit only when it's on in both numbers.
-		Six and three share just the twos place, so you get two.
+		\`&\` keeps a bit only when it's on in **both** numbers.
+		\`6\` and \`3\` share just the 2s place, so you get \`2\`.
 
-		The bar keeps a bit that's on in either one, giving seven.
+		\`|\` keeps a bit that's on in either one, giving \`7\`.
 
-		The caret keeps bits that are on in exactly one of them. The shared bit drops out, leaving five.
+		\`^\` keeps bits that are on in exactly one of them. The shared bit drops out, leaving \`5\`.
 	`,
 	code: {
 		animation: stack(
@@ -381,31 +381,31 @@ const bitOps = section("bit-operators", {
 		),
 		flow: [
 			on("combine").slots({ o6: "shown", o3: "shown" }).focus("b6", "b3"),
-			on("ampersand").slots({ ops: "shown" }).focus("bop", "dop").cursor("&", { nth: 1 }),
+			on("&").slots({ ops: "shown" }).focus("bop", "dop").cursor("&", { nth: 1 }),
 			on("both").slots({ a1: "shown" }).focus("b6", "b3", "bop"),
-			on("twos").slots({ a2: "shown" }).focus("bop", "dop").sound("pop"),
-			on("bar")
+			on("share").slots({ a2: "shown" }).focus("bop", "dop").sound("pop"),
+			on("|")
 				.slots({ op: "or", a1: "hidden", a2: "hidden", r1: "shown" })
 				.focus("b6", "b3", "bop")
 				.cursor("|", { nth: 1 }),
-			on("seven").slots({ r2: "shown" }).focus("bop", "dop").sound("pop"),
-			on("caret").slots({ op: "xor", r1: "hidden", r2: "hidden" }).focus("bop", "dop").cursor("^", { nth: 1 }),
+			on("7").slots({ r2: "shown" }).focus("bop", "dop").sound("pop"),
+			on("^").slots({ op: "xor", r1: "hidden", r2: "hidden" }).focus("bop", "dop").cursor("^", { nth: 1 }),
 			on("exactly").slots({ x1: "shown" }).focus("b6", "b3", "bop"),
-			on("five").slots({ x2: "shown" }).focus("bop", "dop").sound("pop"),
+			on("5").slots({ x2: "shown" }).focus("bop", "dop").sound("pop"),
 		],
 	},
 })
 
 const shiftsMasks = section("shifts-and-masks", {
 	transcript: `
-		Shifting slides every bit to the left or right.
-		Shift one left by three places, and you get one zero zero zero, which is eight.
+		**Shifting** slides every bit to the left or right.
+		Shift \`1\` left by 3 places, and you get \`1000\`, which is \`8\`.
 
-		That's handy for checking a single bit. Ten is one zero one zero. Is bit one switched on?
-		Shift ten right by one, so that bit lands at the end. Then ampersand it with one, to keep only that bit.
-		One means yes.
+		That's handy for checking a single bit. \`10\` is \`1010\`. Is bit 1 switched on?
+		Shift \`10\` right by 1, so that bit lands at the end. Then use \`& 1\` to keep only that bit.
+		\`1\` means yes.
 
-		Bit two gives zero, so that one is off.
+		Bit 2 gives \`0\`, so that one is off.
 	`,
 	code: {
 		animation: stack(
@@ -416,8 +416,8 @@ const shiftsMasks = section("shifts-and-masks", {
 		),
 		flow: [
 			on("Shifting").focus("l").cursor("<<"),
-			on("eight").slots({ o1: "shown" }).sound("pop"),
-			on("Ten").slots({ t: "shown", o2: "shown" }).focus("t"),
+			on("8").slots({ o1: "shown" }).sound("pop"),
+			on("10").slots({ t: "shown", o2: "shown" }).focus("t"),
 			on("right").nth(2).slots({ c1: "shown" }).focus("c1").cursor("10 >> 1"),
 			on("keep").cursor("& 1"),
 			on("yes").slots({ o3: "shown" }).sound("pop"),
@@ -430,11 +430,11 @@ const subsets = section("bitmask-subsets", {
 	transcript: `
 		Say you're packing a lunchbox from an apple, a bun and a cookie, and you want to try every possible combination.
 
-		Give each food a bit. Bit zero is the apple, bit one is the bun, bit two is the cookie.
-		Now every number from zero to seven is one combination. Five is one zero one, so apple and cookie.
+		Give each food a bit. Bit 0 is the apple, bit 1 is the bun, bit 2 is the cookie.
+		Now every number from \`0\` to \`7\` is one combination. \`5\` is \`101\`, so apple and cookie.
 
 		Count through them all, check each bit, and you've listed every **subset**, meaning every possible pick.
-		That's eight lunches. Each extra food doubles the count, so keep the list short.
+		That's 8 lunches. Each extra food doubles the count, so keep the list short.
 	`,
 	code: {
 		animation: stack(
@@ -452,8 +452,8 @@ const subsets = section("bitmask-subsets", {
 		),
 		flow: [
 			on("lunchbox").focus("food"),
-			on("seven").focus("for").cursor("1 << 3"),
-			on("Five").slots({ five: "shown", o1: "shown" }).focus("five", "food").sound("pop"),
+			on("7").focus("for").cursor("1 << 3"),
+			on("5").slots({ five: "shown", o1: "shown" }).focus("five", "food").sound("pop"),
 			on("Count").focus("for"),
 			on("check").focus("inner", "if").cursor("mask >> i & 1"),
 			on("listed").slots({ o2: "shown" }).focus("print", "close").sound("pop"),

@@ -1,0 +1,1131 @@
+{
+	"id": "overflow-midpoint",
+	"text": "Binary search keeps finding the middle between two spots, lo and hi. The obvious way is to add them and halve. But say lo is 1.5 billion, and hi is 2 billion. Adding them rolls past the int limit before you ever halve, and the middle comes out negative. The safe way: take the gap between them, halve that, and add it to lo. Same middle, and nothing ever gets too big.",
+	"code": "int lo = 1_500_000_000, hi = 2_000_000_000;\nint mid = (lo + hi) / 2;\nIO.println(mid);",
+	"contentHash": "d7777e30b32f1949",
+	"wordTimings": [
+		{
+			"word": "Binary",
+			"start": 0,
+			"end": 0.493
+		},
+		{
+			"word": "search",
+			"start": 0.493,
+			"end": 0.882
+		},
+		{
+			"word": "keeps",
+			"start": 0.882,
+			"end": 1.271
+		},
+		{
+			"word": "finding",
+			"start": 1.271,
+			"end": 1.763
+		},
+		{
+			"word": "the",
+			"start": 1.763,
+			"end": 1.945
+		},
+		{
+			"word": "middle",
+			"start": 1.945,
+			"end": 2.334
+		},
+		{
+			"word": "between",
+			"start": 2.334,
+			"end": 2.827
+		},
+		{
+			"word": "two",
+			"start": 2.827,
+			"end": 3.112
+		},
+		{
+			"word": "spots,",
+			"start": 3.112,
+			"end": 3.553
+		},
+		{
+			"word": "lo",
+			"start": 3.76,
+			"end": 4.046,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "and",
+			"start": 4.046,
+			"end": 4.279
+		},
+		{
+			"word": "hi.",
+			"start": 4.279,
+			"end": 4.564,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "The",
+			"start": 4.564,
+			"end": 4.746
+		},
+		{
+			"word": "obvious",
+			"start": 4.746,
+			"end": 5.238
+		},
+		{
+			"word": "way",
+			"start": 5.238,
+			"end": 5.524
+		},
+		{
+			"word": "is",
+			"start": 5.524,
+			"end": 5.705
+		},
+		{
+			"word": "to",
+			"start": 5.705,
+			"end": 5.939
+		},
+		{
+			"word": "add",
+			"start": 5.939,
+			"end": 6.172
+		},
+		{
+			"word": "them",
+			"start": 6.172,
+			"end": 6.457
+		},
+		{
+			"word": "and",
+			"start": 6.457,
+			"end": 6.691
+		},
+		{
+			"word": "halve.",
+			"start": 6.691,
+			"end": 6.976
+		},
+		{
+			"word": "But",
+			"start": 7.626,
+			"end": 7.922,
+			"paragraphBreak": true
+		},
+		{
+			"word": "say",
+			"start": 7.922,
+			"end": 8.218
+		},
+		{
+			"word": "lo",
+			"start": 8.218,
+			"end": 8.515,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "is",
+			"start": 8.515,
+			"end": 8.703
+		},
+		{
+			"word": "1.5",
+			"start": 8.703,
+			"end": 9.269
+		},
+		{
+			"word": "billion,",
+			"start": 9.269,
+			"end": 9.727
+		},
+		{
+			"word": "and",
+			"start": 9.942,
+			"end": 10.184
+		},
+		{
+			"word": "hi",
+			"start": 10.184,
+			"end": 10.481,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "is",
+			"start": 10.481,
+			"end": 10.669
+		},
+		{
+			"word": "2",
+			"start": 10.669,
+			"end": 10.965
+		},
+		{
+			"word": "billion.",
+			"start": 10.965,
+			"end": 11.423
+		},
+		{
+			"word": "Adding",
+			"start": 11.743,
+			"end": 12.04
+		},
+		{
+			"word": "them",
+			"start": 12.04,
+			"end": 12.291
+		},
+		{
+			"word": "rolls",
+			"start": 12.291,
+			"end": 12.633
+		},
+		{
+			"word": "past",
+			"start": 12.633,
+			"end": 12.929
+		},
+		{
+			"word": "the",
+			"start": 12.929,
+			"end": 13.089
+		},
+		{
+			"word": "int",
+			"start": 13.089,
+			"end": 13.34,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "limit",
+			"start": 13.34,
+			"end": 13.682
+		},
+		{
+			"word": "before",
+			"start": 13.682,
+			"end": 14.07
+		},
+		{
+			"word": "you",
+			"start": 14.07,
+			"end": 14.275
+		},
+		{
+			"word": "ever",
+			"start": 14.275,
+			"end": 14.526
+		},
+		{
+			"word": "halve,",
+			"start": 14.526,
+			"end": 14.777
+		},
+		{
+			"word": "and",
+			"start": 14.959,
+			"end": 15.165
+		},
+		{
+			"word": "the",
+			"start": 15.165,
+			"end": 15.324
+		},
+		{
+			"word": "middle",
+			"start": 15.324,
+			"end": 15.666
+		},
+		{
+			"word": "comes",
+			"start": 15.666,
+			"end": 15.963
+		},
+		{
+			"word": "out",
+			"start": 15.963,
+			"end": 16.214
+		},
+		{
+			"word": "negative.",
+			"start": 16.214,
+			"end": 16.693
+		},
+		{
+			"word": "The",
+			"start": 17.343,
+			"end": 17.502,
+			"paragraphBreak": true
+		},
+		{
+			"word": "safe",
+			"start": 17.502,
+			"end": 17.797
+		},
+		{
+			"word": "way:",
+			"start": 17.797,
+			"end": 18.047
+		},
+		{
+			"word": "take",
+			"start": 18.229,
+			"end": 18.525
+		},
+		{
+			"word": "the",
+			"start": 18.525,
+			"end": 18.684
+		},
+		{
+			"word": "gap",
+			"start": 18.684,
+			"end": 18.934,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "between",
+			"start": 18.934,
+			"end": 19.366
+		},
+		{
+			"word": "them,",
+			"start": 19.366,
+			"end": 19.616
+		},
+		{
+			"word": "halve",
+			"start": 19.798,
+			"end": 20.048
+		},
+		{
+			"word": "that,",
+			"start": 20.048,
+			"end": 20.298
+		},
+		{
+			"word": "and",
+			"start": 20.48,
+			"end": 20.685
+		},
+		{
+			"word": "add",
+			"start": 20.685,
+			"end": 20.889
+		},
+		{
+			"word": "it",
+			"start": 20.889,
+			"end": 21.049
+		},
+		{
+			"word": "to",
+			"start": 21.049,
+			"end": 21.253
+		},
+		{
+			"word": "lo.",
+			"start": 21.253,
+			"end": 21.503,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "Same",
+			"start": 21.503,
+			"end": 21.799
+		},
+		{
+			"word": "middle,",
+			"start": 21.799,
+			"end": 22.14
+		},
+		{
+			"word": "and",
+			"start": 22.322,
+			"end": 22.526
+		},
+		{
+			"word": "nothing",
+			"start": 22.526,
+			"end": 22.867
+		},
+		{
+			"word": "ever",
+			"start": 22.867,
+			"end": 23.118
+		},
+		{
+			"word": "gets",
+			"start": 23.118,
+			"end": 23.413
+		},
+		{
+			"word": "too",
+			"start": 23.413,
+			"end": 23.663
+		},
+		{
+			"word": "big.",
+			"start": 23.663,
+			"end": 23.913
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"lohi": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "lo",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "1_500_000_000",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " hi ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "2_000_000_000",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"mid": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "mid",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"m:*/0": {
+							"tokens": [
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "lo ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "+",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " hi",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "/",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "2",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"(lo + hi) / 2": [
+									{
+										"text": "(",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+									},
+									{
+										"text": "lo ",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+									},
+									{
+										"text": "+",
+										"type": "default",
+										"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+									},
+									{
+										"text": " hi",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+									},
+									{
+										"text": ")",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+									},
+									{
+										"text": "/",
+										"type": "default",
+										"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+									},
+									{
+										"text": "2",
+										"type": "default",
+										"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+									}
+								],
+								"lo + (hi - lo) / 2": [
+									{
+										"text": "lo ",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+									},
+									{
+										"text": "+",
+										"type": "default",
+										"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+									},
+									{
+										"text": "(",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+									},
+									{
+										"text": "hi ",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+									},
+									{
+										"text": "-",
+										"type": "default",
+										"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+									},
+									{
+										"text": " lo",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+									},
+									{
+										"text": ")",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+									},
+									{
+										"text": "/",
+										"type": "default",
+										"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+									},
+									{
+										"text": "2",
+										"type": "default",
+										"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+									}
+								]
+							}
+						},
+						"p1": {
+							"tokens": [
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0",
+						"m:*/0",
+						"p1"
+					]
+				},
+				"pm": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "mid",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o1:shown/0": {
+							"tokens": [
+								{
+									"text": "-",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": "397483648",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						},
+						"o2:shown/0": {
+							"tokens": [
+								{
+									"text": "1750000000",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o1:shown/0",
+						"o2:shown/0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"lohi",
+					"mid",
+					"pm"
+				],
+				"state": {
+					"lohi": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "(lo + hi) / 2",
+							"p1": true
+						},
+						"entering": true
+					},
+					"pm": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"lohi",
+					"mid",
+					"pm"
+				],
+				"state": {
+					"lohi": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "(lo + hi) / 2",
+							"p1": true
+						}
+					},
+					"pm": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"lohi",
+					"mid",
+					"pm"
+				],
+				"state": {
+					"lohi": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "(lo + hi) / 2",
+							"p1": true
+						}
+					},
+					"pm": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 1,
+					"charOffset": 10,
+					"textLength": 13,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"lohi",
+					"mid",
+					"pm"
+				],
+				"state": {
+					"lohi": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "(lo + hi) / 2",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"pm": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"lohi",
+					"mid",
+					"pm"
+				],
+				"state": {
+					"lohi": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "(lo + hi) / 2",
+							"p1": true
+						}
+					},
+					"pm": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [
+					{
+						"lineIndex": 1,
+						"start": 11,
+						"end": 18,
+						"color": "red"
+					}
+				],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"lohi",
+					"mid",
+					"pm"
+				],
+				"state": {
+					"lohi": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "(lo + hi) / 2",
+							"p1": true
+						}
+					},
+					"pm": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true,
+							"o2:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "derp"
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"lohi",
+					"mid",
+					"pm"
+				],
+				"state": {
+					"lohi": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "lo + (hi - lo) / 2",
+							"p1": true
+						}
+					},
+					"pm": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 1,
+					"charOffset": 15,
+					"textLength": 13,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"lohi",
+					"mid",
+					"pm"
+				],
+				"state": {
+					"lohi": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"mid": {
+						"parts": {
+							"p0": true,
+							"m:*/0": "lo + (hi - lo) / 2",
+							"p1": true
+						}
+					},
+					"pm": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "whoosh"
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "middle",
+			"at": "middle",
+			"nth": 1
+		},
+		{
+			"name": "obvious",
+			"at": "obvious"
+		},
+		{
+			"name": "billion",
+			"at": "billion",
+			"nth": 1
+		},
+		{
+			"name": "Adding",
+			"at": "Adding"
+		},
+		{
+			"name": "negative",
+			"at": "negative"
+		},
+		{
+			"name": "gap",
+			"at": "gap"
+		},
+		{
+			"name": "Same",
+			"at": "Same"
+		}
+	],
+	"stepTimes": [
+		0,
+		1.7950000000000002,
+		4.596,
+		9.119,
+		11.593,
+		16.064,
+		18.534000000000002,
+		21.353
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 72
+	},
+	"groupId": "dsa-pitfalls-numbers",
+	"groupTitle": "Numbers That Bite",
+	"isFirstInGroup": false,
+	"audioFile": "overflow-midpoint.29401e36.webm"
+}

@@ -37,9 +37,39 @@ def split_camel(s):
     s = re.sub(r"([a-z])([A-Z])", r"\1 \2", s)
     return s
 
+NUM_WORDS = {"1": "one", "2": "two", "3": "three"}
+
+def speak_big_o(inner):
+    inner = inner.replace("²", "^2").replace("³", "^3")
+    inner = re.sub(r"\^2\b", " squared", inner)
+    inner = re.sub(r"\^3\b", " cubed", inner)
+    inner = re.sub(r"2\^n", "two to the n", inner)
+    inner = inner.replace("*", " times ").replace("+", " plus ").replace("·", " times ")
+    inner = NUM_WORDS.get(inner.strip(), inner)
+    return "O of " + " ".join(inner.split())
+
+def speak_value(text):
+    """Read printed values naturally: [3, 1, 3] -> "3, 1, 3", -1 -> "minus 1"."""
+    body = text
+    if len(body) >= 2 and body[0] in "[{" and body[-1] in "]}":
+        body = body[1:-1]
+        if not body.strip():
+            return "empty"
+    body = body.replace("[", " ").replace("]", ",").replace("=", " is ").replace('"', "").replace("_", "")
+    body = re.sub(r",\s*,", ",", body).strip().rstrip(",")
+    body = re.sub(r"(^|[\s,(])-(\d)", r"\1minus \2", body)
+    return " ".join(body.split())
+
+VALUE_RE = re.compile(r"""-?\d[\d_.,]*|[\[{][^\[\]{}();]*[\]}]|\[\[.*\]\]|-?\d+(\s*,\s*-?\d+)+|true|false|null""")
+
 def speak_code(text, pron):
     if text in pron:
         return pron[text]
+    m = re.fullmatch(r"O\((.+)\)", text)
+    if m:
+        return speak_big_o(m.group(1))
+    if VALUE_RE.fullmatch(text):
+        return speak_value(text)
     out = text
     for k, v in pron.items():
         if len(k) > 1 and k in out and not k.isalpha():
