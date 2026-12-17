@@ -26,8 +26,21 @@ so lesson code picks up the new syntax colours, and update the hashes in
 
 ## Themes
 
-Themes live in `src/lib/theme.ts` (Tokyo Night Storm, Night Owl). The default values are in `@theme`,
-and each other theme overrides the same variables under `:root[data-theme="<id>"]` in `src/styles.css`.
-Lesson code is highlighted with every theme at build time: a token's colour is stored as `a|b`, and
-the `.token-themed` CSS rule picks the colour for the active theme. To add a theme, add it to
-`THEMES`, add a `data-theme` block, add its Shiki theme in `highlight.ts`, and extend `.token-themed`.
+`src/lib/theme.ts` defines three themes (Original, Tokyo Night, Night Owl) and two modes (dark, light).
+Original dark is the default and lives in `@theme`. The other five pairs override the same variables
+under `:root[data-theme="<id>"][data-mode="<mode>"]` in `src/styles.css`.
+
+Lesson code is highlighted at build time with all six Shiki themes: github-dark/light, tokyo-night,
+a derived Tokyo Night Day (`tokyo-night-day.ts`), and night-owl/night-owl-light. A token's colour is
+stored as `c0|...|c5` in `CODE_VARIANTS` order, and `.token-themed` picks the colour for the active pair.
+
+To add a theme:
+
+1. Add it to `THEMES` and `PALETTES`.
+2. Add one CSS block per mode.
+3. Add its Shiki themes to `VARIANT_THEMES` in `highlight.ts`.
+4. Extend the `.token-themed` rules.
+
+Then review it with the screenshot script described in the thread notes. Inline styles must use
+`var(--color-*)` or `color-mix(..., var(--color-fg) N%, transparent)`, never raw values, so that
+every theme stays legible.

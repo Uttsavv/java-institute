@@ -6,7 +6,7 @@ import { REPO_URL } from "@/lib/site"
 import { NavBarLink } from "../NavBarLink"
 import { NavBarRow } from "../NavBarRow"
 import { NavDropdownContent } from "./NavDropdown"
-import { ResetProgressItem, ThemeItems } from "./SettingsItems"
+import { AppearanceSections, ResetSection, SETTINGS_MENU_WIDTH } from "./SettingsItems"
 
 export function IndexNavBar() {
 	const playClick = useClickSound()
@@ -27,9 +27,9 @@ export function IndexNavBar() {
 							<span className="hidden sm:inline">Settings</span>
 						</button>
 					</DropdownMenuTrigger>
-					<NavDropdownContent align="end" sideOffset={0} className="min-w-[240px]">
-						<ThemeItems />
-						<ResetProgressItem />
+					<NavDropdownContent align="end" sideOffset={0} className={SETTINGS_MENU_WIDTH}>
+						<AppearanceSections first />
+						<ResetSection />
 					</NavDropdownContent>
 				</DropdownMenu>
 				<Link

@@ -1,0 +1,1101 @@
+{
+	"id": "checked-exceptions",
+	"text": "So far you've only thrown RuntimeException. But Java has many kinds of exceptions, and they come in two families: checked and unchecked. When code might throw a checked exception, Java forces the surrounding code to deal with it. That's where the name comes from. You have to check for it. Here, throwing a plain Exception makes the whole method refuse to compile, because nothing handles it. Checked exceptions are meant for problems the caller could sensibly recover from.",
+	"code": "int splitBill(int total, int people) {\n    if (people == 0) {\n        throw new Exception(\"Nobody to split with\");\n    }\n    return total / people;\n}",
+	"contentHash": "23cd77136c175265",
+	"wordTimings": [
+		{
+			"word": "So",
+			"start": 0,
+			"end": 0.267
+		},
+		{
+			"word": "far",
+			"start": 0.267,
+			"end": 0.582
+		},
+		{
+			"word": "you've",
+			"start": 0.582,
+			"end": 0.849
+		},
+		{
+			"word": "only",
+			"start": 0.849,
+			"end": 1.213
+		},
+		{
+			"word": "thrown",
+			"start": 1.213,
+			"end": 1.577
+		},
+		{
+			"word": "RuntimeException.",
+			"start": 1.577,
+			"end": 2.475
+		},
+		{
+			"word": "But",
+			"start": 2.795,
+			"end": 3.052
+		},
+		{
+			"word": "Java",
+			"start": 3.052,
+			"end": 3.45
+		},
+		{
+			"word": "has",
+			"start": 3.45,
+			"end": 3.708
+		},
+		{
+			"word": "many",
+			"start": 3.708,
+			"end": 4.012
+		},
+		{
+			"word": "kinds",
+			"start": 4.012,
+			"end": 4.41
+		},
+		{
+			"word": "of",
+			"start": 4.41,
+			"end": 4.574
+		},
+		{
+			"word": "exceptions,",
+			"start": 4.574,
+			"end": 5.112
+		},
+		{
+			"word": "and",
+			"start": 5.3,
+			"end": 5.51
+		},
+		{
+			"word": "they",
+			"start": 5.51,
+			"end": 5.721
+		},
+		{
+			"word": "come",
+			"start": 5.721,
+			"end": 5.978
+		},
+		{
+			"word": "in",
+			"start": 5.978,
+			"end": 6.189
+		},
+		{
+			"word": "two",
+			"start": 6.189,
+			"end": 6.447
+		},
+		{
+			"word": "families:",
+			"start": 6.447,
+			"end": 6.891
+		},
+		{
+			"word": "checked",
+			"start": 7.079,
+			"end": 7.43,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "and",
+			"start": 7.43,
+			"end": 7.641
+		},
+		{
+			"word": "unchecked.",
+			"start": 7.641,
+			"end": 8.085,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "When",
+			"start": 8.735,
+			"end": 8.98,
+			"paragraphBreak": true
+		},
+		{
+			"word": "code",
+			"start": 8.98,
+			"end": 9.268
+		},
+		{
+			"word": "might",
+			"start": 9.268,
+			"end": 9.557
+		},
+		{
+			"word": "throw",
+			"start": 9.557,
+			"end": 9.846
+		},
+		{
+			"word": "a",
+			"start": 9.846,
+			"end": 10.045
+		},
+		{
+			"word": "checked",
+			"start": 10.045,
+			"end": 10.379
+		},
+		{
+			"word": "exception,",
+			"start": 10.379,
+			"end": 10.845
+		},
+		{
+			"word": "Java",
+			"start": 11.023,
+			"end": 11.4
+		},
+		{
+			"word": "forces",
+			"start": 11.4,
+			"end": 11.822
+		},
+		{
+			"word": "the",
+			"start": 11.822,
+			"end": 11.977
+		},
+		{
+			"word": "surrounding",
+			"start": 11.977,
+			"end": 12.488
+		},
+		{
+			"word": "code",
+			"start": 12.488,
+			"end": 12.777
+		},
+		{
+			"word": "to",
+			"start": 12.777,
+			"end": 12.977
+		},
+		{
+			"word": "deal",
+			"start": 12.977,
+			"end": 13.265
+		},
+		{
+			"word": "with",
+			"start": 13.265,
+			"end": 13.465
+		},
+		{
+			"word": "it.",
+			"start": 13.465,
+			"end": 13.621
+		},
+		{
+			"word": "That's",
+			"start": 13.941,
+			"end": 14.226
+		},
+		{
+			"word": "where",
+			"start": 14.226,
+			"end": 14.468
+		},
+		{
+			"word": "the",
+			"start": 14.468,
+			"end": 14.621
+		},
+		{
+			"word": "name",
+			"start": 14.621,
+			"end": 14.907
+		},
+		{
+			"word": "comes",
+			"start": 14.907,
+			"end": 15.192
+		},
+		{
+			"word": "from.",
+			"start": 15.192,
+			"end": 15.434
+		},
+		{
+			"word": "You",
+			"start": 15.754,
+			"end": 15.956
+		},
+		{
+			"word": "have",
+			"start": 15.956,
+			"end": 16.202
+		},
+		{
+			"word": "to",
+			"start": 16.202,
+			"end": 16.404
+		},
+		{
+			"word": "check",
+			"start": 16.404,
+			"end": 16.695
+		},
+		{
+			"word": "for",
+			"start": 16.695,
+			"end": 16.941
+		},
+		{
+			"word": "it.",
+			"start": 16.941,
+			"end": 17.098
+		},
+		{
+			"word": "Here,",
+			"start": 17.748,
+			"end": 18.008,
+			"paragraphBreak": true
+		},
+		{
+			"word": "throwing",
+			"start": 18.197,
+			"end": 18.599
+		},
+		{
+			"word": "a",
+			"start": 18.599,
+			"end": 18.811
+		},
+		{
+			"word": "plain",
+			"start": 18.811,
+			"end": 19.166
+		},
+		{
+			"word": "Exception",
+			"start": 19.166,
+			"end": 19.662
+		},
+		{
+			"word": "makes",
+			"start": 19.662,
+			"end": 20.016
+		},
+		{
+			"word": "the",
+			"start": 20.016,
+			"end": 20.181
+		},
+		{
+			"word": "whole",
+			"start": 20.181,
+			"end": 20.489
+		},
+		{
+			"word": "method",
+			"start": 20.489,
+			"end": 20.843
+		},
+		{
+			"word": "refuse",
+			"start": 20.843,
+			"end": 21.292
+		},
+		{
+			"word": "to",
+			"start": 21.292,
+			"end": 21.504
+		},
+		{
+			"word": "compile,",
+			"start": 21.504,
+			"end": 21.953
+		},
+		{
+			"word": "because",
+			"start": 22.142,
+			"end": 22.497
+		},
+		{
+			"word": "nothing",
+			"start": 22.497,
+			"end": 22.851
+		},
+		{
+			"word": "handles",
+			"start": 22.851,
+			"end": 23.3
+		},
+		{
+			"word": "it.",
+			"start": 23.3,
+			"end": 23.465
+		},
+		{
+			"word": "Checked",
+			"start": 24.115,
+			"end": 24.503,
+			"paragraphBreak": true
+		},
+		{
+			"word": "exceptions",
+			"start": 24.503,
+			"end": 25.096
+		},
+		{
+			"word": "are",
+			"start": 25.096,
+			"end": 25.329
+		},
+		{
+			"word": "meant",
+			"start": 25.329,
+			"end": 25.664
+		},
+		{
+			"word": "for",
+			"start": 25.664,
+			"end": 25.948
+		},
+		{
+			"word": "problems",
+			"start": 25.948,
+			"end": 26.542
+		},
+		{
+			"word": "the",
+			"start": 26.542,
+			"end": 26.723
+		},
+		{
+			"word": "caller",
+			"start": 26.723,
+			"end": 27.11
+		},
+		{
+			"word": "could",
+			"start": 27.11,
+			"end": 27.394
+		},
+		{
+			"word": "sensibly",
+			"start": 27.394,
+			"end": 27.936
+		},
+		{
+			"word": "recover",
+			"start": 27.936,
+			"end": 28.375
+		},
+		{
+			"word": "from.",
+			"start": 28.375,
+			"end": 28.659
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"sig": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "splitBill",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " total",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#82AAFF|#4876D6"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " people",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"if": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "if",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "people ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "==",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"throw": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "throw",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "Exception",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": "Nobody to split with",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#9ECE6A|#587539|#ECC48D|#C96765"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"err:shown/0": {
+							"tokens": [
+								{
+									"text": "error",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ":",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " unreported exception",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"err:shown/0"
+					]
+				},
+				"endif": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    }",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"ret": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "return",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " total ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "/",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " people",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"sig",
+					"if",
+					"throw",
+					"endif",
+					"ret",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"err:shown/0": false
+						},
+						"entering": true
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"sig",
+					"if",
+					"throw",
+					"endif",
+					"ret",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"err:shown/0": false
+						}
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"sig",
+					"if",
+					"throw",
+					"endif",
+					"ret",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"err:shown/0": false
+						}
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"sig",
+					"if",
+					"throw",
+					"endif",
+					"ret",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"err:shown/0": false
+						}
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 2,
+					"charOffset": 18,
+					"textLength": 9,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"sig",
+					"if",
+					"throw",
+					"endif",
+					"ret",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"err:shown/0": true
+						}
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [
+					{
+						"lineIndex": 2,
+						"start": 8,
+						"end": 27
+					}
+				],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "error"
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"sig",
+					"if",
+					"throw",
+					"endif",
+					"ret",
+					"close"
+				],
+				"state": {
+					"sig": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"throw": {
+						"parts": {
+							"p0": true,
+							"err:shown/0": true
+						},
+						"dimmed": true
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ret": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "families",
+			"at": "families"
+		},
+		{
+			"name": "forces",
+			"at": "forces"
+		},
+		{
+			"name": "plain",
+			"at": "plain"
+		},
+		{
+			"name": "refuse",
+			"at": "refuse"
+		},
+		{
+			"name": "recover",
+			"at": "recover"
+		}
+	],
+	"stepTimes": [
+		0,
+		6.297,
+		11.25,
+		18.661,
+		20.693,
+		27.786
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 78
+	},
+	"groupId": "two-kinds",
+	"groupTitle": "Two Kinds of Exceptions",
+	"isFirstInGroup": true,
+	"audioFile": "checked-exceptions.6425f5fd.webm"
+}

@@ -20,7 +20,7 @@ import { useVolumeControls } from "@/hooks/useVolumeControls"
 import { BOOK_URL } from "@/lib/site"
 import { NavIconButton } from "../NavIconButton"
 import { NavDropdownContent, NavDropdownItem } from "./NavDropdown"
-import { ResetProgressItem, ThemeItems } from "./SettingsItems"
+import { AppearanceSections, ResetSection, SETTINGS_MENU_WIDTH } from "./SettingsItems"
 
 interface HeaderMenuProps {
 	openFeedback: () => void
@@ -49,7 +49,7 @@ export function HeaderMenu({ openFeedback }: HeaderMenuProps) {
 					<SlidersIcon size={16} weight="fill" />
 				</NavIconButton>
 			</DropdownMenuTrigger>
-			<NavDropdownContent align="end" sideOffset={8} className="min-w-[180px]">
+			<NavDropdownContent align="end" sideOffset={8} className={SETTINGS_MENU_WIDTH}>
 				{/* Speed submenu */}
 				<DropdownMenuSub open={speedOpen} onOpenChange={setSpeedOpen}>
 					<DropdownMenuSubTrigger
@@ -112,9 +112,8 @@ export function HeaderMenu({ openFeedback }: HeaderMenuProps) {
 						<span>The book</span>
 					</a>
 				</NavDropdownItem>
-				<DropdownMenuSeparator className="bg-[var(--border-subtle)]" />
-				<ThemeItems />
-				<ResetProgressItem onReset={() => clearCompletedSections(new Set())} />
+				<AppearanceSections />
+				<ResetSection onReset={() => clearCompletedSections(new Set())} />
 			</NavDropdownContent>
 		</DropdownMenu>
 	)

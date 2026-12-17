@@ -325,7 +325,10 @@ const Word = memo(function Word({
 	// Glow on active word only while playing (never when inactive)
 	const glow = !inactive && isPlaying && wordState === "active" ? 0.8 : 0
 	const glowIntensity = glow * 12
-	const textShadow = glow > 0 ? `0 0 ${glowIntensity}px rgba(224, 175, 104, ${glow})` : "none"
+	const textShadow =
+		glow > 0
+			? `0 0 ${glowIntensity}px color-mix(in srgb, var(--color-warning) ${Math.round(glow * 100)}%, transparent)`
+			: "none"
 
 	// Use fast snap transition after seek, otherwise normal spring
 	const transition = recentSeek ? springSnap : wordState === "past" ? springPast : springActive

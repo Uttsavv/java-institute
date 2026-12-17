@@ -11,33 +11,105 @@
 }
 
 /*
- * Design tokens: Tokyo Night Storm.
- * Use the semantic names (bg-canvas, text-fg-muted, border-line...) in components, never raw colours.
- * `white` and `black` are remapped to the theme too, so any leftover utility still fits the palette.
+ * Design tokens. Use the semantic utilities (bg-canvas, text-fg-muted, border-line...) in components,
+ * never raw colours. Defaults below are the Original dark theme; every other theme and mode overrides
+ * the same variables under :root[data-theme][data-mode] (set by src/lib/theme.ts).
  * See docs/design-tokens.md.
  */
 @theme {
   --font-mono: 'Commit Mono', ui-monospace, monospace;
+  --color-sunken: #000000;
+  --color-canvas: #000000;
+  --color-surface: #0a0a0a;
+  --color-raised: #111111;
+  --color-highlight: #1a1a1a;
+  --color-fg: #f1efe8;
+  --color-fg-muted: #b8b6b0;
+  --color-fg-subtle: #8a8984;
+  --color-fg-faint: #5e5d5a;
+  --color-line: #222222;
+  --color-line-subtle: #1a1a1a;
+  --color-line-strong: #333333;
+  --color-primary: #f1efe8;
+  --color-primary-fg: #000000;
+  --color-info: #7dd3fc;
+  --color-magenta: #c4b5fd;
+  --color-warning: #fbbf24;
+  --color-orange: #fb923c;
+  --color-danger: #f87171;
+  --color-success-fg: #4ade80;
+  --color-success: rgb(34, 140, 100);
+  --color-success-mid: rgb(42, 175, 126);
+  --color-success-bright: rgb(52, 211, 153);
+  --color-white: #f1efe8;
+  --color-black: #000000;
+  --color-accent: color-mix(in srgb, #f1efe8 10%, transparent);
+  --color-accent-foreground: #f1efe8;
+  --color-muted-foreground: #8a8984;
+  --color-destructive: #f87171;
+  --color-text: #f1efe8;
+}
 
-  /* Surfaces, darkest to lightest */
+:root {
+  --bg-hover: #080808;
+  --bg-active: #141414;
+  --border-active: #333333;
+  --border-inactive: #1a1a1a;
+  --border-subtle: #1a1a1a;
+  --color-text: #f1efe8;
+}
+
+:root[data-theme="original"][data-mode="light"] {
+  --color-sunken: #f2f1ec;
+  --color-canvas: #fbfaf7;
+  --color-surface: #f3f2ee;
+  --color-raised: #eae8e2;
+  --color-highlight: #e1ded6;
+  --color-fg: #1a1a1a;
+  --color-fg-muted: #45443f;
+  --color-fg-subtle: #6b6a64;
+  --color-fg-faint: #9a9891;
+  --color-line: #dcd9d1;
+  --color-line-subtle: #e8e5de;
+  --color-line-strong: #b9b5ab;
+  --color-primary: #111111;
+  --color-primary-fg: #fbfaf7;
+  --color-info: #0369a1;
+  --color-magenta: #7c3aed;
+  --color-warning: #b45309;
+  --color-orange: #c2410c;
+  --color-danger: #dc2626;
+  --color-success-fg: #15803d;
+  --color-success: #0f9f6e;
+  --color-success-mid: #059669;
+  --color-success-bright: #047857;
+  --bg-hover: #f3f2ee;
+  --bg-active: #eae8e2;
+  --border-active: #b9b5ab;
+  --border-inactive: #e8e5de;
+  --border-subtle: #dcd9d1;
+  --color-white: #1a1a1a;
+  --color-black: #fbfaf7;
+  --color-accent: color-mix(in srgb, #1a1a1a 10%, transparent);
+  --color-accent-foreground: #1a1a1a;
+  --color-muted-foreground: #6b6a64;
+  --color-destructive: #dc2626;
+  --color-text: #1a1a1a;
+}
+
+:root[data-theme="tokyo-night"][data-mode="dark"] {
   --color-sunken: #1b1e2d;
   --color-canvas: #1f2335;
   --color-surface: #24283b;
   --color-raised: #292e42;
   --color-highlight: #2f354f;
-
-  /* Text, strongest to faintest */
   --color-fg: #c0caf5;
   --color-fg-muted: #a9b1d6;
   --color-fg-subtle: #737aa2;
   --color-fg-faint: #565f89;
-
-  /* Lines */
   --color-line: #3b4261;
   --color-line-subtle: #292e42;
   --color-line-strong: #545c7e;
-
-  /* Accents */
   --color-primary: #7aa2f7;
   --color-primary-fg: #1b1e2d;
   --color-info: #7dcfff;
@@ -46,52 +118,74 @@
   --color-orange: #ff9e64;
   --color-danger: #f7768e;
   --color-success-fg: #9ece6a;
-
-  /* Legacy utility names, kept on the palette */
-  --color-white: #c0caf5;
-  --color-black: #1f2335;
-  --color-accent: rgba(192, 202, 245, 0.1);
-  --color-accent-foreground: #c0caf5;
-  --color-muted-foreground: #737aa2;
-  --color-destructive: #f7768e;
-}
-
-:root {
-  /* Borders */
-  --border-active: #3b4261;
-  --border-inactive: #292e42;
-  --border-subtle: #292e42;
-
-  /* Backgrounds */
-  --bg-hover: #24283b;
-  --bg-active: #292e42;
-
-  /* Completion / success: Tokyo Night teal and green */
   --color-success: #41a6b5;
   --color-success-mid: #73daca;
   --color-success-bright: #9ece6a;
-
-  /* Body text */
+  --bg-hover: #24283b;
+  --bg-active: #292e42;
+  --border-active: #3b4261;
+  --border-inactive: #292e42;
+  --border-subtle: #292e42;
+  --color-white: #c0caf5;
+  --color-black: #1f2335;
+  --color-accent: color-mix(in srgb, #c0caf5 10%, transparent);
+  --color-accent-foreground: #c0caf5;
+  --color-muted-foreground: #737aa2;
+  --color-destructive: #f7768e;
   --color-text: #c0caf5;
 }
 
-/* Night Owl. Applied by src/lib/theme.ts through <html data-theme="night-owl">. */
-:root[data-theme="night-owl"] {
+:root[data-theme="tokyo-night"][data-mode="light"] {
+  --color-sunken: #d0d5e3;
+  --color-canvas: #e1e2e7;
+  --color-surface: #d8dae3;
+  --color-raised: #cfd2df;
+  --color-highlight: #c4c8da;
+  --color-fg: #343b58;
+  --color-fg-muted: #4c5374;
+  --color-fg-subtle: #6a6f87;
+  --color-fg-faint: #9699a3;
+  --color-line: #c4c8da;
+  --color-line-subtle: #d0d5e3;
+  --color-line-strong: #a8aecb;
+  --color-primary: #2e7de9;
+  --color-primary-fg: #e1e2e7;
+  --color-info: #007197;
+  --color-magenta: #9854f1;
+  --color-warning: #8c6c3e;
+  --color-orange: #b15c00;
+  --color-danger: #f52a65;
+  --color-success-fg: #587539;
+  --color-success: #118c74;
+  --color-success-mid: #387068;
+  --color-success-bright: #587539;
+  --bg-hover: #d8dae3;
+  --bg-active: #cfd2df;
+  --border-active: #c4c8da;
+  --border-inactive: #d0d5e3;
+  --border-subtle: #c4c8da;
+  --color-white: #343b58;
+  --color-black: #e1e2e7;
+  --color-accent: color-mix(in srgb, #343b58 10%, transparent);
+  --color-accent-foreground: #343b58;
+  --color-muted-foreground: #6a6f87;
+  --color-destructive: #f52a65;
+  --color-text: #343b58;
+}
+
+:root[data-theme="night-owl"][data-mode="dark"] {
   --color-sunken: #01111d;
   --color-canvas: #011627;
   --color-surface: #0b2238;
   --color-raised: #0e293f;
   --color-highlight: #1d3b53;
-
   --color-fg: #d6deeb;
   --color-fg-muted: #b2c2d6;
   --color-fg-subtle: #7f97ad;
   --color-fg-faint: #5f7e97;
-
   --color-line: #1d3b53;
   --color-line-subtle: #122d42;
   --color-line-strong: #4b6479;
-
   --color-primary: #82aaff;
   --color-primary-fg: #011627;
   --color-info: #7fdbca;
@@ -100,31 +194,79 @@
   --color-orange: #f78c6c;
   --color-danger: #ef5350;
   --color-success-fg: #addb67;
-
-  --color-white: #d6deeb;
-  --color-black: #011627;
-  --color-accent: rgba(214, 222, 235, 0.1);
-  --color-accent-foreground: #d6deeb;
-  --color-muted-foreground: #7f97ad;
-  --color-destructive: #ef5350;
-
-  --border-active: #1d3b53;
-  --border-inactive: #122d42;
-  --border-subtle: #122d42;
-  --bg-hover: #0b2238;
-  --bg-active: #0e293f;
   --color-success: #21c7a8;
   --color-success-mid: #7fdbca;
   --color-success-bright: #addb67;
+  --bg-hover: #0b2238;
+  --bg-active: #0e293f;
+  --border-active: #1d3b53;
+  --border-inactive: #122d42;
+  --border-subtle: #122d42;
+  --color-white: #d6deeb;
+  --color-black: #011627;
+  --color-accent: color-mix(in srgb, #d6deeb 10%, transparent);
+  --color-accent-foreground: #d6deeb;
+  --color-muted-foreground: #7f97ad;
+  --color-destructive: #ef5350;
   --color-text: #d6deeb;
 }
 
-/* Lesson code: each token carries a colour per theme (--tc-a Tokyo Night, --tc-b Night Owl). */
-.token-themed {
-  color: var(--tc-a);
+:root[data-theme="night-owl"][data-mode="light"] {
+  --color-sunken: #f0f0f0;
+  --color-canvas: #fbfbfb;
+  --color-surface: #f3f3f3;
+  --color-raised: #ebebeb;
+  --color-highlight: #e0e7ea;
+  --color-fg: #403f53;
+  --color-fg-muted: #5f5e73;
+  --color-fg-subtle: #808095;
+  --color-fg-faint: #a5a5b5;
+  --color-line: #e0e0e0;
+  --color-line-subtle: #ececec;
+  --color-line-strong: #c0c0c8;
+  --color-primary: #4876d6;
+  --color-primary-fg: #fbfbfb;
+  --color-info: #0c969b;
+  --color-magenta: #994cc3;
+  --color-warning: #b8860b;
+  --color-orange: #d6670d;
+  --color-danger: #de3d3b;
+  --color-success-fg: #08916a;
+  --color-success: #0c969b;
+  --color-success-mid: #08916a;
+  --color-success-bright: #2aa298;
+  --bg-hover: #f3f3f3;
+  --bg-active: #ebebeb;
+  --border-active: #e0e0e0;
+  --border-inactive: #ececec;
+  --border-subtle: #e0e0e0;
+  --color-white: #403f53;
+  --color-black: #fbfbfb;
+  --color-accent: color-mix(in srgb, #403f53 10%, transparent);
+  --color-accent-foreground: #403f53;
+  --color-muted-foreground: #808095;
+  --color-destructive: #de3d3b;
+  --color-text: #403f53;
 }
-:root[data-theme="night-owl"] .token-themed {
-  color: var(--tc-b);
+
+/* Lesson code: one colour per theme and mode (--tc0..--tc5, order of CODE_VARIANTS), or one for all (--tc). */
+.token-themed {
+  color: var(--tc, var(--tc0));
+}
+:root[data-theme="original"][data-mode="light"] .token-themed {
+  color: var(--tc, var(--tc1));
+}
+:root[data-theme="tokyo-night"][data-mode="dark"] .token-themed {
+  color: var(--tc, var(--tc2));
+}
+:root[data-theme="tokyo-night"][data-mode="light"] .token-themed {
+  color: var(--tc, var(--tc3));
+}
+:root[data-theme="night-owl"][data-mode="dark"] .token-themed {
+  color: var(--tc, var(--tc4));
+}
+:root[data-theme="night-owl"][data-mode="light"] .token-themed {
+  color: var(--tc, var(--tc5));
 }
 
 html {
@@ -139,7 +281,7 @@ body {
   font-family: 'Commit Mono', ui-monospace, monospace;
   line-height: 1.75;
   text-rendering: optimizeLegibility;
-  color-scheme: dark;
+  color-scheme: light dark;
   letter-spacing: 0.02em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

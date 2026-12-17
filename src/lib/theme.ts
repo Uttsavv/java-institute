@@ -1,50 +1,96 @@
 /**
- * Colour themes. Each theme is a set of CSS variables (src/styles.css, `[data-theme=...]`) plus a Shiki
- * theme for lesson code. Lesson code is highlighted with every theme at build time (see highlight.ts),
- * so switching is instant and needs no rebuild.
+ * Colour themes and light/dark mode. A theme + mode pair is a set of CSS variables (src/styles.css,
+ * `:root[data-theme][data-mode]`) plus a Shiki theme for lesson code. Lesson code is highlighted with
+ * every pair at build time (see highlight.ts), so switching is instant.
  */
 import { useSyncExternalStore } from "react"
 
 export const THEMES = [
-	{ id: "tokyo-night", label: "Tokyo Night Storm", canvas: "#1f2335", swatch: ["#1f2335", "#7aa2f7", "#bb9af7"] },
-	{ id: "night-owl", label: "Night Owl", canvas: "#011627", swatch: ["#011627", "#82aaff", "#c792ea"] },
+	{ id: "original", label: "Original" },
+	{ id: "tokyo-night", label: "Tokyo Night" },
+	{ id: "night-owl", label: "Night Owl" },
 ] as const
+export const MODES = ["dark", "light"] as const
 
 export type ThemeId = (typeof THEMES)[number]["id"]
+export type Mode = (typeof MODES)[number]
+export interface Appearance {
+	readonly theme: ThemeId
+	readonly mode: Mode
+}
 
-export const DEFAULT_THEME: ThemeId = "tokyo-night"
-const STORAGE_KEY = "java-institute:theme"
+/** Canvas, surface, text and accent per pair: used for the swatches and the page background. */
+export const PALETTES: Record<
+	ThemeId,
+	Record<Mode, { canvas: string; surface: string; fg: string; primary: string }>
+> = {
+	original: {
+		dark: { canvas: "#000000", surface: "#111111", fg: "#f1efe8", primary: "#f1efe8" },
+		light: { canvas: "#fbfaf7", surface: "#eae8e2", fg: "#1a1a1a", primary: "#111111" },
+	},
+	"tokyo-night": {
+		dark: { canvas: "#1f2335", surface: "#292e42", fg: "#c0caf5", primary: "#7aa2f7" },
+		light: { canvas: "#e1e2e7", surface: "#cfd2df", fg: "#343b58", primary: "#2e7de9" },
+	},
+	"night-owl": {
+		dark: { canvas: "#011627", surface: "#0e293f", fg: "#d6deeb", primary: "#82aaff" },
+		light: { canvas: "#fbfbfb", surface: "#ebebeb", fg: "#403f53", primary: "#4876d6" },
+	},
+}
+
+/** Order of the colours in a lesson code token ("c0|c1|...|c5"). */
+export const CODE_VARIANTS: readonly Appearance[] = THEMES.flatMap((t) => MODES.map((mode) => ({ theme: t.id, mode })))
+
+export const DEFAULT_APPEARANCE: Appearance = { theme: "original", mode: "dark" }
+const THEME_KEY = "java-institute:theme"
+const MODE_KEY = "java-institute:mode"
 const listeners = new Set<() => void>()
 
 const isTheme = (value: unknown): value is ThemeId => THEMES.some((t) => t.id === value)
+const isMode = (value: unknown): value is Mode => value === "dark" || value === "light"
 
-export function readTheme(): ThemeId {
+const read = (key: string): string | null => {
 	try {
-		const stored = typeof localStorage === "undefined" ? null : localStorage.getItem(STORAGE_KEY)
-		return isTheme(stored) ? stored : DEFAULT_THEME
+		return typeof localStorage === "undefined" ? null : localStorage.getItem(key)
 	} catch {
-		return DEFAULT_THEME
+		return null
 	}
 }
 
-/** Puts the theme on <html> (data-theme), the page background and the browser's theme-color. */
-export function applyTheme(theme: ThemeId = readTheme()): void {
+let cached: Appearance | null = null
+export function readAppearance(): Appearance {
+	const theme = read(THEME_KEY)
+	const mode = read(MODE_KEY)
+	const next = {
+		theme: isTheme(theme) ? theme : DEFAULT_APPEARANCE.theme,
+		mode: isMode(mode) ? mode : DEFAULT_APPEARANCE.mode,
+	}
+	if (!cached || cached.theme !== next.theme || cached.mode !== next.mode) cached = next
+	return cached
+}
+
+/** Puts the pair on <html> (data-theme, data-mode), the page background and the browser's theme-color. */
+export function applyAppearance(appearance: Appearance = readAppearance()): void {
 	if (typeof document === "undefined") return
 	const root = document.documentElement
-	root.dataset.theme = theme
-	const canvas = THEMES.find((t) => t.id === theme)?.canvas ?? THEMES[0].canvas
+	root.dataset.theme = appearance.theme
+	root.dataset.mode = appearance.mode
+	root.style.colorScheme = appearance.mode
+	const canvas = PALETTES[appearance.theme][appearance.mode].canvas
 	root.style.backgroundColor = canvas
 	document.body?.style.setProperty("background-color", canvas)
 	document.querySelector('meta[name="theme-color"]')?.setAttribute("content", canvas)
 }
 
-export function setTheme(theme: ThemeId): void {
+export function setAppearance(change: Partial<Appearance>): void {
+	const next = { ...readAppearance(), ...change }
 	try {
-		localStorage.setItem(STORAGE_KEY, theme)
+		localStorage.setItem(THEME_KEY, next.theme)
+		localStorage.setItem(MODE_KEY, next.mode)
 	} catch {
-		// Storage blocked: the theme still applies for this visit.
+		// Storage blocked: the change still applies for this visit.
 	}
-	applyTheme(theme)
+	applyAppearance(next)
 	for (const listener of listeners) listener()
 }
 
@@ -53,14 +99,11 @@ const subscribe = (listener: () => void) => {
 	return () => listeners.delete(listener)
 }
 
-export function useTheme(): ThemeId {
-	return useSyncExternalStore(subscribe, readTheme, () => DEFAULT_THEME)
+export function useAppearance(): Appearance {
+	return useSyncExternalStore(subscribe, readAppearance, () => DEFAULT_APPEARANCE)
 }
 
-/**
- * Lesson code tokens carry one colour per theme, joined with "|" in THEMES order.
- * Returns the colour for each theme (a single colour applies to all).
- */
+/** A token's colour per CODE_VARIANTS entry (a single colour applies to every variant). */
 export function splitTokenColor(color: string): readonly string[] {
 	return color.split("|")
 }

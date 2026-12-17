@@ -276,8 +276,9 @@ export const LineParts = React.memo(function LineParts({
 	)
 })
 
-/** One colour per theme ("a|b"): CSS picks the active one (see `.token` in styles.css). */
+/** One colour per theme and mode ("c0|...|c5"): `.token-themed` in styles.css picks the active one. */
 function tokenColorStyle(color: string): MotionStyle & CSSProperties {
-	const [a, b = a] = splitTokenColor(color)
-	return { "--tc-a": a, "--tc-b": b } as MotionStyle & CSSProperties
+	const colors = splitTokenColor(color)
+	if (colors.length === 1) return { "--tc": colors[0] } as MotionStyle & CSSProperties
+	return Object.fromEntries(colors.map((c, i) => [`--tc${i}`, c])) as MotionStyle & CSSProperties
 }

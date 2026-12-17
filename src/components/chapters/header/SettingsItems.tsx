@@ -1,77 +1,169 @@
 import { useAtomSet } from "@effect/atom-react"
-import { ArrowCounterClockwiseIcon, CheckIcon } from "@phosphor-icons/react"
-import { useState } from "react"
+import { ArrowCounterClockwiseIcon, CheckIcon, MoonIcon, SunIcon } from "@phosphor-icons/react"
+import { type ReactNode, useState } from "react"
 import { resetAllProgressAtom } from "@/atoms/progress"
-import { DropdownMenuLabel, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { useClickSound } from "@/hooks/useClickSound"
 import { clearLastRead } from "@/lib/last-read"
-import { setTheme, THEMES, useTheme } from "@/lib/theme"
-import { NavDropdownItem } from "./NavDropdown"
+import { MODES, type Mode, PALETTES, setAppearance, THEMES, type ThemeId, useAppearance } from "@/lib/theme"
+import { cn } from "@/lib/utils"
 
-const labelClass = "px-3 pt-2 pb-1 text-[11px] uppercase tracking-[0.18em] text-fg-subtle"
+/** Width shared by every menu that shows these sections, so nothing resizes while you use it. */
+export const SETTINGS_MENU_WIDTH = "w-[288px]"
 
-/** Theme choices, shown in both the home page's Settings menu and the lesson menu. */
-export function ThemeItems() {
-	const theme = useTheme()
+function Section({ label, children, first }: { label: string; children: ReactNode; first?: boolean | undefined }) {
+	return (
+		<div className={cn(!first && "border-t border-[var(--border-subtle)]")}>
+			<div className="px-4 pt-3 pb-2 text-[11px] uppercase tracking-[0.2em] text-fg-subtle">{label}</div>
+			{children}
+		</div>
+	)
+}
+
+const MODE_ICONS: Record<Mode, typeof SunIcon> = { dark: MoonIcon, light: SunIcon }
+
+/** Dark / light switch and the theme list. */
+export function AppearanceSections({ first }: { first?: boolean | undefined }) {
+	const { theme, mode } = useAppearance()
 	const playClick = useClickSound()
+
 	return (
 		<>
-			<DropdownMenuLabel className={labelClass}>Theme</DropdownMenuLabel>
-			{THEMES.map((t) => {
-				const active = t.id === theme
-				return (
-					<NavDropdownItem
-						key={t.id}
-						onSelect={(event: Event) => {
-							event.preventDefault()
-							playClick()
-							setTheme(t.id)
-						}}
-						className={active ? "text-fg bg-highlight" : undefined}
-					>
-						<span aria-hidden className="flex -space-x-1">
-							{t.swatch.map((color) => (
-								<span key={color} className="size-3 rounded-full ring-1 ring-line" style={{ background: color }} />
-							))}
-						</span>
-						<span className="flex-1">{t.label}</span>
-						{active && <CheckIcon size={14} weight="bold" className="text-primary" />}
-					</NavDropdownItem>
-				)
-			})}
+			<Section label="Mode" first={first}>
+				<div className="px-4 pb-4">
+					<fieldset aria-label="Mode" className="m-0 p-0 grid grid-cols-2 border border-line">
+						{MODES.map((m, i) => {
+							const Icon = MODE_ICONS[m]
+							const active = m === mode
+							return (
+								<button
+									key={m}
+									type="button"
+									aria-pressed={active}
+									onClick={() => {
+										playClick()
+										setAppearance({ mode: m })
+									}}
+									className={cn(
+										"h-9 flex items-center justify-center gap-2 text-xs uppercase tracking-[0.15em] cursor-default",
+										i > 0 && "border-l border-line",
+										active ? "bg-highlight text-fg" : "text-fg-subtle hover:text-fg hover:bg-raised",
+									)}
+								>
+									<Icon size={14} weight={active ? "fill" : "regular"} />
+									{m}
+								</button>
+							)
+						})}
+					</fieldset>
+				</div>
+			</Section>
+
+			<Section label="Theme">
+				<div role="radiogroup" aria-label="Theme" className="pb-2">
+					{THEMES.map((t) => (
+						<ThemeRow
+							key={t.id}
+							id={t.id}
+							label={t.label}
+							mode={mode}
+							active={t.id === theme}
+							onSelect={() => {
+								playClick()
+								setAppearance({ theme: t.id })
+							}}
+						/>
+					))}
+				</div>
+			</Section>
 		</>
 	)
 }
 
+function ThemeRow(props: { id: ThemeId; label: string; mode: Mode; active: boolean; onSelect: () => void }) {
+	const palette = PALETTES[props.id][props.mode]
+	return (
+		<DropdownMenuItem
+			role="radio"
+			aria-checked={props.active}
+			onSelect={(event: Event) => {
+				event.preventDefault()
+				props.onSelect()
+			}}
+			className={cn(
+				"mx-0 h-10 px-4 rounded-none flex items-center gap-3 text-sm cursor-default focus:bg-raised",
+				props.active ? "text-fg" : "text-fg-muted hover:text-fg",
+			)}
+		>
+			{/* Preview: the theme's page, a line of text and its accent */}
+			<span
+				aria-hidden
+				className="flex-none w-8 h-5 border border-line flex flex-col justify-center gap-[3px] px-[5px]"
+				style={{ background: palette.canvas }}
+			>
+				<span className="block h-[2px] w-4" style={{ background: palette.fg }} />
+				<span className="block h-[2px] w-2.5" style={{ background: palette.primary }} />
+			</span>
+			<span className="flex-1">{props.label}</span>
+			{props.active && <CheckIcon size={14} weight="bold" className="text-fg" />}
+		</DropdownMenuItem>
+	)
+}
+
 /**
- * "Reset progress" asks for a second click before clearing anything, then reloads so every
- * view starts fresh. `onReset` runs extra clean-up first (the lesson view clears its own state).
+ * Erase all progress. The row turns into an inline confirmation of the same size, then reloads so
+ * every view starts fresh. `onReset` runs extra clean-up first (the lesson view clears its own state).
  */
-export function ResetProgressItem({ onReset }: { onReset?: () => void }) {
+export function ResetSection({ onReset }: { onReset?: () => void }) {
 	const resetAllProgress = useAtomSet(resetAllProgressAtom, { mode: "promise" })
 	const playClick = useClickSound()
-	const [armed, setArmed] = useState(false)
+	const [confirming, setConfirming] = useState(false)
+
+	const erase = () => {
+		playClick()
+		onReset?.()
+		clearLastRead()
+		void resetAllProgress().finally(() => window.location.reload())
+	}
+
 	return (
-		<>
-			<DropdownMenuSeparator className="bg-[var(--border-subtle)]" />
-			<NavDropdownItem
-				onSelect={(event: Event) => {
-					event.preventDefault()
-					playClick()
-					if (!armed) {
-						setArmed(true)
-						return
-					}
-					onReset?.()
-					clearLastRead()
-					void resetAllProgress().finally(() => window.location.reload())
-				}}
-				onPointerLeave={() => setArmed(false)}
-				className={armed ? "text-danger bg-danger/10 hover:text-danger" : "text-fg-subtle hover:text-danger"}
-			>
-				<ArrowCounterClockwiseIcon size={16} weight="bold" />
-				<span>{armed ? "Click again to erase all progress" : "Reset progress"}</span>
-			</NavDropdownItem>
-		</>
+		<Section label="Progress">
+			<div className="px-4 pb-4">
+				{confirming ? (
+					<div className="h-9 flex items-center border border-danger/50">
+						<span className="flex-1 px-3 text-xs text-danger truncate">Sure?</span>
+						<button
+							type="button"
+							onClick={() => {
+								playClick()
+								setConfirming(false)
+							}}
+							className="h-full px-3 border-l border-danger/50 text-xs uppercase tracking-[0.15em] text-fg-subtle hover:text-fg hover:bg-raised cursor-default"
+						>
+							Cancel
+						</button>
+						<button
+							type="button"
+							onClick={erase}
+							className="h-full px-3 border-l border-danger/50 text-xs uppercase tracking-[0.15em] text-danger hover:bg-danger/15 cursor-default"
+						>
+							Erase
+						</button>
+					</div>
+				) : (
+					<button
+						type="button"
+						onClick={() => {
+							playClick()
+							setConfirming(true)
+						}}
+						className="w-full h-9 flex items-center justify-center gap-2 border border-line text-xs uppercase tracking-[0.15em] text-fg-subtle hover:text-danger hover:border-danger/50 cursor-default"
+					>
+						<ArrowCounterClockwiseIcon size={14} weight="bold" />
+						Reset progress
+					</button>
+				)}
+			</div>
+		</Section>
 	)
 }
