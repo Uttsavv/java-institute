@@ -167,7 +167,7 @@ function SettingsStage({ cursorState }: { cursorState: WelcomeFeedbackState["cur
 						<motion.circle
 							cx={BUTTON_CENTER}
 							cy={BUTTON_CENTER}
-							fill="white"
+							fill="var(--color-fg)"
 							initial={{ r: 8, opacity: 0.15 }}
 							animate={{ r: 55, opacity: 0 }}
 							transition={{

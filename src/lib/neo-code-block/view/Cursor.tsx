@@ -39,6 +39,12 @@ const SAY_TRANSITION = {
  * Chat bubble the cursor "speaks" through. Rounded rectangle with a squared
  * top-left corner pointing back up at the pointer.
  */
+/** The pointer is the text colour with a thin outline in the page colour, like an OS cursor, so it shows on every theme. */
+const CURSOR_ICON_STYLE = {
+	filter:
+		"drop-shadow(1px 0 0 var(--color-canvas)) drop-shadow(-1px 0 0 var(--color-canvas)) drop-shadow(0 1px 0 var(--color-canvas)) drop-shadow(0 -1px 0 var(--color-canvas)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3))",
+} as const
+
 function SpeechBubble({ text }: { text: string }) {
 	return (
 		<motion.div
@@ -184,11 +190,11 @@ export const Cursor = React.memo(function Cursor({ target, codeBlockRef, contain
 					transition={CURSOR_ICON_TRANSITION}
 				>
 					{cursorType === "hand" ? (
-						<HandPointingIcon size={CURSOR_SIZE} weight="fill" color="white" />
+						<HandPointingIcon size={CURSOR_SIZE} weight="fill" color="var(--color-fg)" style={CURSOR_ICON_STYLE} />
 					) : cursorType === "thumbsDown" ? (
-						<ThumbsDownIcon size={CURSOR_SIZE} weight="fill" color="white" />
+						<ThumbsDownIcon size={CURSOR_SIZE} weight="fill" color="var(--color-fg)" style={CURSOR_ICON_STYLE} />
 					) : (
-						<PhCursorIcon size={CURSOR_SIZE} weight="fill" color="white" />
+						<PhCursorIcon size={CURSOR_SIZE} weight="fill" color="var(--color-fg)" style={CURSOR_ICON_STYLE} />
 					)}
 				</motion.div>
 			</AnimatePresence>
