@@ -4,170 +4,165 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 
 const arraysClass = section("arrays-class", {
 	transcript: `
-		You already know \`Arrays.toString\`. The Arrays class has a few more tools you'll reach for in almost every problem.
+		The \`Arrays\` class is your pocket knife for arrays.
 
-		Sort works in place in O of n log n. Give it two extra indexes and it sorts only that range.
-		The start is included and the end is excluded, so here only the middle three items move.
+		Sort works in place in O of n log n. Give it two indexes and it sorts just that range.
+		The end index is excluded, so only the middle three move.
 
-		Fill sets every slot to one value, which is handy for marking distances as unknown with minus one.
-		And \`copyOfRange\` copies a slice into a brand new array, again with the end excluded.
+		Fill sets every slot to one value, like minus one for unvisited.
+		\`copyOfRange\` copies a slice, end excluded again.
 
-		For a grid, plain toString shows gibberish for each row.
-		While debugging, use \`deepToString\` to see nested arrays properly.
+		For a grid, plain toString prints memory addresses. Use \`deepToString\` instead.
 	`,
 	code: {
 		animation: stack(
 			line("decl", "int[] a = { 5, 2, 9, 1, 7 };"),
-			line("sort", "Arrays.sort(a, 1, 4);           // O(n log n), a[1..3]"),
-			slot.optional("p", line("p", ["IO.println(Arrays.toString(a));", slot.optional("o", output("[5, 1, 2, 9, 7]"))])),
-			slot.optional("dist", line("dist", "int[] dist = new int[4];")),
-			slot.optional("dist", line("fill", "Arrays.fill(dist, -1);          // [-1, -1, -1, -1]")),
-			slot.optional("copy", line("copy", "int[] part = Arrays.copyOfRange(a, 1, 3);  // [1, 2]")),
+			line("sort", "Arrays.sort(a, 1, 4);              // O(n log n)"),
+			line("p", ["IO.println(Arrays.toString(a));", slot.optional("o1", output("[5, 1, 2, 9, 7]"))]),
+			slot.optional("fill", line("dist", "int[] dist = new int[4];")),
+			slot.optional("fill", line("fill", "Arrays.fill(dist, -1);")),
+			slot.optional(
+				"fill",
+				line("pd", ["IO.println(Arrays.toString(dist));", slot.optional("o2", output("[-1, -1, -1, -1]"))]),
+			),
+			slot.optional(
+				"copy",
+				line("copy", [
+					"IO.println(Arrays.toString(Arrays.copyOfRange(a, 1, 3)));",
+					slot.optional("o3", output("[1, 2]")),
+				]),
+			),
 			slot.optional("grid", line("grid", "int[][] grid = { { 1, 2 }, { 3, 4 } };")),
 			slot.optional(
-				"gp",
+				"grid",
 				line("gp", [
 					"IO.println(Arrays.",
 					slot("how", { flat: "toString", deep: "deepToString" }),
 					"(grid));",
-					slot.optional("o1", output("[[I@2a139a55, [I@15db9742]")),
-					slot.optional("o2", output("[[1, 2], [3, 4]]")),
+					slot.optional("o4", output("[[I@2a139a55, [I@15db9742]")),
+					slot.optional("o5", output("[[1, 2], [3, 4]]")),
 				]),
 			),
 		),
 		flow: [
-			on("tools").focus.all(),
-			on("place").focus("sort").cursor("Arrays.sort"),
-			on("indexes").bright("1, 4"),
-			on("middle").slots({ p: "shown", o: "shown" }).focus("sort", "p"),
-			on("slot").slots({ dist: "shown" }).focus("dist", "fill").cursor("Arrays.fill"),
-			on("minus").bright("-1", { nth: 1 }),
-			on("slice").slots({ copy: "shown" }).focus("copy").cursor("copyOfRange"),
-			on("grid").slots({ grid: "shown", gp: "shown" }).focus("grid", "gp"),
-			on("gibberish").slots({ o1: "shown" }).sound("derp"),
-			on("nested").slots({ how: "deep", o1: "hidden", o2: "shown" }).cursor("deepToString").sound("success"),
+			on("pocket").focus("decl"),
+			on("Sort").focus("sort").cursor("Arrays.sort"),
+			on("range").bright("1, 4"),
+			on("excluded").nth(1).cursor("4)"),
+			on("three").slots({ o1: "shown" }).focus("sort", "p").sound("pop"),
+			on("Fill").slots({ fill: "shown" }).focus("dist", "fill", "pd").cursor("Arrays.fill"),
+			on("unvisited").slots({ o2: "shown" }).bright("-1", { nth: 1 }),
+			on("copyOfRange").slots({ copy: "shown", o3: "shown" }).focus("copy").cursor("copyOfRange"),
+			on("grid").slots({ grid: "shown" }).focus("grid", "gp"),
+			on("addresses").slots({ o4: "shown" }).sound("derp"),
+			on("deepToString").slots({ how: "deep", o4: "hidden", o5: "shown" }).cursor("deepToString").sound("whoosh"),
 		],
 	},
 })
 
 const asListSearch = section("aslist-and-binary-search", {
 	transcript: `
-		Two more Arrays methods come with surprises.
+		\`Arrays.asList\` wraps an array in a **fixed size** list. Call add and it throws.
+		Copy it into an ArrayList when you need to grow.
+		And never hand it an int array. You get a list with one element: the array itself.
 
-		You've seen that \`Arrays.asList\` gives a **fixed size** view, so adding throws.
-		When you need a list that grows, copy it into a new ArrayList.
-		The DSA trap is primitives. Hand it an int array and you don't get a list of numbers.
-		You get a list with one element, the array itself, because generics only hold objects.
-
-		Second, \`binarySearch\` finds a value in a sorted array in O of log n.
-		When the value is present, you get its index.
-		When it's missing, you get a **negative** number: minus the insertion point, minus one.
+		\`binarySearch\` finds a value in a sorted array in O of log n. A hit returns the index.
+		A miss returns minus the insertion point, minus one.
 		Four belongs at index two, so you get minus three.
-		Undo that formula to learn where to insert.
-		With duplicates, it may return any matching index, so write your own search when you need the first one.
 	`,
 	code: {
 		animation: stack(
 			line("arr", "Integer[] arr = { 3, 1, 2 };"),
 			line("view", "List<Integer> view = Arrays.asList(arr);"),
-			slot.optional("add", line("add", "view.add(4);        // UnsupportedOperationException")),
-			slot.optional("copy", line("copy", "var list = new ArrayList<>(Arrays.asList(arr));  // growable")),
-			slot.optional("prim", line("prim", "int[] raw = { 3, 1, 2 };")),
+			slot.optional("add", line("add", ["view.add(4);", slot.optional("o1", output("UnsupportedOperationException"))])),
+			slot.optional("copy", line("copy", "var list = new ArrayList<>(view);")),
+			slot.optional("raw", line("raw", "int[] raw = { 3, 1, 2 };")),
+			slot.optional("raw", line("one", ["IO.println(Arrays.asList(raw).size());", slot.optional("o2", output("1"))])),
+			slot.optional("bs", line("sorted", "int[] sorted = { 1, 3, 5, 7 };")),
 			slot.optional(
-				"prim",
-				line("one", ["IO.println(Arrays.asList(raw).size());  // List<int[]>", slot.optional("o0", output("1"))]),
-			),
-			slot.optional("sorted", line("sorted", "int[] sorted = { 1, 3, 5, 7 };")),
-			slot.optional(
-				"hit",
-				line("hit", ["IO.println(Arrays.binarySearch(sorted, 5));", slot.optional("o1", output("2"))]),
+				"bs",
+				line("hit", ["IO.println(Arrays.binarySearch(sorted, 5));", slot.optional("o3", output("2"))]),
 			),
 			slot.optional(
 				"miss",
-				line("miss", ["IO.println(Arrays.binarySearch(sorted, 4));", slot.optional("o2", output("-3"))]),
+				line("miss", ["IO.println(Arrays.binarySearch(sorted, 4));", slot.optional("o4", output("-3"))]),
 			),
-			slot.optional("at", line("at", "int at = -Arrays.binarySearch(sorted, 4) - 1;  // 2")),
 		),
 		flow: [
-			on("surprises").focus.all(),
-			on("fixed")
-				.focus("view", "add")
-				.cursor("Arrays.asList")
+			on("fixed").focus("view").cursor("Arrays.asList"),
+			on("throws")
+				.slots({ add: "shown", o1: "shown" })
+				.focus("add")
 				.squiggle("view.add(4)", { color: "red" })
-				.slots({ add: "shown" }),
-			on("grows").slots({ copy: "shown" }).focus("copy").cursor("ArrayList"),
-			on("primitives").slots({ prim: "shown" }).focus("prim", "one").cursor("Arrays.asList(raw)"),
-			on("element").slots({ o0: "shown" }).bright("List<int[]>").sound("derp"),
-			on("sorted").nth(1).slots({ sorted: "shown" }).focus("sorted"),
-			on("present").slots({ hit: "shown", o1: "shown" }).focus("hit"),
-			on("negative").slots({ miss: "shown", o2: "shown" }).focus("miss"),
-			on("Four").bright("4", { nth: 2 }),
-			on("Undo").slots({ at: "shown" }).focus("at").cursor("- 1"),
-			on("duplicates").focus("hit", "miss"),
+				.sound("derp"),
+			on("Copy").slots({ copy: "shown" }).focus("copy").cursor("ArrayList").sound("whoosh"),
+			on("never").slots({ raw: "shown" }).focus("raw", "one").cursor("Arrays.asList(raw)"),
+			on("itself").slots({ o2: "shown" }).squiggle("Arrays.asList(raw)", { color: "red" }).sound("derp"),
+			on("binarySearch").slots({ bs: "shown" }).focus("sorted", "hit").cursor("binarySearch"),
+			on("hit").slots({ o3: "shown" }).sound("pop"),
+			on("miss").slots({ miss: "shown" }).focus("sorted", "miss"),
+			on("Four").cursor("4)", { nth: 2 }),
+			on("three").slots({ o4: "shown" }).sound("pop"),
 		],
 	},
 })
 
 const collectionsClass = section("collections-class", {
 	transcript: `
-		For lists, the matching helper class is \`Collections\`, with an s on the end.
+		For lists, the toolbox is \`Collections\`, with an s on the end.
 
-		Sort puts a list in ascending order. It's a stable sort, so equal items keep their relative order.
-		Reverse flips the list in place in O of n.
-		Swap exchanges the items at two indexes, the core move of many in place algorithms.
+		Sort is stable, so equal items keep their order. Reverse flips the list in place.
+		Swap trades two positions, the core move of in place algorithms.
 
-		Max and min scan the list once and hand back the largest and smallest.
-		Frequency counts how often a value appears. Here the number one shows up twice.
+		Max scans once for the biggest. Frequency counts a value: one shows up twice.
 
-		And \`nCopies\` builds a list of repeated values.
-		That list is read only, so wrap it in an ArrayList when you want to change it.
+		And \`nCopies\` builds a repeated list, but it's read only, so copy it before you change it.
 	`,
 	code: {
 		animation: stack(
-			line("decl", "List<Integer> nums = new ArrayList<>(List.of(4, 1, 3, 1));"),
-			slot.optional("sort", line("sort", "Collections.sort(nums);         // [1, 1, 3, 4]")),
-			slot.optional("rev", line("rev", "Collections.reverse(nums);      // [4, 3, 1, 1]")),
-			slot.optional("swap", line("swap", "Collections.swap(nums, 0, 3);   // [1, 3, 1, 4]")),
-			slot.optional(
-				"mm",
-				line("mm", [
-					'IO.println(Collections.max(nums) + " " + Collections.min(nums));',
-					slot.optional("o1", output("4 1")),
-				]),
-			),
+			line("decl", "var nums = new ArrayList<>(List.of(4, 1, 3, 1));"),
+			slot.optional("sort", line("sort", "Collections.sort(nums);")),
+			slot.optional("rev", line("rev", "Collections.reverse(nums);")),
+			slot.optional("swap", line("swap", "Collections.swap(nums, 0, 3);")),
+			line("p", [
+				"IO.println(nums);",
+				slot.optional("s0", output("[4, 1, 3, 1]")),
+				slot.optional("s1", output("[1, 1, 3, 4]")),
+				slot.optional("s2", output("[4, 3, 1, 1]")),
+				slot.optional("s3", output("[1, 3, 1, 4]")),
+			]),
+			slot.optional("max", line("max", ["IO.println(Collections.max(nums));", slot.optional("o1", output("4"))])),
 			slot.optional(
 				"freq",
 				line("freq", ["IO.println(Collections.frequency(nums, 1));", slot.optional("o2", output("2"))]),
 			),
-			slot.optional("zeros", line("zeros", "var zeros = new ArrayList<>(Collections.nCopies(3, 0));  // [0, 0, 0]")),
+			slot.optional("zeros", line("zeros", "var zeros = new ArrayList<>(Collections.nCopies(3, 0));")),
+			slot.optional("zeros", line("pz", ["IO.println(zeros);", slot.optional("o3", output("[0, 0, 0]"))])),
 		),
 		flow: [
-			on("helper").focus.all(),
-			on("Sort").slots({ sort: "shown" }).focus("sort").cursor("Collections.sort"),
-			on("stable").bright("[1, 1, 3, 4]"),
-			on("Reverse").slots({ rev: "shown" }).focus("rev"),
-			on("Swap").slots({ swap: "shown" }).focus("swap").bright("0, 3"),
-			on("Max").slots({ mm: "shown", o1: "shown" }).focus("mm"),
-			on("Frequency").slots({ freq: "shown" }).focus("freq"),
-			on("twice").slots({ o2: "shown" }),
-			on("nCopies").slots({ zeros: "shown" }).focus("zeros").cursor("Collections.nCopies"),
-			on("read").cursor("ArrayList", { nth: 2 }),
+			on("toolbox").slots({ s0: "shown" }).focus("decl", "p"),
+			on("Sort").slots({ sort: "shown", s0: "hidden", s1: "shown" }).focus("sort", "p").cursor("Collections.sort"),
+			on("Reverse").slots({ rev: "shown", s1: "hidden", s2: "shown" }).focus("rev", "p").sound("whoosh"),
+			on("Swap").slots({ swap: "shown", s2: "hidden", s3: "shown" }).focus("swap", "p").bright("0, 3"),
+			on("Max").slots({ max: "shown", o1: "shown" }).focus("max").cursor("Collections.max"),
+			on("Frequency").slots({ freq: "shown" }).focus("freq").cursor("frequency"),
+			on("twice").slots({ o2: "shown" }).sound("pop"),
+			on("nCopies").slots({ zeros: "shown", o3: "shown" }).focus("zeros", "pz").cursor("nCopies"),
+			on("read").cursor("new ArrayList<>(Collections"),
 		],
 	},
 })
 
 const comparators = section("comparators", {
 	transcript: `
-		Sorting objects needs a **Comparator**. You could write one by hand as a lambda, but the factory methods read better.
+		Sorting objects needs a **Comparator**. Skip the hand written lambda and use the factories.
 
-		\`Comparator.comparingInt\` takes a function that pulls out an int key, here the cost.
-		Lint and deploy both cost three. Sorting objects is stable, so they stay in the order they started in.
+		\`comparingInt\` sorts by an int key, here the cost.
+		Lint and deploy tie at three and keep their original order, because object sorts are stable.
 
-		To break ties on purpose, chain \`thenComparing\` with a second key.
-		Now deploy comes before lint, alphabetically.
+		\`thenComparing\` breaks the tie by name.
 
-		Need the opposite order? Add \`reversed\` at the end.
-		It flips the whole chain, so cost goes from high to low and names go backwards too.
+		Then \`reversed\` flips the result. The gotcha: it flips the whole chain, not just the last key.
 	`,
 	code: {
 		animation: stack(
@@ -177,194 +172,246 @@ const comparators = section("comparators", {
 			line("sort", ["tasks.sort(Comparator.comparingInt(Task::cost)", slot("e1", { done: ");", more: "" })]),
 			slot.optional("thenBy", line("then", ["    .thenComparing(Task::name)", slot("e2", { done: ");", more: "" })])),
 			slot.optional("rev", line("rev", "    .reversed());")),
-			line("res", [
-				"// ",
-				slot("order", {
-					byCost: "lint, deploy, build",
-					byName: "deploy, lint, build",
-					reversed: "build, lint, deploy",
-				}),
+			line("p", [
+				"IO.println(tasks.stream().map(Task::name).toList());",
+				slot.optional("o1", output("[lint, deploy, build]")),
+				slot.optional("o2", output("[deploy, lint, build]")),
+				slot.optional("o3", output("[build, lint, deploy]")),
 			]),
 		),
 		flow: [
-			on("factory").focus("sort"),
+			on("Comparator").focus("sort"),
 			on("key").cursor("Task::cost"),
-			on("Lint").focus("res", "list", "list2").bright("lint, deploy"),
-			on("ties").slots({ e1: "more", thenBy: "shown" }).focus("sort", "then").cursor("thenComparing"),
-			on("alphabetically").slots({ order: "byName" }).focus("res").bright("deploy, lint"),
-			on("opposite").slots({ e2: "more", rev: "shown" }).focus("sort", "then", "rev").cursor("reversed"),
-			on("backwards").slots({ order: "reversed" }).focus("res").sound("whoosh"),
+			on("Lint").slots({ o1: "shown" }).focus("list", "list2", "p"),
+			on("stable").bright("lint, deploy"),
+			on("thenComparing")
+				.slots({ e1: "more", thenBy: "shown", o1: "hidden", o2: "shown" })
+				.focus("sort", "then", "p")
+				.cursor("thenComparing")
+				.sound("pop"),
+			on("reversed")
+				.nth(1)
+				.slots({ e2: "more", rev: "shown", o2: "hidden", o3: "shown" })
+				.focus("sort", "then", "rev", "p"),
+			on("whole").bright("build, lint, deploy").sound("derp"),
 		],
 	},
 })
 
-const intervals = section("interval-comparators", {
+const sortingTraps = section("interval-comparators", {
 	transcript: `
-		Interval problems almost always begin by sorting on the start.
-		An array of int arrays holds objects, so \`Arrays.sort\` accepts a comparator lambda here.
-		Each element is a pair, so compare their first items.
+		Two sorting traps.
 
-		Plenty of solutions write that comparator as a subtraction. It usually works, but it can **overflow**.
-		Negative two billion minus two billion wraps around to a positive number,
-		so the comparator claims the smaller value is bigger, and the sort quietly comes out wrong.
+		Interval problems sort pairs by their start. Writing the comparator as a subtraction looks neat,
+		but subtraction can **overflow** and flip the sign. Then the sort is quietly wrong.
+		\`Integer.compare\` never overflows.
 
-		\`Integer.compare\` never overflows. Use it, or \`Comparator.comparingInt\`, and the intervals come out in order.
+		Second, an int array won't take a comparator at all, so reverse order is a compile error.
+		Sort ascending, then reverse it yourself with two pointers. No boxing needed.
+	`,
+	code: {
+		animation: slot("view", {
+			iv: stack(
+				line("decl", "int[][] iv = { { 5, 8 }, { 1, 3 }, { 2, 6 } };"),
+				line("sort", [
+					"Arrays.sort(iv, (p, q) -> ",
+					slot("cmp", { minus: "p[0] - q[0]", safe: "Integer.compare(p[0], q[0])" }),
+					");",
+				]),
+				line("p", ["IO.println(Arrays.deepToString(iv));", slot.optional("o1", output("[[1, 3], [2, 6], [5, 8]]"))]),
+				slot.optional(
+					"ov",
+					line("ov", ["IO.println(-2_000_000_000 - 2_000_000_000);", slot.optional("o2", output("294967296"))]),
+				),
+			),
+			desc: stack(
+				line("a", "int[] a = { 3, 1, 4, 2 };"),
+				line("sort", ["Arrays.sort(a", slot("how", { bad: ", Collections.reverseOrder());", good: ");" })]),
+				slot.optional("loop", line("for", "for (int i = 0, j = a.length - 1; i < j; i++, j--) {")),
+				slot.optional("loop", line("swap", "    int t = a[i]; a[i] = a[j]; a[j] = t;")),
+				slot.optional("loop", line("close", "}")),
+				slot.optional(
+					"loop",
+					line("pa", ["IO.println(Arrays.toString(a));", slot.optional("o3", output("[4, 3, 2, 1]"))]),
+				),
+			),
+		}),
+		flow: [
+			on("Interval").focus("decl", "sort"),
+			on("subtraction").nth(1).cursor("p[0] - q[0]"),
+			on("overflow").slots({ ov: "shown", o2: "shown" }).focus("ov").sound("derp"),
+			on("wrong").squiggle("p[0] - q[0]", { color: "red" }).focus("sort"),
+			on("never").slots({ cmp: "safe", o1: "shown" }).focus("sort", "p").cursor("Integer.compare").sound("whoosh"),
+			on("Second").slots({ view: "desc" }).focus("a", "sort"),
+			on("error").squiggle("Collections.reverseOrder()", { color: "red" }).sound("error"),
+			on("ascending").slots({ how: "good" }).focus("sort").sound("whoosh"),
+			on("pointers").slots({ loop: "shown" }).focus("for", "swap", "close").cursor("i < j"),
+			on("boxing").slots({ o3: "shown" }).focus("pa").sound("success"),
+		],
+	},
+})
+
+const stringMethods = section("string-methods", {
+	transcript: `
+		A few string methods you'll use every day.
+
+		\`charAt\` grabs one character. \`substring\` slices from a begin index up to an end that's **excluded**,
+		so zero to three is pan. Leave off the end and it runs to the finish.
+		\`indexOf\` tells you where a piece starts, or minus one when it's missing.
+
+		\`split\` chops a string into an array, and \`String.join\` glues it back.
+		Careful: split takes a regex, so a plain dot matches everything. Escape it.
 	`,
 	code: {
 		animation: stack(
-			line("decl", "int[][] iv = { { 5, 8 }, { 1, 3 }, { 2, 6 } };"),
-			line("sort", [
-				"Arrays.sort(iv, (p, q) -> ",
-				slot("cmp", { minus: "p[0] - q[0]", safe: "Integer.compare(p[0], q[0])" }),
-				");",
-			]),
-			line("p", ["IO.println(Arrays.deepToString(iv));", slot.optional("o1", output("[[1, 3], [2, 6], [5, 8]]"))]),
-			slot.optional("demo", line("vals", "int small = -2_000_000_000, big = 2_000_000_000;")),
+			line("s", 'String s = "pancake";'),
+			slot.optional("c", line("c", ["IO.println(s.charAt(3));", slot.optional("o1", output("c"))])),
+			slot.optional("sub", line("sub", ["IO.println(s.substring(0, 3));", slot.optional("o2", output("pan"))])),
+			slot.optional("tail", line("tail", ["IO.println(s.substring(3));", slot.optional("o3", output("cake"))])),
+			slot.optional("idx", line("idx", ['IO.println(s.indexOf("waffle"));', slot.optional("o4", output("-1"))])),
+			slot.optional("split", line("split", 'String[] parts = "eggs,milk,jam".split(",");')),
 			slot.optional(
-				"demo",
-				line("diff", [
-					"IO.println(",
-					slot("op", { minus: "small - big", safe: "Integer.compare(small, big)" }),
-					");",
-					slot.optional("o2", output("294967296")),
-					slot.optional("o3", output("-1")),
+				"split",
+				line("join", ['IO.println(String.join(" + ", parts));', slot.optional("o5", output("eggs + milk + jam"))]),
+			),
+			slot.optional(
+				"dot",
+				line("dot", [
+					'IO.println("a.b".split("',
+					slot("re", { bad: ".", good: "\\\\." }),
+					'").length);',
+					slot.optional("o6", output("0")),
+					slot.optional("o7", output("2")),
 				]),
 			),
 		),
 		flow: [
-			on("Interval").nth(1).focus("decl"),
-			on("lambda").focus("sort").cursor("(p, q) ->"),
-			on("pair").bright("p[0] - q[0]"),
-			on("overflow").slots({ demo: "shown" }).focus("vals", "diff"),
-			on("wraps").slots({ o2: "shown" }).sound("derp"),
-			on("wrong").squiggle("p[0] - q[0]", { color: "red" }).focus("sort"),
-			on("never").slots({ cmp: "safe", op: "safe", o2: "hidden", o3: "shown" }).cursor("Integer.compare"),
-			on("order").slots({ o1: "shown" }).focus("p").sound("success"),
+			on("every").focus("s"),
+			on("grabs").slots({ c: "shown", o1: "shown" }).focus("c").cursor("charAt"),
+			on("slices").slots({ sub: "shown" }).focus("sub").cursor("substring"),
+			on("excluded").bright("0, 3"),
+			on("pan").nth(1).slots({ o2: "shown" }).sound("pop"),
+			on("Leave").slots({ tail: "shown", o3: "shown" }).focus("tail"),
+			on("indexOf").slots({ idx: "shown" }).focus("idx").cursor("indexOf"),
+			on("missing").slots({ o4: "shown" }).sound("pop"),
+			on("chops").slots({ split: "shown" }).focus("split").cursor("split"),
+			on("glues").slots({ o5: "shown" }).focus("join").cursor("String.join"),
+			on("regex").slots({ dot: "shown", o6: "shown" }).focus("dot"),
+			on("everything").squiggle('"."', { color: "red" }).sound("derp"),
+			on("Escape").slots({ re: "good", o6: "hidden", o7: "shown" }).sound("whoosh"),
 		],
 	},
 })
 
-const descending = section("descending-primitives", {
+const stringCompare = section("string-comparison", {
 	transcript: `
-		Here's a classic snag. You want an int array sorted from largest to smallest,
-		so you pass \`Collections.reverseOrder\` to sort. It doesn't compile.
-		A comparator works on objects, and int is a primitive, so the sort methods for int arrays take no comparator at all.
+		Here's the most famous Java bug. Double equals on strings checks for the **same object**, not the same letters.
 
-		One fix is an \`Integer\` array. Boxed values are objects, so the comparator is accepted.
-		The cost is memory and speed, since every number lives in its own box.
+		Two literals share one object, so it seems to work.
+		But a string built at runtime, like a substring, is a fresh object, and double equals says false.
+		Always compare text with \`equals\`.
 
-		The other fix keeps the primitives. Sort ascending as usual,
-		then reverse in place with two pointers that swap and walk toward the middle.
-		That's just O of n extra work, with no boxing.
+		For ordering, \`compareTo\` returns a negative number, zero, or a positive one. Trust the sign, not the size.
 	`,
 	code: {
 		animation: stack(
-			line("a", "int[] a = { 3, 1, 2 };"),
-			slot.optional("bad", line("bad", "Arrays.sort(a, Collections.reverseOrder());  // compile error")),
-			slot.optional("boxed", line("boxed", "Integer[] boxed = { 3, 1, 2 };")),
-			slot.optional(
-				"boxed",
-				line("bsort", ["Arrays.sort(boxed, Collections.reverseOrder());", slot.optional("o1", output("[3, 2, 1]"))]),
-			),
-			slot.optional("asc", line("asc", "Arrays.sort(a);")),
-			slot.optional("loop", line("loop", "for (int i = 0, j = a.length - 1; i < j; i++, j--) {")),
-			slot.optional("loop", line("swap", "    int t = a[i]; a[i] = a[j]; a[j] = t;")),
-			slot.optional("loop", line("close", "}")),
-			slot.optional("p", line("p", ["IO.println(Arrays.toString(a));", slot.optional("o2", output("[3, 2, 1]"))])),
+			line("a", 'String a = "cake";'),
+			line("b", ["String b = ", slot("src", { lit: '"cake";', sub: '"pancake".substring(3);' })]),
+			line("eq", [
+				"IO.println(",
+				slot("cmp", { same: "a == b", equals: "a.equals(b)" }),
+				");",
+				slot.optional("o1", output("true")),
+				slot.optional("o2", output("false")),
+				slot.optional("o3", output("true")),
+			]),
+			slot.optional("ord", line("ab", ['IO.println("apple".compareTo("banana"));', slot.optional("o4", output("-1"))])),
+			slot.optional("ord", line("pp", ['IO.println("pear".compareTo("pear"));', slot.optional("o5", output("0"))])),
 		),
 		flow: [
-			on("snag").focus("a"),
-			on("pass").slots({ bad: "shown" }).focus("bad").cursor("Collections.reverseOrder"),
-			on("compile").squiggle("Arrays.sort(a, Collections.reverseOrder())", { color: "red" }).sound("error"),
-			on("primitive").bright("int[]"),
-			on("Integer").slots({ bad: "hidden", boxed: "shown" }).focus("boxed", "bsort").cursor("Integer[]"),
-			on("accepted").slots({ o1: "shown" }),
-			on("memory").bright("Integer[]"),
-			on("ascending").slots({ asc: "shown" }).focus("asc"),
-			on("pointers").slots({ loop: "shown" }).focus("loop", "swap", "close").cursor("i < j"),
-			on("boxing").slots({ p: "shown", o2: "shown" }).focus("p").sound("success"),
+			on("famous").focus("eq").cursor("=="),
+			on("literals").slots({ o1: "shown" }).focus("a", "b", "eq"),
+			on("runtime").slots({ src: "sub", o1: "hidden" }).focus("b").cursor("substring"),
+			on("false").slots({ o2: "shown" }).focus("eq").squiggle("a == b", { color: "red" }).sound("derp"),
+			on("Always").slots({ cmp: "equals", o2: "hidden", o3: "shown" }).cursor("equals").sound("whoosh"),
+			on("compareTo").slots({ ord: "shown" }).focus("ab", "pp").cursor("compareTo"),
+			on("negative").slots({ o4: "shown" }).focus("ab"),
+			on("zero").slots({ o5: "shown" }).focus("pp"),
+			on("sign").focus("ab", "pp"),
 		],
 	},
 })
 
 const builder = section("string-builder", {
 	transcript: `
-		Strings are immutable. So adding to a string in a loop builds a brand new string every time,
-		copying everything so far. Over n steps that's O of n squared work.
+		Strings are immutable, so plus equals in a loop copies the whole string every time.
+		That's O of n squared.
 
-		A \`StringBuilder\` keeps a growable buffer instead.
-		Appending is amortized constant time, so the whole loop is O of n.
+		A \`StringBuilder\` appends in amortized constant time, so the same loop is O of n.
 
-		It also edits in place. Reverse flips it, the usual way to reverse a string in Java.
-		\`setCharAt\` replaces one character.
-		\`deleteCharAt\` removes one, which is handy for backtracking when you undo your last choice.
-		And insert puts something at any index, though it shifts everything after it.
+		It also edits in place. Reverse flips it. \`deleteCharAt\` drops the last character,
+		which is exactly how you undo a choice in backtracking.
 		Call toString when you need a real String back.
 	`,
 	code: {
 		animation: stack(
-			line("s", 'String s = "";'),
-			line("cat", "for (int i = 0; i < 3; i++) s += i;     // O(n^2) copying"),
-			slot.optional("sb", line("sb", "var sb = new StringBuilder();")),
-			slot.optional("sb", line("app", "for (int i = 0; i < 3; i++) sb.append(i);  // O(n)")),
-			slot.optional("rev", line("rev", "sb.reverse();                      // 210")),
-			slot.optional("set", line("set", "sb.setCharAt(0, 'X');              // X10")),
-			slot.optional("del", line("del", "sb.deleteCharAt(sb.length() - 1);  // X1")),
-			slot.optional("ins", line("ins", "sb.insert(0, '#');                 // #X1")),
-			slot.optional("p", line("p", ["IO.println(sb.toString());", slot.optional("o", output("#X1"))])),
+			line("decl", slot("d", { slow: 'String s = "";', fast: "var sb = new StringBuilder();" })),
+			line("loop", [
+				"for (int i = 0; i < 5; i++) ",
+				slot("body", { slow: "s += i;          // O(n^2)", fast: "sb.append(i);    // O(n)" }),
+			]),
+			slot.optional("rev", line("rev", "sb.reverse();")),
+			slot.optional("del", line("del", "sb.deleteCharAt(sb.length() - 1);")),
+			slot.optional(
+				"p",
+				line("p", [
+					"IO.println(sb.toString());",
+					slot.optional("o1", output("01234")),
+					slot.optional("o2", output("43210")),
+					slot.optional("o3", output("4321")),
+				]),
+			),
 		),
 		flow: [
-			on("immutable").focus("s"),
-			on("copying").focus("cat").cursor("s += i").squiggle("O(n^2)", { color: "red" }),
-			on("growable").slots({ sb: "shown" }).focus("sb").cursor("StringBuilder"),
-			on("Appending").focus("app").cursor("sb.append"),
-			on("Reverse").nth(1).slots({ rev: "shown" }).focus("rev"),
-			on("setCharAt").slots({ set: "shown" }).focus("set"),
-			on("deleteCharAt").slots({ del: "shown" }).focus("del"),
-			on("insert").slots({ ins: "shown" }).focus("ins"),
-			on("toString").slots({ p: "shown", o: "shown" }).focus("p").cursor("toString"),
+			on("immutable").focus("decl", "loop").cursor("s += i"),
+			on("squared").squiggle("O(n^2)", { color: "red" }).sound("derp"),
+			on("StringBuilder").slots({ d: "fast", body: "fast" }).cursor("sb.append").sound("whoosh"),
+			on("place").slots({ p: "shown", o1: "shown" }).focus("loop", "p"),
+			on("Reverse").slots({ rev: "shown", o1: "hidden", o2: "shown" }).focus("rev", "p").sound("pop"),
+			on("deleteCharAt").slots({ del: "shown", o2: "hidden", o3: "shown" }).focus("del", "p").cursor("deleteCharAt"),
+			on("toString").focus("p").cursor("toString"),
 		],
 	},
 })
 
 const chars = section("chars-and-counts", {
 	transcript: `
-		Many string problems only use lowercase letters.
-		Then a plain array of twenty six ints beats a HashMap for counting.
+		When a problem promises lowercase letters, count with an int array of twenty six instead of a HashMap.
+		A char is secretly a number, so subtracting the char a gives zero for a, up to twenty five for z.
+		Banana has three a's, one b and two n's.
 
-		A char is really a number, so subtracting the char a gives zero for a, one for b, and so on up to twenty five.
-		That's your index. \`toCharArray\` hands you the characters to loop over.
-		Banana has three a's and two n's.
-
-		When input is messier, \`Character.isDigit\` and \`isLetter\` tell you what kind of character you have.
-
-		To turn a char array back into a string, use \`String.valueOf\`.
-		Sorting the characters first is also how you build a key for grouping anagrams.
+		Sort a word's letters and \`String.valueOf\` turns them back into a string.
+		That's a fingerprint for anagrams. Listen and silent match.
 	`,
 	code: {
 		animation: stack(
-			line("word", 'String word = "banana";'),
 			line("count", "int[] count = new int[26];"),
-			line("loop", "for (char c : word.toCharArray()) count[c - 'a']++;"),
+			line("loop", "for (char c : \"banana\".toCharArray()) count[c - 'a']++;"),
+			line("p", ['IO.println(count[0] + " " + count[1] + " " + count[13]);', slot.optional("o1", output("3 1 2"))]),
 			slot.optional(
-				"p",
-				line("p", ["IO.println(count[0] + \" \" + count['n' - 'a']);", slot.optional("o1", output("3 2"))]),
+				"cs",
+				line("cs", ['char[] cs = "', slot("w", { listen: "listen", silent: "silent" }), '".toCharArray();']),
 			),
-			slot.optional("dig", line("dig", ["IO.println(Character.isDigit('7'));", slot.optional("o2", output("true"))])),
-			slot.optional("dig", line("let", ["IO.println(Character.isLetter('7'));", slot.optional("o3", output("false"))])),
-			slot.optional("cs", line("cs", "char[] cs = word.toCharArray();")),
 			slot.optional("cs", line("sort", "Arrays.sort(cs);")),
-			slot.optional("cs", line("key", ["IO.println(String.valueOf(cs));", slot.optional("o4", output("aaabnn"))])),
+			slot.optional("cs", line("key", ["IO.println(String.valueOf(cs));", slot.optional("o2", output("eilnst"))])),
 		),
 		flow: [
-			on("lowercase").focus("word"),
-			on("twenty").nth(1).focus("count").bright("26"),
-			on("subtracting").focus("loop").cursor("c - 'a'"),
-			on("toCharArray").cursor("toCharArray", { nth: 1 }),
-			on("Banana").slots({ p: "shown", o1: "shown" }).focus("p"),
-			on("messier").slots({ dig: "shown", o2: "shown", o3: "shown" }).focus("dig", "let"),
-			on("turn").slots({ cs: "shown" }).focus("cs", "key").cursor("String.valueOf"),
-			on("anagrams").slots({ o4: "shown" }).focus("sort", "key"),
+			on("lowercase").focus("count").bright("26"),
+			on("secretly").focus("loop").cursor("c - 'a'"),
+			on("Banana").slots({ o1: "shown" }).focus("loop", "p").sound("pop"),
+			on("Sort").slots({ cs: "shown" }).focus("cs", "sort", "key").cursor("String.valueOf"),
+			on("fingerprint").slots({ o2: "shown" }).sound("pop"),
+			on("silent").slots({ w: "silent" }).focus("cs", "key").sound("success"),
 		],
 	},
 })
@@ -374,11 +421,12 @@ export default chapter(
 	"The DSA Toolkit",
 	[
 		group("dsa-toolkit-arrays", "Arrays and Collections", [arraysClass, asListSearch, collectionsClass]),
-		group("dsa-toolkit-sorting", "Sorting Your Way", [comparators, intervals, descending]),
-		group("dsa-toolkit-strings", "Strings and Chars", [builder, chars]),
+		group("dsa-toolkit-sorting", "Sorting Your Way", [comparators, sortingTraps]),
+		group("dsa-toolkit-strings", "Strings and Chars", [stringMethods, stringCompare, builder, chars]),
 	],
 	{
-		description: "Arrays and Collections helpers, comparators, descending sorts, StringBuilder and char counting",
+		description:
+			"Arrays and Collections helpers, comparators, sorting traps, String methods, StringBuilder and char counting",
 		order: 82,
 	},
 )

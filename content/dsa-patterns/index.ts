@@ -4,66 +4,69 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 
 const twoPointers = section("two-pointers", {
 	transcript: `
-		Reach for **two pointers** when the input is sorted and the problem asks about a pair,
-		like two numbers that add up to a target.
+		**Two pointers** start at both ends of a sorted array and walk toward each other.
+		Use them when a sorted input asks for a pair, like two numbers that add up to twelve.
 
-		Put one pointer at the left end and one at the right end. Look at the two values together.
-		If their total is too small, the only way to grow it is to move the left pointer inward.
-		If it's too big, move the right pointer inward instead. When it matches, stop.
+		One plus nine is ten. Too small, so left steps up. Eleven, still small, step up again.
+		Thirteen is too big, so right steps down. Eleven, left moves. Twelve. Found it, at three and four.
 
-		Every step rules out one element for good, so the pointers meet after at most n steps.
-		That's O of n time and O of one extra space, instead of O of n squared for trying every pair.
-		Here they stop at indexes two and three: four plus six is ten.
+		Each step rules out one element, so it's O of n, not O of n squared.
 	`,
 	code: {
 		animation: stack(
-			line("decl", "int[] a = { 1, 3, 4, 6, 8, 11 };   // sorted"),
-			line("tgt", "int target = 10;"),
-			line("init", "int lo = 0, hi = a.length - 1;"),
-			line("while", "while (lo < hi) {"),
-			line("sum", "    int sum = a[lo] + a[hi];"),
-			line("hit", "    if (sum == target) break;"),
-			line("small", "    if (sum < target) lo++;   // need a bigger sum"),
-			line("big", "    else hi--;                // need a smaller sum"),
+			line("decl", "int[] a = { 1, 2, 4, 5, 7, 9 };   // sorted"),
+			line("init", "int left = 0, right = a.length - 1;"),
+			line("while", "while (left < right) {"),
+			line("sum", "    int sum = a[left] + a[right];"),
+			line("print", [
+				"    IO.println(sum);",
+				slot.optional("o1", output("10")),
+				slot.optional("o2", output("11")),
+				slot.optional("o3", output("13")),
+				slot.optional("o4", output("11")),
+				slot.optional("o5", output("12")),
+			]),
+			line("hit", "    if (sum == 12) break;"),
+			line("small", "    if (sum < 12) left++;"),
+			line("big", "    else right--;"),
 			line("close", "}"),
-			slot.optional("p", line("p", ['IO.println(lo + " " + hi);', slot.optional("out", output("2 3"))])),
-			slot.optional("cx", line("cx", "// O(n) time, O(1) extra space")),
+			slot.optional("p", line("p", ['IO.println(left + " " + right);', slot.optional("out", output("3 4"))])),
 		),
 		flow: [
-			on("sorted").bright("// sorted"),
-			on("target").cursor("target", { nth: 1 }),
-			on("left").nth(1).cursor("lo = 0"),
-			on("right").nth(1).cursor("hi = a.length - 1"),
-			on("values").focus("sum"),
-			on("small").focus("small").cursor("lo++"),
-			on("big").focus("big").cursor("hi--"),
-			on("matches").focus("hit").cursor("break"),
-			on("meet").focus("while").cursor("lo < hi"),
-			on("squared").slots({ cx: "shown" }).focus("cx"),
-			on("indexes").slots({ p: "shown", out: "shown" }).focus("p"),
-			on("ten").sound("success"),
+			on("ends").focus("decl", "init").cursor("left = 0"),
+			on("sorted").nth(1).bright("// sorted"),
+			on("twelve").cursor("sum == 12"),
+			on("ten").slots({ o1: "shown" }).focus("sum", "print"),
+			on("small").nth(1).focus("small").cursor("left++").sound("pop"),
+			on("Eleven").nth(1).slots({ o1: "hidden", o2: "shown" }).focus("print"),
+			on("again").focus("small").cursor("left++").sound("pop"),
+			on("Thirteen").slots({ o2: "hidden", o3: "shown" }).focus("print"),
+			on("down").focus("big").cursor("right--").sound("pop"),
+			on("Eleven").nth(2).slots({ o3: "hidden", o4: "shown" }).focus("print"),
+			on("moves").focus("small").cursor("left++").sound("pop"),
+			on("Twelve").nth(2).slots({ o4: "hidden", o5: "shown" }).focus("print", "hit").cursor("break"),
+			on("Found").slots({ p: "shown", out: "shown" }).focus("p").sound("success"),
+			on("rules").focus("while").cursor("left < right"),
+			on("squared").focus.all(),
 		],
 	},
 })
 
 const readWrite = section("read-write-pointers", {
 	transcript: `
-		When a problem says **in place**, or asks you to remove items without a second array,
-		reach for a read pointer and a write pointer. It's the fast and slow idea: the fast one scans every element,
-		and the slow one marks where the next keeper goes.
+		Problems that say **in place**, like remove the duplicates and return the new length,
+		want two pointers moving the same way. \`read\` visits every element. \`write\` marks where the next keeper goes.
 
-		This array is sorted, so duplicates sit next to each other. Index zero always stays, so writing starts at one. Return zero early if the array is empty.
-		Whenever the reader finds a value different from the last one written, copy it to the write spot
-		and move the writer forward.
+		The array is sorted, so a repeat always equals the last keeper. Skip it.
+		Anything new is copied to write, and write steps forward.
 
-		At the end, the writer's position is the new length, four. Everything before it is unique;
-		whatever comes after is leftovers you ignore. One pass, O of n time, O of one extra space.
-		The same two speed trick, with one pointer moving twice as fast, also finds cycles in linked lists.
+		Write ends at four, the new length. The first four slots are unique, and the rest is leftovers.
+		One pass, and no extra space.
 	`,
 	code: {
 		animation: stack(
-			line("decl", "int[] a = { 1, 1, 2, 3, 3, 3, 5 };   // sorted"),
-			line("init", "int write = 1;          // a[0] stays; guard empty input first"),
+			line("decl", "int[] a = { 1, 1, 2, 3, 3, 5 };   // sorted"),
+			line("init", "int write = 1;   // a[0] stays"),
 			line("for", "for (int read = 1; read < a.length; read++) {"),
 			line("if", "    if (a[read] != a[write - 1]) {"),
 			line("copy", "        a[write] = a[read];"),
@@ -73,237 +76,229 @@ const readWrite = section("read-write-pointers", {
 			slot.optional("p1", line("p1", ["IO.println(write);", slot.optional("o1", output("4"))])),
 			slot.optional(
 				"p2",
-				line("p2", [
-					"IO.println(Arrays.toString(Arrays.copyOf(a, write)));",
-					slot.optional("o2", output("[1, 2, 3, 5]")),
-				]),
+				line("p2", ["IO.println(Arrays.toString(a));", slot.optional("o2", output("[1, 2, 3, 5, 3, 5]"))]),
 			),
-			slot.optional("cx", line("cx", "// O(n) time, O(1) extra space")),
 		),
 		flow: [
 			on("place").focus("decl"),
-			on("read").nth(1).cursor("read = 1"),
-			on("write").nth(1).cursor("write = 1"),
-			on("fast").nth(2).focus("for"),
-			on("slow").nth(2).focus("init"),
-			on("duplicates").bright("1, 1, 2, 3, 3, 3, 5"),
-			on("zero").nth(1).focus("init").cursor("// a[0] stays"),
-			on("empty").cursor("guard empty input first"),
-			on("different").focus("if").cursor("!="),
-			on("copy").focus("copy", "inc"),
-			on("length").slots({ p1: "shown", o1: "shown" }).focus("p1"),
-			on("unique").slots({ p2: "shown", o2: "shown" }).focus("p2"),
-			on("pass").slots({ cx: "shown" }).focus("cx"),
-			on("cycles").focus.all(),
+			on("read").nth(1).focus("for").cursor("read = 1"),
+			on("write").nth(1).focus("init").cursor("write = 1"),
+			on("repeat").focus("if").cursor("a[write - 1]"),
+			on("Skip").squiggle("!=").sound("skip"),
+			on("copied").focus("copy").cursor("a[write] = a[read]"),
+			on("forward").focus("inc").cursor("write++").sound("pop"),
+			on("ends").slots({ p1: "shown", o1: "shown" }).focus("p1"),
+			on("unique").slots({ p2: "shown", o2: "shown" }).focus("p2").sound("success"),
+			on("pass").focus.all(),
 		],
 	},
 })
 
 const variableWindow = section("variable-window", {
 	transcript: `
-		Signals for a **sliding window**: a contiguous substring or subarray, plus a word like longest, shortest,
-		or at most. The window is the stretch between two indexes, left and right.
+		A **sliding window** is a stretch of the input that grows on the right and shrinks on the left.
+		Reach for it when you see substring or subarray, plus longest, shortest or at most.
 
-		The template has two moves. Grow the window by stepping right forward and counting the new character.
-		Then, while the window breaks the rule, shrink it from the left. Here the rule is no repeats,
-		so we shrink until the new character's count drops back to one. Now the window is valid again,
-		so record its size.
+		Longest stretch with no repeated letter: the window grows to a b c.
+		Then another a arrives and breaks the rule. Left moves up until the extra a is gone, leaving b c a.
 
-		An int array of one hundred twenty eight slots covers ASCII. For other characters, use a HashMap
-		from character to count instead. Each index enters and leaves the window once,
-		so it's O of n time even with the inner loop. For this string the answer is three.
+		Each letter enters once and leaves once, so it's O of n. The answer is three.
 	`,
 	code: {
 		animation: stack(
 			line("s", 'String s = "abcabcbb";'),
-			line("cnt", "int[] count = new int[128];   // ASCII; else a HashMap"),
+			line("cnt", "int[] count = new int[128];   // ASCII"),
 			line("init", "int best = 0, left = 0;"),
 			line("for", "for (int right = 0; right < s.length(); right++) {"),
 			line("c", "    char c = s.charAt(right);"),
-			line("inc", "    count[c]++;                        // grow"),
-			line("while", "    while (count[c] > 1) {             // shrink"),
-			line("dec", "        count[s.charAt(left++)]--;"),
-			line("c1", "    }"),
+			line("inc", "    count[c]++;"),
+			line("while", "    while (count[c] > 1)"),
+			line("shrink", "        count[s.charAt(left++)]--;"),
+			line("print", [
+				"    IO.println(s.substring(left, right + 1));",
+				slot.optional("o1", output("abc")),
+				slot.optional("o2", output("bca")),
+			]),
 			line("best", "    best = Math.max(best, right - left + 1);"),
-			line("c2", "}"),
+			line("close", "}"),
 			slot.optional("p", line("p", ["IO.println(best);", slot.optional("out", output("3"))])),
-			slot.optional("cx", line("cx", "// O(n): each index enters and leaves once")),
 		),
 		flow: [
-			on("contiguous").bright('"abcabcbb"'),
-			on("left").nth(1).cursor("left = 0"),
-			on("right").nth(1).cursor("right = 0"),
-			on("Grow").focus("for", "c", "inc").cursor("count[c]++"),
-			on("shrink").nth(1).focus("while", "dec").cursor("left++"),
-			on("repeats").cursor("count[c] > 1"),
-			on("record").focus("best").cursor("right - left + 1"),
-			on("hundred").focus("cnt").cursor("new int[128]"),
-			on("HashMap").bright("HashMap"),
-			on("enters").slots({ cx: "shown" }).focus("cx"),
-			on("three").slots({ p: "shown", out: "shown" }).focus("p"),
+			on("grows").nth(1).focus("for", "inc").cursor("right++"),
+			on("shrinks").focus("while", "shrink").cursor("left++"),
+			on("substring").nth(1).focus("s"),
+			on("repeated").focus("while").cursor("count[c] > 1"),
+			on("grows").nth(2).slots({ o1: "shown" }).focus("inc", "print").cursor("count[c]++"),
+			on("breaks").slots({ o1: "hidden" }).focus("while").squiggle("count[c] > 1", { color: "red" }).sound("derp"),
+			on("left").nth(2).focus("shrink").cursor("left++").sound("whoosh"),
+			on("leaving").slots({ o2: "shown" }).focus("print"),
+			on("enters").focus("best").cursor("right - left + 1"),
+			on("answer").slots({ p: "shown", out: "shown" }).focus("p").sound("success"),
 		],
 	},
 })
 
 const fixedWindow = section("fixed-window", {
 	transcript: `
-		Sometimes the window size is given: the best sum, average or count over every k consecutive elements.
-		Then the window never grows or shrinks. It just slides.
+		When the window has a fixed size k, like every three days in a row, don't add up each window from scratch.
+		Slide it: one element comes in on the right, and one drops off the left.
 
-		Add up the first k values once. After that, each slide is one addition and one subtraction:
-		bring in the element entering on the right, and drop the one falling off the left,
-		which sits exactly k places back.
+		The first window sums to eight. Slide: plus one, minus two, that's seven.
+		Plus three, minus one, nine. Plus two, minus five, six.
 
-		Recomputing every window from scratch would cost O of n times k.
-		Sliding costs O of n, with O of one extra space. The windows here sum to eight, seven, nine and six,
-		so the best is nine.
+		That's O of n instead of O of n times k. The best is nine.
 	`,
 	code: {
 		animation: stack(
 			line("a", "int[] a = { 2, 1, 5, 1, 3, 2 };"),
 			line("k", "int k = 3, sum = 0;"),
-			line("first", "for (int i = 0; i < k; i++) sum += a[i];   // first window"),
+			line("first", "for (int i = 0; i < k; i++) sum += a[i];"),
 			line("best", "int best = sum;"),
 			line("for", "for (int i = k; i < a.length; i++) {"),
-			line("slide", "    sum += a[i] - a[i - k];   // add new, drop old"),
+			line("slide", "    sum += a[i] - a[i - k];   // in, out"),
+			line("print", [
+				"    IO.println(sum);",
+				slot.optional("o1", output("7")),
+				slot.optional("o2", output("9")),
+				slot.optional("o3", output("6")),
+			]),
 			line("max", "    best = Math.max(best, sum);"),
 			line("close", "}"),
 			slot.optional("p", line("p", ["IO.println(best);", slot.optional("out", output("9"))])),
-			slot.optional("cx", line("cx", "// O(n) time, O(1) space; recomputing is O(n*k)")),
 		),
 		flow: [
-			on("given").cursor("k = 3"),
-			on("consecutive").bright("2, 1, 5"),
-			on("first").nth(1).focus("first", "best"),
-			on("addition").focus("for", "slide", "max"),
-			on("entering").cursor("a[i]", { nth: 2 }),
-			on("falling").cursor("a[i - k]"),
-			on("scratch").slots({ cx: "shown" }).focus("cx"),
-			on("eight").slots({ p: "shown", out: "shown" }).focus("p"),
+			on("fixed").focus("k").cursor("k = 3"),
+			on("scratch").focus("first"),
+			on("Slide").nth(1).focus("for", "slide"),
+			on("comes").cursor("a[i] -"),
+			on("drops").cursor("a[i - k]"),
+			on("eight").focus("first", "best").cursor("sum += a[i]"),
+			on("seven").slots({ o1: "shown" }).focus("slide", "print").sound("pop"),
+			on("nine").nth(1).slots({ o1: "hidden", o2: "shown" }).focus("slide", "print", "max").sound("pop"),
+			on("six").slots({ o2: "hidden", o3: "shown" }).focus("slide", "print").sound("pop"),
+			on("times").focus.all(),
+			on("nine").nth(2).slots({ p: "shown", out: "shown" }).focus("p").sound("success"),
 		],
 	},
 })
 
 const prefixSums = section("prefix-sums", {
 	transcript: `
-		When you'll be asked for the sum of many ranges in the same array, build a **prefix sum** array first.
-		Entry i holds the total of everything before index i, so it's one longer than the input and starts at zero.
+		A **prefix sum** answers lots of range sum questions fast.
+		Build an array one longer than the input, starting at zero, where each entry is the total so far.
+		Here that's zero, three, four, eight, up to twenty three.
 
-		Then the sum from index l to index r, inclusive, is a single subtraction:
-		the prefix at r plus one, minus the prefix at l. Everything before l cancels out.
+		The sum from index two to four is the entry after four, minus the entry at two.
+		Fourteen minus four is ten.
 
-		Here, indexes two through four hold four, one and five, which is ten.
-		Building costs O of n once, and every query after that is O of one.
-		For large values, store the prefix sums as long so they can't overflow.
+		Building costs O of n once. Every query after that is O of one.
+		Switch to a long array if the totals could overflow.
 	`,
 	code: {
 		animation: stack(
 			line("a", "int[] a = { 3, 1, 4, 1, 5, 9 };"),
 			line("pre", "int[] pre = new int[a.length + 1];   // pre[0] = 0"),
-			line("build", "for (int i = 0; i < a.length; i++) pre[i + 1] = pre[i] + a[i];"),
-			slot.optional("lr", line("lr", "int l = 2, r = 4;")),
+			line("for", "for (int i = 0; i < a.length; i++)"),
+			line("build", "    pre[i + 1] = pre[i] + a[i];"),
 			slot.optional(
-				"q",
-				line("q", ["IO.println(pre[r + 1] - pre[l]);   // a[l..r]", slot.optional("out", output("10"))]),
+				"show",
+				line("show", ["IO.println(Arrays.toString(pre));", slot.optional("o1", output("[0, 3, 4, 8, 9, 14, 23]"))]),
 			),
-			slot.optional("cx", line("cx", "// build O(n), each query O(1); use long[] for big sums")),
+			slot.optional("lr", line("lr", "int l = 2, r = 4;")),
+			slot.optional("q", line("q", ["IO.println(pre[r + 1] - pre[l]);", slot.optional("o2", output("10"))])),
 		),
 		flow: [
-			on("ranges").focus("a"),
-			on("prefix").nth(1).focus("pre", "build"),
-			on("longer").cursor("a.length + 1"),
-			on("zero").cursor("// pre[0] = 0"),
-			on("inclusive").slots({ lr: "shown", q: "shown" }).focus("lr", "q"),
-			on("subtraction").cursor("pre[r + 1] - pre[l]"),
-			on("cancels").cursor("pre[l]", { nth: 1 }),
-			on("ten").slots({ out: "shown" }).sound("success"),
-			on("Building").slots({ cx: "shown" }).focus("cx"),
-			on("overflow").bright("long[]"),
+			on("range").focus("a"),
+			on("longer").focus("pre").cursor("a.length + 1"),
+			on("zero").nth(1).cursor("// pre[0] = 0"),
+			on("total").focus("for", "build").cursor("pre[i] + a[i]"),
+			on("Here").slots({ show: "shown", o1: "shown" }).focus("show"),
+			on("index").slots({ lr: "shown" }).focus("lr"),
+			on("minus").nth(1).slots({ q: "shown" }).focus("q").cursor("pre[r + 1] - pre[l]"),
+			on("Fourteen").slots({ o2: "shown" }).sound("success"),
+			on("Building").focus("for", "build"),
+			on("query").focus("q"),
+			on("overflow").focus.all(),
 		],
 	},
 })
 
 const subarraySum = section("subarray-sum-k", {
 	transcript: `
-		Prefix sums get stronger when you pair them with a HashMap. Count the subarrays that add up to k.
-		Negative numbers rule out a sliding window here, because growing a window might shrink its sum.
+		To **count** the subarrays that add up to k, pair prefix sums with a HashMap.
+		This handles negative numbers, which break a sliding window.
 
-		Keep a running sum. A subarray ending at this element sums to k exactly when some earlier prefix
-		equalled the running sum minus k. So the map counts how many times each prefix sum has appeared.
-		Seed it with zero seen once, for the empty prefix, so subarrays starting at index zero count too.
+		If the running sum is four and k is three, every earlier prefix sum of one closes a match.
+		So the map counts how often each prefix sum appeared, seeded with zero once for the empty prefix.
 
-		At each element, add the count for sum minus k, then record the current sum with merge.
-		One pass, O of n time and O of n space. This array has three such subarrays.
+		One pass, O of n time and space. There are three matches here.
 	`,
 	code: {
 		animation: stack(
-			line("a", "int[] a = { 1, 2, 1, -1, 2 };"),
+			line("decl", "int[] a = { 1, 2, 1, -1, 2 };"),
 			line("k", "int k = 3, sum = 0, count = 0;"),
 			line("map", "Map<Integer, Integer> seen = new HashMap<>();"),
-			line("seed", "seen.put(0, 1);                      // the empty prefix"),
+			line("seed", "seen.put(0, 1);   // empty prefix"),
 			line("for", "for (int x : a) {"),
 			line("add", "    sum += x;"),
 			line("look", "    count += seen.getOrDefault(sum - k, 0);"),
 			line("merge", "    seen.merge(sum, 1, Integer::sum);"),
 			line("close", "}"),
-			slot.optional("p", line("p", ["IO.println(count);", slot.optional("out", output("3"))])),
-			slot.optional("cx", line("cx", "// O(n) time, O(n) space; negatives are fine")),
+			slot.optional("ps", line("ps", ["IO.println(seen);", slot.optional("o1", output("{0=1, 1=1, 3=2, 4=1, 5=1}"))])),
+			slot.optional("p", line("p", ["IO.println(count);", slot.optional("o2", output("3"))])),
 		),
 		flow: [
+			on("count").nth(1).focus("k", "look").cursor("count +="),
 			on("HashMap").focus("map").cursor("HashMap"),
-			on("Negative").cursor("-1"),
-			on("running").nth(1).focus("add"),
+			on("negative").focus("decl").cursor("-1"),
+			on("running").focus("add").cursor("sum += x"),
 			on("earlier").focus("look").cursor("sum - k"),
-			on("counts").bright("Map<Integer, Integer>"),
-			on("Seed").focus("seed").cursor("put(0, 1)"),
-			on("record").focus("merge").cursor("merge"),
-			on("pass").slots({ cx: "shown" }).focus("cx"),
-			on("three").slots({ p: "shown", out: "shown" }).focus("p"),
+			on("often").focus("merge").cursor("merge"),
+			on("seeded").focus("seed").cursor("put(0, 1)"),
+			on("pass").slots({ ps: "shown", o1: "shown" }).focus("ps"),
+			on("matches").slots({ p: "shown", o2: "shown" }).focus("p").sound("success"),
 		],
 	},
 })
 
 const monotonicStack = section("monotonic-stack", {
 	transcript: `
-		For each element, find the next greater one to its right. Signals like next greater, next smaller,
-		or how many days until a warmer day point to a **monotonic stack**.
+		Next greater element, or days until a warmer day? Reach for a **monotonic stack**.
+		It holds the indexes still waiting for an answer.
 
-		Walk left to right, keeping a stack of indexes whose answers are still unknown.
-		Their values never increase from bottom to top. When a new value is bigger than the one on top,
-		it's that element's answer, so pop it and fill it in. Keep popping while that holds, then push the new index.
+		Walk left to right. While the new value beats the one on top, pop it and fill in its answer.
+		Then push the new index.
 
-		Anything left on the stack never found a greater value, so it keeps minus one.
-		As always, an ArrayDeque makes the stack.
-		Each index is pushed once and popped at most once, so it's O of n overall.
+		Here, four arrives and settles both twos at once. Three never meets anyone bigger, so it keeps minus one.
+		Each index goes on and comes off at most once, so it's O of n.
 	`,
 	code: {
 		animation: stack(
 			line("a", "int[] a = { 2, 1, 2, 4, 3 };"),
 			line("next", "int[] next = new int[a.length];"),
-			line("fill", "Arrays.fill(next, -1);                    // no greater element"),
-			line("stack", "Deque<Integer> stack = new ArrayDeque<>();  // indexes"),
+			line("fill", "Arrays.fill(next, -1);"),
+			line("stack", "Deque<Integer> stack = new ArrayDeque<>();   // indexes"),
 			line("for", "for (int i = 0; i < a.length; i++) {"),
-			line("while", "    while (!stack.isEmpty() && a[stack.peek()] < a[i]) {"),
+			line("while", "    while (!stack.isEmpty() && a[stack.peek()] < a[i])"),
 			line("pop", "        next[stack.pop()] = a[i];"),
-			line("c1", "    }"),
 			line("push", "    stack.push(i);"),
-			line("c2", "}"),
+			line("close", "}"),
 			slot.optional(
 				"p",
 				line("p", ["IO.println(Arrays.toString(next));", slot.optional("out", output("[4, 2, 4, -1, -1]"))]),
 			),
-			slot.optional("cx", line("cx", "// O(n): each index pushed and popped at most once")),
 		),
 		flow: [
-			on("greater").nth(1).focus("a"),
-			on("monotonic").focus("stack"),
-			on("indexes").cursor("// indexes"),
-			on("bigger").focus("while").cursor("a[stack.peek()] < a[i]"),
-			on("pop").nth(1).focus("pop").cursor("stack.pop()"),
-			on("push").nth(1).focus("push").cursor("stack.push(i)"),
-			on("minus").focus("fill").cursor("-1").slots({ p: "shown", out: "shown" }),
-			on("ArrayDeque").cursor("ArrayDeque"),
-			on("overall").slots({ cx: "shown" }).focus("cx"),
+			on("greater").focus("a", "next"),
+			on("monotonic").focus("stack").cursor("ArrayDeque"),
+			on("indexes").nth(1).cursor("// indexes"),
+			on("Walk").focus("for"),
+			on("beats").focus("while").cursor("a[stack.peek()] < a[i]"),
+			on("pop").focus("pop").cursor("stack.pop()").sound("pop"),
+			on("push").focus("push").cursor("stack.push(i)"),
+			on("settles").slots({ p: "shown", out: "shown" }).focus("p").sound("whoosh"),
+			on("minus").focus("fill").cursor("-1"),
+			on("comes").focus.all(),
 		],
 	},
 })
@@ -318,7 +313,7 @@ export default chapter(
 		group("dsa-pat-stack", "Monotonic Stack", [monotonicStack]),
 	],
 	{
-		description: "Two pointers, sliding windows, prefix sums and monotonic stacks as reusable templates",
+		description: "Two pointers, sliding windows, prefix sums and monotonic stacks",
 		order: 84,
 	},
 )

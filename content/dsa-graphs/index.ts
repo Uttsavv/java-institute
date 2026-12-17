@@ -1,197 +1,180 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { chapter, empty, group, line, on, output, section, slot, stack } from "@/lib/content"
 
 // Not in the book: added for DSA practice. Lesson text and examples are original.
 
 const representation = section("graph-representation", {
 	transcript: `
-		Graph problems usually hand you an **edge list**: an array of pairs, where each pair connects two nodes.
-		Scanning that whole array every time you want one node's neighbors is slow.
+		Graph problems usually hand you an **edge list**: pairs of nodes that are connected.
+		That's awkward when you want one node's neighbors, because you'd scan every pair.
 
-		So the first move is almost always to build an **adjacency list**. Make one empty list per node.
-		Then for every edge, add each end to the other end's list. An undirected graph needs both directions.
-		Printing it shows node zero next to one and two, node one next to zero and three, and so on.
-		Building it costs O of V plus E.
+		So build an **adjacency list** first, with one list per node.
+		Walk the edges and add each end to the other's list. The graph is undirected, so every edge goes both ways.
 
-		Grids are graphs too, just implicit ones. A cell's neighbors are up, down, left and right.
-		Two small direction arrays, \`dr\` and \`dc\`, let one loop visit all four. Just check the bounds before you use a neighbor.
+		Print it. Node zero's neighbors are one and two.
+		Building costs O of V plus E, and after that, neighbors are one lookup away.
 	`,
 	code: {
 		animation: stack(
-			line("n", "int n = 4;"),
 			line("edges", "int[][] edges = { {0, 1}, {0, 2}, {1, 3} };"),
-			slot.optional("build", line("adj", "List<List<Integer>> adj = new ArrayList<>();")),
-			slot.optional("build", line("init", "for (int i = 0; i < n; i++) adj.add(new ArrayList<>());")),
-			slot.optional("build", line("for", "for (int[] e : edges) {")),
-			slot.optional("build", line("ab", "    adj.get(e[0]).add(e[1]);")),
-			slot.optional("build", line("ba", "    adj.get(e[1]).add(e[0]);   // undirected: both ways")),
-			slot.optional("build", line("forEnd", "}")),
-			slot.optional(
-				"print",
-				line("print", ["IO.println(adj);  // O(V + E)", slot.optional("out", output("[[1, 2], [0, 3], [0], [1]]"))]),
-			),
-			slot.optional("grid", line("gc", "// grid: neighbors of (r, c) are (r + dr[k], c + dc[k])")),
-			slot.optional("grid", line("dr", "int[] dr = { -1, 1, 0, 0 };   // up, down, left, right")),
-			slot.optional("grid", line("dc", "int[] dc = { 0, 0, -1, 1 };")),
+			line("adj", "List<List<Integer>> adj = new ArrayList<>();"),
+			line("init", "for (int i = 0; i < 4; i++) adj.add(new ArrayList<>());"),
+			line("for", "for (int[] e : edges) {"),
+			line("ab", "    adj.get(e[0]).add(e[1]);"),
+			line("ba", "    adj.get(e[1]).add(e[0]);    // undirected"),
+			line("forEnd", "}"),
+			slot.optional("p1", line("p1", ["IO.println(adj);", slot.optional("o1", output("[[1, 2], [0, 3], [0], [1]]"))])),
+			slot.optional("p2", line("p2", ["IO.println(adj.get(0));", slot.optional("o2", output("[1, 2]"))])),
 		),
 		flow: [
 			on("edge").nth(1).focus("edges"),
-			on("adjacency").slots({ build: "shown" }).focus("adj"),
-			on("empty").focus("init"),
-			on("every").nth(2).focus("for", "ab", "ba"),
+			on("scan").bright("{0, 1}").bright("{0, 2}").bright("{1, 3}").sound("derp"),
+			on("adjacency").focus("adj", "init"),
+			on("Walk").focus("for", "ab", "ba"),
 			on("undirected").focus("ba").cursor("undirected"),
-			on("Printing").slots({ print: "shown", out: "shown" }).focus("print"),
-			on("Grids").slots({ grid: "shown" }).focus("gc", "dr", "dc"),
-			on("direction").nth(2).bright("dr[k]"),
-			on("bounds").focus.all(),
+			on("Print").slots({ p1: "shown", o1: "shown" }).focus("p1"),
+			on("neighbors").nth(2).slots({ p2: "shown", o2: "shown" }).focus("p2"),
+			on("lookup").focus.all().sound("success"),
+		],
+	},
+})
+
+const gridGraphs = section("grid-graphs", {
+	transcript: `
+		Grids are graphs in disguise. Each cell is a node, and its neighbors are the cells up, down, left and right.
+		There's no edge list to build.
+
+		Keep two **direction arrays**. The same index in both is one move, so a single loop visits all four neighbors.
+
+		The trap is the border. From the top left corner, the first move goes up to row minus one, and Java throws.
+		Check the **bounds** first, and only the two real neighbors get touched.
+	`,
+	code: {
+		animation: stack(
+			line("dr", "int[] dr = { -1, 1, 0, 0 };     // up down left right"),
+			line("dc", "int[] dc = { 0, 0, -1, 1 };"),
+			line("grid", "int[][] grid = new int[3][3];"),
+			line("start", "int r = 0, c = 0;               // top left"),
+			line("for", "for (int k = 0; k < 4; k++) {"),
+			line("nb", "    int nr = r + dr[k], nc = c + dc[k];"),
+			slot.optional("bounds", line("bounds", "    if (nr < 0 || nc < 0 || nr >= 3 || nc >= 3) continue;")),
+			line("touch", "    grid[nr][nc]++;"),
+			line("forEnd", "}"),
+			line("print", [
+				"IO.println(Arrays.deepToString(grid));",
+				slot.optional("o1", output("ArrayIndexOutOfBoundsException")),
+				slot.optional("o2", output("[[0, 1, 0], [1, 0, 0], [0, 0, 0]]")),
+			]),
+		),
+		flow: [
+			on("disguise").focus("grid"),
+			on("direction").focus("dr", "dc").cursor("up down left right"),
+			on("index").bright("-1, 1, 0, 0").bright("0, 0, -1, 1"),
+			on("loop").focus("for", "nb").cursor("dr[k]"),
+			on("border").focus("start", "nb"),
+			on("corner").cursor("top left"),
+			on("minus").focus("nb", "touch").squiggle("grid[nr][nc]++"),
+			on("throws").slots({ o1: "shown" }).focus("print").sound("derp"),
+			on("bounds").slots({ bounds: "shown", o1: "hidden" }).focus("bounds").sound("whoosh"),
+			on("touched").slots({ o2: "shown" }).focus("print").sound("success"),
 		],
 	},
 })
 
 const bfs = section("bfs-shortest-path", {
 	transcript: `
-		When a problem asks for the **shortest** path and every step costs the same, reach for breadth first search.
-		It explores in rings: everything one step away, then two steps, and so on.
-		So the first time you reach a cell, you got there by a shortest route.
+		When every step costs the same, **breadth first search** finds the shortest path.
+		It spreads like a ripple, one step at a time, so the first visit to a cell is a shortest route.
 
-		Use an \`ArrayDeque\` as the queue. Offer at the back, poll from the front.
-		Here the distance grid doubles as the visited array, with minus one meaning unvisited.
+		Use an \`ArrayDeque\` as the queue: offer at the back, poll from the front.
+		In the distance grid, minus one means unseen.
 
-		The key detail: mark a cell visited the moment you **enqueue** it, not when you take it out.
-		Otherwise the same cell can be added many times.
-
-		For this three by three maze the answer is four. If the corner were unreachable, it would stay minus one.
-		Each cell enters the queue at most once, so it's O of rows times columns.
+		The gotcha: mark a cell when you **enqueue** it, not when you poll it, or you get duplicates.
+		The far corner is six steps away.
 	`,
 	code: {
 		animation: stack(
-			line("g", "int[][] g = { {0, 0, 1}, {1, 0, 1}, {1, 0, 0} };  // 1 = wall"),
-			line("rc", "int R = g.length, C = g[0].length;"),
-			line("dist", "int[][] dist = new int[R][C];"),
-			line("fill", "for (int[] row : dist) Arrays.fill(row, -1);  // unvisited"),
-			line("q", "ArrayDeque<int[]> q = new ArrayDeque<>();"),
+			line("dist", "int[][] dist = new int[4][4];"),
+			line("fill", "for (int[] row : dist) Arrays.fill(row, -1);"),
+			line("q", "var q = new ArrayDeque<int[]>();"),
 			line("start", "q.offer(new int[] { 0, 0 }); dist[0][0] = 0;"),
 			line("while", "while (!q.isEmpty()) {"),
 			line("poll", "    int[] cur = q.poll();"),
-			line("k", "    for (int k = 0; k < 4; k++) {           // dr, dc as before"),
+			line("k", "    for (int k = 0; k < 4; k++) {"),
 			line("nb", "        int r = cur[0] + dr[k], c = cur[1] + dc[k];"),
-			line("oob", "        if (r < 0 || c < 0 || r >= R || c >= C) continue;"),
+			line("oob", "        if (r < 0 || c < 0 || r > 3 || c > 3) continue;"),
 			line("skip", "        if (g[r][c] == 1 || dist[r][c] != -1) continue;"),
-			line("mark", "        dist[r][c] = dist[cur[0]][cur[1]] + 1;  // mark now"),
+			line("mark", "        dist[r][c] = dist[cur[0]][cur[1]] + 1;"),
 			line("push", "        q.offer(new int[] { r, c });"),
 			line("kEnd", "    }"),
 			line("wEnd", "}"),
-			line("ans", ["IO.println(dist[R - 1][C - 1]);  // O(R * C)", slot.optional("out", output("4"))]),
+			line("ans", ["IO.println(dist[3][3]);", slot.optional("out", output("6"))]),
 		),
 		flow: [
-			on("shortest").nth(1).focus("g"),
-			on("rings").focus("while", "poll"),
+			on("breadth").focus("q", "while", "poll"),
+			on("ripple").focus("k", "nb"),
 			on("ArrayDeque").focus("q").cursor("ArrayDeque"),
-			on("Offer").cursor("offer"),
-			on("poll").nth(1).focus("poll").cursor("poll"),
-			on("doubles").focus("dist", "fill").bright("-1"),
-			on("enqueue").focus("mark", "push").cursor("mark now"),
-			on("Otherwise").focus("skip"),
-			on("maze").slots({ out: "shown" }).focus("ans").sound("success"),
-			on("unreachable").bright("dist[R - 1][C - 1]"),
-			on("rows").focus.all(),
+			on("offer").nth(1).focus("start", "push").cursor("q.offer"),
+			on("poll").nth(1).focus("poll").cursor("q.poll()"),
+			on("distance").focus("dist", "fill").bright("Arrays.fill(row, -1)"),
+			on("gotcha").focus("skip", "mark"),
+			on("enqueue").focus("mark", "push").cursor("dist[r][c] ="),
+			on("duplicates").bright("dist[r][c] != -1").sound("derp"),
+			on("six").slots({ out: "shown" }).focus("ans").sound("success"),
 		],
 	},
 })
 
 const dfs = section("dfs-islands", {
 	transcript: `
-		Depth first search goes as deep as it can down one path before backing up.
-		Recursion gives you that for free, because the call stack remembers where to return.
+		**Depth first search** charges down one path until it hits a dead end, then backs up.
+		Recursion does that for free.
 
-		The classic use is counting **islands**: groups of connected land cells. Scan every cell.
-		When you hit land, count one island, then call \`sink\` to flood the whole island so it never gets counted again.
+		The classic job is counting **islands**. Scan every cell. On land, count one and **sink** the whole island,
+		so it's never counted twice.
 
-		Inside \`sink\`, bail out if you're off the grid or not on land.
-		Otherwise mark the cell, here by overwriting it with water, and recurse in all four directions.
-		Mutating the input is a common trick. Use a separate boolean array if you must keep the grid.
+		The sink method stops off the map or on water. Otherwise it floods the cell and recurses four ways. Three islands.
 
-		This map has two islands. Each cell is handled a constant number of times, so it's O of rows times columns.
-		One caution: a huge grid can make the recursion deep enough to overflow the stack.
+		The gotcha: a huge island can overflow the stack. Then use an \`ArrayDeque\` as your own stack.
 	`,
 	code: {
 		animation: stack(
-			line("sig", "int islands(char[][] g) {"),
-			line("count", "    int count = 0;"),
-			line("r", "    for (int r = 0; r < g.length; r++)"),
-			line("c", "        for (int c = 0; c < g[0].length; c++)"),
-			line("hit", "            if (g[r][c] == '1') { count++; sink(g, r, c); }"),
-			line("ret", "    return count;"),
-			line("end", "}"),
-			line("sink", "void sink(char[][] g, int r, int c) {"),
-			line("oob", "    if (r < 0 || c < 0 || r >= g.length || c >= g[0].length) return;"),
-			line("land", "    if (g[r][c] != '1') return;"),
-			line("mark", "    g[r][c] = '0';                         // mark visited"),
-			line("rec", "    for (int k = 0; k < 4; k++) sink(g, r + dr[k], c + dc[k]);"),
-			line("sinkEnd", "}"),
-			line("use", ["IO.println(islands(map));  // rows 110, 100, 011", slot.optional("out", output("2"))]),
+			line("m1", 'char[][] map = { "11001".toCharArray(),'),
+			line("m2", '                 "10011".toCharArray(),'),
+			line("m3", '                 "00100".toCharArray() };'),
+			slot("part", {
+				scan: stack(
+					line("sig", "int islands(char[][] g) {"),
+					line("count", "    int count = 0;"),
+					line("r", "    for (int r = 0; r < g.length; r++)"),
+					line("c", "        for (int c = 0; c < g[0].length; c++)"),
+					line("hit", "            if (g[r][c] == '1') { count++; sink(g, r, c); }"),
+					line("ret", "    return count;"),
+					line("end", "}"),
+				),
+				sink: stack(
+					line("ssig", "void sink(char[][] g, int r, int c) {"),
+					line("oob1", "    if (r < 0 || c < 0 || r >= g.length) return;"),
+					line("oob2", "    if (c >= g[0].length || g[r][c] != '1') return;"),
+					line("mark", "    g[r][c] = '0';"),
+					line("rec", "    for (int k = 0; k < 4; k++)"),
+					line("rec2", "        sink(g, r + dr[k], c + dc[k]);"),
+					line("send", "}"),
+				),
+			}),
+			line("use", ["IO.println(islands(map));", slot.optional("out", output("3"))]),
 		),
 		flow: [
-			on("deep").nth(1).focus("rec"),
-			on("islands").nth(1).focus("sig"),
+			on("Depth").focus.all(),
+			on("islands").nth(1).focus("m1", "m2", "m3"),
 			on("Scan").focus("r", "c"),
-			on("land").nth(2).focus("hit").cursor("count++"),
-			on("flood").cursor("sink(g, r, c)"),
-			on("bail").focus("oob", "land"),
-			on("overwriting").focus("mark").cursor("'0'"),
-			on("recurse").focus("rec"),
-			on("Mutating").bright("'0'"),
-			on("map").slots({ out: "shown" }).focus("use").sound("success"),
-			on("caution").focus("rec").sound("derp"),
-		],
-	},
-})
-
-const components = section("dfs-iterative-components", {
-	transcript: `
-		On a general graph, the same idea counts **connected components**.
-		And if recursion depth worries you, replace the call stack with your own.
-
-		An \`ArrayDeque\` works as a stack too: \`push\` and \`pop\` both use the front.
-		For each node not yet seen, start a new component and push it. Then keep popping.
-		Every unseen neighbor gets marked and pushed.
-
-		This is the same shape as breadth first search. Swap the stack for a queue and you get BFS order instead.
-		For counting components, either order works.
-
-		With edges zero one, one two, and three four, the five nodes form two components.
-		Every node and edge is handled once, so it's O of V plus E, with no risk of a stack overflow.
-	`,
-	code: {
-		animation: stack(
-			line("sig", "int components(int n, List<List<Integer>> adj) {"),
-			line("seen", "    boolean[] seen = new boolean[n];"),
-			line("stack", "    ArrayDeque<Integer> stack = new ArrayDeque<>();"),
-			line("count", "    int count = 0;"),
-			line("for", "    for (int s = 0; s < n; s++) {"),
-			line("skip", "        if (seen[s]) continue;"),
-			line("inc", "        count++;                          // new component"),
-			line("push", "        stack.push(s); seen[s] = true;"),
-			line("while", "        while (!stack.isEmpty()) {"),
-			line("pop", "            int u = stack.pop();"),
-			line("nb", "            for (int v : adj.get(u))"),
-			line("visit", "                if (!seen[v]) { seen[v] = true; stack.push(v); }"),
-			line("wEnd", "        }"),
-			line("fEnd", "    }"),
-			line("ret", "    return count;                         // O(V + E)"),
-			line("end", "}"),
-			line("use", ["// n = 5, edges {0,1} {1,2} {3,4}", slot.optional("out", output("2"))]),
-		),
-		flow: [
-			on("connected").focus("sig"),
-			on("replace").focus("stack"),
-			on("push").nth(1).cursor("push"),
-			on("pop").nth(1).cursor("pop"),
-			on("seen").focus("skip", "inc", "push"),
-			on("popping").focus("while", "pop"),
-			on("unseen").focus("nb", "visit"),
-			on("queue").bright("stack", { nth: 2 }),
-			on("five").slots({ out: "shown" }).focus("use").sound("success"),
-			on("overflow").focus.all(),
+			on("land").nth(1).focus("hit").cursor("count++"),
+			on("sink").nth(1).cursor("sink(g, r, c)"),
+			on("stops").slots({ part: "sink" }).focus("oob1", "oob2").sound("whoosh"),
+			on("floods").focus("mark").cursor("'0'"),
+			on("recurses").focus("rec", "rec2"),
+			on("Three").slots({ out: "shown" }).focus("use").sound("success"),
+			on("gotcha").focus("rec", "rec2").squiggle("sink(g, r + dr[k], c + dc[k])").sound("derp"),
+			on("own").focus.all(),
 		],
 	},
 })
@@ -199,238 +182,297 @@ const components = section("dfs-iterative-components", {
 const trees = section("binary-trees", {
 	since: { version: 16, note: "Records" },
 	transcript: `
-		A tree is a connected graph with no cycles, and a binary tree gives each node at most two children.
-		LeetCode hands you a mutable \`TreeNode\` class with public fields. In your own code, a small record is enough.
+		A binary tree gives each node at most two children.
+		LeetCode hands you a \`TreeNode\` class, and here a tiny record does the same job.
 
-		Most tree problems are a few lines of recursion. First ask: what should an empty tree return? That's your base case.
-		Then combine the answers from the left and right subtrees.
+		The secret of tree problems is to trust the recursion. Take **height**.
+		An empty tree has height zero: that's the base case. Any other node is one plus its taller subtree.
 
-		For **height**, an empty tree is zero, and any other node is one plus the taller of its two subtrees.
-		This tree has three levels, so it prints three.
-
-		Each node is visited once, so it's O of n time. The extra space is the recursion depth, O of h.
-		That's about log n for a balanced tree, but n for a tree shaped like a linked list.
+		The leaves say one, twenty says two, and the root says three.
+		That's O of n time, and the call stack goes as deep as the tree.
 	`,
 	code: {
 		animation: stack(
 			line("rec", "record Node(int val, Node left, Node right) {"),
-			line("leaf", "    Node(int val) { this(val, null, null); }   // a leaf"),
+			line("leaf", "    Node(int val) { this(val, null, null); }"),
 			line("recEnd", "}"),
+			line("root", "Node root = new Node(3, new Node(9),"),
+			line("root2", "        new Node(20, new Node(15), new Node(7)));"),
 			line("sig", "int height(Node n) {"),
-			line("base", "    if (n == null) return 0;                    // empty tree"),
+			line("base", "    if (n == null) return 0;"),
 			line("step", "    return 1 + Math.max(height(n.left()), height(n.right()));"),
 			line("end", "}"),
-			slot.optional("use", line("root", "Node root = new Node(3, new Node(9),")),
-			slot.optional("use", line("root2", "        new Node(20, new Node(15), new Node(7)));")),
-			slot.optional("use", line("print", ["IO.println(height(root));", slot.optional("out", output("3"))])),
+			slot.optional("p20", line("p20", ["IO.println(height(root.right()));", slot.optional("o20", output("2"))])),
+			slot.optional("p3", line("p3", ["IO.println(height(root));", slot.optional("o3", output("3"))])),
 		),
 		flow: [
-			on("binary").focus("rec"),
+			on("binary").focus("root", "root2"),
 			on("record").focus("rec", "leaf", "recEnd"),
-			on("recursion").focus("sig", "base", "step"),
-			on("empty").nth(1).focus("base"),
-			on("combine").focus("step").bright("Math.max"),
-			on("height").nth(1).cursor("height"),
-			on("taller").bright("1 +"),
-			on("levels").slots({ use: "shown" }).focus("root", "root2"),
-			on("prints").slots({ out: "shown" }).focus("print").sound("pop"),
-			on("depth").focus("step"),
-			on("balanced").focus.all(),
+			on("trust").focus("sig", "base", "step"),
+			on("zero").focus("base").cursor("return 0"),
+			on("taller").focus("step").bright("Math.max"),
+			on("leaves").focus("root", "root2").bright("new Node(9)").bright("new Node(15)").bright("new Node(7)"),
+			on("twenty").slots({ p20: "shown", o20: "shown" }).focus("p20").sound("pop"),
+			on("root").nth(1).slots({ p3: "shown", o3: "shown" }).focus("p3").sound("success"),
+			on("deep").focus("step"),
+		],
+	},
+})
+
+const visit = line("visit", "    order.add(n.val());")
+
+const traversals = section("tree-traversals", {
+	transcript: `
+		When do you visit the node itself: before its children, between them, or after?
+		Those three choices are **preorder**, **inorder** and **postorder**.
+
+		Here the visit comes first, so you get three, nine, twenty, fifteen, seven.
+
+		Slide it between the calls for inorder. On a binary search tree, inorder comes out sorted.
+
+		Slide it to the end for postorder, where children answer before the parent, just like height did.
+		All of them are O of n.
+	`,
+	code: {
+		animation: stack(
+			line("list", "List<Integer> order = new ArrayList<>();"),
+			line("sig", "void walk(Node n) {"),
+			line("base", "    if (n == null) return;"),
+			slot("when", { pre: visit, in: empty, post: empty }),
+			line("left", "    walk(n.left());"),
+			slot("when", { pre: empty, in: visit, post: empty }),
+			line("right", "    walk(n.right());"),
+			slot("when", { pre: empty, in: empty, post: visit }),
+			line("end", "}"),
+			line("print", [
+				"walk(root); IO.println(order);",
+				slot.optional("o1", output("[3, 9, 20, 15, 7]")),
+				slot.optional("o2", output("[9, 3, 15, 20, 7]")),
+				slot.optional("o3", output("[9, 15, 7, 20, 3]")),
+			]),
+		),
+		flow: [
+			on("visit").nth(1).focus("sig", "base", "left", "right"),
+			on("preorder").focus("visit", "left", "right"),
+			on("first").focus("visit").cursor("order.add"),
+			on("three").nth(2).slots({ o1: "shown" }).focus("print"),
+			on("Slide")
+				.nth(1)
+				.slots({ when: "in", o1: "hidden", o2: "shown" })
+				.focus("left", "visit", "right", "print")
+				.sound("whoosh"),
+			on("sorted").focus("print").sound("success"),
+			on("Slide")
+				.nth(2)
+				.slots({ when: "post", o2: "hidden", o3: "shown" })
+				.focus("right", "visit", "end", "print")
+				.sound("whoosh"),
+			on("height").focus("visit"),
+			on("All").focus.all(),
 		],
 	},
 })
 
 const levelOrder = section("level-order", {
 	transcript: `
-		Breadth first search on a tree is called **level order** traversal.
-		Many problems want the nodes grouped by depth, like the right side view or the average of each level.
+		**Level order** traversal is breadth first search on a tree. It reads row by row, from the top down.
+		Right side views and level averages all start here.
 
-		The trick is to read the queue's size before the inner loop starts.
-		At that moment the queue holds exactly one level. Poll that many nodes, collect their values,
-		and offer their children, which belong to the next level.
-		The null checks matter: \`ArrayDeque\` refuses null elements and throws.
+		The trick is one line: read the queue's **size** before the inner loop.
+		At that moment, the queue holds exactly one level. Poll that many nodes, and offer their children for the next pass.
 
-		For our tree that prints three, then nine and twenty, then fifteen and seven.
-		It's O of n time. The queue holds at most one level, which can be about half the nodes.
+		Round one prints three. Round two, nine and twenty. Round three, fifteen and seven.
+		Mind the null checks, because \`ArrayDeque\` throws on null.
 	`,
 	code: {
 		animation: stack(
-			line("sig", "void levels(Node root) {"),
-			line("q", "    ArrayDeque<Node> q = new ArrayDeque<>();"),
-			line("seed", "    if (root != null) q.offer(root);"),
-			line("while", "    while (!q.isEmpty()) {"),
-			line("level", "        List<Integer> level = new ArrayList<>();"),
-			line("for", "        for (int i = q.size(); i > 0; i--) {   // size read once"),
-			line("poll", "            Node n = q.poll();"),
-			line("add", "            level.add(n.val());"),
-			line("left", "            if (n.left() != null) q.offer(n.left());"),
-			line("right", "            if (n.right() != null) q.offer(n.right());"),
-			line("forEnd", "        }"),
-			line("print", ["        IO.println(level);", slot.optional("out", output("[3]  [9, 20]  [15, 7]"))]),
-			line("wEnd", "    }"),
-			line("end", "}"),
+			line("q", "var q = new ArrayDeque<Node>();"),
+			line("seed", "q.offer(root);"),
+			line("while", "while (!q.isEmpty()) {"),
+			line("level", "    List<Integer> level = new ArrayList<>();"),
+			line("for", "    for (int i = q.size(); i > 0; i--) {"),
+			line("poll", "        Node n = q.poll();"),
+			line("add", "        level.add(n.val());"),
+			line("left", "        if (n.left() != null) q.offer(n.left());"),
+			line("right", "        if (n.right() != null) q.offer(n.right());"),
+			line("forEnd", "    }"),
+			line("print", [
+				"    IO.println(level);",
+				slot.optional("o1", output("[3]")),
+				slot.optional("o2", output("[9, 20]")),
+				slot.optional("o3", output("[15, 7]")),
+			]),
+			line("wEnd", "}"),
 		),
 		flow: [
-			on("level").nth(1).focus("sig"),
-			on("grouped").focus("level"),
-			on("size").nth(1).focus("for").cursor("q.size()"),
+			on("Level").nth(1).focus("q", "seed", "while"),
+			on("row").nth(1).focus("level", "print"),
+			on("trick").focus("for"),
+			on("size").cursor("q.size()"),
 			on("exactly").bright("q.size()"),
 			on("Poll").focus("poll", "add"),
 			on("children").focus("left", "right"),
-			on("null").nth(1).cursor("!= null"),
-			on("refuses").focus("seed", "left", "right").sound("derp"),
-			on("prints").slots({ out: "shown" }).focus("print").sound("success"),
-			on("half").focus.all(),
+			on("Round").nth(1).slots({ o1: "shown" }).focus("print").sound("ping1"),
+			on("Round").nth(2).slots({ o1: "hidden", o2: "shown" }).sound("ping2"),
+			on("Round").nth(3).slots({ o2: "hidden", o3: "shown" }).sound("ping3"),
+			on("null").nth(1).focus("left", "right").cursor("!= null"),
+			on("throws").squiggle("q.offer(n.left())").sound("derp"),
 		],
 	},
 })
 
 const topo = section("topological-sort", {
 	transcript: `
-		When tasks have prerequisites and you need a valid order to do them in, that's a **topological sort**.
-		Kahn's algorithm is the friendliest version.
+		Some jobs have prerequisites, like socks before shoes. A valid order is a **topological sort**,
+		and Kahn's algorithm makes it a queue problem.
 
-		Count each node's incoming edges, its in degree. Nodes with an in degree of zero have no prerequisites, so they start in the queue.
-		Each time you poll a node, append it to the order, then remove its outgoing edges by decrementing each neighbor's count.
-		A neighbor that drops to zero is now free, so offer it.
+		Build the adjacency list one way, and count each node's **in degree**. Node three waits on two others.
 
-		Here zero must come before one and two, and both of those come before three. The result is zero, one, two, three.
+		Nodes at zero go in the queue. Poll one, add it to the order, and decrement its neighbors.
+		Anyone at zero joins the queue.
 
-		A bonus check: if the result is shorter than n, some nodes never reached zero.
-		That means there's a **cycle**, and no valid order exists. It all runs in O of V plus E.
+		If the order comes up short, there's a **cycle**. It's O of V plus E.
 	`,
 	code: {
 		animation: stack(
-			line("n", "int n = 4;"),
-			line("pre", "int[][] pre = { {0, 1}, {0, 2}, {1, 3}, {2, 3} };  // a before b"),
-			line("adj", "List<List<Integer>> adj = new ArrayList<>();"),
-			line("init", "for (int i = 0; i < n; i++) adj.add(new ArrayList<>());"),
-			line("indeg", "int[] indeg = new int[n];"),
-			line("build", "for (int[] e : pre) { adj.get(e[0]).add(e[1]); indeg[e[1]]++; }"),
-			line("q", "ArrayDeque<Integer> q = new ArrayDeque<>();"),
-			line("seed", "for (int i = 0; i < n; i++) if (indeg[i] == 0) q.offer(i);"),
-			line("order", "List<Integer> order = new ArrayList<>();"),
-			line("while", "while (!q.isEmpty()) {"),
-			line("poll", "    int u = q.poll();"),
-			line("add", "    order.add(u);"),
-			line("relax", "    for (int v : adj.get(u)) if (--indeg[v] == 0) q.offer(v);"),
-			line("wEnd", "}"),
-			line("print", ["IO.println(order);  // O(V + E)", slot.optional("out", output("[0, 1, 2, 3]"))]),
-			slot.optional("cyc", line("cyc", 'if (order.size() < n) IO.println("cycle!");')),
+			line("pre", "int[][] pre = { {0, 1}, {0, 2}, {1, 3}, {2, 3} };"),
+			slot("phase", {
+				build: stack(
+					line("indeg", "int[] indeg = new int[4];"),
+					line("bfor", "for (int[] e : pre) {"),
+					line("badj", "    adj.get(e[0]).add(e[1]);    // one way"),
+					line("binc", "    indeg[e[1]]++;"),
+					line("bend", "}"),
+					line("pin", ["IO.println(Arrays.toString(indeg));", slot.optional("oin", output("[0, 1, 1, 2]"))]),
+				),
+				run: stack(
+					line("q", "var q = new ArrayDeque<Integer>();"),
+					line("seed", "for (int i = 0; i < 4; i++) if (indeg[i] == 0) q.offer(i);"),
+					line("order", "List<Integer> order = new ArrayList<>();"),
+					line("while", "while (!q.isEmpty()) {"),
+					line("poll", "    int u = q.poll();"),
+					line("add", "    order.add(u);"),
+					line("relax", "    for (int v : adj.get(u)) if (--indeg[v] == 0) q.offer(v);"),
+					line("wEnd", "}"),
+					line("print", ["IO.println(order);", slot.optional("out", output("[0, 1, 2, 3]"))]),
+					slot.optional("cyc", line("cyc", 'if (order.size() < 4) IO.println("cycle!");')),
+				),
+			}),
 		),
 		flow: [
-			on("prerequisites").nth(1).focus("pre"),
-			on("Kahn").focus.all(),
-			on("incoming").focus("indeg", "build").cursor("indeg[e[1]]++"),
-			on("queue").focus("q", "seed"),
-			on("poll").focus("poll", "add"),
-			on("decrementing").focus("relax").cursor("--indeg[v]"),
-			on("free").bright("q.offer(v)"),
-			on("result").nth(1).slots({ out: "shown" }).focus("print").sound("success"),
-			on("cycle").slots({ cyc: "shown" }).focus("cyc").sound("doom"),
+			on("prerequisites").focus("pre"),
+			on("Build").focus("bfor", "badj").cursor("one way"),
+			on("degree").focus("binc").cursor("indeg[e[1]]++"),
+			on("waits").slots({ oin: "shown" }).focus("pin"),
+			on("queue").nth(2).slots({ phase: "run" }).focus("q", "seed").cursor("indeg[i] == 0").sound("whoosh"),
+			on("Poll").focus("poll", "add"),
+			on("decrement").focus("relax").cursor("--indeg[v]"),
+			on("joins").slots({ out: "shown" }).focus("relax", "print").bright("q.offer(v)").sound("success"),
+			on("short").slots({ cyc: "shown" }).focus("cyc").cursor("order.size() < 4"),
+			on("cycle").nth(1).sound("doom"),
+			on("plus").focus.all(),
 		],
 	},
 })
 
 const dijkstra = section("dijkstra", {
 	transcript: `
-		When edges have different weights, and none are negative, breadth first search isn't enough. Use **Dijkstra**.
+		With weighted edges, breadth first search counts hops, not cost.
+		Use **Dijkstra** instead, as long as no weight is negative.
 
-		Keep the best known distance to every node, starting at infinity, except the source, which starts at zero.
-		A \`PriorityQueue\` of int arrays always hands you the closest unsettled node.
-		Java's priority queue is a min heap, so a comparator on the distance slot is all you need.
+		It's greedy: always settle the closest unsettled node.
+		Java's \`PriorityQueue\` is a min heap, so it hands you that node.
 
-		There's no way to lower a key in place, so when a distance improves you simply offer a new entry.
-		That leaves **stale** entries behind. When you poll one that's worse than the distance you already know, skip it.
+		You can't lower a key in the heap, so a better distance is just a new entry.
+		The old one goes **stale**: skip it when it pops.
 
-		Then relax each edge: if going through this node is shorter, update the distance and offer it.
-
-		Here the direct edge to node one costs four, but going through node two costs three.
-		The cost is O of E log V. Negative weights break it.
+		Node one improves from four to three, in O of E log V.
 	`,
 	code: {
 		animation: stack(
-			line("sig", "int[] dijkstra(List<List<int[]>> adj, int src) {  // {to, w}"),
-			line("dist", "    int[] dist = new int[adj.size()];"),
-			line("inf", "    Arrays.fill(dist, Integer.MAX_VALUE);"),
-			line("pq", "    PriorityQueue<int[]> pq ="),
-			line("cmp", "        new PriorityQueue<>(Comparator.comparingInt(a -> a[1]));"),
-			line("src", "    dist[src] = 0; pq.offer(new int[] { src, 0 });"),
-			line("while", "    while (!pq.isEmpty()) {"),
-			line("poll", "        int[] t = pq.poll(); int u = t[0], d = t[1];"),
-			line("stale", "        if (d > dist[u]) continue;                // stale entry"),
-			line("for", "        for (int[] e : adj.get(u)) {"),
-			line("nd", "            int v = e[0], nd = d + e[1];"),
-			line("worse", "            if (nd >= dist[v]) continue;"),
-			line("relax", "            dist[v] = nd; pq.offer(new int[] { v, nd });"),
-			line("fEnd", "        }"),
-			line("wEnd", "    }"),
-			line("ret", "    return dist;                      // O(E log V)"),
-			line("end", "}"),
-			line("use", ["// 0->1 (4), 0->2 (1), 2->1 (2), 1->3 (1)", slot.optional("out", output("[0, 3, 1, 4]"))]),
+			line("edges", "int[][] edges = { {0,1,4}, {0,2,1}, {2,1,2}, {1,3,1} };"),
+			slot("phase", {
+				setup: stack(
+					line("dist", "int[] dist = new int[4];"),
+					line("inf", "Arrays.fill(dist, Integer.MAX_VALUE); dist[0] = 0;"),
+					line("pq1", "var pq = new PriorityQueue<int[]>("),
+					line("pq2", "        Comparator.comparingInt(a -> a[1]));"),
+					line("seed", "pq.offer(new int[] { 0, 0 });       // {node, dist}"),
+				),
+				loop: stack(
+					line("while", "while (!pq.isEmpty()) {"),
+					line("poll", "    int[] t = pq.poll(); int u = t[0], d = t[1];"),
+					line("stale", "    if (d > dist[u]) continue;      // stale"),
+					line("for", "    for (int[] e : adj.get(u)) {    // {to, w}"),
+					line("nd", "        int v = e[0], nd = d + e[1];"),
+					line("worse", "        if (nd >= dist[v]) continue;"),
+					line("relax", "        dist[v] = nd; pq.offer(new int[] { v, nd });"),
+					line("fEnd", "    }"),
+					line("wEnd", "}"),
+					line("print", ["IO.println(Arrays.toString(dist));", slot.optional("out", output("[0, 3, 1, 4]"))]),
+				),
+			}),
 		),
 		flow: [
-			on("weights").nth(1).focus("sig"),
-			on("infinity").focus("dist", "inf").cursor("Integer.MAX_VALUE"),
-			on("source").nth(1).cursor("dist[src] = 0"),
-			on("PriorityQueue").focus("pq", "cmp"),
-			on("comparator").bright("Comparator.comparingInt(a -> a[1])"),
-			on("improves").cursor("pq.offer(new int[] { v, nd })"),
-			on("stale").nth(1).focus("poll", "stale"),
-			on("skip").cursor("continue"),
-			on("relax").focus("for", "nd", "worse", "relax"),
-			on("direct").slots({ out: "shown" }).focus("use").sound("success"),
-			on("Negative").nth(2).focus.all().sound("doom"),
+			on("weighted").focus("edges"),
+			on("Dijkstra").focus("dist", "inf"),
+			on("settle").nth(1).focus("pq1", "pq2").bright("a -> a[1]"),
+			on("PriorityQueue").focus("pq1", "pq2").cursor("PriorityQueue"),
+			on("lower").slots({ phase: "loop" }).focus("relax").cursor("pq.offer").sound("whoosh"),
+			on("stale").nth(1).focus("stale"),
+			on("skip").bright("if (d > dist[u]) continue"),
+			on("improves").slots({ out: "shown" }).focus("print").sound("success"),
+			on("log").focus.all(),
 		],
 	},
 })
 
 const unionFind = section("union-find", {
 	transcript: `
-		**Union find**, also called a disjoint set, answers one question fast: are these two nodes in the same group?
-		It shines when edges arrive one at a time.
+		**Union find** tracks groups, like circles of friends. Each group has a root,
+		and two nodes are connected when their roots match.
 
-		Every node starts as its own parent. \`find\` follows parent links up to the root, which represents the group.
-		**Path compression** points every node on that path straight at the root, so later lookups are short.
+		\`find\` follows parent links up to the root, and **path compression** points each node straight at it.
 
-		\`union\` finds both roots. If they're equal, the nodes were already connected, which in an undirected graph means this edge closes a cycle.
-		Otherwise, hang one root under the other.
+		\`union\` joins two roots. Same root already? This edge would close a cycle, so it returns false.
 
-		Start with five groups and subtract one per successful union.
-		After joining zero one, one two and three four, joining zero and two returns false, leaving two groups.
-
-		With path compression alone, operations cost O of log n amortized.
-		Add union by size or rank, and they become nearly constant.
+		Three unions build a chain. Union of zero and two says false and flattens it.
+		With union by size too, each call is nearly constant.
 	`,
 	code: {
 		animation: stack(
-			line("parent", "int[] parent = IntStream.range(0, 5).toArray();  // own parent"),
+			line("parent", "int[] parent = { 0, 1, 2, 3, 4 };    // own root"),
 			line("groups", "int groups = 5;"),
-			line("find", "int find(int x) {"),
-			line("compress", "    if (parent[x] != x) parent[x] = find(parent[x]);"),
-			line("root", "    return parent[x];"),
-			line("findEnd", "}"),
-			line("union", "boolean union(int a, int b) {"),
-			line("roots", "    int ra = find(a), rb = find(b);"),
-			line("same", "    if (ra == rb) return false;           // already connected"),
-			line("hang", "    parent[ra] = rb; groups--;"),
-			line("true", "    return true;"),
-			line("unionEnd", "}"),
-			line("joins", "union(0, 1); union(1, 2); union(3, 4);"),
-			line("print", ['IO.println(union(0, 2) + " " + groups);', slot.optional("out", output("false 2"))]),
+			slot("phase", {
+				methods: stack(
+					line("find", "int find(int x) {"),
+					line("compress", "    if (parent[x] != x) parent[x] = find(parent[x]);"),
+					line("root", "    return parent[x];"),
+					line("findEnd", "}"),
+					line("union", "boolean union(int a, int b) {"),
+					line("roots", "    int ra = find(a), rb = find(b);"),
+					line("same", "    if (ra == rb) return false;"),
+					line("hang", "    parent[ra] = rb; groups--;"),
+					line("true", "    return true;"),
+					line("unionEnd", "}"),
+				),
+				use: stack(
+					line("joins", "union(0, 1); union(1, 2); union(3, 4);"),
+					line("p1", ["IO.println(Arrays.toString(parent));", slot.optional("o1", output("[1, 2, 2, 4, 4]"))]),
+					line("p2", ['IO.println(union(0, 2) + " " + groups);', slot.optional("o2", output("false 2"))]),
+					line("p3", ["IO.println(Arrays.toString(parent));", slot.optional("o3", output("[2, 2, 2, 4, 4]"))]),
+				),
+			}),
 		),
 		flow: [
-			on("group").nth(1).focus.all(),
-			on("parent").nth(1).focus("parent").cursor("IntStream.range(0, 5)"),
-			on("links").focus("find", "compress", "root"),
-			on("compression").nth(1).bright("parent[x] = find(parent[x])"),
-			on("roots").focus("roots"),
-			on("equal").focus("same"),
-			on("hang").focus("hang").cursor("parent[ra] = rb"),
-			on("subtract").bright("groups--"),
-			on("joining").nth(1).focus("joins"),
-			on("false").slots({ out: "shown" }).focus("print").sound("success"),
-			on("amortized").focus("compress"),
+			on("Union").nth(1).focus("parent", "groups").cursor("own root"),
+			on("find").nth(2).focus("find", "compress", "root"),
+			on("compression").bright("parent[x] = find(parent[x])"),
+			on("joins").focus("union", "roots", "hang"),
+			on("Same").focus("same").cursor("return false"),
+			on("chain").nth(1).slots({ phase: "use", o1: "shown" }).focus("joins", "p1").sound("whoosh"),
+			on("says").slots({ o2: "shown" }).focus("p2"),
+			on("flattens").slots({ o3: "shown" }).focus("p3").sound("success"),
 			on("constant").focus.all(),
 		],
 	},
@@ -440,12 +482,13 @@ export default chapter(
 	"dsa-graphs",
 	"Trees and Graphs",
 	[
-		group("dsa-graph-search", "Graph Search", [representation, bfs, dfs, components]),
-		group("dsa-trees", "Binary Trees", [trees, levelOrder]),
+		group("dsa-graph-search", "Graph Search", [representation, gridGraphs, bfs, dfs]),
+		group("dsa-trees", "Binary Trees", [trees, traversals, levelOrder]),
 		group("dsa-graph-algorithms", "Classic Graph Algorithms", [topo, dijkstra, unionFind]),
 	],
 	{
-		description: "Adjacency lists, grids, BFS, DFS, binary trees, topological sort, Dijkstra and union find",
+		description:
+			"Adjacency lists, grids, BFS, DFS, binary trees, traversals, topological sort, Dijkstra and union find",
 		order: 86,
 	},
 )
