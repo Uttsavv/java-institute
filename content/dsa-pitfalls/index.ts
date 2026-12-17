@@ -4,116 +4,161 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 
 const fastIo = section("fast-io", {
 	transcript: `
-		Judge sites throw huge inputs at you and time every run.
-		\`Scanner\` is friendly but slow, and that alone can cost you a time limit.
+		Practice sites feed your program huge inputs, sometimes a million numbers, and they time every run.
 
-		Read whole lines with a \`BufferedReader\`, chop them with a \`StringTokenizer\`, and parse each token.
+		\`Scanner\` is friendly, but slow. On big inputs, it alone can push you past the time limit.
 
-		Printing one call at a time is slow too, so print through a \`PrintWriter\`, which buffers.
-		Just remember to **flush** at the end, or your output never shows up.
+		The fast way reads a whole line at once with a \`BufferedReader\`.
+		Then a \`StringTokenizer\` chops that line into pieces at each space,
+		and \`Integer.parseInt\` turns each piece into a number.
+
+		Feed it three, then four five six, and it prints fifteen. More typing, much less waiting.
 	`,
 	code: {
 		animation: stack(
-			line("sc", ["var in = ", slot("reader", { slow: "new Scanner(System.in);", fast: "new BufferedReader(" })]),
+			line("sc", [
+				slot("reader", { slow: "Scanner", fast: "BufferedReader" }),
+				" in = new ",
+				slot("reader", { slow: "Scanner(System.in);", fast: "BufferedReader(" }),
+			]),
 			slot.optional("fast", line("isr", "        new InputStreamReader(System.in));")),
-			slot.optional("fast", line("n", "int n = Integer.parseInt(in.readLine().trim());")),
-			slot.optional("fast", line("st", "var st = new StringTokenizer(in.readLine());")),
-			slot.optional("out", line("out", "var out = new PrintWriter(System.out);")),
+			slot.optional("fast", line("n", "int n = Integer.parseInt(in.readLine().trim());  // 3")),
+			slot.optional("fast", line("st", "StringTokenizer st = new StringTokenizer(in.readLine());")),
 			slot.optional("fast", line("sum", "long sum = 0;")),
-			slot.optional("fast", line("for", "for (int i = 0; i < n; i++) {")),
+			slot.optional("fast", line("for", "for (int i = 0; i < n; i++)")),
 			slot.optional("fast", line("add", "    sum += Integer.parseInt(st.nextToken());")),
-			slot.optional(
-				"fast",
-				line("print", ["    ", slot("printer", { sys: "System.out", pw: "out" }), '.print(sum + " ");']),
-			),
-			slot.optional("fast", line("close", "}")),
-			slot.optional("flush", line("flush", ["out.flush();", slot.optional("o", output("4 9 15"))])),
+			slot.optional("fast", line("p", ["IO.println(sum);", slot.optional("o", output("15"))])),
 		),
 		flow: [
-			on("Scanner").focus("sc").cursor("Scanner"),
+			on("huge").focus("sc"),
+			on("Scanner").cursor("Scanner"),
 			on("limit").squiggle("Scanner", { color: "red" }).sound("alarm"),
-			on("BufferedReader").slots({ reader: "fast", fast: "shown" }).focus("sc", "isr", "n").cursor("readLine"),
-			on("StringTokenizer").focus("st").cursor("StringTokenizer"),
-			on("parse").focus("add").cursor("Integer.parseInt", { nth: 2 }),
-			on("Printing").focus("print").cursor("System.out"),
-			on("PrintWriter")
-				.slots({ out: "shown", printer: "pw" })
-				.focus("out", "print")
-				.cursor("PrintWriter")
-				.sound("whoosh"),
+			on("line").nth(1).slots({ reader: "fast", fast: "shown" }).focus("sc", "isr", "n").cursor("readLine"),
+			on("chops").focus("st").cursor("StringTokenizer"),
+			on("turns").focus("for", "add").cursor("Integer.parseInt", { nth: 2 }),
+			on("Feed").nth(2).focus("n", "st").bright("// 3"),
+			on("fifteen").slots({ o: "shown" }).focus("p").sound("success"),
+		],
+	},
+})
+
+const fastOutput = section("fast-output", {
+	transcript: `
+		Printing has the same problem. Each print sends its text out right away, and a million tiny trips add up.
+
+		A \`PrintWriter\` saves your output in a holding area called a buffer, then sends it out in big batches.
+
+		There's one catch. Stop here, and your program prints nothing at all. Very relaxing, totally wrong.
+		At the end, call \`flush\`. It pushes out whatever is still waiting, and there's your output.
+	`,
+	code: {
+		animation: stack(
+			slot.optional("out", line("out", "PrintWriter out = new PrintWriter(System.out);")),
+			line("for", "for (int i = 1; i <= 3; i++)"),
+			line("pr", [
+				"    ",
+				slot("printer", { sys: "System.out", pw: "out" }),
+				'.print(i + " ");',
+				slot.optional("o0", output("1 2 3")),
+			]),
+			slot.optional("flush", line("flush", ["out.flush();", slot.optional("o1", output("1 2 3"))])),
+		),
+		flow: [
+			on("Printing").slots({ o0: "shown" }).focus("for", "pr").cursor("System.out"),
+			on("trips").bright(".print"),
+			on("PrintWriter").slots({ out: "shown", printer: "pw", o0: "hidden" }).focus("out", "pr").cursor("PrintWriter"),
+			on("batches").sound("whoosh"),
+			on("nothing").squiggle("out.print", { color: "red" }).sound("derp"),
 			on("flush").slots({ flush: "shown" }).focus("flush").cursor("flush"),
-			on("shows").slots({ o: "shown" }).sound("success"),
+			on("output").nth(2).slots({ o1: "shown" }).sound("success"),
 		],
 	},
 })
 
 const overflow = section("integer-overflow", {
 	transcript: `
-		An int tops out just above two point one billion.
-		Fifty thousand times fifty thousand blows past that and wraps to a negative number. No warning.
+		An int is like an old car's mileage counter. It only has so many digits.
 
-		Storing it in a long doesn't help, because the multiply already happened in int.
-		Make one operand a long first.
+		The biggest int is just over two billion. Add one more, and it rolls over to the most negative number. No error, no warning.
 
-		The same bug hides in binary search. Low plus high can overflow, so add half the gap to low instead.
-		And never use MAX_VALUE as infinity. Add one and it wraps.
+		This bites when you multiply. Fifty thousand times fifty thousand is two and a half billion. Too big, so you get a weird negative.
+		Storing it in a \`long\` isn't enough, because the multiply already happened as an int.
+		Make one side a long first, and the answer comes out right.
 	`,
 	code: {
 		animation: stack(
 			line("max", ["IO.println(Integer.MAX_VALUE);", slot.optional("o1", output("2147483647"))]),
-			slot.optional("ab", line("ab", "int a = 50_000, b = 50_000;")),
-			slot.optional("ab", line("big", ["long big = ", slot("mul", { bad: "a * b", good: "1L * a * b" }), ";"])),
+			slot.optional(
+				"max1",
+				line("max1", ["IO.println(Integer.MAX_VALUE + 1);", slot.optional("o2", output("-2147483648"))]),
+			),
+			slot.optional("ab", line("a", "int a = 50_000;")),
+			slot.optional("ab", line("big", ["long big = ", slot("mul", { bad: "a * a", good: "1L * a * a" }), ";"])),
 			slot.optional(
 				"ab",
 				line("pb", [
 					"IO.println(big);",
-					slot.optional("o2", output("-1794967296")),
-					slot.optional("o3", output("2500000000")),
+					slot.optional("o3", output("-1794967296")),
+					slot.optional("o4", output("2500000000")),
 				]),
-			),
-			slot.optional("mid", line("lohi", "int lo = 1_500_000_000, hi = 2_000_000_000;")),
-			slot.optional(
-				"mid",
-				line("mid", ["int mid = ", slot("m", { bad: "(lo + hi) / 2", good: "lo + (hi - lo) / 2" }), ";"]),
-			),
-			slot.optional(
-				"mid",
-				line("pm", [
-					"IO.println(mid);",
-					slot.optional("o4", output("-397483648")),
-					slot.optional("o5", output("1750000000")),
-				]),
-			),
-			slot.optional(
-				"inf",
-				line("inf", ["IO.println(Integer.MAX_VALUE + 1);", slot.optional("o6", output("-2147483648"))]),
 			),
 		),
 		flow: [
-			on("tops").slots({ o1: "shown" }).focus("max"),
-			on("Fifty").slots({ ab: "shown" }).focus("ab", "big").cursor("a * b"),
-			on("negative").slots({ o2: "shown" }).focus("big", "pb").sound("derp"),
-			on("Storing").squiggle("a * b", { color: "red" }).cursor("long"),
-			on("operand").slots({ mul: "good", o2: "hidden", o3: "shown" }).cursor("1L").sound("whoosh"),
-			on("binary")
-				.slots({ mid: "shown", o4: "shown" })
-				.focus("lohi", "mid", "pm")
-				.squiggle("lo + hi", { color: "red" }),
-			on("gap").slots({ m: "good", o4: "hidden", o5: "shown" }).cursor("(hi - lo) / 2").sound("whoosh"),
-			on("infinity").slots({ inf: "shown" }).focus("inf").cursor("MAX_VALUE + 1"),
-			on("wraps").nth(2).slots({ o6: "shown" }).sound("derp"),
+			on("counter").focus("max"),
+			on("biggest").slots({ o1: "shown" }),
+			on("rolls").slots({ max1: "shown", o2: "shown" }).focus("max1").cursor("+ 1"),
+			on("warning").sound("derp"),
+			on("multiply").nth(1).slots({ ab: "shown" }).focus("a", "big").cursor("a * a"),
+			on("weird").slots({ o3: "shown" }).focus("big", "pb").sound("derp"),
+			on("Storing").cursor("long"),
+			on("happened").squiggle("a * a", { color: "red" }),
+			on("first").slots({ mul: "good", o3: "hidden", o4: "shown" }).cursor("1L").sound("whoosh"),
+		],
+	},
+})
+
+const midpoint = section("overflow-midpoint", {
+	transcript: `
+		Binary search keeps finding the middle between two spots, low and high. The obvious way is to add them and halve.
+
+		But say low is one and a half billion, and high is two billion.
+		Adding them rolls past the int limit before you ever halve, and the middle comes out negative.
+
+		The safe way: take the gap between them, halve that, and add it to low. Same middle, and nothing ever gets too big.
+	`,
+	code: {
+		animation: stack(
+			line("lohi", "int lo = 1_500_000_000, hi = 2_000_000_000;"),
+			line("mid", ["int mid = ", slot("m", { bad: "(lo + hi) / 2", good: "lo + (hi - lo) / 2" }), ";"]),
+			line("pm", [
+				"IO.println(mid);",
+				slot.optional("o1", output("-397483648")),
+				slot.optional("o2", output("1750000000")),
+			]),
+		),
+		flow: [
+			on("middle").nth(1).focus("mid"),
+			on("obvious").cursor("(lo + hi) / 2"),
+			on("billion").nth(1).focus("lohi"),
+			on("Adding").focus("mid").squiggle("lo + hi", { color: "red" }),
+			on("negative").slots({ o1: "shown" }).focus("mid", "pm").sound("derp"),
+			on("gap").slots({ m: "good", o1: "hidden" }).cursor("(hi - lo) / 2"),
+			on("Same").slots({ o2: "shown" }).sound("whoosh"),
 		],
 	},
 })
 
 const boxedEquality = section("boxed-equality", {
 	transcript: `
-		Collections hold boxed Integers, and double equals on two boxes compares references, not values.
-		Java caches boxes from minus one twenty eight to one twenty seven, so small numbers seem fine.
-		A thousand versus a thousand? False. Use \`equals\`.
+		Lists and maps can't hold a plain int. They hold an \`Integer\`, which is an int packed inside a little box.
 
-		The second trap is null. A missing key makes get return null,
-		and unboxing that into an int throws. Use getOrDefault instead.
+		Double equals on two boxes asks: is this the same box? It doesn't check the number inside.
+
+		Java keeps ready made boxes for small numbers, up to one twenty seven, and hands out the same one each time.
+		So small numbers seem fine.
+		A thousand gets a fresh box every time, so double equals says false.
+
+		Compare boxes with \`equals\`.
 	`,
 	code: {
 		animation: stack(
@@ -130,137 +175,110 @@ const boxedEquality = section("boxed-equality", {
 					slot.optional("o3", output("true")),
 				]),
 			),
-			slot.optional("map", line("map", "var seen = new HashMap<Character, Integer>();")),
-			slot.optional(
-				"map",
-				line("get", [
-					"int n = seen.",
-					slot("g", { get: "get('z')", def: "getOrDefault('z', 0)" }),
-					";",
-					slot.optional("o4", output("NullPointerException")),
-				]),
-			),
-			slot.optional("pn", line("pn", ["IO.println(n);", slot.optional("o5", output("0"))])),
 		),
 		flow: [
-			on("references").focus("p1").cursor("=="),
-			on("caches").slots({ o1: "shown" }).bright("127", { nth: 1 }),
-			on("thousand").nth(1).slots({ big: "shown" }).focus("big", "p2"),
-			on("False").slots({ o2: "shown" }).squiggle("c == d", { color: "red" }).sound("derp"),
-			on("equals").nth(2).slots({ cmp: "equals", o2: "hidden", o3: "shown" }).cursor("equals").sound("whoosh"),
-			on("null").nth(1).slots({ map: "shown" }).focus("map", "get"),
-			on("throws").slots({ o4: "shown" }).squiggle("seen.get('z')", { color: "red" }).sound("error"),
-			on("getOrDefault")
-				.slots({ g: "def", o4: "hidden", pn: "shown", o5: "shown" })
-				.focus("get", "pn")
-				.cursor("getOrDefault")
-				.sound("whoosh"),
+			on("packed").focus("small").cursor("Integer"),
+			on("Double").focus("p1").cursor("=="),
+			on("ready").bright("127", { nth: 1 }),
+			on("fine").slots({ o1: "shown" }).sound("pop"),
+			on("thousand").slots({ big: "shown" }).focus("big", "p2"),
+			on("false").slots({ o2: "shown" }).squiggle("c == d", { color: "red" }).sound("derp"),
+			on("Compare").slots({ cmp: "equals", o2: "hidden", o3: "shown" }).cursor("equals").sound("whoosh"),
+		],
+	},
+})
+
+const mapNull = section("map-get-null", {
+	transcript: `
+		Say you're counting letters with a map, and you ask for a letter you've never seen.
+		The map gives back null, which means nothing there.
+
+		Now try to store that null in a plain int. There's no number to unpack, so Java throws a \`NullPointerException\`.
+
+		\`getOrDefault\` takes a backup value. If the key is missing, you get the backup instead of a crash.
+		Here that's zero.
+	`,
+	code: {
+		animation: stack(
+			line("map", "Map<Character, Integer> seen = new HashMap<>();"),
+			line("put", "seen.put('a', 3);"),
+			line("get", [
+				"int n = seen.",
+				slot("g", { get: "get('z')", def: "getOrDefault('z', 0)" }),
+				";",
+				slot.optional("o1", output("NullPointerException")),
+			]),
+			slot.optional("pn", line("pn", ["IO.println(n);", slot.optional("o2", output("0"))])),
+		),
+		flow: [
+			on("counting").focus("map", "put"),
+			on("never").focus("get").cursor("get('z')"),
+			on("store").bright("int n"),
+			on("throws").slots({ o1: "shown" }).squiggle("seen.get('z')", { color: "red" }).sound("error"),
+			on("backup").nth(1).slots({ g: "def", o1: "hidden" }).cursor("getOrDefault"),
+			on("zero").slots({ pn: "shown", o2: "shown" }).focus("get", "pn").sound("whoosh"),
 		],
 	},
 })
 
 const modulo = section("modulo", {
 	transcript: `
-		Java's percent is a remainder, and it keeps the sign of the left side.
-		So minus seven mod three is minus one, a bad index for a circular array.
-		\`Math.floorMod\` gives two, always in range for a positive divisor.
+		Picture five seats around a round table, numbered zero to four.
+		You're on seat one, and you step back three. You should land on seat three.
 
-		Counting problems want answers modulo ten to the ninth plus seven.
-		Reduce after every step, and keep the running value in a long so the multiply can't overflow.
+		Percent gives you the remainder, but Java keeps the minus sign. So you get minus two.
+		That's not a seat. That's the floor.
+
+		\`Math.floorMod\` always lands on a real seat. Minus two becomes three.
+
+		Remainders have a second job. Counting puzzles often have giant answers, so they ask for the answer modulo one billion and seven.
+		Take the remainder after every multiply, and the number stays small.
+		Fifty factorial has sixty five digits. Now it fits in nine.
 	`,
 	code: {
 		animation: stack(
-			line("rem", [
-				"IO.println(",
-				slot("m", { rem: "-7 % 3", fm: "Math.floorMod(-7, 3)" }),
-				");",
-				slot.optional("o1", output("-1")),
-				slot.optional("o2", output("2")),
-			]),
-			slot.optional("mod", line("mod", "final int MOD = 1_000_000_007;")),
-			slot.optional("loop", line("ways", "long ways = 1;")),
-			slot.optional("loop", line("for", "for (int i = 1; i <= 50; i++)")),
-			slot.optional("loop", line("step", "    ways = ways * i % MOD;")),
-			slot.optional("loop", line("p", ["IO.println(ways);", slot.optional("o3", output("318608048"))])),
+			line("seats", "int seats = 5, at = 1;"),
+			line("back", ["int back = ", slot("m", { rem: "(at - 3) % seats", fm: "Math.floorMod(at - 3, seats)" }), ";"]),
+			line("p", ["IO.println(back);", slot.optional("o1", output("-2")), slot.optional("o2", output("3"))]),
+			slot.optional("big", line("mod", "final int MOD = 1_000_000_007;")),
+			slot.optional("big", line("ways", "long ways = 1;")),
+			slot.optional("big", line("for", "for (int i = 1; i <= 50; i++)")),
+			slot.optional("big", line("mul", "    ways = ways * i % MOD;")),
+			slot.optional("big", line("pw", ["IO.println(ways);", slot.optional("o3", output("318608048"))])),
 		),
 		flow: [
-			on("sign").cursor("%"),
-			on("minus").nth(2).slots({ o1: "shown" }).sound("derp"),
-			on("circular").squiggle("-7 % 3", { color: "red" }),
-			on("gives").slots({ m: "fm", o1: "hidden", o2: "shown" }).cursor("Math.floorMod").sound("whoosh"),
-			on("Counting").slots({ mod: "shown" }).focus("mod").bright("1_000_000_007"),
-			on("Reduce").slots({ loop: "shown" }).focus("for", "step").cursor("% MOD"),
-			on("long").focus("ways").cursor("long"),
-			on("overflow").slots({ o3: "shown" }).focus("p").sound("success"),
-		],
-	},
-})
-
-const mathHelpers = section("math-helpers", {
-	transcript: `
-		\`Math.pow\` always returns a **double**, so ten to the ninth prints as one point oh E nine.
-		A double keeps only about sixteen digits, so seven to the twentieth comes back off by one.
-		For exact integer powers, multiply longs in a loop.
-
-		Integer division rounds toward zero. To round up, add the divisor minus one first:
-		seven eggs, three per box, needs three boxes.
-		For negatives, \`Math.floorDiv\` rounds down.
-	`,
-	code: {
-		animation: slot("view", {
-			pow: stack(
-				line("ten", ["IO.println(Math.pow(10, 9));", slot.optional("o1", output("1.0E9"))]),
-				slot.optional(
-					"seven",
-					line("seven", ["IO.println((long) Math.pow(7, 20));", slot.optional("o2", output("79792266297612000"))]),
-				),
-				slot.optional("loop", line("lp", "long p = 1;")),
-				slot.optional("loop", line("lf", "for (int i = 0; i < 20; i++) p *= 7;")),
-				slot.optional("loop", line("pp", ["IO.println(p);", slot.optional("o3", output("79792266297612001"))])),
-			),
-			div: stack(
-				line("eggs", "int eggs = 7, perBox = 3;"),
-				line("d", [
-					"IO.println(",
-					slot("expr", { floor: "eggs / perBox", ceil: "(eggs + perBox - 1) / perBox" }),
-					");",
-					slot.optional("o4", output("2")),
-					slot.optional("o5", output("3")),
-				]),
-				slot.optional(
-					"neg",
-					line("neg", ['IO.println(-7 / 2 + " " + Math.floorDiv(-7, 2));', slot.optional("o6", output("-3 -4"))]),
-				),
-			),
-		}),
-		flow: [
-			on("double").nth(1).focus("ten").cursor("Math.pow"),
-			on("prints").slots({ o1: "shown" }).sound("derp"),
-			on("sixteen").slots({ seven: "shown" }).focus("seven"),
-			on("off").slots({ o2: "shown" }).squiggle("(long) Math.pow(7, 20)", { color: "red" }).sound("derp"),
-			on("multiply").slots({ loop: "shown", o3: "shown" }).focus("lp", "lf", "pp").cursor("p *= 7").sound("whoosh"),
-			on("division").slots({ view: "div", o4: "shown" }).focus("eggs", "d"),
-			on("round").nth(2).slots({ expr: "ceil", o4: "hidden" }).cursor("+ perBox - 1"),
-			on("needs").slots({ o5: "shown" }).sound("pop"),
-			on("negatives").slots({ neg: "shown", o6: "shown" }).focus("neg").cursor("Math.floorDiv"),
+			on("round").focus("seats"),
+			on("back").focus("back").cursor("at - 3"),
+			on("Percent").cursor("%"),
+			on("minus").nth(2).slots({ o1: "shown" }).focus("back", "p").sound("derp"),
+			on("floor").squiggle("(at - 3) % seats", { color: "red" }),
+			on("always").slots({ m: "fm", o1: "hidden" }).cursor("Math.floorMod"),
+			on("becomes").slots({ o2: "shown" }).sound("whoosh"),
+			on("second").slots({ big: "shown" }).focus("mod", "ways", "for", "mul", "pw"),
+			on("billion").focus("mod").cursor("1_000_000_007"),
+			on("every").focus("for", "mul").cursor("% MOD"),
+			on("Fifty").focus("for", "mul", "pw"),
+			on("nine").slots({ o3: "shown" }).sound("success"),
 		],
 	},
 })
 
 const recursionDepth = section("recursion-depth", {
 	transcript: `
-		Every recursive call takes a stack frame, and the stack is small.
-		Five thousand levels is fine. A depth first search down a million node path throws a StackOverflowError.
-		The exact limit depends on the JVM and the frame size.
+		Every time a method calls itself, Java sets aside a little memory for that call, called a stack frame.
+		The frames pile up on the call stack, and that pile has a size limit.
 
-		One fix: make the stack explicit. Push onto an ArrayDeque and loop. That stack lives on the heap.
+		Five thousand calls deep is fine. A million deep, and you get a \`StackOverflowError\`. The pile hit the ceiling.
 
-		The other: run your solver in a Thread that asks for a bigger stack.
+		The fix is to keep your own to-do pile in an \`ArrayDeque\`, used as a stack, and loop instead of calling yourself.
+		That pile can grow as big as you need.
 	`,
 	code: {
 		animation: slot("view", {
 			rec: stack(
-				line("fn", "int depth(int n) { return n == 0 ? 0 : 1 + depth(n - 1); }"),
+				line("fn", "int depth(int n) {"),
+				line("body", "    return n == 0 ? 0 : 1 + depth(n - 1);"),
+				line("close", "}"),
 				slot.optional("ok", line("ok", ["IO.println(depth(5_000));", slot.optional("o1", output("5000"))])),
 				slot.optional(
 					"boom",
@@ -268,44 +286,76 @@ const recursionDepth = section("recursion-depth", {
 				),
 			),
 			iter: stack(
-				line("dq", "var stack = new ArrayDeque<Integer>();"),
-				line("push", "stack.push(0);"),
-				line("while", "while (!stack.isEmpty()) {"),
-				line("pop", "    int node = stack.pop();"),
-				line("nb", "    for (int nb : adj.get(node))"),
-				line("if", "        if (seen.add(nb)) stack.push(nb);"),
-				line("close", "}"),
-				slot.optional("thread", line("thread", 'new Thread(null, () -> solve(), "big", 1 << 28).start();')),
+				line("dq", "Deque<Integer> todo = new ArrayDeque<>();"),
+				line("push", "todo.push(1_000_000);"),
+				line("steps", "int steps = 0;"),
+				line("while", "while (!todo.isEmpty()) {"),
+				line("pop", "    int n = todo.pop();"),
+				line("if", "    if (n > 0) { steps++; todo.push(n - 1); }"),
+				line("wclose", "}"),
+				line("ps", ["IO.println(steps);", slot.optional("o3", output("1000000"))]),
 			),
 		}),
 		flow: [
-			on("frame").focus("fn").cursor("depth(n - 1)"),
+			on("itself").nth(1).focus("body").cursor("depth(n - 1)"),
+			on("pile").nth(1).focus("fn", "body", "close"),
 			on("Five").slots({ ok: "shown", o1: "shown" }).focus("ok").sound("pop"),
 			on("million").slots({ boom: "shown" }).focus("boom"),
-			on("throws").slots({ o2: "shown" }).squiggle("depth(1_000_000)", { color: "red" }).sound("error"),
-			on("explicit").slots({ view: "iter" }).focus("dq", "push").cursor("ArrayDeque"),
-			on("loop").focus("while", "pop", "nb", "if", "close").cursor("stack.pop"),
-			on("heap").sound("whoosh"),
-			on("Thread").slots({ thread: "shown" }).focus("thread").cursor("new Thread"),
-			on("bigger").bright("1 << 28"),
+			on("StackOverflowError").slots({ o2: "shown" }).squiggle("depth(1_000_000)", { color: "red" }).sound("error"),
+			on("fix").slots({ view: "iter" }).focus("dq", "push").cursor("ArrayDeque"),
+			on("loop").focus("while", "pop", "if", "wclose").cursor("todo.pop"),
+			on("need").slots({ o3: "shown" }).focus("ps").sound("success"),
+		],
+	},
+})
+
+const binary = section("binary-numbers", {
+	transcript: `
+		Computers store every number as **bits**, which are just ones and zeros.
+		Each place is worth double the one to its right. So one, then two, then four, then eight.
+
+		\`Integer.toBinaryString\` shows you the bits. Six is one one zero: a four plus a two.
+		Three is one one: a two plus a one.
+
+		Why care? Some puzzles get much easier when you can test and combine single bits. That's the next few sections.
+	`,
+	code: {
+		animation: stack(
+			slot.optional("b1", line("b1", ["IO.println(Integer.toBinaryString(1));", slot.optional("o1", output("1"))])),
+			slot.optional("b2", line("b2", ["IO.println(Integer.toBinaryString(2));", slot.optional("o2", output("10"))])),
+			slot.optional("b4", line("b4", ["IO.println(Integer.toBinaryString(4));", slot.optional("o4", output("100"))])),
+			slot.optional("b8", line("b8", ["IO.println(Integer.toBinaryString(8));", slot.optional("o8", output("1000"))])),
+			slot.optional("b6", line("b6", ["IO.println(Integer.toBinaryString(6));", slot.optional("o6", output("110"))])),
+			slot.optional("b3", line("b3", ["IO.println(Integer.toBinaryString(3));", slot.optional("o3", output("11"))])),
+		),
+		flow: [
+			on("So").slots({ b1: "shown", o1: "shown" }).focus("b1"),
+			on("then").nth(1).slots({ b2: "shown", o2: "shown" }).focus("b2"),
+			on("then").nth(2).slots({ b4: "shown", o4: "shown" }).focus("b4"),
+			on("then").nth(3).slots({ b8: "shown", o8: "shown" }).focus("b8").sound("pop"),
+			on("shows").focus.all().cursor("Integer.toBinaryString", { nth: 1 }),
+			on("Six").slots({ b6: "shown", o6: "shown" }).focus("b6", "b4", "b2"),
+			on("Three").slots({ b3: "shown", o3: "shown" }).focus("b3", "b2", "b1"),
+			on("combine").focus.all(),
 		],
 	},
 })
 
 const bitOps = section("bit-operators", {
 	transcript: `
-		\`Integer.toBinaryString\` shows you the bits, so let's use it. Six is one one zero. Three is one one.
+		Now let's combine two numbers, bit by bit. We'll use six and three again.
 
-		And keeps bits that are on in **both**, giving two.
-		Or keeps bits on in **either**, giving seven.
-		Exclusive or keeps the bits that **differ**, giving five.
+		The ampersand keeps a bit only when it's on in both numbers.
+		Six and three share just the twos place, so you get two.
 
-		Tilde flips every bit, including the sign bit on the far left. So not six is minus seven.
+		The bar keeps a bit that's on in either one, giving seven.
+
+		The caret keeps bits that are on in exactly one of them. The shared bit drops out, leaving five.
 	`,
 	code: {
 		animation: stack(
-			line("b6", ["IO.println(Integer.toBinaryString(6));", slot.optional("o1", output("110"))]),
-			line("b3", ["IO.println(Integer.toBinaryString(3));", slot.optional("o2", output("11"))]),
+			line("b6", ["IO.println(Integer.toBinaryString(6));", slot.optional("o6", output("110"))]),
+			line("b3", ["IO.println(Integer.toBinaryString(3));", slot.optional("o3", output("11"))]),
 			slot.optional(
 				"ops",
 				line("bop", [
@@ -328,127 +378,63 @@ const bitOps = section("bit-operators", {
 					slot.optional("x2", output("5")),
 				]),
 			),
-			slot.optional(
-				"not",
-				line("bn", [
-					"IO.println(Integer.toBinaryString(~6));",
-					slot.optional("n1", output("11111111111111111111111111111001")),
-				]),
-			),
-			slot.optional("not", line("dn", ["IO.println(~6);", slot.optional("n2", output("-7"))])),
 		),
 		flow: [
-			on("shows").focus("b6", "b3").cursor("Integer.toBinaryString"),
-			on("Six").slots({ o1: "shown" }).focus("b6"),
-			on("Three").slots({ o2: "shown" }).focus("b3"),
-			on("both").slots({ ops: "shown", a1: "shown" }).focus("b6", "b3", "bop").cursor("&", { nth: 1 }),
-			on("two").slots({ a2: "shown" }).focus("bop", "dop").sound("pop"),
-			on("either").slots({ op: "or", a1: "hidden", a2: "hidden", r1: "shown" }).focus("b6", "b3", "bop"),
-			on("seven").nth(1).slots({ r2: "shown" }).focus("bop", "dop").sound("pop"),
-			on("differ").slots({ op: "xor", r1: "hidden", r2: "hidden", x1: "shown" }).focus("b6", "b3", "bop"),
+			on("combine").slots({ o6: "shown", o3: "shown" }).focus("b6", "b3"),
+			on("ampersand").slots({ ops: "shown" }).focus("bop", "dop").cursor("&", { nth: 1 }),
+			on("both").slots({ a1: "shown" }).focus("b6", "b3", "bop"),
+			on("twos").slots({ a2: "shown" }).focus("bop", "dop").sound("pop"),
+			on("bar")
+				.slots({ op: "or", a1: "hidden", a2: "hidden", r1: "shown" })
+				.focus("b6", "b3", "bop")
+				.cursor("|", { nth: 1 }),
+			on("seven").slots({ r2: "shown" }).focus("bop", "dop").sound("pop"),
+			on("caret").slots({ op: "xor", r1: "hidden", r2: "hidden" }).focus("bop", "dop").cursor("^", { nth: 1 }),
+			on("exactly").slots({ x1: "shown" }).focus("b6", "b3", "bop"),
 			on("five").slots({ x2: "shown" }).focus("bop", "dop").sound("pop"),
-			on("Tilde").slots({ not: "shown", n1: "shown" }).focus("bn").cursor("~6"),
-			on("sign").cursor("11111111111111111111111111111001"),
-			on("minus").slots({ n2: "shown" }).focus("dn").sound("pop"),
 		],
 	},
 })
 
 const shiftsMasks = section("shifts-and-masks", {
 	transcript: `
-		Left shift by k multiplies by two to the k, so one shifted left by four is sixteen.
-		Right shift divides and keeps the sign. Three arrows is the unsigned shift.
-		It fills with zeros, so a negative turns positive.
+		Shifting slides every bit to the left or right.
+		Shift one left by three places, and you get one zero zero zero, which is eight.
 
-		Shifts let you touch single bits. To test bit one, shift it down and mask with one.
-		Or with a shifted one to set a bit. And with its complement to clear one.
+		That's handy for checking a single bit. Ten is one zero one zero. Is bit one switched on?
+		Shift ten right by one, so that bit lands at the end. Then ampersand it with one, to keep only that bit.
+		One means yes.
+
+		Bit two gives zero, so that one is off.
 	`,
 	code: {
-		animation: slot("view", {
-			shifts: stack(
-				line("l", ["IO.println(1 << 4);", slot.optional("o1", output("16"))]),
-				slot.optional("r", line("r", ["IO.println(-16 >> 2);", slot.optional("o2", output("-4"))])),
-				slot.optional("u", line("u", ["IO.println(-16 >>> 28);", slot.optional("o3", output("15"))])),
-			),
-			masks: stack(
-				line("m", "int m = 0b1010;"),
-				line("chk", ["IO.println((m >> 1) & 1);", slot.optional("c1", output("1"))]),
-				slot.optional("set", line("set", "m |= 1 << 0;")),
-				slot.optional("clr", line("clr", "m &= ~(1 << 3);")),
-				line("pm", [
-					"IO.println(Integer.toBinaryString(m));",
-					slot.optional("m0", output("1010")),
-					slot.optional("m1", output("1011")),
-					slot.optional("m2", output("11")),
-				]),
-			),
-		}),
+		animation: stack(
+			line("l", ["IO.println(1 << 3);", slot.optional("o1", output("8"))]),
+			slot.optional("t", line("t", ["IO.println(Integer.toBinaryString(10));", slot.optional("o2", output("1010"))])),
+			slot.optional("c1", line("c1", ["IO.println((10 >> 1) & 1);", slot.optional("o3", output("1"))])),
+			slot.optional("c2", line("c2", ["IO.println((10 >> 2) & 1);", slot.optional("o4", output("0"))])),
+		),
 		flow: [
-			on("Left").focus("l").cursor("<<"),
-			on("sixteen").slots({ o1: "shown" }).sound("pop"),
-			on("Right").slots({ r: "shown", o2: "shown" }).focus("r").cursor(">>"),
-			on("arrows").slots({ u: "shown" }).focus("u").cursor(">>>"),
-			on("positive").slots({ o3: "shown" }).sound("pop"),
-			on("single").slots({ view: "masks", m0: "shown" }).focus("m", "pm"),
-			on("test").focus("chk").cursor("(m >> 1) & 1"),
-			on("mask").nth(1).slots({ c1: "shown" }).sound("pop"),
-			on("set").slots({ set: "shown", m0: "hidden", m1: "shown" }).focus("set", "pm").cursor("|="),
-			on("clear").slots({ clr: "shown", m1: "hidden", m2: "shown" }).focus("clr", "pm").cursor("~(1 << 3)"),
-		],
-	},
-})
-
-const bitTricks = section("bit-tricks", {
-	transcript: `
-		A few tricks come up constantly. x and x minus one drops the lowest set bit, so twelve becomes eight.
-		\`Integer.bitCount\` counts the ones for you.
-		x and minus x keeps only the lowest set bit, which is four. That's the heart of a Fenwick tree.
-
-		And xor cancels itself. If every number appears twice except one, xor them all.
-		The pairs vanish and the loner is left, in O of n time and O of one space.
-	`,
-	code: {
-		animation: slot("view", {
-			low: stack(
-				line("x", "int x = 12;"),
-				line("bx", ["IO.println(Integer.toBinaryString(x));", slot.optional("o0", output("1100"))]),
-				slot.optional(
-					"drop",
-					line("drop", ["IO.println(Integer.toBinaryString(x & (x - 1)));", slot.optional("o1", output("1000"))]),
-				),
-				slot.optional("cnt", line("cnt", ["IO.println(Integer.bitCount(x));", slot.optional("o2", output("2"))])),
-				slot.optional("lowp", line("lowp", ["IO.println(x & -x);", slot.optional("o3", output("4"))])),
-			),
-			xor: stack(
-				line("single", "int single = 0;"),
-				line("loop", "for (int v : new int[] { 4, 1, 2, 1, 2 }) single ^= v;"),
-				line("ps", ["IO.println(single);", slot.optional("o4", output("4"))]),
-			),
-		}),
-		flow: [
-			on("constantly").slots({ o0: "shown" }).focus("x", "bx"),
-			on("drops").slots({ drop: "shown" }).focus("drop").cursor("x & (x - 1)"),
+			on("Shifting").focus("l").cursor("<<"),
 			on("eight").slots({ o1: "shown" }).sound("pop"),
-			on("counts").slots({ cnt: "shown", o2: "shown" }).focus("cnt").cursor("Integer.bitCount"),
-			on("keeps").slots({ lowp: "shown" }).focus("lowp").cursor("x & -x"),
-			on("four").slots({ o3: "shown" }).sound("pop"),
-			on("cancels").slots({ view: "xor" }).focus("single", "loop").cursor("^="),
-			on("twice").bright("1, 2", { nth: 2 }),
-			on("loner").slots({ o4: "shown" }).focus("ps").sound("success"),
+			on("Ten").slots({ t: "shown", o2: "shown" }).focus("t"),
+			on("right").nth(2).slots({ c1: "shown" }).focus("c1").cursor("10 >> 1"),
+			on("keep").cursor("& 1"),
+			on("yes").slots({ o3: "shown" }).sound("pop"),
+			on("gives").slots({ c2: "shown", o4: "shown" }).focus("c2"),
 		],
 	},
 })
 
 const subsets = section("bitmask-subsets", {
 	transcript: `
-		A mask can stand for a **subset**. Bit i says whether item i is in.
-		Five is one zero one, so that's a and c.
+		Say you're packing a lunchbox from an apple, a bun and a cookie, and you want to try every possible combination.
 
-		Count from zero up to two to the n, minus one, and every mask is a different subset.
-		Test each bit and collect the items that are on.
+		Give each food a bit. Bit zero is the apple, bit one is the bun, bit two is the cookie.
+		Now every number from zero to seven is one combination. Five is one zero one, so apple and cookie.
 
-		That's two to the n subsets, so keep n under about twenty.
-		Two to the twenty is a million. Two to the forty is a trillion.
+		Count through them all, check each bit, and you've listed every **subset**, meaning every possible pick.
+		That's eight lunches. Each extra food doubles the count, so keep the list short.
 	`,
 	code: {
 		animation: stack(
@@ -456,38 +442,36 @@ const subsets = section("bitmask-subsets", {
 				"five",
 				line("five", ["IO.println(Integer.toBinaryString(5));", slot.optional("o1", output("101"))]),
 			),
-			line("items", "char[] items = { 'a', 'b', 'c' };"),
-			line("n", "int n = items.length;"),
-			line("for", "for (int mask = 0; mask < 1 << n; mask++) {  // O(2^n)"),
-			line("sub", "    var sub = new StringBuilder();"),
-			line("inner", "    for (int i = 0; i < n; i++)"),
-			line("if", "        if ((mask >> i & 1) == 1) sub.append(items[i]);"),
-			line("print", '    IO.print("[" + sub + "] ");'),
+			line("food", "char[] food = { 'a', 'b', 'c' };"),
+			line("for", "for (int mask = 0; mask < 1 << 3; mask++) {"),
+			line("sub", "    StringBuilder pick = new StringBuilder();"),
+			line("inner", "    for (int i = 0; i < 3; i++)"),
+			line("if", "        if ((mask >> i & 1) == 1) pick.append(food[i]);"),
+			line("print", '    IO.print("[" + pick + "] ");'),
 			line("close", ["}", slot.optional("o2", output("[] [a] [b] [ab] [c] [ac] [bc] [abc]"))]),
 		),
 		flow: [
-			on("subset").nth(1).focus("items"),
-			on("Five").slots({ five: "shown", o1: "shown" }).focus("five", "items").sound("pop"),
-			on("Count").focus("for").cursor("1 << n"),
-			on("Test").focus("inner", "if").cursor("mask >> i & 1"),
-			on("collect").slots({ o2: "shown" }).focus("print", "close").sound("pop"),
-			on("subsets").focus("for").bright("O(2^n)"),
-			on("trillion").sound("doom"),
+			on("lunchbox").focus("food"),
+			on("seven").focus("for").cursor("1 << 3"),
+			on("Five").slots({ five: "shown", o1: "shown" }).focus("five", "food").sound("pop"),
+			on("Count").focus("for"),
+			on("check").focus("inner", "if").cursor("mask >> i & 1"),
+			on("listed").slots({ o2: "shown" }).focus("print", "close").sound("pop"),
+			on("doubles").focus("for").sound("doom"),
 		],
 	},
 })
 
 export default chapter(
 	"dsa-pitfalls",
-	"Speed, Overflow and Bits",
+	"Gotchas and Bits",
 	[
-		group("dsa-pitfalls-speed", "Fast Input and Output", [fastIo]),
-		group("dsa-pitfalls-numbers", "Numbers That Bite", [overflow, boxedEquality, modulo, mathHelpers]),
-		group("dsa-pitfalls-stack-bits", "Stack Depth and Bits", [recursionDepth, bitOps, shiftsMasks, bitTricks, subsets]),
+		group("dsa-pitfalls-numbers", "Numbers That Bite", [overflow, midpoint, boxedEquality, mapNull, modulo]),
+		group("dsa-pitfalls-speed", "Fast Input and Output", [fastIo, fastOutput]),
+		group("dsa-pitfalls-stack-bits", "Stack Depth and Bits", [recursionDepth, binary, bitOps, shiftsMasks, subsets]),
 	],
 	{
-		description:
-			"Fast I/O, integer overflow, boxed equality, modulo, Math helpers, recursion depth and bit manipulation",
-		order: 83,
+		description: "The small traps that break correct solutions, and how to work with single bits.",
+		order: 84,
 	},
 )

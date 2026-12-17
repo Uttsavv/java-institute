@@ -1,0 +1,2094 @@
+{
+	"id": "number-helpers",
+	"text": "Input often arrives as text, even when it's a number. Here a score comes in as the text forty two. Integer.parseInt turns it into a real int, so adding eight gives fifty. String.valueOf goes back the other way. Now plus eight just glues on an eight: four two eight. Oops. Math.max keeps the bigger number: nine. Math.min keeps the smaller: three. Math.abs drops the minus sign: five. Integer.MAX_VALUE is the biggest int there is. It's a great starting point when you hunt for a minimum, because any real number beats it.",
+	"code": "int score = Integer.parseInt(\"42\");    // O(1)",
+	"contentHash": "a784c97be91153c3",
+	"wordTimings": [
+		{
+			"word": "Input",
+			"start": 0,
+			"end": 0.363
+		},
+		{
+			"word": "often",
+			"start": 0.363,
+			"end": 0.678
+		},
+		{
+			"word": "arrives",
+			"start": 0.678,
+			"end": 1.089
+		},
+		{
+			"word": "as",
+			"start": 1.089,
+			"end": 1.258
+		},
+		{
+			"word": "text,",
+			"start": 1.258,
+			"end": 1.621
+		},
+		{
+			"word": "even",
+			"start": 1.815,
+			"end": 2.178
+		},
+		{
+			"word": "when",
+			"start": 2.178,
+			"end": 2.444
+		},
+		{
+			"word": "it's",
+			"start": 2.444,
+			"end": 2.662
+		},
+		{
+			"word": "a",
+			"start": 2.662,
+			"end": 2.88
+		},
+		{
+			"word": "number.",
+			"start": 2.88,
+			"end": 3.243
+		},
+		{
+			"word": "Here",
+			"start": 3.563,
+			"end": 3.81
+		},
+		{
+			"word": "a",
+			"start": 3.81,
+			"end": 4.012
+		},
+		{
+			"word": "score",
+			"start": 4.012,
+			"end": 4.349
+		},
+		{
+			"word": "comes",
+			"start": 4.349,
+			"end": 4.641
+		},
+		{
+			"word": "in",
+			"start": 4.641,
+			"end": 4.843
+		},
+		{
+			"word": "as",
+			"start": 4.843,
+			"end": 5
+		},
+		{
+			"word": "the",
+			"start": 5,
+			"end": 5.157
+		},
+		{
+			"word": "text",
+			"start": 5.157,
+			"end": 5.494
+		},
+		{
+			"word": "forty",
+			"start": 5.494,
+			"end": 5.876
+		},
+		{
+			"word": "two.",
+			"start": 5.876,
+			"end": 6.123
+		},
+		{
+			"word": "Integer.parseInt",
+			"start": 6.773,
+			"end": 7.989,
+			"style": {
+				"code": true
+			},
+			"paragraphBreak": true
+		},
+		{
+			"word": "turns",
+			"start": 7.989,
+			"end": 8.361
+		},
+		{
+			"word": "it",
+			"start": 8.361,
+			"end": 8.534
+		},
+		{
+			"word": "into",
+			"start": 8.534,
+			"end": 8.857
+		},
+		{
+			"word": "a",
+			"start": 8.857,
+			"end": 9.08
+		},
+		{
+			"word": "real",
+			"start": 9.08,
+			"end": 9.453
+		},
+		{
+			"word": "int,",
+			"start": 9.453,
+			"end": 9.726
+		},
+		{
+			"word": "so",
+			"start": 9.924,
+			"end": 10.197
+		},
+		{
+			"word": "adding",
+			"start": 10.197,
+			"end": 10.52
+		},
+		{
+			"word": "eight",
+			"start": 10.52,
+			"end": 10.793
+		},
+		{
+			"word": "gives",
+			"start": 10.793,
+			"end": 11.115
+		},
+		{
+			"word": "fifty.",
+			"start": 11.115,
+			"end": 11.487
+		},
+		{
+			"word": "String.valueOf",
+			"start": 11.807,
+			"end": 12.897,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "goes",
+			"start": 12.897,
+			"end": 13.226
+		},
+		{
+			"word": "back",
+			"start": 13.226,
+			"end": 13.505
+		},
+		{
+			"word": "the",
+			"start": 13.505,
+			"end": 13.682
+		},
+		{
+			"word": "other",
+			"start": 13.682,
+			"end": 13.961
+		},
+		{
+			"word": "way.",
+			"start": 13.961,
+			"end": 14.239
+		},
+		{
+			"word": "Now",
+			"start": 14.559,
+			"end": 14.806
+		},
+		{
+			"word": "plus",
+			"start": 14.806,
+			"end": 15.098
+		},
+		{
+			"word": "eight",
+			"start": 15.098,
+			"end": 15.345
+		},
+		{
+			"word": "just",
+			"start": 15.345,
+			"end": 15.681
+		},
+		{
+			"word": "glues",
+			"start": 15.681,
+			"end": 16.018
+		},
+		{
+			"word": "on",
+			"start": 16.018,
+			"end": 16.22
+		},
+		{
+			"word": "an",
+			"start": 16.22,
+			"end": 16.377
+		},
+		{
+			"word": "eight:",
+			"start": 16.377,
+			"end": 16.624
+		},
+		{
+			"word": "four",
+			"start": 16.803,
+			"end": 17.095
+		},
+		{
+			"word": "two",
+			"start": 17.095,
+			"end": 17.342
+		},
+		{
+			"word": "eight.",
+			"start": 17.342,
+			"end": 17.589
+		},
+		{
+			"word": "Oops.",
+			"start": 17.909,
+			"end": 18.613
+		},
+		{
+			"word": "Math.max",
+			"start": 19.263,
+			"end": 20.099,
+			"style": {
+				"code": true
+			},
+			"paragraphBreak": true
+		},
+		{
+			"word": "keeps",
+			"start": 20.099,
+			"end": 20.504
+		},
+		{
+			"word": "the",
+			"start": 20.504,
+			"end": 20.693
+		},
+		{
+			"word": "bigger",
+			"start": 20.693,
+			"end": 21.043
+		},
+		{
+			"word": "number:",
+			"start": 21.043,
+			"end": 21.448
+		},
+		{
+			"word": "nine.",
+			"start": 21.664,
+			"end": 22.015
+		},
+		{
+			"word": "Math.min",
+			"start": 22.335,
+			"end": 23.106,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "keeps",
+			"start": 23.106,
+			"end": 23.505
+		},
+		{
+			"word": "the",
+			"start": 23.505,
+			"end": 23.692
+		},
+		{
+			"word": "smaller:",
+			"start": 23.692,
+			"end": 24.144
+		},
+		{
+			"word": "three.",
+			"start": 24.357,
+			"end": 24.703
+		},
+		{
+			"word": "Math.abs",
+			"start": 25.023,
+			"end": 25.82,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "drops",
+			"start": 25.82,
+			"end": 26.287
+		},
+		{
+			"word": "the",
+			"start": 26.287,
+			"end": 26.479
+		},
+		{
+			"word": "minus",
+			"start": 26.479,
+			"end": 26.947
+		},
+		{
+			"word": "sign:",
+			"start": 26.947,
+			"end": 27.304
+		},
+		{
+			"word": "five.",
+			"start": 27.524,
+			"end": 27.881
+		},
+		{
+			"word": "Integer.MAX_VALUE",
+			"start": 28.531,
+			"end": 29.68,
+			"style": {
+				"code": true
+			},
+			"paragraphBreak": true
+		},
+		{
+			"word": "is",
+			"start": 29.68,
+			"end": 29.867
+		},
+		{
+			"word": "the",
+			"start": 29.867,
+			"end": 30.054
+		},
+		{
+			"word": "biggest",
+			"start": 30.054,
+			"end": 30.508
+		},
+		{
+			"word": "int",
+			"start": 30.508,
+			"end": 30.802
+		},
+		{
+			"word": "there",
+			"start": 30.802,
+			"end": 31.096
+		},
+		{
+			"word": "is.",
+			"start": 31.096,
+			"end": 31.283
+		},
+		{
+			"word": "It's",
+			"start": 31.603,
+			"end": 31.784
+		},
+		{
+			"word": "a",
+			"start": 31.784,
+			"end": 31.965
+		},
+		{
+			"word": "great",
+			"start": 31.965,
+			"end": 32.267
+		},
+		{
+			"word": "starting",
+			"start": 32.267,
+			"end": 32.689
+		},
+		{
+			"word": "point",
+			"start": 32.689,
+			"end": 32.991
+		},
+		{
+			"word": "when",
+			"start": 32.991,
+			"end": 33.212
+		},
+		{
+			"word": "you",
+			"start": 33.212,
+			"end": 33.393
+		},
+		{
+			"word": "hunt",
+			"start": 33.393,
+			"end": 33.655
+		},
+		{
+			"word": "for",
+			"start": 33.655,
+			"end": 33.876
+		},
+		{
+			"word": "a",
+			"start": 33.876,
+			"end": 34.057
+		},
+		{
+			"word": "minimum,",
+			"start": 34.057,
+			"end": 34.439
+		},
+		{
+			"word": "because",
+			"start": 34.6,
+			"end": 34.902
+		},
+		{
+			"word": "any",
+			"start": 34.902,
+			"end": 35.123
+		},
+		{
+			"word": "real",
+			"start": 35.123,
+			"end": 35.425
+		},
+		{
+			"word": "number",
+			"start": 35.425,
+			"end": 35.726
+		},
+		{
+			"word": "beats",
+			"start": 35.726,
+			"end": 36.028
+		},
+		{
+			"word": "it.",
+			"start": 36.028,
+			"end": 36.169
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"parse": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "score",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "Integer",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "parseInt",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": "42",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#9ECE6A|#587539|#ECC48D|#C96765"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "//",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#989FB1"
+								},
+								{
+									"text": " O(1)",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#939DBB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 29,
+							"end": 33
+						}
+					]
+				},
+				"p1": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "score ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "+",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "8",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"r1:shown/0": {
+							"tokens": [
+								{
+									"text": "50",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"r1:shown/0"
+					]
+				},
+				"vo": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "String",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "text",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "String",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "valueOf",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "score",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "   ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "//",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#989FB1"
+								},
+								{
+									"text": " O(1)",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#939DBB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"p2": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "text ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "+",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "8",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"r2:shown/0": {
+							"tokens": [
+								{
+									"text": "428",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"r2:shown/0"
+					]
+				},
+				"mx": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "Math",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "max",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "3",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "9",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": "))",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "            ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "//",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#989FB1"
+								},
+								{
+									"text": " O(1)",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#939DBB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"r3:shown/0": {
+							"tokens": [
+								{
+									"text": "9",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#939DBB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"r3:shown/0"
+					]
+				},
+				"mn": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "Math",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "min",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "3",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "9",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": "))",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "            ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "//",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#989FB1"
+								},
+								{
+									"text": " O(1)",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#939DBB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"r4:shown/0": {
+							"tokens": [
+								{
+									"text": "3",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#939DBB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"r4:shown/0"
+					]
+				},
+				"ab": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "Math",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "abs",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "-",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": "5",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": "))",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "              ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "//",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#989FB1"
+								},
+								{
+									"text": " O(1)",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#939DBB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"r5:shown/0": {
+							"tokens": [
+								{
+									"text": "5",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#939DBB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"r5:shown/0"
+					]
+				},
+				"best": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "best",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "Integer",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "MAX_VALUE",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#FAF39F|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"pm": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "Math",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "min",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "best",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "12",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": "))",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"r6:shown/0": {
+							"tokens": [
+								{
+									"text": "12",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"r6:shown/0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"parse"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"parse"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 0,
+						"start": 29,
+						"end": 33
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"parse"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 0,
+					"charOffset": 12,
+					"textLength": 16,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"parse",
+					"p1"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p1": {
+						"parts": {
+							"p0": true,
+							"r1:shown/0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "pop"
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"parse",
+					"p1",
+					"vo"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p1": {
+						"parts": {
+							"p0": true,
+							"r1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"vo": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 2,
+					"charOffset": 14,
+					"textLength": 14,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"parse",
+					"p1",
+					"vo",
+					"p2"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p1": {
+						"parts": {
+							"p0": true,
+							"r1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"vo": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"p2": {
+						"parts": {
+							"p0": true,
+							"r2:shown/0": false
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"parse",
+					"p1",
+					"vo",
+					"p2"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"p1": {
+						"parts": {
+							"p0": true,
+							"r1:shown/0": true
+						}
+					},
+					"vo": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"p2": {
+						"parts": {
+							"p0": true,
+							"r2:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"parse",
+					"p1",
+					"vo",
+					"p2"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"p1": {
+						"parts": {
+							"p0": true,
+							"r1:shown/0": true
+						}
+					},
+					"vo": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"p2": {
+						"parts": {
+							"p0": true,
+							"r2:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [
+					{
+						"lineIndex": 3,
+						"start": 11,
+						"end": 19,
+						"color": "yellow"
+					}
+				],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "derp"
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"parse",
+					"p1",
+					"vo",
+					"p2",
+					"mx"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p1": {
+						"parts": {
+							"p0": true,
+							"r1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"vo": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p2": {
+						"parts": {
+							"p0": true,
+							"r2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"mx": {
+						"parts": {
+							"p0": true,
+							"r3:shown/0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 4,
+					"charOffset": 11,
+					"textLength": 8,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 9,
+				"lineOrder": [
+					"parse",
+					"p1",
+					"vo",
+					"p2",
+					"mx",
+					"mn"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p1": {
+						"parts": {
+							"p0": true,
+							"r1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"vo": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p2": {
+						"parts": {
+							"p0": true,
+							"r2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"mx": {
+						"parts": {
+							"p0": true,
+							"r3:shown/0": true
+						},
+						"dimmed": true
+					},
+					"mn": {
+						"parts": {
+							"p0": true,
+							"r4:shown/0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 5,
+					"charOffset": 11,
+					"textLength": 8,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 10,
+				"lineOrder": [
+					"parse",
+					"p1",
+					"vo",
+					"p2",
+					"mx",
+					"mn",
+					"ab"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p1": {
+						"parts": {
+							"p0": true,
+							"r1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"vo": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p2": {
+						"parts": {
+							"p0": true,
+							"r2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"mx": {
+						"parts": {
+							"p0": true,
+							"r3:shown/0": true
+						},
+						"dimmed": true
+					},
+					"mn": {
+						"parts": {
+							"p0": true,
+							"r4:shown/0": true
+						},
+						"dimmed": true
+					},
+					"ab": {
+						"parts": {
+							"p0": true,
+							"r5:shown/0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 6,
+					"charOffset": 11,
+					"textLength": 8,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 11,
+				"lineOrder": [
+					"parse",
+					"p1",
+					"vo",
+					"p2",
+					"mx",
+					"mn",
+					"ab",
+					"best"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p1": {
+						"parts": {
+							"p0": true,
+							"r1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"vo": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p2": {
+						"parts": {
+							"p0": true,
+							"r2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"mx": {
+						"parts": {
+							"p0": true,
+							"r3:shown/0": true
+						},
+						"dimmed": true
+					},
+					"mn": {
+						"parts": {
+							"p0": true,
+							"r4:shown/0": true
+						},
+						"dimmed": true
+					},
+					"ab": {
+						"parts": {
+							"p0": true,
+							"r5:shown/0": true
+						},
+						"dimmed": true
+					},
+					"best": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 7,
+					"charOffset": 11,
+					"textLength": 17,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 12,
+				"lineOrder": [
+					"parse",
+					"p1",
+					"vo",
+					"p2",
+					"mx",
+					"mn",
+					"ab",
+					"best",
+					"pm"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p1": {
+						"parts": {
+							"p0": true,
+							"r1:shown/0": true
+						},
+						"dimmed": true
+					},
+					"vo": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p2": {
+						"parts": {
+							"p0": true,
+							"r2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"mx": {
+						"parts": {
+							"p0": true,
+							"r3:shown/0": true
+						},
+						"dimmed": true
+					},
+					"mn": {
+						"parts": {
+							"p0": true,
+							"r4:shown/0": true
+						},
+						"dimmed": true
+					},
+					"ab": {
+						"parts": {
+							"p0": true,
+							"r5:shown/0": true
+						},
+						"dimmed": true
+					},
+					"best": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"pm": {
+						"parts": {
+							"p0": true,
+							"r6:shown/0": false
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 13,
+				"lineOrder": [
+					"parse",
+					"p1",
+					"vo",
+					"p2",
+					"mx",
+					"mn",
+					"ab",
+					"best",
+					"pm"
+				],
+				"state": {
+					"parse": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"p1": {
+						"parts": {
+							"p0": true,
+							"r1:shown/0": true
+						}
+					},
+					"vo": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"p2": {
+						"parts": {
+							"p0": true,
+							"r2:shown/0": true
+						}
+					},
+					"mx": {
+						"parts": {
+							"p0": true,
+							"r3:shown/0": true
+						}
+					},
+					"mn": {
+						"parts": {
+							"p0": true,
+							"r4:shown/0": true
+						}
+					},
+					"ab": {
+						"parts": {
+							"p0": true,
+							"r5:shown/0": true
+						}
+					},
+					"best": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"pm": {
+						"parts": {
+							"p0": true,
+							"r6:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "success"
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "forty",
+			"at": "forty"
+		},
+		{
+			"name": "turns",
+			"at": "turns"
+		},
+		{
+			"name": "fifty",
+			"at": "fifty"
+		},
+		{
+			"name": "goes",
+			"at": "goes"
+		},
+		{
+			"name": "glues",
+			"at": "glues"
+		},
+		{
+			"name": "four",
+			"at": "four"
+		},
+		{
+			"name": "Oops",
+			"at": "Oops"
+		},
+		{
+			"name": "bigger",
+			"at": "bigger"
+		},
+		{
+			"name": "smaller",
+			"at": "smaller"
+		},
+		{
+			"name": "minus",
+			"at": "minus"
+		},
+		{
+			"name": "biggest",
+			"at": "biggest"
+		},
+		{
+			"name": "hunt",
+			"at": "hunt"
+		},
+		{
+			"name": "beats",
+			"at": "beats"
+		}
+	],
+	"stepTimes": [
+		0,
+		5.343999999999999,
+		7.8389999999999995,
+		10.965,
+		12.747,
+		15.530999999999999,
+		16.653000000000002,
+		17.759,
+		20.543000000000003,
+		23.542,
+		26.329,
+		29.904,
+		33.243,
+		35.576
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 91
+	},
+	"groupId": "dsa-strings-numbers",
+	"groupTitle": "Numbers and Comparators",
+	"isFirstInGroup": true,
+	"audioFile": "number-helpers.37c17691.webm"
+}

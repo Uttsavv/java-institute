@@ -2,16 +2,104 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 
 // Not in the book: added for DSA practice. Lesson text and examples are original.
 
+const hashsetBasics = section("hashset-basics", {
+	transcript: `
+		A birdwatcher keeps asking one question: have I seen this bird before? That's a job for a **HashSet**.
+
+		\`add\` does more than add. It tells you whether the item was new.
+		Robin: true. Crow: true. Robin again: false, already got one. That single line is your "seen it before" check.
+
+		\`contains\` asks without adding: is the crow here? True. Then the crow flies off, so \`remove\` it.
+		\`size\` says one bird left, and \`isEmpty\` says false.
+
+		Every one of these is O of one, however many birds you've got.
+	`,
+	code: {
+		animation: stack(
+			line("decl", "Set<String> seen = new HashSet<>();"),
+			line("a1", ['IO.println(seen.add("robin"));      // O(1)', slot.optional("o1", output("true"))]),
+			line("a2", ['IO.println(seen.add("crow"));       // O(1)', slot.optional("o2", output("true"))]),
+			line("a3", ['IO.println(seen.add("robin"));      // O(1)', slot.optional("o3", output("false"))]),
+			line("has", ['IO.println(seen.contains("crow"));  // O(1)', slot.optional("o4", output("true"))]),
+			line("rm", 'seen.remove("crow");                // O(1)'),
+			line("size", ["IO.println(seen.size());            // O(1)", slot.optional("o5", output("1"))]),
+			line("emp", ["IO.println(seen.isEmpty());         // O(1)", slot.optional("o6", output("false"))]),
+		),
+		flow: [
+			on("birdwatcher").focus("decl"),
+			on("HashSet").cursor("HashSet"),
+			on("add").nth(1).focus("a1", "a2", "a3").cursor("add"),
+			on("Robin").nth(1).focus("a1"),
+			on("true").nth(1).slots({ o1: "shown" }).sound("pop"),
+			on("Crow").nth(1).focus("a2"),
+			on("true").nth(2).slots({ o2: "shown" }).sound("pop"),
+			on("again").focus("a3"),
+			on("false").nth(1).slots({ o3: "shown" }).sound("pop"),
+			on("single").focus("a1", "a2", "a3").bright('seen.add("robin")', { nth: 2 }),
+			on("contains").focus("has").cursor("contains"),
+			on("True").nth(3).slots({ o4: "shown" }).sound("pop"),
+			on("flies").focus("rm").cursor("remove"),
+			on("size").focus("size", "emp").cursor("size"),
+			on("left").slots({ o5: "shown" }).sound("pop"),
+			on("isEmpty").cursor("isEmpty"),
+			on("false").nth(2).slots({ o6: "shown" }).sound("pop"),
+			on("Every").focus.all().sound("success"),
+		],
+	},
+})
+
+const mapBasics = section("map-basics", {
+	transcript: `
+		A phone book: you know a name, and you want the number.
+		That's a **Map**. The name is the **key**, and the number is the **value**.
+
+		\`put\` stores Mia with two oh four, and Leo with three one seven. \`get\` of Mia hands back two oh four.
+		Ask for Zed, who never gave you his number, and you get null. Rude, but no crash.
+
+		\`containsKey\` checks whether Leo is in there: true. \`remove\` deletes Leo, so \`size\` drops to one.
+
+		All of these are O of one, just like a HashSet.
+	`,
+	code: {
+		animation: stack(
+			line("decl", "Map<String, Integer> phone = new HashMap<>();"),
+			line("p1", 'phone.put("Mia", 204);                 // O(1)'),
+			line("p2", 'phone.put("Leo", 317);'),
+			line("g1", ['IO.println(phone.get("Mia"));          // O(1)', slot.optional("o1", output("204"))]),
+			line("g2", ['IO.println(phone.get("Zed"));', slot.optional("o2", output("null"))]),
+			line("ck", ['IO.println(phone.containsKey("Leo"));  // O(1)', slot.optional("o3", output("true"))]),
+			line("rm", 'phone.remove("Leo");                   // O(1)'),
+			line("sz", ["IO.println(phone.size());              // O(1)", slot.optional("o4", output("1"))]),
+		),
+		flow: [
+			on("phone").focus("decl"),
+			on("Map").cursor("Map"),
+			on("key").nth(1).bright("String"),
+			on("value").nth(1).bright("Integer"),
+			on("put").focus("p1", "p2").cursor("put"),
+			on("get").nth(1).focus("g1").cursor("get"),
+			on("four").nth(2).slots({ o1: "shown" }).sound("pop"),
+			on("Zed").focus("g2"),
+			on("null").slots({ o2: "shown" }).sound("sad"),
+			on("containsKey").focus("ck").cursor("containsKey"),
+			on("true").slots({ o3: "shown" }).sound("pop"),
+			on("remove").focus("rm", "sz").cursor("remove"),
+			on("drops").slots({ o4: "shown" }).sound("pop"),
+			on("HashSet").focus.all().sound("success"),
+		],
+	},
+})
+
 const counting = section("counting", {
 	transcript: `
-		Anagrams, majority element, first unique character: they all start by counting. Let's count banana.
+		Lots of puzzles start by counting. Are two words made of the same letters? Which letter shows up most?
+		Let's count the letters in banana.
 
-		The classic line uses \`getOrDefault\`: read the count, or zero if the letter is new, add one, and put it back.
+		For each letter, read its count so far, add one, and put it back.
+		\`getOrDefault\` handles a brand new letter: no count yet means zero. The result: a three times, b once, n twice.
 
-		\`merge\` does the same in one call. If the key is absent, it stores the one. Otherwise it adds with Integer sum.
-
-		To read the results, loop over the \`entrySet\`. Each entry carries its key and value, so there's no second lookup.
-		Here, a and n repeat.
+		Java has a shortcut for that whole line. \`merge\` stores a one for a new letter, and otherwise adds one to what's there.
+		Same answer, shorter line.
 	`,
 	code: {
 		animation: stack(
@@ -23,41 +111,36 @@ const counting = section("counting", {
 					god: "freq.put(ch, freq.getOrDefault(ch, 0) + 1);",
 					merge: "freq.merge(ch, 1, Integer::sum);",
 				}),
+				"  // O(1)",
 			]),
 			line("print", ["IO.println(freq);", slot.optional("o1", output("{a=3, b=1, n=2}"))]),
-			slot.optional(
-				"entries",
-				stack(
-					line("efor", "for (var e : freq.entrySet())"),
-					line("eif", ['    if (e.getValue() > 1) IO.print(e.getKey() + " ");', slot.optional("o2", output("a n"))]),
-				),
-			),
 		),
 		base: { style: "god" },
 		flow: [
 			on("counting").focus("decl", "for"),
 			on("banana").cursor('"banana"'),
-			on("classic").focus("body").cursor("getOrDefault"),
+			on("read").focus("body").cursor("getOrDefault"),
+			on("back").cursor("freq.put"),
+			on("brand").cursor("getOrDefault"),
 			on("zero").bright("0"),
-			on("back").cursor("freq.put").slots({ o1: "shown" }).focus("body", "print"),
-			on("merge").slots({ style: "merge" }).focus("body").cursor("merge").sound("whoosh"),
-			on("absent").bright("1", { nth: 1 }),
-			on("sum").cursor("Integer::sum"),
-			on("results").slots({ entries: "shown" }).focus("efor", "eif").cursor("entrySet"),
-			on("carries").bright("e.getKey()").bright("e.getValue()"),
-			on("repeat").slots({ o2: "shown" }).focus("eif").sound("success"),
+			on("result").slots({ o1: "shown" }).focus("body", "print").sound("pop"),
+			on("shortcut").slots({ style: "merge", o1: "hidden" }).focus("body").cursor("merge").sound("whoosh"),
+			on("stores").bright("1"),
+			on("otherwise").cursor("Integer::sum"),
+			on("answer").slots({ o1: "shown" }).focus("body", "print").sound("success"),
 		],
 	},
 })
 
 const grouping = section("grouping", {
 	transcript: `
-		Grouping keeps a list per key instead of a count. The classic case is group anagrams.
-		Sort each word's letters to build a key, so eat, tea and ate all land under a e t.
+		Counting keeps a number for each key. Sometimes you want a whole list for each key instead.
+		Say you want to group words that are anagrams, made of the same letters.
 
-		\`computeIfAbsent\` makes an empty list the first time it sees a key, then returns the list, so you can add right away.
+		The trick is the key: sort each word's letters. Eat, tea and ate all become a e t, so they land in the same group.
 
-		The older way, \`putIfAbsent\` followed by get, builds a throwaway ArrayList on every pass and looks the key up twice.
+		\`computeIfAbsent\` does the bookkeeping. The first time it sees a key, it makes an empty list.
+		Then it hands you the list, so you can add the word right away.
 	`,
 	code: {
 		animation: stack(
@@ -67,239 +150,241 @@ const grouping = section("grouping", {
 			line("chars", "    char[] cs = w.toCharArray();"),
 			line("sort", "    Arrays.sort(cs);"),
 			line("key", "    String key = new String(cs);"),
-			slot("style", {
-				cia: line("cia", "    groups.computeIfAbsent(key, k -> new ArrayList<>()).add(w);"),
-				old: stack(
-					line("pia", "    groups.putIfAbsent(key, new ArrayList<>());"),
-					line("get", "    groups.get(key).add(w);"),
-				),
-			}),
+			line("cia", "    groups.computeIfAbsent(key, k -> new ArrayList<>())"),
+			line("add", "          .add(w);"),
 			line("close", "}"),
 			line("print", ["IO.println(groups);", slot.optional("o1", output("{aet=[eat, tea, ate], ant=[tan, nat]}"))]),
 		),
-		base: { style: "cia" },
 		flow: [
-			on("Grouping").focus("decl").bright("List<String>"),
+			on("whole").focus("decl").bright("List<String>"),
 			on("anagrams").focus("words"),
-			on("Sort").focus("chars", "sort", "key").cursor("Arrays.sort"),
+			on("sort").focus("chars", "sort", "key").cursor("Arrays.sort"),
 			on("land").focus("words").bright('"eat"').bright('"tea"').bright('"ate"'),
-			on("computeIfAbsent").focus("cia").cursor("computeIfAbsent"),
+			on("computeIfAbsent").focus("cia", "add").cursor("computeIfAbsent"),
 			on("empty").bright("k -> new ArrayList<>()"),
-			on("returns").cursor(".add(w)"),
-			on("away").slots({ o1: "shown" }).focus("cia", "print").sound("success"),
-			on("older").slots({ style: "old", o1: "hidden" }).focus("pia", "get").cursor("putIfAbsent").sound("whoosh"),
-			on("throwaway").squiggle("new ArrayList<>()", { color: "yellow" }),
-			on("twice").squiggle("groups.get(key)", { color: "yellow" }).sound("derp"),
+			on("hands").cursor(".add(w)"),
+			on("away").slots({ o1: "shown" }).focus("cia", "add", "print").sound("success"),
 		],
 	},
 })
 
-const keyVsValue = section("contains-key-vs-value", {
+const looping = section("looping-maps", {
 	transcript: `
-		Maps are lopsided. \`containsKey\` hashes the key and jumps straight to its bucket: O of one expected.
+		A fruit stand tracks its stock: five apples, zero figs, two pears. At closing time, you want to walk through all of it.
 
-		\`containsValue\` can't do that. Values aren't hashed, so it scans every entry: O of n.
-		Call it inside a loop, and your O of n solution quietly becomes O of n squared.
+		\`keySet\` gives just the keys: apple, pear, fig. Notice the order is scrambled. A HashMap never promises one.
 
-		Need fast lookups by value? Keep a second map that points the other way, from value back to key.
+		\`values\` gives just the numbers: five, two, zero.
+
+		When you need both, loop over the **entrySet**. Each entry holds one key with its value, like a name tag.
+		\`getKey\` and \`getValue\` read them, so you can spot what sold out. Of course it's the figs.
+
+		Each loop visits everything once, so O of n.
 	`,
 	code: {
 		animation: stack(
-			line("decl", 'var age = Map.of("Ana", 31, "Raj", 27, "Mei", 45);'),
-			line("key", ['IO.println(age.containsKey("Raj"));  // O(1)', slot.optional("o1", output("true"))]),
-			slot.optional(
-				"val",
-				line("val", ["IO.println(age.containsValue(99));  // O(n)", slot.optional("o2", output("false"))]),
-			),
-			slot.optional(
-				"rev",
-				stack(
-					line("rdecl", "Map<Integer, String> byAge = new HashMap<>();"),
-					line("rput", "age.forEach((name, a) -> byAge.put(a, name));"),
-					line("rget", ["IO.println(byAge.containsKey(45));  // O(1)", slot.optional("o3", output("true"))]),
-				),
-			),
+			line("decl", "Map<String, Integer> stock = new HashMap<>();"),
+			line("put1", 'stock.put("apple", 5);  stock.put("fig", 0);'),
+			line("put2", 'stock.put("pear", 2);'),
+			line("kf", "for (String k : stock.keySet())  // O(n)"),
+			line("kp", ['    IO.print(k + " ");', slot.optional("o1", output("apple pear fig"))]),
+			line("vf", "for (int n : stock.values())     // O(n)"),
+			line("vp", ['    IO.print(n + " ");', slot.optional("o2", output("5 2 0"))]),
+			line("ef", "for (Map.Entry<String, Integer> e : stock.entrySet())"),
+			line("ep", ["    if (e.getValue() == 0) IO.print(e.getKey());", slot.optional("o3", output("fig"))]),
 		),
 		flow: [
-			on("lopsided").focus("decl"),
-			on("hashes").focus("key").cursor("containsKey"),
-			on("straight").slots({ o1: "shown" }).sound("pop"),
-			on("can't").slots({ val: "shown" }).focus("val").cursor("containsValue"),
-			on("scans").slots({ o2: "shown" }).bright("O(n)"),
-			on("squared").squiggle("containsValue", { color: "yellow" }).sound("derp"),
-			on("second").slots({ rev: "shown" }).focus("rdecl", "rput").cursor("byAge"),
-			on("back").slots({ o3: "shown" }).focus("rget").cursor("byAge.containsKey(45)").sound("success"),
+			on("fruit").focus("decl", "put1", "put2"),
+			on("keySet").focus("kf", "kp").cursor("keySet"),
+			on("fig").nth(2).slots({ o1: "shown" }).sound("pop"),
+			on("scrambled").bright("HashMap"),
+			on("values").focus("vf", "vp").cursor("values"),
+			on("zero").nth(2).slots({ o2: "shown" }).sound("pop"),
+			on("entrySet").focus("ef", "ep").cursor("entrySet"),
+			on("tag").bright("Map.Entry<String, Integer> e"),
+			on("getKey").cursor("e.getKey()"),
+			on("getValue").cursor("e.getValue()"),
+			on("figs").nth(2).slots({ o3: "shown" }).sound("pop"),
+			on("loop").nth(2).focus("kf", "vf", "ef").bright("O(n)").bright("O(n)", { nth: 2 }).sound("success"),
+		],
+	},
+})
+
+const sortedSetsMaps = section("sorted-sets-and-maps", {
+	transcript: `
+		A HashSet is quick but messy. Sometimes you want your items sorted, like a leaderboard.
+
+		A **TreeSet** keeps them in order all the time. Add seventy, ninety five and forty, and it prints forty, seventy, ninety five.
+		\`first\` gives the lowest, and \`last\` gives the highest.
+
+		The price is a little speed. Each add works like guessing a number from one to a hundred, where every guess halves what's left.
+		A million items take only about twenty steps. That's **O of log n**.
+
+		A **TreeMap** does the same for map keys: Ali comes before Zoe.
+	`,
+	code: {
+		animation: stack(
+			line("decl", "TreeSet<Integer> scores = new TreeSet<>();"),
+			line("a1", "scores.add(70);                           // O(log n)"),
+			line("a2", "scores.add(95);  scores.add(40);"),
+			line("p", ["IO.println(scores);", slot.optional("o1", output("[40, 70, 95]"))]),
+			line("f", ["IO.println(scores.first());               // O(log n)", slot.optional("o2", output("40"))]),
+			line("l", ["IO.println(scores.last());                // O(log n)", slot.optional("o3", output("95"))]),
+			line("md", "TreeMap<String, Integer> ages = new TreeMap<>();"),
+			line("mp", 'ages.put("Zoe", 9);  ages.put("Ali", 7);  // O(log n)'),
+			line("mpr", ["IO.println(ages);", slot.optional("o4", output("{Ali=7, Zoe=9}"))]),
+		),
+		flow: [
+			on("leaderboard").focus("decl"),
+			on("TreeSet").cursor("TreeSet"),
+			on("Add").nth(1).focus("a1", "a2", "p"),
+			on("prints").slots({ o1: "shown" }).sound("pop"),
+			on("first").nth(1).focus("f").cursor("first").slots({ o2: "shown" }),
+			on("last").nth(1).focus("l").cursor("last").slots({ o3: "shown" }),
+			on("price").focus("a1", "a2").cursor("scores.add(70)"),
+			on("halves").sound("pop"),
+			on("log").focus("a1", "f", "l").bright("O(log n)").bright("O(log n)", { nth: 2 }).bright("O(log n)", { nth: 3 }),
+			on("TreeMap").focus("md", "mp", "mpr").cursor("TreeMap"),
+			on("Ali").slots({ o4: "shown" }).sound("success"),
 		],
 	},
 })
 
 const treeNav = section("tree-navigation", {
 	transcript: `
-		A **TreeMap** answers nearest key questions. Here the keys are reward tiers.
-		\`floorKey\` gives the largest key at or below yours, so seven hundred thirty lands on five hundred.
-		\`ceilingKey\` gives the smallest key at or above: one thousand.
-		\`lowerKey\` and \`higherKey\` are the strict versions.
+		A shop gives rewards by points: bronze from zero, silver from five hundred, gold from a thousand.
+		You have seven hundred thirty points. Which tier are you?
 
-		No match returns null, so an int crashes. Use an Integer.
+		You want the biggest tier start at or below your points. A **TreeMap** keeps its keys sorted, so it can answer that.
+		\`floorKey\` of seven thirty gives five hundred: silver.
 
-		\`headMap\` gives keys below a bound, \`tailMap\` from the bound up.
-		All of these are O of log n, and TreeSet has the same moves.
+		\`ceilingKey\` looks the other way, for the smallest key at or above. That's a thousand, your next goal.
+
+		Ask above the top tier, and there's nothing there, so you get null.
 	`,
 	code: {
 		animation: stack(
-			line("decl", "var tier = new TreeMap<Integer, String>();"),
-			line("put1", 'tier.put(0, "bronze");  tier.put(500, "silver");'),
-			line("put2", 'tier.put(1000, "gold");'),
-			line("floor", ["IO.println(tier.floorKey(730));", slot.optional("o1", output("500"))]),
-			line("ceil", ["IO.println(tier.ceilingKey(730));", slot.optional("o2", output("1000"))]),
-			line("strict", [
-				'IO.println(tier.lowerKey(500) + " " + tier.higherKey(500));',
-				slot.optional("o3", output("0 1000")),
-			]),
-			slot.optional(
-				"none",
-				line("none", [
-					slot("box", { bad: "int", good: "Integer" }),
-					" none = tier.floorKey(-5);",
-					slot.optional("o4", output("NullPointerException")),
-				]),
-			),
-			slot.optional(
-				"head",
-				line("head", ["IO.println(tier.headMap(500));", slot.optional("o5", output("{0=bronze}"))]),
-			),
-			slot.optional(
-				"tail",
-				line("tail", ["IO.println(tier.tailMap(500));", slot.optional("o6", output("{500=silver, 1000=gold}"))]),
-			),
+			line("decl", "TreeMap<Integer, String> tier = new TreeMap<>();"),
+			line("p1", 'tier.put(0, "bronze");'),
+			line("p2", 'tier.put(500, "silver");'),
+			line("p3", 'tier.put(1000, "gold");'),
+			line("floor", ["IO.println(tier.floorKey(730));    // O(log n)", slot.optional("o1", output("500"))]),
+			line("ceil", ["IO.println(tier.ceilingKey(730));  // O(log n)", slot.optional("o2", output("1000"))]),
+			slot.optional("none", line("none", ["IO.println(tier.ceilingKey(2000));", slot.optional("o3", output("null"))])),
 		),
-		base: { box: "bad" },
 		flow: [
-			on("nearest").focus("decl").cursor("TreeMap"),
-			on("tiers").focus("put1", "put2"),
+			on("rewards").focus("p1", "p2", "p3"),
+			on("TreeMap").focus("decl").cursor("TreeMap"),
 			on("floorKey").focus("floor").cursor("floorKey"),
-			on("hundred").nth(2).slots({ o1: "shown" }),
+			on("silver").nth(2).slots({ o1: "shown" }).sound("pop"),
 			on("ceilingKey").focus("ceil").cursor("ceilingKey"),
-			on("thousand").slots({ o2: "shown" }),
-			on("strict").slots({ o3: "shown" }).focus("strict").cursor("lowerKey").sound("pop"),
-			on("match").slots({ none: "shown" }).focus("none").cursor("-5"),
-			on("crashes").slots({ o4: "shown" }).squiggle("int", { color: "red" }).sound("derp"),
-			on("Integer").slots({ box: "good", o4: "hidden" }).cursor("Integer none").sound("whoosh"),
-			on("headMap").slots({ head: "shown", o5: "shown" }).focus("head").cursor("headMap"),
-			on("tailMap").slots({ tail: "shown", o6: "shown" }).focus("tail").cursor("tailMap"),
-			on("log").focus.all().sound("success"),
+			on("goal").slots({ o2: "shown" }).sound("pop"),
+			on("top").slots({ none: "shown" }).focus("none").cursor("2000"),
+			on("null").slots({ o3: "shown" }).sound("sad"),
 		],
 	},
 })
 
-const deques = section("queues-and-stacks", {
+const keepingOrder = section("keeping-order", {
 	transcript: `
-		For queues and stacks, use **ArrayDeque**.
+		Print a HashSet of pear, apple, fig and apple, and the order comes out scrambled, like socks from a dryer.
+		A HashSet files items by hash code, not by when they arrived.
 
-		As a queue, \`offer\` joins the back, \`poll\` takes the front, and \`peek\` looks without taking.
-		First in, first out: exactly what breadth first search needs.
+		When arrival order matters, swap in a **LinkedHashSet**. Pear went in first, so pear comes out first.
+		The second apple is still gone. It's still a set.
 
-		As a stack, \`push\`, \`pop\` and \`peek\` all work on the top. Last in, first out: perfect for matching brackets.
+		Maps have the same trick. A **LinkedHashMap** remembers the order you put the keys in.
 
-		On an empty queue, poll just returns null, but \`remove\` throws.
-		And skip the legacy Stack class. Deque replaces it.
+		Both stay O of one. They just keep a little list on the side.
 	`,
 	code: {
 		animation: stack(
-			line("q", "Queue<Integer> q = new ArrayDeque<>();"),
-			line("offer", "q.offer(1);  q.offer(2);  q.offer(3);"),
-			line("qpoll", ['IO.println(q.poll() + " " + q.peek());', slot.optional("o1", output("1 2"))]),
-			line("st", "Deque<Character> st = new ArrayDeque<>();"),
-			line("push", "st.push('(');  st.push('[');"),
-			line("pop", ['IO.println(st.pop() + " " + st.peek());', slot.optional("o2", output("[ ("))]),
-			slot.optional(
-				"empty",
-				stack(
-					line("e", "Queue<Integer> empty = new ArrayDeque<>();"),
-					line("call", [
-						"IO.println(empty.",
-						slot("call", { poll: "poll", remove: "remove" }),
-						"());",
-						slot.optional("o3", output("null")),
-						slot.optional("o4", output("NoSuchElementException")),
-					]),
-				),
-			),
+			line("words", 'String[] words = { "pear", "apple", "fig", "apple" };'),
+			line("sd", ["Set<String> set = new ", slot("l1", { hash: "", linked: "Linked" }), "HashSet<>();"]),
+			line("sa", "for (String w : words) set.add(w);              // O(1) each"),
+			line("sp", [
+				"IO.println(set);",
+				slot.optional("o1", output("[apple, pear, fig]")),
+				slot.optional("o2", output("[pear, apple, fig]")),
+			]),
+			line("md", ["Map<String, Integer> len = new ", slot("l2", { hash: "", linked: "Linked" }), "HashMap<>();"]),
+			line("ma", "for (String w : words) len.put(w, w.length());  // O(1) each"),
+			line("mp", [
+				"IO.println(len);",
+				slot.optional("o3", output("{apple=5, pear=4, fig=3}")),
+				slot.optional("o4", output("{pear=4, apple=5, fig=3}")),
+			]),
 		),
-		base: { call: "poll" },
+		base: { l1: "hash", l2: "hash" },
 		flow: [
-			on("ArrayDeque").focus("q", "st").cursor("ArrayDeque"),
-			on("offer").focus("offer").cursor("offer"),
-			on("poll").nth(1).focus("qpoll").cursor("q.poll()"),
-			on("peek").nth(1).cursor("q.peek()"),
-			on("breadth").slots({ o1: "shown" }).sound("pop"),
-			on("push").focus("push").cursor("push"),
-			on("pop").nth(1).focus("pop").cursor("st.pop()"),
-			on("brackets").slots({ o2: "shown" }).sound("pop"),
-			on("empty").slots({ empty: "shown", o3: "shown" }).focus("e", "call").cursor("empty.poll()"),
-			on("throws").slots({ call: "remove", o3: "hidden", o4: "shown" }).cursor("empty.remove()").sound("derp"),
-			on("legacy").slots({ call: "poll", o4: "hidden", o3: "shown" }).focus("st").bright("Deque<Character>"),
+			on("Print").focus("words", "sd", "sa", "sp"),
+			on("scrambled").slots({ o1: "shown" }).sound("pop"),
+			on("files").cursor("HashSet"),
+			on("LinkedHashSet").slots({ l1: "linked", o1: "hidden", o2: "shown" }).cursor("LinkedHashSet").sound("whoosh"),
+			on("went").bright('"pear"'),
+			on("gone").bright('"apple"', { nth: 2 }),
+			on("Maps").focus("md", "ma", "mp").slots({ o3: "shown" }),
+			on("LinkedHashMap").slots({ l2: "linked", o3: "hidden", o4: "shown" }).cursor("LinkedHashMap").sound("whoosh"),
+			on("Both").focus("sa", "ma").bright("O(1)").bright("O(1)", { nth: 2 }).sound("success"),
 		],
 	},
 })
 
-const priority = section("priority-queue", {
+const keys = section("good-keys", {
+	since: { version: 16, feature: "records" },
 	transcript: `
-		A **PriorityQueue** serves the smallest item next, not the oldest. By default it's a min heap.
-		\`offer\` and \`poll\` cost O of log n, and \`peek\` is O of one.
+		Sets are great for remembering where you've been, like squares on a game board.
+		Each square has a row and a column, so you make a small type for it.
 
-		Gotcha: printing it doesn't give sorted order. You see the heap's internal array: one, three, eight, five.
-		Only polling comes out sorted.
+		Make it a **record**, and a brand new Cell with the same row and column counts as the same key. So contains says true.
 
-		For a max heap, pass \`Comparator.reverseOrder\`. Now poll gives eight.
-		Top k, merging sorted lists, Dijkstra: all heap jobs.
+		Make it a plain class, and Java compares which object it is, not what's inside.
+		The new Cell is a stranger, so contains says false. Records compare what's inside for free.
 	`,
 	code: {
 		animation: stack(
-			line("decl", "PriorityQueue<Integer> pq = new PriorityQueue<>();"),
-			line("offer", "for (int n : new int[] { 5, 1, 8, 3 }) pq.offer(n);"),
-			line("peek", ["IO.println(pq.peek());  // O(1)", slot.optional("o1", output("1"))]),
-			slot.optional(
-				"print",
-				line("print", ["IO.println(pq);  // heap order", slot.optional("o2", output("[1, 3, 8, 5]"))]),
-			),
-			slot.optional(
-				"drain",
-				line("drain", ['while (!pq.isEmpty()) IO.print(pq.poll() + " ");', slot.optional("o3", output("1 3 5 8"))]),
-			),
-			slot.optional(
-				"max",
-				stack(
-					line("mdecl", "PriorityQueue<Integer> max ="),
-					line("mnew", "    new PriorityQueue<>(Comparator.reverseOrder());"),
-					line("madd", "max.addAll(List.of(5, 1, 8, 3));"),
-					line("mpoll", ["IO.println(max.poll());", slot.optional("o4", output("8"))]),
+			slot("kind", {
+				rec: line("kind", "record Cell(int r, int c) {}"),
+				cls: stack(
+					line("c1", "class Cell {"),
+					line("c2", "    int r, c;"),
+					line("c3", "    Cell(int r, int c) { this.r = r; this.c = c; }"),
+					line("c4", "}"),
 				),
-			),
+			}),
+			line("seen", "Set<Cell> seen = new HashSet<>();"),
+			line("add", "seen.add(new Cell(1, 2));"),
+			line("has", [
+				"IO.println(seen.contains(new Cell(1, 2)));",
+				slot.optional("o1", output("true")),
+				slot.optional("o2", output("false")),
+			]),
 		),
+		base: { kind: "rec" },
 		flow: [
-			on("smallest").focus("decl", "offer").cursor("PriorityQueue"),
-			on("min").bright("1", { nth: 1 }),
-			on("offer").focus("offer").cursor("pq.offer"),
-			on("peek").slots({ o1: "shown" }).focus("peek").cursor("pq.peek()"),
-			on("Gotcha").slots({ print: "shown" }).focus("print"),
-			on("array").slots({ o2: "shown" }).bright("heap order").sound("derp"),
-			on("polling").slots({ drain: "shown", o3: "shown" }).focus("drain").cursor("pq.poll()").sound("success"),
-			on("max").slots({ max: "shown" }).focus("mdecl", "mnew").cursor("Comparator.reverseOrder()"),
-			on("eight").nth(2).slots({ o4: "shown" }).focus("madd", "mpoll"),
-			on("Dijkstra").focus.all(),
+			on("remembering").focus("seen"),
+			on("square").nth(1).focus("kind"),
+			on("record").nth(1).cursor("record"),
+			on("brand").focus("has").bright("new Cell(1, 2)", { nth: 2 }),
+			on("true").slots({ o1: "shown" }).sound("success"),
+			on("plain").slots({ kind: "cls", o1: "hidden" }).focus("c1", "c2", "c3", "c4").cursor("class").sound("whoosh"),
+			on("stranger").focus("has").bright("new Cell(1, 2)", { nth: 2 }),
+			on("false").slots({ o2: "shown" }).sound("sad"),
+			on("free").slots({ kind: "rec", o2: "hidden", o1: "shown" }).focus("kind", "has").sound("whoosh"),
 		],
 	},
 })
 
 const pitfalls = section("iteration-pitfalls", {
+	since: { version: 9, feature: "List.of", note: "List.of, Set.of and Map.of: Java 9" },
 	transcript: `
-		A for each loop runs on a hidden **Iterator**. \`hasNext\` asks if anything is left, and \`next\` hands you the item.
+		Say you want to remove the even numbers from a list.
+		The obvious move is a for each loop that removes each even number as it finds it.
 
-		Remove from the list inside that loop, and the iterator notices on its next step and throws a
-		ConcurrentModificationException. The check is only best effort, so sometimes the bug slips by silently.
+		Java stops you. The loop notices the list changed under its feet, and throws a ConcurrentModificationException.
+		A mouthful, but it just means "you changed this while I was walking through it".
 
-		The fix: remove through the iterator itself. Even simpler, \`removeIf\` does it in one line, and in O of n on an ArrayList.
+		The fix is one line, and you've met it: \`removeIf\` takes a rule and removes every match, safely. One and three survive.
 	`,
 	code: {
 		animation: stack(
@@ -312,30 +397,18 @@ const pitfalls = section("iteration-pitfalls", {
 						slot.optional("o1", output("ConcurrentModificationException")),
 					]),
 				),
-				iter: stack(
-					line("it", "Iterator<Integer> it = nums.iterator();"),
-					line("while", "while (it.hasNext())"),
-					line("itrm", "    if (it.next() % 2 == 0) it.remove();"),
-				),
-				rif: line("rif", "nums.removeIf(n -> n % 2 == 0);  // O(n)"),
+				rif: line("rif", "nums.removeIf(n -> n % 2 == 0);"),
 			}),
-			slot.optional("print", line("print", ["IO.println(nums);", slot.optional("o2", output("[1, 3]"))])),
+			slot.optional("print", line("print", ["IO.println(nums);", output("[1, 3]")])),
 		),
 		base: { style: "bad" },
 		flow: [
-			on("hidden").focus("for"),
-			on("hasNext").slots({ style: "iter" }).focus("while").cursor("it.hasNext()").sound("whoosh"),
-			on("hands").cursor("it.next()"),
-			on("Remove").nth(1).slots({ style: "bad" }).focus("for", "rm").cursor("nums.remove").sound("whoosh"),
+			on("even").nth(1).focus("decl"),
+			on("obvious").focus("for", "rm").cursor("nums.remove"),
 			on("throws").slots({ o1: "shown" }).squiggle("nums.remove", { color: "red" }).sound("derp"),
-			on("silently").squiggle("nums.remove", { color: "yellow" }),
-			on("fix")
-				.slots({ style: "iter", o1: "hidden", print: "shown", o2: "shown" })
-				.focus("it", "while", "itrm")
-				.cursor("it.remove()")
-				.sound("whoosh"),
-			on("simpler").slots({ style: "rif" }).focus("rif", "print").cursor("removeIf").sound("whoosh"),
-			on("ArrayList").bright("O(n)").sound("success"),
+			on("fix").slots({ style: "rif", o1: "hidden" }).focus("rif").cursor("removeIf").sound("whoosh"),
+			on("rule").bright("n -> n % 2 == 0"),
+			on("survive").slots({ print: "shown" }).focus("rif", "print").sound("success"),
 		],
 	},
 })
@@ -343,28 +416,25 @@ const pitfalls = section("iteration-pitfalls", {
 const immutable = section("immutable-vs-unmodifiable", {
 	since: { version: 10, feature: "List.copyOf", note: "List.of: Java 9. List.copyOf: Java 10" },
 	transcript: `
-		\`List.of\` builds a truly **immutable** list. Adding throws, and it rejects null, even in contains.
+		Sometimes you want to hand someone a list they can't change.
+		\`Collections.unmodifiableList\` does that, but it's only a read only **view**.
+		Think of a shop window: customers can't touch, but the owner can still rearrange things behind the glass.
 
-		\`Collections.unmodifiableList\` is only a read only **view**. You can't change it, but whoever holds the original can, and the view shows it.
+		So when the original list gets a three, the view shows it too.
 
-		For a frozen snapshot, use \`List.copyOf\`. That matters in backtracking: when you save the current path as an answer,
-		copy it, or the saved list keeps changing.
+		If you want a frozen photo instead, use \`List.copyOf\`. Later changes never reach it.
+		That matters when you save a list as an answer and then keep changing the original.
 	`,
 	code: {
 		animation: stack(
-			line("of", "List<Integer> fixed = List.of(1, 2, 3);"),
+			line("base", "List<Integer> base = new ArrayList<>(List.of(1, 2));"),
+			line("um", "List<Integer> view = Collections.unmodifiableList(base);"),
+			slot.optional("vadd", line("vadd", ["view.add(9);", output("UnsupportedOperationException")])),
 			slot.optional(
-				"add",
-				line("add", ["fixed.add(4);", slot.optional("o1", output("UnsupportedOperationException"))]),
-			),
-			slot.optional("nul", line("nul", ["fixed.contains(null);", slot.optional("o2", output("NullPointerException"))])),
-			slot.optional(
-				"view",
+				"grow",
 				stack(
-					line("base", "List<Integer> base = new ArrayList<>(List.of(1, 2));"),
-					line("um", "List<Integer> view = Collections.unmodifiableList(base);"),
 					line("badd", "base.add(3);"),
-					line("pview", ["IO.println(view);", slot.optional("o3", output("[1, 2, 3]"))]),
+					line("pview", ["IO.println(view);", slot.optional("o1", output("[1, 2, 3]"))]),
 				),
 			),
 			slot.optional(
@@ -372,80 +442,33 @@ const immutable = section("immutable-vs-unmodifiable", {
 				stack(
 					line("copy", "List<Integer> snap = List.copyOf(base);"),
 					line("badd2", "base.add(4);"),
-					line("psnap", ["IO.println(snap);", slot.optional("o4", output("[1, 2, 3]"))]),
+					line("psnap", ["IO.println(snap);", slot.optional("o2", output("[1, 2, 3]"))]),
 				),
 			),
 		),
 		flow: [
-			on("immutable").focus("of").cursor("List.of"),
-			on("Adding").slots({ add: "shown", o1: "shown" }).focus("add").sound("derp"),
-			on("rejects").slots({ nul: "shown", o2: "shown" }).focus("nul").cursor("null"),
-			on("view").nth(1).slots({ view: "shown" }).focus("base", "um").cursor("Collections.unmodifiableList"),
-			on("whoever").focus("badd").cursor("base.add(3)"),
-			on("shows").slots({ o3: "shown" }).focus("badd", "pview").sound("pop"),
-			on("snapshot").slots({ snap: "shown" }).focus("copy").cursor("List.copyOf"),
-			on("backtracking").slots({ o4: "shown" }).focus("badd2", "psnap").sound("success"),
-		],
-	},
-})
-
-const toArray = section("to-array", {
-	transcript: `
-		Some methods want an array, not a list. \`toArray\` with no arguments returns an Object array, which is rarely what you want.
-
-		Pass an empty Integer array, and you get a typed Integer array back. The empty one is just a type hint.
-
-		For a primitive int array, stream the list, map each item to an int, and finish with toArray.
-		Now Arrays sort and binary search work on it directly.
-	`,
-	code: {
-		animation: stack(
-			line("list", "List<Integer> list = new ArrayList<>(List.of(3, 1, 2));"),
-			line("conv", [
-				slot("how", {
-					obj: "Object[] a = list.toArray();",
-					boxed: "Integer[] a = list.toArray(new Integer[0]);",
-					prim: "int[] a = list.stream().mapToInt(i -> i).toArray();",
-				}),
-			]),
-			slot.optional(
-				"sort",
-				stack(
-					line("sort", "Arrays.sort(a);"),
-					line("print", ["IO.println(Arrays.toString(a));", slot.optional("o1", output("[1, 2, 3]"))]),
-				),
-			),
-		),
-		base: { how: "obj" },
-		flow: [
-			on("methods").focus("list"),
-			on("arguments").focus("conv").cursor("toArray"),
-			on("Object").squiggle("Object[]", { color: "yellow" }),
-			on("Pass").slots({ how: "boxed" }).cursor("new Integer[0]").sound("whoosh"),
-			on("typed").bright("Integer[] a"),
-			on("primitive").slots({ how: "prim" }).cursor("stream()").sound("whoosh"),
-			on("map").cursor("mapToInt(i -> i)"),
-			on("finish").cursor("toArray()"),
-			on("directly")
-				.slots({ sort: "shown", o1: "shown" })
-				.focus("conv", "sort", "print")
-				.cursor("Arrays.sort(a)")
-				.sound("success"),
+			on("hand").focus("base"),
+			on("read").focus("um").cursor("Collections.unmodifiableList"),
+			on("touch").slots({ vadd: "shown" }).focus("vadd").sound("derp"),
+			on("original").nth(1).slots({ vadd: "hidden", grow: "shown" }).focus("badd").cursor("base.add(3)"),
+			on("shows").slots({ o1: "shown" }).focus("badd", "pview").sound("pop"),
+			on("frozen").slots({ snap: "shown" }).focus("copy").cursor("List.copyOf"),
+			on("reach").slots({ o2: "shown" }).focus("badd2", "psnap").sound("success"),
 		],
 	},
 })
 
 export default chapter(
 	"collections-iii",
-	"Maps, Queues and Iteration",
+	"Sets and Maps",
 	[
-		group("collections-iii-maps", "Map Power Tools", [counting, grouping, keyVsValue, treeNav]),
-		group("collections-iii-queues", "Queues, Stacks and Heaps", [deques, priority]),
-		group("collections-iii-safety", "Iterating, Freezing and Converting", [pitfalls, immutable, toArray]),
+		group("collections-iii-basics", "Set and Map Toolbox", [hashsetBasics, mapBasics]),
+		group("collections-iii-power", "Counting, Grouping and Looping", [counting, grouping, looping]),
+		group("collections-iii-order", "Sorted and Ordered", [sortedSetsMaps, treeNav, keepingOrder]),
+		group("collections-iii-safety", "Good Keys and Safe Changes", [keys, pitfalls, immutable]),
 	],
 	{
-		description:
-			"Counting and grouping with Map, TreeMap navigation, ArrayDeque, Queue methods, PriorityQueue, safe removal, immutability and conversions",
+		description: "The everyday HashSet and HashMap methods, plus counting, grouping, sorted order and safe changes.",
 		order: 81,
 	},
 )
