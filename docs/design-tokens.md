@@ -26,8 +26,8 @@ so lesson code picks up the new syntax colours, and update the hashes in
 
 ## Themes
 
-`src/lib/theme.ts` defines three themes (Original, Tokyo Night, Night Owl) and two modes (dark, light).
-Original dark is the default and lives in `@theme`. The other five pairs override the same variables
+`src/lib/theme.ts` defines three themes (Monochrome, Tokyo Night, Night Owl; the id of Monochrome is `original`) and two modes (dark, light).
+Monochrome dark is the default and lives in `@theme`. The other five pairs override the same variables
 under `:root[data-theme="<id>"][data-mode="<mode>"]` in `src/styles.css`.
 
 Lesson code is highlighted at build time with all six Shiki themes: github-dark/light, tokyo-night,

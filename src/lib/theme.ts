@@ -6,7 +6,7 @@
 import { useSyncExternalStore } from "react"
 
 export const THEMES = [
-	{ id: "original", label: "Original" },
+	{ id: "original", label: "Monochrome" },
 	{ id: "tokyo-night", label: "Tokyo Night" },
 	{ id: "night-owl", label: "Night Owl" },
 ] as const
