@@ -183,20 +183,20 @@ function SettingsStage({ cursorState }: { cursorState: WelcomeFeedbackState["cur
 						y={BUTTON_CENTER - BUTTON_SIZE / 2}
 						width={BUTTON_SIZE}
 						height={BUTTON_SIZE}
-						fill="rgba(192, 202, 245,0.05)"
-						stroke="rgba(192, 202, 245,0.2)"
+						fill="color-mix(in srgb, var(--color-fg) 5%, transparent)"
+						stroke="color-mix(in srgb, var(--color-fg) 20%, transparent)"
 						strokeWidth={1}
 						animate={{
 							fill: isClicking
-								? "rgba(192, 202, 245,0.3)"
+								? "color-mix(in srgb, var(--color-fg) 30%, transparent)"
 								: isHovering
-									? "rgba(192, 202, 245,0.1)"
-									: "rgba(192, 202, 245,0.05)",
+									? "color-mix(in srgb, var(--color-fg) 10%, transparent)"
+									: "color-mix(in srgb, var(--color-fg) 5%, transparent)",
 							stroke: isClicking
-								? "rgba(192, 202, 245,0.8)"
+								? "color-mix(in srgb, var(--color-fg) 80%, transparent)"
 								: isHovering
-									? "rgba(192, 202, 245,0.5)"
-									: "rgba(192, 202, 245,0.2)",
+									? "color-mix(in srgb, var(--color-fg) 50%, transparent)"
+									: "color-mix(in srgb, var(--color-fg) 20%, transparent)",
 							scale: isClicking ? 0.92 : 1,
 						}}
 						style={{ transformOrigin: `${BUTTON_CENTER}px ${BUTTON_CENTER}px` }}
@@ -287,7 +287,7 @@ function PlaybackStage({ selectedSpeed }: { selectedSpeed: WelcomeFeedbackState[
 							<motion.span
 								className="relative z-10"
 								animate={{
-									color: isSelected ? "#1b1e2d" : "rgba(192, 202, 245,0.5)",
+									color: isSelected ? "var(--color-sunken)" : "color-mix(in srgb, var(--color-fg) 50%, transparent)",
 								}}
 								transition={SMOOTH_SPRING}
 							>
@@ -314,7 +314,9 @@ function FeedbackStage({ buttonPressed, sent }: { buttonPressed: boolean; sent: 
 				animate={{
 					scale: sent ? 1.1 : 1,
 					opacity: 1,
-					color: sent ? "rgba(158,206,106,1)" : "rgba(192, 202, 245,0.8)",
+					color: sent
+						? "color-mix(in srgb, var(--color-success-bright) 100%, transparent)"
+						: "color-mix(in srgb, var(--color-fg) 80%, transparent)",
 				}}
 				transition={{ ...BOUNCY_SPRING, delay: 0.1 }}
 			>
@@ -331,7 +333,9 @@ function FeedbackStage({ buttonPressed, sent }: { buttonPressed: boolean; sent: 
 				<motion.div
 					className="border border-line bg-raised px-4 py-3 min-w-[220px]"
 					animate={{
-						borderColor: sent ? "rgba(158,206,106,0.5)" : "rgba(192, 202, 245,0.2)",
+						borderColor: sent
+							? "color-mix(in srgb, var(--color-success-bright) 50%, transparent)"
+							: "color-mix(in srgb, var(--color-fg) 20%, transparent)",
 					}}
 					transition={SMOOTH_SPRING}
 				>
@@ -365,9 +369,15 @@ function FeedbackStage({ buttonPressed, sent }: { buttonPressed: boolean; sent: 
 								<motion.div
 									className="px-3 py-1 text-xs border"
 									animate={{
-										backgroundColor: buttonPressed ? "rgba(192, 202, 245,0.25)" : "rgba(192, 202, 245,0.1)",
-										borderColor: buttonPressed ? "rgba(192, 202, 245,0.5)" : "rgba(192, 202, 245,0.2)",
-										color: buttonPressed ? "rgba(192, 202, 245,1)" : "rgba(192, 202, 245,0.7)",
+										backgroundColor: buttonPressed
+											? "color-mix(in srgb, var(--color-fg) 25%, transparent)"
+											: "color-mix(in srgb, var(--color-fg) 10%, transparent)",
+										borderColor: buttonPressed
+											? "color-mix(in srgb, var(--color-fg) 50%, transparent)"
+											: "color-mix(in srgb, var(--color-fg) 20%, transparent)",
+										color: buttonPressed
+											? "color-mix(in srgb, var(--color-fg) 100%, transparent)"
+											: "color-mix(in srgb, var(--color-fg) 70%, transparent)",
 										scale: buttonPressed ? 0.95 : 1,
 										y: buttonPressed ? 1 : 0,
 									}}

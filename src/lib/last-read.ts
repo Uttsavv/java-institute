@@ -55,3 +55,17 @@ export const readLastSections = (): Record<string, string> => {
 	}
 	return out
 }
+
+/** Forget where the learner was reading (used by "Reset progress"). */
+export const clearLastRead = (): void => {
+	const store = storage()
+	if (!store) return
+	try {
+		for (let i = store.length - 1; i >= 0; i--) {
+			const key = store.key(i)
+			if (key && (key === LAST_CHAPTER_KEY || key.startsWith(LAST_SECTION_PREFIX))) store.removeItem(key)
+		}
+	} catch {
+		// Storage blocked: nothing to clear.
+	}
+}

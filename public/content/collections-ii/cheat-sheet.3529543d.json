@@ -1,0 +1,1658 @@
+{
+	"id": "cheat-sheet",
+	"text": "Here's this whole chapter on one screen. Each row is a structure, and each column is an operation. ArrayList gives O of one get by index, but contains has to scan, so it's O of n. The hash structures give O of one on average for add, remove and contains. Their worst case is worse, but with decent hash codes you'll rarely see it. Tree structures pay O of log n for everything, and in return they keep keys sorted. The ArrayDeque and PriorityQueue rows are a preview. Both are coming up in the next chapter. A star means amortized, and a tilde means average. Keep this table handy while you practice.",
+	"code": "//                add       remove(x)  contains   get(i)\n// ArrayList      O(1)*     O(n)       O(n)       O(1)\n// LinkedList     O(1)      O(n)       O(n)       O(n)\n// HashSet/Map    O(1)~     O(1)~      O(1)~      -\n// LinkedHash*    O(1)~     O(1)~      O(1)~      -\n// TreeSet/Map    O(log n)  O(log n)   O(log n)   -\n// ArrayDeque     O(1)*     O(n)       O(n)       -\n// PriorityQueue  O(log n)  O(n)       O(n)       -\n// ArrayDeque ends: O(1)*   PQ poll O(log n), peek O(1)\n// * amortized   ~ average (worst case is worse)",
+	"contentHash": "61beccba93c992b4",
+	"wordTimings": [
+		{
+			"word": "Here's",
+			"start": 0,
+			"end": 0.296
+		},
+		{
+			"word": "this",
+			"start": 0.296,
+			"end": 0.546
+		},
+		{
+			"word": "whole",
+			"start": 0.546,
+			"end": 0.841
+		},
+		{
+			"word": "chapter",
+			"start": 0.841,
+			"end": 1.228
+		},
+		{
+			"word": "on",
+			"start": 1.228,
+			"end": 1.433
+		},
+		{
+			"word": "one",
+			"start": 1.433,
+			"end": 1.683
+		},
+		{
+			"word": "screen.",
+			"start": 1.683,
+			"end": 2.069
+		},
+		{
+			"word": "Each",
+			"start": 2.389,
+			"end": 2.693
+		},
+		{
+			"word": "row",
+			"start": 2.693,
+			"end": 2.949
+		},
+		{
+			"word": "is",
+			"start": 2.949,
+			"end": 3.113
+		},
+		{
+			"word": "a",
+			"start": 3.113,
+			"end": 3.323
+		},
+		{
+			"word": "structure,",
+			"start": 3.323,
+			"end": 3.813
+		},
+		{
+			"word": "and",
+			"start": 4,
+			"end": 4.21
+		},
+		{
+			"word": "each",
+			"start": 4.21,
+			"end": 4.513
+		},
+		{
+			"word": "column",
+			"start": 4.513,
+			"end": 4.91
+		},
+		{
+			"word": "is",
+			"start": 4.91,
+			"end": 5.073
+		},
+		{
+			"word": "an",
+			"start": 5.073,
+			"end": 5.237
+		},
+		{
+			"word": "operation.",
+			"start": 5.237,
+			"end": 5.867
+		},
+		{
+			"word": "ArrayList",
+			"start": 6.517,
+			"end": 7.07,
+			"paragraphBreak": true
+		},
+		{
+			"word": "gives",
+			"start": 7.07,
+			"end": 7.382
+		},
+		{
+			"word": "O",
+			"start": 7.382,
+			"end": 7.599
+		},
+		{
+			"word": "of",
+			"start": 7.599,
+			"end": 7.767
+		},
+		{
+			"word": "one",
+			"start": 7.767,
+			"end": 8.032
+		},
+		{
+			"word": "get",
+			"start": 8.032,
+			"end": 8.296
+		},
+		{
+			"word": "by",
+			"start": 8.296,
+			"end": 8.561
+		},
+		{
+			"word": "index,",
+			"start": 8.561,
+			"end": 8.969
+		},
+		{
+			"word": "but",
+			"start": 9.162,
+			"end": 9.426
+		},
+		{
+			"word": "contains",
+			"start": 9.426,
+			"end": 9.931
+		},
+		{
+			"word": "has",
+			"start": 9.931,
+			"end": 10.196
+		},
+		{
+			"word": "to",
+			"start": 10.196,
+			"end": 10.412
+		},
+		{
+			"word": "scan,",
+			"start": 10.412,
+			"end": 10.725
+		},
+		{
+			"word": "so",
+			"start": 10.917,
+			"end": 11.182
+		},
+		{
+			"word": "it's",
+			"start": 11.182,
+			"end": 11.398
+		},
+		{
+			"word": "O",
+			"start": 11.398,
+			"end": 11.615
+		},
+		{
+			"word": "of",
+			"start": 11.615,
+			"end": 11.783
+		},
+		{
+			"word": "n.",
+			"start": 11.783,
+			"end": 11.999
+		},
+		{
+			"word": "The",
+			"start": 12.649,
+			"end": 12.819,
+			"paragraphBreak": true
+		},
+		{
+			"word": "hash",
+			"start": 12.819,
+			"end": 13.085
+		},
+		{
+			"word": "structures",
+			"start": 13.085,
+			"end": 13.641
+		},
+		{
+			"word": "give",
+			"start": 13.641,
+			"end": 13.907
+		},
+		{
+			"word": "O",
+			"start": 13.907,
+			"end": 14.124
+		},
+		{
+			"word": "of",
+			"start": 14.124,
+			"end": 14.293
+		},
+		{
+			"word": "one",
+			"start": 14.293,
+			"end": 14.559
+		},
+		{
+			"word": "on",
+			"start": 14.559,
+			"end": 14.777
+		},
+		{
+			"word": "average",
+			"start": 14.777,
+			"end": 15.188
+		},
+		{
+			"word": "for",
+			"start": 15.188,
+			"end": 15.454
+		},
+		{
+			"word": "add,",
+			"start": 15.454,
+			"end": 15.672
+		},
+		{
+			"word": "remove",
+			"start": 15.865,
+			"end": 16.276
+		},
+		{
+			"word": "and",
+			"start": 16.276,
+			"end": 16.494
+		},
+		{
+			"word": "contains.",
+			"start": 16.494,
+			"end": 17.001
+		},
+		{
+			"word": "Their",
+			"start": 17.321,
+			"end": 17.53
+		},
+		{
+			"word": "worst",
+			"start": 17.53,
+			"end": 17.877
+		},
+		{
+			"word": "case",
+			"start": 17.877,
+			"end": 18.179
+		},
+		{
+			"word": "is",
+			"start": 18.179,
+			"end": 18.341
+		},
+		{
+			"word": "worse,",
+			"start": 18.341,
+			"end": 18.642
+		},
+		{
+			"word": "but",
+			"start": 18.828,
+			"end": 19.082
+		},
+		{
+			"word": "with",
+			"start": 19.082,
+			"end": 19.291
+		},
+		{
+			"word": "decent",
+			"start": 19.291,
+			"end": 19.731
+		},
+		{
+			"word": "hash",
+			"start": 19.731,
+			"end": 19.986
+		},
+		{
+			"word": "codes",
+			"start": 19.986,
+			"end": 20.334
+		},
+		{
+			"word": "you'll",
+			"start": 20.334,
+			"end": 20.589
+		},
+		{
+			"word": "rarely",
+			"start": 20.589,
+			"end": 20.936
+		},
+		{
+			"word": "see",
+			"start": 20.936,
+			"end": 21.191
+		},
+		{
+			"word": "it.",
+			"start": 21.191,
+			"end": 21.353
+		},
+		{
+			"word": "Tree",
+			"start": 22.003,
+			"end": 22.312,
+			"paragraphBreak": true
+		},
+		{
+			"word": "structures",
+			"start": 22.312,
+			"end": 22.858
+		},
+		{
+			"word": "pay",
+			"start": 22.858,
+			"end": 23.12
+		},
+		{
+			"word": "O",
+			"start": 23.12,
+			"end": 23.333
+		},
+		{
+			"word": "of",
+			"start": 23.333,
+			"end": 23.499
+		},
+		{
+			"word": "log",
+			"start": 23.499,
+			"end": 23.761
+		},
+		{
+			"word": "n",
+			"start": 23.761,
+			"end": 23.974
+		},
+		{
+			"word": "for",
+			"start": 23.974,
+			"end": 24.236
+		},
+		{
+			"word": "everything,",
+			"start": 24.236,
+			"end": 24.734
+		},
+		{
+			"word": "and",
+			"start": 24.924,
+			"end": 25.138
+		},
+		{
+			"word": "in",
+			"start": 25.138,
+			"end": 25.352
+		},
+		{
+			"word": "return",
+			"start": 25.352,
+			"end": 25.756
+		},
+		{
+			"word": "they",
+			"start": 25.756,
+			"end": 25.969
+		},
+		{
+			"word": "keep",
+			"start": 25.969,
+			"end": 26.278
+		},
+		{
+			"word": "keys",
+			"start": 26.278,
+			"end": 26.587
+		},
+		{
+			"word": "sorted.",
+			"start": 26.587,
+			"end": 27.038
+		},
+		{
+			"word": "The",
+			"start": 27.688,
+			"end": 27.849,
+			"paragraphBreak": true
+		},
+		{
+			"word": "ArrayDeque",
+			"start": 27.849,
+			"end": 28.334
+		},
+		{
+			"word": "and",
+			"start": 28.334,
+			"end": 28.541
+		},
+		{
+			"word": "PriorityQueue",
+			"start": 28.541,
+			"end": 29.348
+		},
+		{
+			"word": "rows",
+			"start": 29.348,
+			"end": 29.648
+		},
+		{
+			"word": "are",
+			"start": 29.648,
+			"end": 29.855
+		},
+		{
+			"word": "a",
+			"start": 29.855,
+			"end": 30.063
+		},
+		{
+			"word": "preview.",
+			"start": 30.063,
+			"end": 30.547
+		},
+		{
+			"word": "Both",
+			"start": 30.867,
+			"end": 31.132
+		},
+		{
+			"word": "are",
+			"start": 31.132,
+			"end": 31.316
+		},
+		{
+			"word": "coming",
+			"start": 31.316,
+			"end": 31.622
+		},
+		{
+			"word": "up",
+			"start": 31.622,
+			"end": 31.806
+		},
+		{
+			"word": "in",
+			"start": 31.806,
+			"end": 31.99
+		},
+		{
+			"word": "the",
+			"start": 31.99,
+			"end": 32.133
+		},
+		{
+			"word": "next",
+			"start": 32.133,
+			"end": 32.439
+		},
+		{
+			"word": "chapter.",
+			"start": 32.439,
+			"end": 32.787
+		},
+		{
+			"word": "A",
+			"start": 33.437,
+			"end": 33.641,
+			"paragraphBreak": true
+		},
+		{
+			"word": "star",
+			"start": 33.641,
+			"end": 33.982
+		},
+		{
+			"word": "means",
+			"start": 33.982,
+			"end": 34.323
+		},
+		{
+			"word": "amortized,",
+			"start": 34.323,
+			"end": 34.892
+		},
+		{
+			"word": "and",
+			"start": 35.074,
+			"end": 35.278
+		},
+		{
+			"word": "a",
+			"start": 35.278,
+			"end": 35.483
+		},
+		{
+			"word": "tilde",
+			"start": 35.483,
+			"end": 35.824
+		},
+		{
+			"word": "means",
+			"start": 35.824,
+			"end": 36.165
+		},
+		{
+			"word": "average.",
+			"start": 36.165,
+			"end": 36.551
+		},
+		{
+			"word": "Keep",
+			"start": 36.871,
+			"end": 37.183
+		},
+		{
+			"word": "this",
+			"start": 37.183,
+			"end": 37.447
+		},
+		{
+			"word": "table",
+			"start": 37.447,
+			"end": 37.854
+		},
+		{
+			"word": "handy",
+			"start": 37.854,
+			"end": 38.214
+		},
+		{
+			"word": "while",
+			"start": 38.214,
+			"end": 38.525
+		},
+		{
+			"word": "you",
+			"start": 38.525,
+			"end": 38.741
+		},
+		{
+			"word": "practice.",
+			"start": 38.741,
+			"end": 39.197
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"head": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "//                add       remove(x)  contains   get(i)",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"al": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// ArrayList      O(1)*     O(n)       O(n)       O(1)",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 50,
+							"end": 54
+						},
+						{
+							"start": 39,
+							"end": 43
+						}
+					]
+				},
+				"ll": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// LinkedList     O(1)      O(n)       O(n)       O(n)",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"hs": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// HashSet/Map    O(1)~     O(1)~      O(1)~      -",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"lh": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// LinkedHash*    O(1)~     O(1)~      O(1)~      -",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"ts": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// TreeSet/Map    O(log n)  O(log n)   O(log n)   -",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"ad": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// ArrayDeque     O(1)*     O(n)       O(n)       -",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"pq": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// PriorityQueue  O(log n)  O(n)       O(n)       -",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"ends": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// ArrayDeque ends: O(1)*   PQ poll O(log n), peek O(1)",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"key": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// * amortized   ~ average (worst case is worse)",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 28,
+							"end": 47
+						},
+						{
+							"start": 3,
+							"end": 14
+						}
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"head",
+					"al",
+					"ll",
+					"hs",
+					"lh",
+					"ts",
+					"ad",
+					"pq",
+					"ends",
+					"key"
+				],
+				"state": {
+					"head": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"al": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"ll": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"hs": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"lh": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"ts": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"ad": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"pq": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"ends": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"key": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"head",
+					"al",
+					"ll",
+					"hs",
+					"lh",
+					"ts",
+					"ad",
+					"pq",
+					"ends",
+					"key"
+				],
+				"state": {
+					"head": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"al": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ll": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"hs": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"lh": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ts": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ad": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"pq": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ends": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"key": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"head",
+					"al",
+					"ll",
+					"hs",
+					"lh",
+					"ts",
+					"ad",
+					"pq",
+					"ends",
+					"key"
+				],
+				"state": {
+					"head": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"al": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ll": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hs": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"lh": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ts": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ad": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"pq": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ends": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"key": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"head",
+					"al",
+					"ll",
+					"hs",
+					"lh",
+					"ts",
+					"ad",
+					"pq",
+					"ends",
+					"key"
+				],
+				"state": {
+					"head": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"al": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ll": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hs": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"lh": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ts": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ad": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"pq": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ends": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"key": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 1,
+						"start": 50,
+						"end": 54
+					},
+					{
+						"lineIndex": 1,
+						"start": 39,
+						"end": 43
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"head",
+					"al",
+					"ll",
+					"hs",
+					"lh",
+					"ts",
+					"ad",
+					"pq",
+					"ends",
+					"key"
+				],
+				"state": {
+					"head": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"al": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ll": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hs": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"lh": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ts": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ad": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"pq": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ends": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"key": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"head",
+					"al",
+					"ll",
+					"hs",
+					"lh",
+					"ts",
+					"ad",
+					"pq",
+					"ends",
+					"key"
+				],
+				"state": {
+					"head": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"al": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ll": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hs": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"lh": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ts": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ad": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"pq": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ends": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"key": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 9,
+						"start": 28,
+						"end": 47
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"head",
+					"al",
+					"ll",
+					"hs",
+					"lh",
+					"ts",
+					"ad",
+					"pq",
+					"ends",
+					"key"
+				],
+				"state": {
+					"head": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"al": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ll": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hs": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"lh": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ts": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ad": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"pq": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ends": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"key": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"head",
+					"al",
+					"ll",
+					"hs",
+					"lh",
+					"ts",
+					"ad",
+					"pq",
+					"ends",
+					"key"
+				],
+				"state": {
+					"head": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"al": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ll": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hs": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"lh": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ts": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ad": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"pq": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ends": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"key": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"head",
+					"al",
+					"ll",
+					"hs",
+					"lh",
+					"ts",
+					"ad",
+					"pq",
+					"ends",
+					"key"
+				],
+				"state": {
+					"head": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"al": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ll": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"hs": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"lh": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ts": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ad": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"pq": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ends": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"key": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 9,
+						"start": 3,
+						"end": 14
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 9,
+				"lineOrder": [
+					"head",
+					"al",
+					"ll",
+					"hs",
+					"lh",
+					"ts",
+					"ad",
+					"pq",
+					"ends",
+					"key"
+				],
+				"state": {
+					"head": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"al": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ll": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"hs": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"lh": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ts": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ad": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"pq": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ends": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"key": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "screen",
+			"at": "screen"
+		},
+		{
+			"name": "column",
+			"at": "column"
+		},
+		{
+			"name": "scan",
+			"at": "scan"
+		},
+		{
+			"name": "hash",
+			"at": "hash",
+			"nth": 1
+		},
+		{
+			"name": "worst",
+			"at": "worst"
+		},
+		{
+			"name": "Tree",
+			"at": "Tree",
+			"nth": 1
+		},
+		{
+			"name": "preview",
+			"at": "preview"
+		},
+		{
+			"name": "star",
+			"at": "star"
+		},
+		{
+			"name": "practice",
+			"at": "practice"
+		}
+	],
+	"stepTimes": [
+		0,
+		1.5330000000000001,
+		4.3629999999999995,
+		10.262,
+		12.669,
+		17.380000000000003,
+		21.853,
+		29.913,
+		33.491,
+		38.591
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 112
+	},
+	"groupId": "collections-ii-maps-keys",
+	"groupTitle": "Maps, Keys and Costs",
+	"isFirstInGroup": false,
+	"audioFile": "cheat-sheet.f1307f5b.webm"
+}

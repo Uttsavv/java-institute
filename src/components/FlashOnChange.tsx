@@ -64,7 +64,7 @@ export function FlashOnChange({
 				className="pointer-events-none absolute inset-0"
 				style={{
 					opacity: 0,
-					backgroundColor: "rgba(192, 202, 245,1)",
+					backgroundColor: "color-mix(in srgb, var(--color-fg) 100%, transparent)",
 					borderRadius: "inherit",
 					willChange: "opacity",
 					backfaceVisibility: "hidden",

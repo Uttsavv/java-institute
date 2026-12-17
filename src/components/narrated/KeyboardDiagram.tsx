@@ -9,8 +9,8 @@ import { RotatingBadge } from "./RotatingBadge"
 const COMPLETION_SQUARE = {
 	size: 6,
 	color: "var(--color-success-bright)",
-	glowShadow: "0 0 6px 1px rgba(158, 206, 106, 0.45)",
-	noShadow: "0 0 0px 0px rgba(158, 206, 106, 0)",
+	glowShadow: "0 0 6px 1px color-mix(in srgb, var(--color-success-bright) 45%, transparent)",
+	noShadow: "0 0 0px 0px color-mix(in srgb, var(--color-success-bright) 0%, transparent)",
 	glowTransition: {
 		type: "spring" as const,
 		visualDuration: 0.4,

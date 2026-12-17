@@ -112,11 +112,11 @@ export const timing = {
 // Color values for animations
 export const colors = {
 	// Flash colors
-	flash: "rgba(192, 202, 245, 0.8)",
+	flash: "color-mix(in srgb, var(--color-fg) 80%, transparent)",
 
 	// Border colors
 	border: {
-		default: "rgba(192, 202, 245, 0.1)",
+		default: "color-mix(in srgb, var(--color-fg) 10%, transparent)",
 		death: "rgba(220, 38, 38, 0.4)",
 	},
 

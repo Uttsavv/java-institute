@@ -71,11 +71,11 @@ export function RotatingBadge({ activeWord, flowingGlow = false }: RotatingBadge
 					@keyframes badge-glow {
 						0%, 100% {
 							opacity: 0.4;
-							text-shadow: 0 0 0px rgba(192, 202, 245,0);
+							text-shadow: 0 0 0px color-mix(in srgb, var(--color-fg) 0%, transparent);
 						}
 						50% {
 							opacity: 1;
-							text-shadow: 0 0 14px rgba(192, 202, 245,0.9);
+							text-shadow: 0 0 14px color-mix(in srgb, var(--color-fg) 90%, transparent);
 						}
 					}
 				`}</style>
@@ -83,24 +83,24 @@ export function RotatingBadge({ activeWord, flowingGlow = false }: RotatingBadge
 					const angle = (i / elements.length) * 360 - 90
 					const isSpace = el.type === "char" && el.char === " "
 
-					let color = "rgba(192, 202, 245,0.6)"
+					let color = "color-mix(in srgb, var(--color-fg) 60%, transparent)"
 					let textShadow = "none"
 					let isActive = false
 
 					if (el.group === "effect") {
 						if (highlightEffect) {
-							color = "#c0caf5"
-							textShadow = "0 0 10px rgba(192, 202, 245,0.8)"
+							color = "var(--color-fg)"
+							textShadow = "0 0 10px color-mix(in srgb, var(--color-fg) 80%, transparent)"
 							isActive = true
 						}
 					} else if (el.group === "institute") {
 						if (highlightInstitute) {
-							color = "#c0caf5"
-							textShadow = "0 0 10px rgba(192, 202, 245,0.8)"
+							color = "var(--color-fg)"
+							textShadow = "0 0 10px color-mix(in srgb, var(--color-fg) 80%, transparent)"
 							isActive = true
 						}
 					} else if (el.group === "other") {
-						if (el.type === "icon") color = "rgba(192, 202, 245,0.4)"
+						if (el.type === "icon") color = "color-mix(in srgb, var(--color-fg) 40%, transparent)"
 						if (isSpace) color = "transparent"
 					}
 
@@ -168,7 +168,7 @@ function PulsingCircles() {
 					cx="100"
 					cy="100"
 					fill="none"
-					stroke="rgba(192, 202, 245,0.6)"
+					stroke="color-mix(in srgb, var(--color-fg) 60%, transparent)"
 					strokeWidth="1"
 					initial={{ r: 4, opacity: 0.8 }}
 					animate={{
@@ -184,7 +184,7 @@ function PulsingCircles() {
 				/>
 			))}
 			{/* Center dot */}
-			<circle cx="100" cy="100" r="4" fill="rgba(192, 202, 245,0.8)" />
+			<circle cx="100" cy="100" r="4" fill="color-mix(in srgb, var(--color-fg) 80%, transparent)" />
 		</svg>
 	)
 }

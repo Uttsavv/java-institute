@@ -441,12 +441,17 @@ function ChapterPage() {
 			<AnimatePresence>
 				{showScrollHint && (
 					<motion.div
-						initial={{ opacity: 0, y: -20, filter: "blur(0px)", backgroundColor: "rgba(47,53,79,0.95)" }}
+						initial={{
+							opacity: 0,
+							y: -20,
+							filter: "blur(0px)",
+							backgroundColor: "color-mix(in srgb, var(--color-highlight) 95%, transparent)",
+						}}
 						animate={{
 							opacity: 1,
 							y: 0,
 							filter: "blur(0px)",
-							backgroundColor: "rgba(36,40,59,0.95)",
+							backgroundColor: "color-mix(in srgb, var(--color-surface) 95%, transparent)",
 							transition: {
 								backgroundColor: { duration: 2, ease: "linear" },
 								opacity: { duration: 0.2 },

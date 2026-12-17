@@ -1,16 +1,9 @@
 import { useAtomSet, useAtomValue } from "@effect/atom-react"
-import {
-	ArrowCounterClockwiseIcon,
-	BookOpenIcon,
-	ChatCenteredDotsIcon,
-	KeyboardIcon,
-	SlidersIcon,
-} from "@phosphor-icons/react"
+import { BookOpenIcon, ChatCenteredDotsIcon, KeyboardIcon, SlidersIcon } from "@phosphor-icons/react"
 import { Link } from "@tanstack/react-router"
 import { useState } from "react"
 import { PLAYBACK_RATES, type PlaybackRate } from "@/atoms/audioPlayer"
 import { chapterAtom, completedSectionsFamily } from "@/atoms/narration"
-import { resetAllProgressAtom } from "@/atoms/progress"
 import {
 	DropdownMenu,
 	DropdownMenuLabel,
@@ -27,6 +20,7 @@ import { useVolumeControls } from "@/hooks/useVolumeControls"
 import { BOOK_URL } from "@/lib/site"
 import { NavIconButton } from "../NavIconButton"
 import { NavDropdownContent, NavDropdownItem } from "./NavDropdown"
+import { ResetProgressItem, ThemeItems } from "./SettingsItems"
 
 interface HeaderMenuProps {
 	openFeedback: () => void
@@ -39,7 +33,6 @@ export function HeaderMenu({ openFeedback }: HeaderMenuProps) {
 	const clearCompletedSections = useAtomSet(
 		chapter ? completedSectionsFamily(chapter) : completedSectionsFamily("__none__"),
 	)
-	const resetAllProgress = useAtomSet(resetAllProgressAtom)
 	const playClick = useClickSound()
 	const [speedOpen, setSpeedOpen] = useState(false)
 
@@ -120,17 +113,8 @@ export function HeaderMenu({ openFeedback }: HeaderMenuProps) {
 					</a>
 				</NavDropdownItem>
 				<DropdownMenuSeparator className="bg-[var(--border-subtle)]" />
-				<NavDropdownItem
-					onSelect={() => {
-						playClick()
-						resetAllProgress()
-						clearCompletedSections(new Set())
-					}}
-					className="text-fg-subtle hover:text-danger"
-				>
-					<ArrowCounterClockwiseIcon size={16} weight="bold" />
-					<span>Reset progress</span>
-				</NavDropdownItem>
+				<ThemeItems />
+				<ResetProgressItem onReset={() => clearCompletedSections(new Set())} />
 			</NavDropdownContent>
 		</DropdownMenu>
 	)

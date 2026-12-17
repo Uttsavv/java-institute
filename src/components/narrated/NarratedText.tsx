@@ -63,7 +63,7 @@ function StyledText({ segment }: { segment: StyledSegment }) {
 			<span
 				style={{
 					fontFamily: "var(--font-mono, monospace)",
-					backgroundColor: "rgba(192, 202, 245, 0.08)",
+					backgroundColor: "color-mix(in srgb, var(--color-fg) 8%, transparent)",
 					padding: "0.1em 0.3em",
 					borderRadius: "0.25em",
 					fontSize: "0.9em",
@@ -159,7 +159,7 @@ interface WordProps {
 const DEFINITION_STYLE = {
 	textDecoration: "underline",
 	textDecorationStyle: "dotted" as const,
-	textDecorationColor: "rgba(192, 202, 245, 0.6)",
+	textDecorationColor: "color-mix(in srgb, var(--color-fg) 60%, transparent)",
 	textUnderlineOffset: "3px",
 }
 
@@ -167,7 +167,7 @@ const DEFINITION_STYLE = {
 const LINK_STYLE = {
 	textDecoration: "underline",
 	textDecorationStyle: "solid" as const,
-	textDecorationColor: "rgba(192, 202, 245, 0.7)",
+	textDecorationColor: "color-mix(in srgb, var(--color-fg) 70%, transparent)",
 	textUnderlineOffset: "3px",
 	cursor: "pointer" as const,
 }
@@ -204,9 +204,9 @@ function WordContent({
 					style={{
 						fontFamily: "var(--font-mono, monospace)",
 						fontSize: "0.9em",
-						backgroundColor: "rgba(192, 202, 245, 0.08)",
+						backgroundColor: "color-mix(in srgb, var(--color-fg) 8%, transparent)",
 						padding: "0.15em 0.4em",
-						border: "1px solid rgba(192, 202, 245, 0.15)",
+						border: "1px solid color-mix(in srgb, var(--color-fg) 15%, transparent)",
 						...underlineStyle,
 					}}
 				>
@@ -346,7 +346,7 @@ const Word = memo(function Word({
 				backfaceVisibility: "hidden",
 				fontWeight: word.style?.bold ? 700 : undefined,
 				fontStyle: word.style?.italic ? "italic" : undefined,
-				color: showSeekIndicator ? "#e0af68" : undefined, // yellow-400 when seeking
+				color: showSeekIndicator ? "var(--color-warning)" : undefined, // yellow-400 when seeking
 			}}
 		>
 			<WordContent

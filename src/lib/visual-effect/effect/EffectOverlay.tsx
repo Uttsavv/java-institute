@@ -19,7 +19,7 @@ function RunningOverlay() {
 						bottom: 0,
 						width: "200%",
 						background:
-							"linear-gradient(90deg, transparent 0%, transparent 40%, rgba(192, 202, 245,0.1) 45%, rgba(192, 202, 245,0.5) 50%, rgba(192, 202, 245,0.1) 55%, transparent 60%, transparent 100%)",
+							"linear-gradient(90deg, transparent 0%, transparent 40%, color-mix(in srgb, var(--color-fg) 10%, transparent) 45%, color-mix(in srgb, var(--color-fg) 50%, transparent) 50%, color-mix(in srgb, var(--color-fg) 10%, transparent) 55%, transparent 60%, transparent 100%)",
 						filter: "blur(4px)",
 						mixBlendMode: "lighten",
 					}}

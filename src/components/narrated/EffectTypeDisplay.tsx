@@ -12,12 +12,12 @@ export interface EffectTypeState {
 }
 
 const COLORS = {
-	bracket: "#c0caf5", // neutral-200
-	success: "#9ece6a", // green-400
-	error: "#f7768e", // red-400
-	requirements: "#7aa2f7", // blue-400
-	comma: "#a9b1d6", // neutral-400
-	label: "#565f89", // neutral-500
+	bracket: "var(--color-fg)", // neutral-200
+	success: "var(--color-success-fg)", // green-400
+	error: "var(--color-danger)", // red-400
+	requirements: "var(--color-primary)", // blue-400
+	comma: "var(--color-fg-muted)", // neutral-400
+	label: "var(--color-fg-faint)", // neutral-500
 }
 
 const springConfig = springConfigs.smooth
@@ -56,7 +56,11 @@ export function EffectTypeDisplay({ state }: StepDrivenComponentProps<EffectType
 
 	return (
 		<div className="flex flex-col items-center gap-6 py-8">
-			<TypeBox segments={segments} triggerKey={triggerKey} borderColor="rgba(192, 202, 245,0.15)" />
+			<TypeBox
+				segments={segments}
+				triggerKey={triggerKey}
+				borderColor="color-mix(in srgb, var(--color-fg) 15%, transparent)"
+			/>
 
 			{/* Labels container - fixed height */}
 			<div className="h-12 flex items-center justify-center">

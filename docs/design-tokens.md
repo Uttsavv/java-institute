@@ -23,3 +23,11 @@ To change the theme, edit the `@theme` values and the Shiki theme in
 `src/lib/animated-code/animation/compile/highlight.ts`. Then run `bun narrate build --published`
 so lesson code picks up the new syntax colours, and update the hashes in
 `src/lib/content/lessons.test.ts`.
+
+## Themes
+
+Themes live in `src/lib/theme.ts` (Tokyo Night Storm, Night Owl). The default values are in `@theme`,
+and each other theme overrides the same variables under `:root[data-theme="<id>"]` in `src/styles.css`.
+Lesson code is highlighted with every theme at build time: a token's colour is stored as `a|b`, and
+the `.token-themed` CSS rule picks the colour for the active theme. To add a theme, add it to
+`THEMES`, add a `data-theme` block, add its Shiki theme in `highlight.ts`, and extend `.token-themed`.

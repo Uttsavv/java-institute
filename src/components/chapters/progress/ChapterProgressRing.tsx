@@ -8,7 +8,7 @@ import { motion } from "motion/react"
 // Colors from CSS variables (see styles.css)
 const EMERALD_REST = "var(--color-success)"
 const EMERALD_FULL = "var(--color-success-bright)"
-const BG_RING = "rgba(192, 202, 245, 0.2)"
+const BG_RING = "color-mix(in srgb, var(--color-fg) 20%, transparent)"
 
 interface ChapterProgressRingProps {
 	/** Number of completed sections */

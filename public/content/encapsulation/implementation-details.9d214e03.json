@@ -1,0 +1,957 @@
+{
+	"id": "implementation-details",
+	"text": "One way to fight back against Hyrum's Law is encapsulation. To encapsulate something is to hide it from the outside world, so fewer people can see, and depend on, how it works. What you hide are implementation details: choices that aren't part of what the program actually needs to do. Think of a weather app. You type a city, and you see a forecast. That's the job. Which weather service it asks, and how long it remembers the answer, are implementation details.",
+	"code": "// What the program must do:\n//   show the forecast for a city\n// Implementation details:\n//   which weather service it asks\n//   how long it remembers each answer\n//   what its variables are called",
+	"contentHash": "5b549513f9f7826b",
+	"wordTimings": [
+		{
+			"word": "One",
+			"start": 0,
+			"end": 0.279
+		},
+		{
+			"word": "way",
+			"start": 0.279,
+			"end": 0.557
+		},
+		{
+			"word": "to",
+			"start": 0.557,
+			"end": 0.785
+		},
+		{
+			"word": "fight",
+			"start": 0.785,
+			"end": 1.115
+		},
+		{
+			"word": "back",
+			"start": 1.115,
+			"end": 1.393
+		},
+		{
+			"word": "against",
+			"start": 1.393,
+			"end": 1.824
+		},
+		{
+			"word": "Hyrum's",
+			"start": 1.824,
+			"end": 2.305
+		},
+		{
+			"word": "Law",
+			"start": 2.305,
+			"end": 2.584
+		},
+		{
+			"word": "is",
+			"start": 2.584,
+			"end": 2.761
+		},
+		{
+			"word": "encapsulation.",
+			"start": 2.761,
+			"end": 3.648,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "To",
+			"start": 3.968,
+			"end": 4.177
+		},
+		{
+			"word": "encapsulate",
+			"start": 4.177,
+			"end": 4.895
+		},
+		{
+			"word": "something",
+			"start": 4.895,
+			"end": 5.289
+		},
+		{
+			"word": "is",
+			"start": 5.289,
+			"end": 5.451
+		},
+		{
+			"word": "to",
+			"start": 5.451,
+			"end": 5.659
+		},
+		{
+			"word": "hide",
+			"start": 5.659,
+			"end": 5.961
+		},
+		{
+			"word": "it",
+			"start": 5.961,
+			"end": 6.123
+		},
+		{
+			"word": "from",
+			"start": 6.123,
+			"end": 6.378
+		},
+		{
+			"word": "the",
+			"start": 6.378,
+			"end": 6.54
+		},
+		{
+			"word": "outside",
+			"start": 6.54,
+			"end": 6.98
+		},
+		{
+			"word": "world,",
+			"start": 6.98,
+			"end": 7.328
+		},
+		{
+			"word": "so",
+			"start": 7.513,
+			"end": 7.768
+		},
+		{
+			"word": "fewer",
+			"start": 7.768,
+			"end": 8.115
+		},
+		{
+			"word": "people",
+			"start": 8.115,
+			"end": 8.509
+		},
+		{
+			"word": "can",
+			"start": 8.509,
+			"end": 8.764
+		},
+		{
+			"word": "see,",
+			"start": 8.764,
+			"end": 9.019
+		},
+		{
+			"word": "and",
+			"start": 9.204,
+			"end": 9.413
+		},
+		{
+			"word": "depend",
+			"start": 9.413,
+			"end": 9.807
+		},
+		{
+			"word": "on,",
+			"start": 9.807,
+			"end": 10.015
+		},
+		{
+			"word": "how",
+			"start": 10.201,
+			"end": 10.456
+		},
+		{
+			"word": "it",
+			"start": 10.456,
+			"end": 10.618
+		},
+		{
+			"word": "works.",
+			"start": 10.618,
+			"end": 10.965
+		},
+		{
+			"word": "What",
+			"start": 11.615,
+			"end": 11.87,
+			"paragraphBreak": true
+		},
+		{
+			"word": "you",
+			"start": 11.87,
+			"end": 12.078
+		},
+		{
+			"word": "hide",
+			"start": 12.078,
+			"end": 12.379
+		},
+		{
+			"word": "are",
+			"start": 12.379,
+			"end": 12.588
+		},
+		{
+			"word": "implementation",
+			"start": 12.588,
+			"end": 13.398,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "details:",
+			"start": 13.398,
+			"end": 13.884,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "choices",
+			"start": 14.069,
+			"end": 14.509
+		},
+		{
+			"word": "that",
+			"start": 14.509,
+			"end": 14.764
+		},
+		{
+			"word": "aren't",
+			"start": 14.764,
+			"end": 15.111
+		},
+		{
+			"word": "part",
+			"start": 15.111,
+			"end": 15.458
+		},
+		{
+			"word": "of",
+			"start": 15.458,
+			"end": 15.62
+		},
+		{
+			"word": "what",
+			"start": 15.62,
+			"end": 15.875
+		},
+		{
+			"word": "the",
+			"start": 15.875,
+			"end": 16.037
+		},
+		{
+			"word": "program",
+			"start": 16.037,
+			"end": 16.523
+		},
+		{
+			"word": "actually",
+			"start": 16.523,
+			"end": 17.056
+		},
+		{
+			"word": "needs",
+			"start": 17.056,
+			"end": 17.403
+		},
+		{
+			"word": "to",
+			"start": 17.403,
+			"end": 17.611
+		},
+		{
+			"word": "do.",
+			"start": 17.611,
+			"end": 17.866
+		},
+		{
+			"word": "Think",
+			"start": 18.516,
+			"end": 18.826,
+			"paragraphBreak": true
+		},
+		{
+			"word": "of",
+			"start": 18.826,
+			"end": 18.993
+		},
+		{
+			"word": "a",
+			"start": 18.993,
+			"end": 19.207
+		},
+		{
+			"word": "weather",
+			"start": 19.207,
+			"end": 19.517
+		},
+		{
+			"word": "app.",
+			"start": 19.517,
+			"end": 19.732
+		},
+		{
+			"word": "You",
+			"start": 20.052,
+			"end": 20.232
+		},
+		{
+			"word": "type",
+			"start": 20.232,
+			"end": 20.492
+		},
+		{
+			"word": "a",
+			"start": 20.492,
+			"end": 20.672
+		},
+		{
+			"word": "city,",
+			"start": 20.672,
+			"end": 20.931
+		},
+		{
+			"word": "and",
+			"start": 21.091,
+			"end": 21.271
+		},
+		{
+			"word": "you",
+			"start": 21.271,
+			"end": 21.451
+		},
+		{
+			"word": "see",
+			"start": 21.451,
+			"end": 21.671
+		},
+		{
+			"word": "a",
+			"start": 21.671,
+			"end": 21.851
+		},
+		{
+			"word": "forecast.",
+			"start": 21.851,
+			"end": 22.271
+		},
+		{
+			"word": "That's",
+			"start": 22.591,
+			"end": 22.987
+		},
+		{
+			"word": "the",
+			"start": 22.987,
+			"end": 23.2
+		},
+		{
+			"word": "job.",
+			"start": 23.2,
+			"end": 23.657
+		},
+		{
+			"word": "Which",
+			"start": 23.977,
+			"end": 24.306
+		},
+		{
+			"word": "weather",
+			"start": 24.306,
+			"end": 24.634
+		},
+		{
+			"word": "service",
+			"start": 24.634,
+			"end": 25.063
+		},
+		{
+			"word": "it",
+			"start": 25.063,
+			"end": 25.24
+		},
+		{
+			"word": "asks,",
+			"start": 25.24,
+			"end": 25.568
+		},
+		{
+			"word": "and",
+			"start": 25.77,
+			"end": 25.998
+		},
+		{
+			"word": "how",
+			"start": 25.998,
+			"end": 26.276
+		},
+		{
+			"word": "long",
+			"start": 26.276,
+			"end": 26.553
+		},
+		{
+			"word": "it",
+			"start": 26.553,
+			"end": 26.73
+		},
+		{
+			"word": "remembers",
+			"start": 26.73,
+			"end": 27.261
+		},
+		{
+			"word": "the",
+			"start": 27.261,
+			"end": 27.437
+		},
+		{
+			"word": "answer,",
+			"start": 27.437,
+			"end": 27.766
+		},
+		{
+			"word": "are",
+			"start": 27.968,
+			"end": 28.195
+		},
+		{
+			"word": "implementation",
+			"start": 28.195,
+			"end": 29.079
+		},
+		{
+			"word": "details.",
+			"start": 29.079,
+			"end": 29.609
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"h1": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// What the program must do:",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"job": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "//   show the forecast for a city",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"h2": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "// Implementation details:",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"svc": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "//   which weather service it asks",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"cache": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "//   how long it remembers each answer",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"names": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "//   what its variables are called",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"h1",
+					"job",
+					"h2",
+					"svc",
+					"cache",
+					"names"
+				],
+				"state": {
+					"h1": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"job": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"h2": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"svc": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"cache": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"names": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"h1",
+					"job",
+					"h2",
+					"svc",
+					"cache",
+					"names"
+				],
+				"state": {
+					"h1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"job": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"h2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"svc": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"cache": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"names": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"h1",
+					"job",
+					"h2",
+					"svc",
+					"cache",
+					"names"
+				],
+				"state": {
+					"h1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"job": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"h2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"svc": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"cache": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"names": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"h1",
+					"job",
+					"h2",
+					"svc",
+					"cache",
+					"names"
+				],
+				"state": {
+					"h1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"job": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"h2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"svc": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"cache": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"names": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"h1",
+					"job",
+					"h2",
+					"svc",
+					"cache",
+					"names"
+				],
+				"state": {
+					"h1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"job": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"h2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"svc": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"cache": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"names": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"h1",
+					"job",
+					"h2",
+					"svc",
+					"cache",
+					"names"
+				],
+				"state": {
+					"h1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"job": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"h2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"svc": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"cache": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"names": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"h1",
+					"job",
+					"h2",
+					"svc",
+					"cache",
+					"names"
+				],
+				"state": {
+					"h1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"job": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"h2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"svc": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"cache": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"names": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "encapsulation",
+			"at": "encapsulation"
+		},
+		{
+			"name": "implementation",
+			"at": "implementation",
+			"nth": 1
+		},
+		{
+			"name": "needs",
+			"at": "needs"
+		},
+		{
+			"name": "forecast",
+			"at": "forecast"
+		},
+		{
+			"name": "service",
+			"at": "service"
+		},
+		{
+			"name": "remembers",
+			"at": "remembers"
+		}
+	],
+	"stepTimes": [
+		0,
+		2.611,
+		12.437999999999999,
+		16.906000000000002,
+		21.701,
+		24.484,
+		26.580000000000002
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 82
+	},
+	"groupId": "encapsulation-what",
+	"groupTitle": "Hiding Details",
+	"isFirstInGroup": true,
+	"audioFile": "implementation-details.e3cbe47d.webm"
+}

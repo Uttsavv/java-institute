@@ -22,7 +22,7 @@ const RING = {
 // Background glow specs
 const GLOW = {
 	size: 60, // Size of the glow
-	color: "rgba(158, 206, 106, 0.15)", // Subtle emerald glow
+	color: "color-mix(in srgb, var(--color-success-bright) 15%, transparent)", // Subtle emerald glow
 	fadeDuration: 2.2,
 	fadeEase: [0.4, 0, 0.2, 1] as const,
 }

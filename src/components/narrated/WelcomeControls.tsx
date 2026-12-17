@@ -39,7 +39,9 @@ export function WelcomeControls({ state }: StepDrivenComponentProps<WelcomeContr
 					<motion.div
 						animate={{
 							rotate: hasRotated ? -360 : 0,
-							color: restartActive ? "rgba(192, 202, 245,1)" : "rgba(192, 202, 245,0.5)",
+							color: restartActive
+								? "color-mix(in srgb, var(--color-fg) 100%, transparent)"
+								: "color-mix(in srgb, var(--color-fg) 50%, transparent)",
 						}}
 						transition={{
 							rotate: { type: "spring", visualDuration: 0.5, bounce: 0.4 },
@@ -68,7 +70,10 @@ export function WelcomeControls({ state }: StepDrivenComponentProps<WelcomeContr
 						<div className="w-[52px] flex justify-center">
 							<motion.div
 								animate={{
-									color: highlightedKey === "seek_left" ? "rgba(192, 202, 245,1)" : "rgba(192, 202, 245,0.5)",
+									color:
+										highlightedKey === "seek_left"
+											? "color-mix(in srgb, var(--color-fg) 100%, transparent)"
+											: "color-mix(in srgb, var(--color-fg) 50%, transparent)",
 									scale: highlightedKey === "seek_left" ? 1.1 : 1,
 								}}
 								transition={{
@@ -83,7 +88,10 @@ export function WelcomeControls({ state }: StepDrivenComponentProps<WelcomeContr
 						<div className="w-[52px] flex justify-center">
 							<motion.div
 								animate={{
-									color: highlightedKey === "seek_right" ? "rgba(192, 202, 245,1)" : "rgba(192, 202, 245,0.5)",
+									color:
+										highlightedKey === "seek_right"
+											? "color-mix(in srgb, var(--color-fg) 100%, transparent)"
+											: "color-mix(in srgb, var(--color-fg) 50%, transparent)",
 									scale: highlightedKey === "seek_right" ? 1.1 : 1,
 								}}
 								transition={{

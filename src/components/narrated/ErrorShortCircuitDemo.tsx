@@ -198,8 +198,12 @@ export function ErrorShortCircuitDemo({ state }: StepDrivenComponentProps<ErrorS
 							<motion.div
 								className="border px-3 py-1.5 min-w-[120px] font-mono text-sm"
 								animate={{
-									borderColor: inputError ? "rgba(239, 68, 68, 0.7)" : "rgba(192, 202, 245, 0.2)",
-									backgroundColor: inputError ? "rgba(239, 68, 68, 0.1)" : "rgba(192, 202, 245, 0.05)",
+									borderColor: inputError
+										? "rgba(239, 68, 68, 0.7)"
+										: "color-mix(in srgb, var(--color-fg) 20%, transparent)",
+									backgroundColor: inputError
+										? "rgba(239, 68, 68, 0.1)"
+										: "color-mix(in srgb, var(--color-fg) 5%, transparent)",
 								}}
 								transition={SMOOTH_SPRING}
 							>

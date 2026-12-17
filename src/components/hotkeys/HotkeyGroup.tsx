@@ -34,7 +34,7 @@ export function HotkeyGroup({
 				style={{
 					height: NAV_BAR_HEIGHT / 2,
 					backgroundImage:
-						"repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(192, 202, 245,0.08) 12px, rgba(192, 202, 245,0.08) 13px)",
+						"repeating-linear-gradient(45deg, transparent, transparent 12px, color-mix(in srgb, var(--color-fg) 8%, transparent) 12px, color-mix(in srgb, var(--color-fg) 8%, transparent) 13px)",
 				}}
 			/>
 			<div

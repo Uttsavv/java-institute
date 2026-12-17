@@ -49,9 +49,9 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 	// Helper to flash a button (useCallback for stable identity)
 	const flashButton = useCallback((ref: React.RefObject<HTMLDivElement | null>) => {
 		if (!ref.current) return
-		animate(ref.current, { color: "#c0caf5" }, { duration: 0.05 }).then(() => {
+		animate(ref.current, { color: "var(--color-fg)" }, { duration: 0.05 }).then(() => {
 			if (!ref.current) return
-			animate(ref.current, { color: "rgba(192, 202, 245,0.6)" }, { duration: 0.3 })
+			animate(ref.current, { color: "color-mix(in srgb, var(--color-fg) 60%, transparent)" }, { duration: 0.3 })
 		})
 	}, [])
 
@@ -151,7 +151,7 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 					aria-label="Restart section"
 					{...restartTooltip}
 				>
-					<div ref={restartRef} style={{ color: "rgba(192, 202, 245,0.6)" }}>
+					<div ref={restartRef} style={{ color: "color-mix(in srgb, var(--color-fg) 60%, transparent)" }}>
 						<ArrowCounterClockwiseIcon size={16} weight="bold" />
 					</div>
 				</NavIconButton>
@@ -163,7 +163,7 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 					aria-label={isPlaying ? "Pause" : "Play"}
 					{...playPauseTooltip}
 				>
-					<div ref={playRef} style={{ color: "rgba(192, 202, 245,0.6)" }}>
+					<div ref={playRef} style={{ color: "color-mix(in srgb, var(--color-fg) 60%, transparent)" }}>
 						<AnimatePresence mode="popLayout" initial={false}>
 							{isPlaying ? (
 								<motion.div
@@ -209,7 +209,7 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 					aria-label="Previous section"
 					{...prevTooltip}
 				>
-					<div ref={prevRef} style={{ color: "rgba(192, 202, 245,0.6)" }}>
+					<div ref={prevRef} style={{ color: "color-mix(in srgb, var(--color-fg) 60%, transparent)" }}>
 						<ArrowUpIcon size={16} weight="bold" />
 					</div>
 				</NavIconButton>
@@ -236,7 +236,7 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 					aria-label="Next section"
 					{...nextTooltip}
 				>
-					<div ref={nextRef} style={{ color: "rgba(192, 202, 245,0.6)" }}>
+					<div ref={nextRef} style={{ color: "color-mix(in srgb, var(--color-fg) 60%, transparent)" }}>
 						<ArrowDownIcon size={16} weight="bold" />
 					</div>
 				</NavIconButton>

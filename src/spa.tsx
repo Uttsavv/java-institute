@@ -2,6 +2,7 @@
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router"
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
+import { applyTheme } from "./lib/theme"
 import { getRouter } from "./router"
 
 /**
@@ -25,6 +26,8 @@ const installContentBundle = async () => {
 		return originalFetch(input, init)
 	}
 }
+
+applyTheme()
 
 const start = async () => {
 	await installContentBundle()

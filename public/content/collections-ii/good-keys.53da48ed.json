@@ -1,0 +1,2437 @@
+{
+	"id": "good-keys",
+	"text": "Hash based collections find a key with two methods. hashCode picks the bucket, and equals confirms the match. If those don't compare by value, lookups quietly fail. A record gets both for free, built from its components. So a fresh Cell with the same row and column is found. That makes records perfect for grid coordinates in a visited set. A plain class inherits identity checks from Object. Two cells with the same numbers count as different objects, so contains says false. Arrays have the same problem, so never use an int array as a key. A record, a List or a string all work. One more trap: never mutate a key after you insert it. Here the list key grows to three items, so its hash code changes. The set still files it under the old hash, and now even the very same object can't be found.",
+	"code": "record Cell(int r, int c) {}\nSet<Cell> seen = new HashSet<>();\nseen.add(new Cell(1, 2));\nIO.println(seen.contains(new Cell(1, 2)));",
+	"contentHash": "ea7ebc24bc15ab46",
+	"wordTimings": [
+		{
+			"word": "Hash",
+			"start": 0,
+			"end": 0.264
+		},
+		{
+			"word": "based",
+			"start": 0.264,
+			"end": 0.623
+		},
+		{
+			"word": "collections",
+			"start": 0.623,
+			"end": 1.175
+		},
+		{
+			"word": "find",
+			"start": 1.175,
+			"end": 1.535
+		},
+		{
+			"word": "a",
+			"start": 1.535,
+			"end": 1.75
+		},
+		{
+			"word": "key",
+			"start": 1.75,
+			"end": 2.014
+		},
+		{
+			"word": "with",
+			"start": 2.014,
+			"end": 2.23
+		},
+		{
+			"word": "two",
+			"start": 2.23,
+			"end": 2.494
+		},
+		{
+			"word": "methods.",
+			"start": 2.494,
+			"end": 2.901
+		},
+		{
+			"word": "hashCode",
+			"start": 3.221,
+			"end": 3.733,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "picks",
+			"start": 3.733,
+			"end": 4.05
+		},
+		{
+			"word": "the",
+			"start": 4.05,
+			"end": 4.221
+		},
+		{
+			"word": "bucket,",
+			"start": 4.221,
+			"end": 4.587
+		},
+		{
+			"word": "and",
+			"start": 4.782,
+			"end": 5.001
+		},
+		{
+			"word": "equals",
+			"start": 5.001,
+			"end": 5.464,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "confirms",
+			"start": 5.464,
+			"end": 5.976
+		},
+		{
+			"word": "the",
+			"start": 5.976,
+			"end": 6.147
+		},
+		{
+			"word": "match.",
+			"start": 6.147,
+			"end": 6.464
+		},
+		{
+			"word": "If",
+			"start": 6.784,
+			"end": 6.945
+		},
+		{
+			"word": "those",
+			"start": 6.945,
+			"end": 7.244
+		},
+		{
+			"word": "don't",
+			"start": 7.244,
+			"end": 7.59
+		},
+		{
+			"word": "compare",
+			"start": 7.59,
+			"end": 7.981
+		},
+		{
+			"word": "by",
+			"start": 7.981,
+			"end": 8.234
+		},
+		{
+			"word": "value,",
+			"start": 8.234,
+			"end": 8.626
+		},
+		{
+			"word": "lookups",
+			"start": 8.81,
+			"end": 9.201
+		},
+		{
+			"word": "quietly",
+			"start": 9.201,
+			"end": 9.685
+		},
+		{
+			"word": "fail.",
+			"start": 9.685,
+			"end": 9.984
+		},
+		{
+			"word": "A",
+			"start": 10.634,
+			"end": 10.834,
+			"paragraphBreak": true
+		},
+		{
+			"word": "record",
+			"start": 10.834,
+			"end": 11.168,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "gets",
+			"start": 11.168,
+			"end": 11.457
+		},
+		{
+			"word": "both",
+			"start": 11.457,
+			"end": 11.746
+		},
+		{
+			"word": "for",
+			"start": 11.746,
+			"end": 11.99
+		},
+		{
+			"word": "free,",
+			"start": 11.99,
+			"end": 12.279
+		},
+		{
+			"word": "built",
+			"start": 12.457,
+			"end": 12.746
+		},
+		{
+			"word": "from",
+			"start": 12.746,
+			"end": 12.991
+		},
+		{
+			"word": "its",
+			"start": 12.991,
+			"end": 13.191
+		},
+		{
+			"word": "components.",
+			"start": 13.191,
+			"end": 13.791
+		},
+		{
+			"word": "So",
+			"start": 14.111,
+			"end": 14.355
+		},
+		{
+			"word": "a",
+			"start": 14.355,
+			"end": 14.554
+		},
+		{
+			"word": "fresh",
+			"start": 14.554,
+			"end": 14.842
+		},
+		{
+			"word": "Cell",
+			"start": 14.842,
+			"end": 15.086
+		},
+		{
+			"word": "with",
+			"start": 15.086,
+			"end": 15.285
+		},
+		{
+			"word": "the",
+			"start": 15.285,
+			"end": 15.44
+		},
+		{
+			"word": "same",
+			"start": 15.44,
+			"end": 15.728
+		},
+		{
+			"word": "row",
+			"start": 15.728,
+			"end": 15.971
+		},
+		{
+			"word": "and",
+			"start": 15.971,
+			"end": 16.17
+		},
+		{
+			"word": "column",
+			"start": 16.17,
+			"end": 16.547
+		},
+		{
+			"word": "is",
+			"start": 16.547,
+			"end": 16.702
+		},
+		{
+			"word": "found.",
+			"start": 16.702,
+			"end": 17.034
+		},
+		{
+			"word": "That",
+			"start": 17.354,
+			"end": 17.589
+		},
+		{
+			"word": "makes",
+			"start": 17.589,
+			"end": 17.909
+		},
+		{
+			"word": "records",
+			"start": 17.909,
+			"end": 18.271
+		},
+		{
+			"word": "perfect",
+			"start": 18.271,
+			"end": 18.677
+		},
+		{
+			"word": "for",
+			"start": 18.677,
+			"end": 18.911
+		},
+		{
+			"word": "grid",
+			"start": 18.911,
+			"end": 19.189
+		},
+		{
+			"word": "coordinates",
+			"start": 19.189,
+			"end": 19.807
+		},
+		{
+			"word": "in",
+			"start": 19.807,
+			"end": 19.999
+		},
+		{
+			"word": "a",
+			"start": 19.999,
+			"end": 20.191
+		},
+		{
+			"word": "visited",
+			"start": 20.191,
+			"end": 20.597
+		},
+		{
+			"word": "set.",
+			"start": 20.597,
+			"end": 20.831
+		},
+		{
+			"word": "A",
+			"start": 21.481,
+			"end": 21.703,
+			"paragraphBreak": true
+		},
+		{
+			"word": "plain",
+			"start": 21.703,
+			"end": 22.073
+		},
+		{
+			"word": "class",
+			"start": 22.073,
+			"end": 22.394
+		},
+		{
+			"word": "inherits",
+			"start": 22.394,
+			"end": 22.912
+		},
+		{
+			"word": "identity",
+			"start": 22.912,
+			"end": 23.479
+		},
+		{
+			"word": "checks",
+			"start": 23.479,
+			"end": 23.849
+		},
+		{
+			"word": "from",
+			"start": 23.849,
+			"end": 24.121
+		},
+		{
+			"word": "Object.",
+			"start": 24.121,
+			"end": 24.639
+		},
+		{
+			"word": "Two",
+			"start": 24.959,
+			"end": 25.227
+		},
+		{
+			"word": "cells",
+			"start": 25.227,
+			"end": 25.543
+		},
+		{
+			"word": "with",
+			"start": 25.543,
+			"end": 25.762
+		},
+		{
+			"word": "the",
+			"start": 25.762,
+			"end": 25.933
+		},
+		{
+			"word": "same",
+			"start": 25.933,
+			"end": 26.249
+		},
+		{
+			"word": "numbers",
+			"start": 26.249,
+			"end": 26.663
+		},
+		{
+			"word": "count",
+			"start": 26.663,
+			"end": 27.028
+		},
+		{
+			"word": "as",
+			"start": 27.028,
+			"end": 27.199
+		},
+		{
+			"word": "different",
+			"start": 27.199,
+			"end": 27.662
+		},
+		{
+			"word": "objects,",
+			"start": 27.662,
+			"end": 28.222
+		},
+		{
+			"word": "so",
+			"start": 28.416,
+			"end": 28.684
+		},
+		{
+			"word": "contains",
+			"start": 28.684,
+			"end": 29.196
+		},
+		{
+			"word": "says",
+			"start": 29.196,
+			"end": 29.463
+		},
+		{
+			"word": "false.",
+			"start": 29.463,
+			"end": 29.78
+		},
+		{
+			"word": "Arrays",
+			"start": 30.1,
+			"end": 30.429
+		},
+		{
+			"word": "have",
+			"start": 30.429,
+			"end": 30.671
+		},
+		{
+			"word": "the",
+			"start": 30.671,
+			"end": 30.825
+		},
+		{
+			"word": "same",
+			"start": 30.825,
+			"end": 31.11
+		},
+		{
+			"word": "problem,",
+			"start": 31.11,
+			"end": 31.571
+		},
+		{
+			"word": "so",
+			"start": 31.747,
+			"end": 31.989
+		},
+		{
+			"word": "never",
+			"start": 31.989,
+			"end": 32.274
+		},
+		{
+			"word": "use",
+			"start": 32.274,
+			"end": 32.56
+		},
+		{
+			"word": "an",
+			"start": 32.56,
+			"end": 32.713
+		},
+		{
+			"word": "int",
+			"start": 32.713,
+			"end": 32.955
+		},
+		{
+			"word": "array",
+			"start": 32.955,
+			"end": 33.24
+		},
+		{
+			"word": "as",
+			"start": 33.24,
+			"end": 33.394
+		},
+		{
+			"word": "a",
+			"start": 33.394,
+			"end": 33.592
+		},
+		{
+			"word": "key.",
+			"start": 33.592,
+			"end": 33.833
+		},
+		{
+			"word": "A",
+			"start": 34.153,
+			"end": 34.337
+		},
+		{
+			"word": "record,",
+			"start": 34.337,
+			"end": 34.642
+		},
+		{
+			"word": "a",
+			"start": 34.805,
+			"end": 34.989
+		},
+		{
+			"word": "List",
+			"start": 34.989,
+			"end": 35.253
+		},
+		{
+			"word": "or",
+			"start": 35.253,
+			"end": 35.437
+		},
+		{
+			"word": "a",
+			"start": 35.437,
+			"end": 35.62
+		},
+		{
+			"word": "string",
+			"start": 35.62,
+			"end": 35.926
+		},
+		{
+			"word": "all",
+			"start": 35.926,
+			"end": 36.15
+		},
+		{
+			"word": "work.",
+			"start": 36.15,
+			"end": 36.415
+		},
+		{
+			"word": "One",
+			"start": 37.065,
+			"end": 37.307,
+			"paragraphBreak": true
+		},
+		{
+			"word": "more",
+			"start": 37.307,
+			"end": 37.594
+		},
+		{
+			"word": "trap:",
+			"start": 37.594,
+			"end": 37.881
+		},
+		{
+			"word": "never",
+			"start": 38.058,
+			"end": 38.345
+		},
+		{
+			"word": "mutate",
+			"start": 38.345,
+			"end": 38.808
+		},
+		{
+			"word": "a",
+			"start": 38.808,
+			"end": 39.007
+		},
+		{
+			"word": "key",
+			"start": 39.007,
+			"end": 39.249
+		},
+		{
+			"word": "after",
+			"start": 39.249,
+			"end": 39.536
+		},
+		{
+			"word": "you",
+			"start": 39.536,
+			"end": 39.735
+		},
+		{
+			"word": "insert",
+			"start": 39.735,
+			"end": 40.11
+		},
+		{
+			"word": "it.",
+			"start": 40.11,
+			"end": 40.265
+		},
+		{
+			"word": "Here",
+			"start": 40.585,
+			"end": 40.832
+		},
+		{
+			"word": "the",
+			"start": 40.832,
+			"end": 40.989
+		},
+		{
+			"word": "list",
+			"start": 40.989,
+			"end": 41.281
+		},
+		{
+			"word": "key",
+			"start": 41.281,
+			"end": 41.528
+		},
+		{
+			"word": "grows",
+			"start": 41.528,
+			"end": 41.865
+		},
+		{
+			"word": "to",
+			"start": 41.865,
+			"end": 42.067
+		},
+		{
+			"word": "three",
+			"start": 42.067,
+			"end": 42.359
+		},
+		{
+			"word": "items,",
+			"start": 42.359,
+			"end": 42.74
+		},
+		{
+			"word": "so",
+			"start": 42.92,
+			"end": 43.167
+		},
+		{
+			"word": "its",
+			"start": 43.167,
+			"end": 43.369
+		},
+		{
+			"word": "hash",
+			"start": 43.369,
+			"end": 43.616
+		},
+		{
+			"word": "code",
+			"start": 43.616,
+			"end": 43.908
+		},
+		{
+			"word": "changes.",
+			"start": 43.908,
+			"end": 44.425
+		},
+		{
+			"word": "The",
+			"start": 44.745,
+			"end": 44.907
+		},
+		{
+			"word": "set",
+			"start": 44.907,
+			"end": 45.162
+		},
+		{
+			"word": "still",
+			"start": 45.162,
+			"end": 45.463
+		},
+		{
+			"word": "files",
+			"start": 45.463,
+			"end": 45.81
+		},
+		{
+			"word": "it",
+			"start": 45.81,
+			"end": 45.972
+		},
+		{
+			"word": "under",
+			"start": 45.972,
+			"end": 46.274
+		},
+		{
+			"word": "the",
+			"start": 46.274,
+			"end": 46.436
+		},
+		{
+			"word": "old",
+			"start": 46.436,
+			"end": 46.737
+		},
+		{
+			"word": "hash,",
+			"start": 46.737,
+			"end": 46.992
+		},
+		{
+			"word": "and",
+			"start": 47.177,
+			"end": 47.385
+		},
+		{
+			"word": "now",
+			"start": 47.385,
+			"end": 47.64
+		},
+		{
+			"word": "even",
+			"start": 47.64,
+			"end": 47.988
+		},
+		{
+			"word": "the",
+			"start": 47.988,
+			"end": 48.15
+		},
+		{
+			"word": "very",
+			"start": 48.15,
+			"end": 48.451
+		},
+		{
+			"word": "same",
+			"start": 48.451,
+			"end": 48.752
+		},
+		{
+			"word": "object",
+			"start": 48.752,
+			"end": 49.239
+		},
+		{
+			"word": "can't",
+			"start": 49.239,
+			"end": 49.54
+		},
+		{
+			"word": "be",
+			"start": 49.54,
+			"end": 49.795
+		},
+		{
+			"word": "found.",
+			"start": 49.795,
+			"end": 50.142
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"kind": {
+					"parts": {
+						"kind:*/0": {
+							"tokens": [
+								{
+									"text": "record",
+									"type": "default",
+									"color": "#9D7CD8|#C792EA"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "Cell",
+									"type": "default",
+									"color": "#C0CAF5|#D6DEEB"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": " r",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": " c",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "{}",
+									"type": "default",
+									"color": "#9ABDF5|#D6DEEB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": true,
+							"versions": {
+								"record Cell(int r, int c) {}": [
+									{
+										"text": "record",
+										"type": "default",
+										"color": "#9D7CD8|#C792EA"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "Cell",
+										"type": "default",
+										"color": "#C0CAF5|#D6DEEB"
+									},
+									{
+										"text": "(",
+										"type": "default",
+										"color": "#9ABDF5|#D9F5DD"
+									},
+									{
+										"text": "int",
+										"type": "default",
+										"color": "#BB9AF7|#C792EA"
+									},
+									{
+										"text": " r",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": ",",
+										"type": "default",
+										"color": "#89DDFF|#D6DEEB"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "int",
+										"type": "default",
+										"color": "#BB9AF7|#C792EA"
+									},
+									{
+										"text": " c",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": ")",
+										"type": "default",
+										"color": "#9ABDF5|#D9F5DD"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "{}",
+										"type": "default",
+										"color": "#9ABDF5|#D6DEEB"
+									}
+								],
+								"class Cell { int r, c; Cell(int r, int c) { this.r = r; this.c = c; } }": [
+									{
+										"text": "class",
+										"type": "default",
+										"color": "#9D7CD8|#C792EA"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "Cell",
+										"type": "default",
+										"color": "#C0CAF5|#FFCB8B"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "{",
+										"type": "default",
+										"color": "#9ABDF5|#D6DEEB"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "int",
+										"type": "default",
+										"color": "#BB9AF7|#C792EA"
+									},
+									{
+										"text": " r, c; ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "Cell",
+										"type": "default",
+										"color": "#7AA2F7|#82AAFF"
+									},
+									{
+										"text": "(",
+										"type": "default",
+										"color": "#9ABDF5|#D9F5DD"
+									},
+									{
+										"text": "int",
+										"type": "default",
+										"color": "#BB9AF7|#C792EA"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "r",
+										"type": "default",
+										"color": "#E0AF68|#D7DBE0"
+									},
+									{
+										"text": ",",
+										"type": "default",
+										"color": "#89DDFF|#D6DEEB"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "int",
+										"type": "default",
+										"color": "#BB9AF7|#C792EA"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "c",
+										"type": "default",
+										"color": "#E0AF68|#D7DBE0"
+									},
+									{
+										"text": ")",
+										"type": "default",
+										"color": "#9ABDF5|#D9F5DD"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "{",
+										"type": "default",
+										"color": "#9ABDF5|#D6DEEB"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "this",
+										"type": "default",
+										"color": "#F7768E|#7FDBCA"
+									},
+									{
+										"text": ".",
+										"type": "default",
+										"color": "#89DDFF|#D6DEEB"
+									},
+									{
+										"text": "r",
+										"type": "default",
+										"color": "#C0CAF5|#FAF39F"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "=",
+										"type": "default",
+										"color": "#89DDFF|#C792EA"
+									},
+									{
+										"text": " r",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": ";",
+										"type": "default",
+										"color": "#89DDFF|#D6DEEB"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "this",
+										"type": "default",
+										"color": "#F7768E|#7FDBCA"
+									},
+									{
+										"text": ".",
+										"type": "default",
+										"color": "#89DDFF|#D6DEEB"
+									},
+									{
+										"text": "c",
+										"type": "default",
+										"color": "#C0CAF5|#FAF39F"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "=",
+										"type": "default",
+										"color": "#89DDFF|#C792EA"
+									},
+									{
+										"text": " c",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": ";",
+										"type": "default",
+										"color": "#89DDFF|#D6DEEB"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "}",
+										"type": "default",
+										"color": "#9ABDF5|#D6DEEB"
+									},
+									{
+										"text": " ",
+										"type": "default",
+										"color": "#A9B1D6|#D6DEEB"
+									},
+									{
+										"text": "}",
+										"type": "default",
+										"color": "#9ABDF5|#D6DEEB"
+									}
+								]
+							}
+						}
+					},
+					"partOrder": [
+						"kind:*/0"
+					]
+				},
+				"seen": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "Set",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "Cell",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": ">",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A|#D6DEEB"
+								},
+								{
+									"text": "seen",
+									"type": "default",
+									"color": "#C0CAF5|#C5E478"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A|#D6DEEB"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#89DDFF|#C792EA"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "HashSet",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": "<>();",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"add": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "seen",
+									"type": "default",
+									"color": "#C0CAF5|#C5E478"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "add",
+									"type": "default",
+									"color": "#7AA2F7|#82AAFF"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "Cell",
+									"type": "default",
+									"color": "#7AA2F7|#82AAFF"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": "1",
+									"type": "default",
+									"color": "#FF9E64|#F78C6C"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF|#82AAFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#7AA2F7|#82AAFF"
+								},
+								{
+									"text": "2",
+									"type": "default",
+									"color": "#FF9E64|#F78C6C"
+								},
+								{
+									"text": "))",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"has": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO",
+									"type": "default",
+									"color": "#C0CAF5|#C5E478"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#7AA2F7|#82AAFF"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": "seen",
+									"type": "default",
+									"color": "#C0CAF5|#C5E478"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "contains",
+									"type": "default",
+									"color": "#7AA2F7|#82AAFF"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "Cell",
+									"type": "default",
+									"color": "#7AA2F7|#82AAFF"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": "1",
+									"type": "default",
+									"color": "#FF9E64|#F78C6C"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF|#82AAFF"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#7AA2F7|#82AAFF"
+								},
+								{
+									"text": "2",
+									"type": "default",
+									"color": "#FF9E64|#F78C6C"
+								},
+								{
+									"text": ")))",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o1:shown/0": {
+							"tokens": [
+								{
+									"text": "true",
+									"type": "default",
+									"color": "#FF9E64|#82AAFF"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						},
+						"o2:shown/0": {
+							"tokens": [
+								{
+									"text": "false",
+									"type": "default",
+									"color": "#FF9E64|#82AAFF"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o1:shown/0",
+						"o2:shown/0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 25,
+							"end": 39
+						}
+					]
+				},
+				"key": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "List",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "Integer",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": ">",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A|#D6DEEB"
+								},
+								{
+									"text": "key",
+									"type": "default",
+									"color": "#C0CAF5|#C5E478"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A|#D6DEEB"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#89DDFF|#C792EA"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "ArrayList",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": "<>(",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "List",
+									"type": "default",
+									"color": "#C0CAF5|#C5E478"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "of",
+									"type": "default",
+									"color": "#7AA2F7|#82AAFF"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": "1",
+									"type": "default",
+									"color": "#FF9E64|#F78C6C"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "2",
+									"type": "default",
+									"color": "#FF9E64|#F78C6C"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": ");",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"keys": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "Set",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "List",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "Integer",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": ">>",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A|#D6DEEB"
+								},
+								{
+									"text": "keys",
+									"type": "default",
+									"color": "#C0CAF5|#C5E478"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#9ECE6A|#D6DEEB"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#89DDFF|#C792EA"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "HashSet",
+									"type": "default",
+									"color": "#BB9AF7|#C792EA"
+								},
+								{
+									"text": "<>();",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"put": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "keys",
+									"type": "default",
+									"color": "#C0CAF5|#C5E478"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "add",
+									"type": "default",
+									"color": "#7AA2F7|#82AAFF"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": "key",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"grow": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "key",
+									"type": "default",
+									"color": "#C0CAF5|#C5E478"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "add",
+									"type": "default",
+									"color": "#7AA2F7|#82AAFF"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": "3",
+									"type": "default",
+									"color": "#FF9E64|#F78C6C"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "// hash code changes",
+									"type": "default",
+									"color": "#51597D|#637777"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"p2": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "IO",
+									"type": "default",
+									"color": "#C0CAF5|#C5E478"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "println",
+									"type": "default",
+									"color": "#7AA2F7|#82AAFF"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": "keys",
+									"type": "default",
+									"color": "#C0CAF5|#C5E478"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								},
+								{
+									"text": "contains",
+									"type": "default",
+									"color": "#7AA2F7|#82AAFF"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": "key",
+									"type": "default",
+									"color": "#A9B1D6|#D6DEEB"
+								},
+								{
+									"text": "))",
+									"type": "default",
+									"color": "#9ABDF5|#D9F5DD"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#89DDFF|#D6DEEB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"o3:shown/0": {
+							"tokens": [
+								{
+									"text": "false",
+									"type": "default",
+									"color": "#FF9E64|#82AAFF"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"o3:shown/0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"kind",
+					"seen",
+					"add",
+					"has"
+				],
+				"state": {
+					"kind": {
+						"parts": {
+							"kind:*/0": "record Cell(int r, int c) {}"
+						},
+						"entering": true
+					},
+					"seen": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"add": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"has": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"kind",
+					"seen",
+					"add",
+					"has"
+				],
+				"state": {
+					"kind": {
+						"parts": {
+							"kind:*/0": "record Cell(int r, int c) {}"
+						},
+						"dimmed": true
+					},
+					"seen": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"add": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"has": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"kind",
+					"seen",
+					"add",
+					"has"
+				],
+				"state": {
+					"kind": {
+						"parts": {
+							"kind:*/0": "record Cell(int r, int c) {}"
+						}
+					},
+					"seen": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"has": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 0,
+					"charOffset": 0,
+					"textLength": 6,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"kind",
+					"seen",
+					"add",
+					"has"
+				],
+				"state": {
+					"kind": {
+						"parts": {
+							"kind:*/0": "record Cell(int r, int c) {}"
+						},
+						"dimmed": true
+					},
+					"seen": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"has": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true,
+							"o2:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 3,
+						"start": 25,
+						"end": 39
+					}
+				],
+				"bursts": [],
+				"sound": "success"
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"kind",
+					"seen",
+					"add",
+					"has"
+				],
+				"state": {
+					"kind": {
+						"parts": {
+							"kind:*/0": "record Cell(int r, int c) {}"
+						}
+					},
+					"seen": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"add": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"has": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": true,
+							"o2:shown/0": false
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"kind",
+					"seen",
+					"add",
+					"has"
+				],
+				"state": {
+					"kind": {
+						"parts": {
+							"kind:*/0": "class Cell { int r, c; Cell(int r, int c) { this.r = r; this.c = c; } }"
+						}
+					},
+					"seen": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"has": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 0,
+					"charOffset": 0,
+					"textLength": 5,
+					"type": "hand"
+				},
+				"bursts": [],
+				"sound": "whoosh"
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"kind",
+					"seen",
+					"add",
+					"has"
+				],
+				"state": {
+					"kind": {
+						"parts": {
+							"kind:*/0": "class Cell { int r, c; Cell(int r, int c) { this.r = r; this.c = c; } }"
+						},
+						"dimmed": true
+					},
+					"seen": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"has": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "sad"
+			},
+			{
+				"id": 7,
+				"lineOrder": [
+					"kind",
+					"seen",
+					"add",
+					"has",
+					"key",
+					"keys",
+					"put",
+					"grow",
+					"p2"
+				],
+				"state": {
+					"kind": {
+						"parts": {
+							"kind:*/0": "record Cell(int r, int c) {}"
+						},
+						"dimmed": true
+					},
+					"seen": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"has": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					},
+					"key": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"keys": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"put": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"grow": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true,
+						"dimmed": true
+					},
+					"p2": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": false
+						},
+						"entering": true,
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 6,
+					"charOffset": 0,
+					"textLength": 13,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"kind",
+					"seen",
+					"add",
+					"has",
+					"key",
+					"keys",
+					"put",
+					"grow",
+					"p2"
+				],
+				"state": {
+					"kind": {
+						"parts": {
+							"kind:*/0": "record Cell(int r, int c) {}"
+						},
+						"dimmed": true
+					},
+					"seen": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"has": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					},
+					"key": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"keys": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"put": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"grow": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"p2": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 7,
+					"charOffset": 0,
+					"textLength": 10,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 9,
+				"lineOrder": [
+					"kind",
+					"seen",
+					"add",
+					"has",
+					"key",
+					"keys",
+					"put",
+					"grow",
+					"p2"
+				],
+				"state": {
+					"kind": {
+						"parts": {
+							"kind:*/0": "record Cell(int r, int c) {}"
+						},
+						"dimmed": true
+					},
+					"seen": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"has": {
+						"parts": {
+							"p0": true,
+							"o1:shown/0": false,
+							"o2:shown/0": false
+						},
+						"dimmed": true
+					},
+					"key": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"keys": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"put": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"grow": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"p2": {
+						"parts": {
+							"p0": true,
+							"o3:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "doom"
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "bucket",
+			"at": "bucket"
+		},
+		{
+			"name": "record",
+			"at": "record",
+			"nth": 1
+		},
+		{
+			"name": "fresh",
+			"at": "fresh"
+		},
+		{
+			"name": "coordinates",
+			"at": "coordinates"
+		},
+		{
+			"name": "plain",
+			"at": "plain"
+		},
+		{
+			"name": "false",
+			"at": "false",
+			"nth": 1
+		},
+		{
+			"name": "mutate",
+			"at": "mutate"
+		},
+		{
+			"name": "grows",
+			"at": "grows"
+		},
+		{
+			"name": "found",
+			"at": "found",
+			"nth": 2
+		}
+	],
+	"stepTimes": [
+		0,
+		4.071,
+		10.684,
+		14.404,
+		19.039,
+		21.553,
+		29.313000000000002,
+		38.195,
+		41.378,
+		49.645
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 148
+	},
+	"groupId": "collections-ii-maps-keys",
+	"groupTitle": "Maps, Keys and Costs",
+	"isFirstInGroup": false,
+	"audioFile": "good-keys.be96e2bb.webm"
+}

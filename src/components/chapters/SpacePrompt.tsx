@@ -94,8 +94,8 @@ export function SpacePrompt({ variant, onClick, touch = false }: SpacePromptProp
 					<div className="flex items-center gap-2 relative z-10">
 						<span className="text-fg-muted text-xs font-medium tracking-wide">Press</span>
 						<motion.kbd
-							initial={{ backgroundColor: "rgba(192, 202, 245,0.25)" }}
-							animate={{ backgroundColor: "rgba(192, 202, 245,0.15)" }}
+							initial={{ backgroundColor: "color-mix(in srgb, var(--color-fg) 25%, transparent)" }}
+							animate={{ backgroundColor: "color-mix(in srgb, var(--color-fg) 15%, transparent)" }}
 							transition={{ type: "spring", visualDuration: 2, bounce: 0 }}
 							className="px-2 h-5 text-fg-muted text-[11px] font-medium flex items-center justify-center border border-[var(--border-subtle)]"
 						>

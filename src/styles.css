@@ -75,14 +75,66 @@
   --color-text: #c0caf5;
 }
 
+/* Night Owl. Applied by src/lib/theme.ts through <html data-theme="night-owl">. */
+:root[data-theme="night-owl"] {
+  --color-sunken: #01111d;
+  --color-canvas: #011627;
+  --color-surface: #0b2238;
+  --color-raised: #0e293f;
+  --color-highlight: #1d3b53;
+
+  --color-fg: #d6deeb;
+  --color-fg-muted: #b2c2d6;
+  --color-fg-subtle: #7f97ad;
+  --color-fg-faint: #5f7e97;
+
+  --color-line: #1d3b53;
+  --color-line-subtle: #122d42;
+  --color-line-strong: #4b6479;
+
+  --color-primary: #82aaff;
+  --color-primary-fg: #011627;
+  --color-info: #7fdbca;
+  --color-magenta: #c792ea;
+  --color-warning: #ecc48d;
+  --color-orange: #f78c6c;
+  --color-danger: #ef5350;
+  --color-success-fg: #addb67;
+
+  --color-white: #d6deeb;
+  --color-black: #011627;
+  --color-accent: rgba(214, 222, 235, 0.1);
+  --color-accent-foreground: #d6deeb;
+  --color-muted-foreground: #7f97ad;
+  --color-destructive: #ef5350;
+
+  --border-active: #1d3b53;
+  --border-inactive: #122d42;
+  --border-subtle: #122d42;
+  --bg-hover: #0b2238;
+  --bg-active: #0e293f;
+  --color-success: #21c7a8;
+  --color-success-mid: #7fdbca;
+  --color-success-bright: #addb67;
+  --color-text: #d6deeb;
+}
+
+/* Lesson code: each token carries a colour per theme (--tc-a Tokyo Night, --tc-b Night Owl). */
+.token-themed {
+  color: var(--tc-a);
+}
+:root[data-theme="night-owl"] .token-themed {
+  color: var(--tc-b);
+}
+
 html {
-  @apply bg-black;
+  @apply bg-canvas;
   font-size: 18px;
   overflow-x: clip;
 }
 
 body {
-  @apply m-0 bg-black;
+  @apply m-0 bg-canvas;
   color: var(--color-text);
   font-family: 'Commit Mono', ui-monospace, monospace;
   line-height: 1.75;

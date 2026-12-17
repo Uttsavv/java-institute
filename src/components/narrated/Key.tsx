@@ -37,10 +37,10 @@ export function Key({ pressed, children, width, size = "md", className }: KeyPro
 					y={h - shadowHeight}
 					width={w - strokeWidth}
 					height={shadowHeight * 2}
-					fill="#292e42"
+					fill="var(--color-raised)"
 					strokeWidth={strokeWidth}
 					animate={{
-						stroke: pressed ? "#737aa2" : "var(--border-active)",
+						stroke: pressed ? "var(--color-fg-subtle)" : "var(--border-active)",
 					}}
 					transition={spring}
 				/>
@@ -53,8 +53,8 @@ export function Key({ pressed, children, width, size = "md", className }: KeyPro
 					strokeWidth={strokeWidth}
 					animate={{
 						y: pressed ? shadowHeight + strokeWidth / 2 : strokeWidth / 2,
-						fill: pressed ? "#2f354f" : "#1f2335",
-						stroke: pressed ? "#737aa2" : "var(--border-active)",
+						fill: pressed ? "var(--color-highlight)" : "var(--color-canvas)",
+						stroke: pressed ? "var(--color-fg-subtle)" : "var(--border-active)",
 					}}
 					transition={spring}
 				/>
@@ -69,7 +69,9 @@ export function Key({ pressed, children, width, size = "md", className }: KeyPro
 				}}
 				animate={{
 					y: pressed ? shadowHeight : 0,
-					color: pressed ? "rgba(192, 202, 245,1)" : "rgba(192, 202, 245,0.6)",
+					color: pressed
+						? "color-mix(in srgb, var(--color-fg) 100%, transparent)"
+						: "color-mix(in srgb, var(--color-fg) 60%, transparent)",
 				}}
 				transition={spring}
 			>

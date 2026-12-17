@@ -352,7 +352,7 @@ export function NeoCodeBlock({ data, snapshot, className, style }: NeoCodeBlockP
 								lineId={frame.lines[squiggle.lineIndex]?.lineId ?? ""}
 								lineText={getLineText(squiggle.lineIndex)}
 								squiggle={squiggle}
-								color={squiggle.color ?? "#f7768e"}
+								color={squiggle.color ?? "var(--color-danger)"}
 								codeBlockRef={codeBlockRef}
 							/>
 						))}

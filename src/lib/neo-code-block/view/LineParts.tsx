@@ -1,8 +1,8 @@
 "use client"
 
 import { ArrowRight } from "@phosphor-icons/react"
-import { motion } from "motion/react"
-import React from "react"
+import { type MotionStyle, motion } from "motion/react"
+import React, { type CSSProperties } from "react"
 import type {
 	CharRange,
 	FrameLine,
@@ -13,6 +13,7 @@ import type {
 	StatusIndicators,
 	Token,
 } from "@/lib/animated-code/slideshow"
+import { splitTokenColor } from "@/lib/theme"
 import { SPOTLIGHT_DIMMED_OPACITY, SPOTLIGHT_FULL_OPACITY, SPOTLIGHT_TRANSITION_DURATION } from "../constants"
 import { AnimatedPart } from "./AnimatedPart"
 import { StatusIndicator } from "./StatusIndicator"
@@ -90,8 +91,8 @@ function renderTokensWithAnnotations(
 				? "0 0 6px currentColor, 0 0 16px color-mix(in srgb, currentColor 50%, transparent)"
 				: "none"
 
-		const tokenClassName = segment.token.color ? "token" : `token token-${segment.token.type}`
-		const tokenStyle = segment.token.color ? { color: segment.token.color } : undefined
+		const tokenClassName = segment.token.color ? "token token-themed" : `token token-${segment.token.type}`
+		const tokenStyle = segment.token.color ? tokenColorStyle(segment.token.color) : undefined
 
 		if (renderMode === "animated") {
 			result.push(
@@ -274,3 +275,9 @@ export const LineParts = React.memo(function LineParts({
 		</>
 	)
 })
+
+/** One colour per theme ("a|b"): CSS picks the active one (see `.token` in styles.css). */
+function tokenColorStyle(color: string): MotionStyle & CSSProperties {
+	const [a, b = a] = splitTokenColor(color)
+	return { "--tc-a": a, "--tc-b": b } as MotionStyle & CSSProperties
+}

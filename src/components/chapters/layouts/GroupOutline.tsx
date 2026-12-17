@@ -21,7 +21,7 @@ interface GroupOutlineProps {
 
 // Colors matching RollingGroupHeader
 const EMERALD_REST = "var(--color-success)"
-const BG_INACTIVE = "rgba(192, 202, 245, 0.12)"
+const BG_INACTIVE = "color-mix(in srgb, var(--color-fg) 12%, transparent)"
 
 export function GroupOutline({ groupBoundaries, sections, onSelectSection }: GroupOutlineProps) {
 	// Read from atoms instead of props

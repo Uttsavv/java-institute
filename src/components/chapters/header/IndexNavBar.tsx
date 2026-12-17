@@ -1,9 +1,12 @@
-import { GithubLogoIcon, KeyboardIcon } from "@phosphor-icons/react"
+import { GearSixIcon, GithubLogoIcon, KeyboardIcon } from "@phosphor-icons/react"
 import { Link } from "@tanstack/react-router"
+import { DropdownMenu, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { useClickSound } from "@/hooks/useClickSound"
 import { REPO_URL } from "@/lib/site"
 import { NavBarLink } from "../NavBarLink"
 import { NavBarRow } from "../NavBarRow"
+import { NavDropdownContent } from "./NavDropdown"
+import { ResetProgressItem, ThemeItems } from "./SettingsItems"
 
 export function IndexNavBar() {
 	const playClick = useClickSound()
@@ -12,6 +15,23 @@ export function IndexNavBar() {
 		<NavBarRow className="border-b border-[var(--border-subtle)]">
 			<NavBarLink to="/">Java Institute</NavBarLink>
 			<div className="flex items-center h-full border-l border-[var(--border-subtle)]">
+				<DropdownMenu modal={false}>
+					<DropdownMenuTrigger asChild>
+						<button
+							type="button"
+							onClick={playClick}
+							aria-label="Settings"
+							className="flex items-center gap-1.5 px-3 h-full border-r border-[var(--border-subtle)] text-xs text-fg-subtle hover:text-fg hover:bg-raised uppercase tracking-wide cursor-default data-[state=open]:text-fg data-[state=open]:bg-raised"
+						>
+							<GearSixIcon size={14} weight="fill" />
+							<span className="hidden sm:inline">Settings</span>
+						</button>
+					</DropdownMenuTrigger>
+					<NavDropdownContent align="end" sideOffset={0} className="min-w-[240px]">
+						<ThemeItems />
+						<ResetProgressItem />
+					</NavDropdownContent>
+				</DropdownMenu>
 				<Link
 					to="/hotkeys"
 					onClick={playClick}
