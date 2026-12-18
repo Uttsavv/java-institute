@@ -15,6 +15,7 @@ const narratedComponentNames = [
 	"WelcomeFeedback",
 	"WhyComposeDemo",
 	"StructuredConcurrencyDemo",
+	"DsaDiagram",
 ] as const
 
 export type NarratedComponentName = (typeof narratedComponentNames)[number]

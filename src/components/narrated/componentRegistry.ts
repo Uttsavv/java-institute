@@ -16,6 +16,10 @@ export interface StepDrivenComponentProps<TState = Record<string, unknown>> {
  * This creates separate chunks that only load when a section needs them.
  */
 const lazyComponentLoaders = {
+	DsaDiagram: () =>
+		import("./DsaDiagram").then((m) => ({
+			default: m.DsaDiagram as ComponentType<StepDrivenComponentProps<unknown>>,
+		})),
 	EffectFailDemo: () =>
 		import("./EffectFailDemo").then((m) => ({
 			default: m.EffectFailDemo as ComponentType<StepDrivenComponentProps<unknown>>,

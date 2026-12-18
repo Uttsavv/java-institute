@@ -15,5 +15,6 @@ export {
 } from "@/lib/animated-code/animation"
 // Compilation (for build script)
 export * from "./compile"
+export * from "./diagram"
 // DSL primitives
 export * from "./dsl"

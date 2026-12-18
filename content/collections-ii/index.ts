@@ -1,4 +1,4 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, group, line, on, output, section, slot, stack } from "@/lib/content"
 
 // Not in the book: added for DSA practice. Lesson text and examples are original.
 
@@ -33,6 +33,22 @@ const whyCollections = section("why-collections", {
 			on("room").slots({ printl: "shown" }).focus("print").sound("success"),
 		],
 	},
+	component: diagram({ a: null, nums: null }, [
+		on("fixed").state({ a: arr([0, 0, 0], { label: "a" }) }),
+		on("0").state({ a: arr([0, 0, 0], { label: "a", tones: { 0: "on" } }) }),
+		on("2.").state({ a: arr([0, 0, 0], { label: "a", tones: { 2: "on" } }) }),
+		on("Write").state({ a: arr([0, 0, 0], { label: "a", ghosts: 1, tones: { 3: "bad" } }) }),
+		on("crashes").state({ a: arr([0, 0, 0], { label: "a", ghosts: 1, tones: { 3: "bad" }, note: "no slot 3" }) }),
+		on("collection").state({ nums: arr([], { label: "nums" }) }),
+		on("add").state({ nums: arr([5, 8], { label: "nums" }) }),
+		on("numbers").state({ nums: arr([5, 8, 2, 9], { label: "nums" }) }),
+		on("size()")
+			.nth(2)
+			.state({ nums: arr([5, 8, 2, 9], { label: "nums", note: "size 4" }) }),
+		on("room").state({
+			nums: arr([5, 8, 2, 9], { label: "nums", tones: { 0: "good", 1: "good", 2: "good", 3: "good" }, note: "size 4" }),
+		}),
+	]),
 })
 
 const family = section("interface-family", {
