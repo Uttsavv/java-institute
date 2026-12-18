@@ -47,6 +47,7 @@ import introChapter from "@content/intro/index.ts"
 import java27PreviewsChapter from "@content/java-27-previews/index.ts"
 import justChapter from "@content/just/index.ts"
 import lambdasChapter from "@content/lambdas/index.ts"
+import listsChapter from "@content/lists/index.ts"
 import loopsChapter from "@content/loops/index.ts"
 import loopsIiChapter from "@content/loops-ii/index.ts"
 import loopsIiiChapter from "@content/loops-iii/index.ts"
@@ -474,19 +475,19 @@ const expected: Record<string, string> = {
 	"visibility/getters-and-setters": "06d4441bfb20cc54",
 	"what-now/where-to-go-next": "0393582282496dda",
 	"what-now/thank-you": "50d7ce4e828527b4",
-	"collections-ii/why-collections": "4e1b09c80b6a9068",
-	"collections-ii/interface-family": "ab3ebd6f79e3c567",
-	"collections-ii/shared-methods": "35ded59da41accf9",
+	"collections-ii/why-collections": "4a6a467d841dd387",
+	"collections-ii/interface-family": "4f66f1498fe39ab6",
+	"collections-ii/shared-methods": "e6a5a1844d4fcc9e",
 	"collections-ii/how-fast": "bfb2bfc510f16861",
-	"collections-ii/arraylist-basics": "94e4d133d70b6053",
-	"collections-ii/arraylist-remove": "2d1e12d291878ef2",
-	"collections-ii/arraylist-inside": "ed6c96f68255a79a",
-	"collections-ii/list-sorting": "0e34150db3b9f0ed",
-	"collections-ii/list-comparators": "162aa56a8c324fa5",
-	"collections-ii/list-implementations": "83ed89d1fae94428",
-	"collections-ii/array-basics": "c7c62cdb358c0a90",
-	"collections-ii/arrays-2d": "dad0f1ab7bf786a5",
-	"collections-ii/converting": "fb310555ec762e9e",
+	"lists/arraylist-basics": "94e4d133d70b6053",
+	"lists/arraylist-remove": "2d1e12d291878ef2",
+	"lists/arraylist-inside": "ed6c96f68255a79a",
+	"lists/list-sorting": "8f8fd2501de986e9",
+	"lists/list-comparators": "6cf869768b450eb7",
+	"lists/list-implementations": "83ed89d1fae94428",
+	"lists/array-basics": "7f3a2f1f409b7213",
+	"lists/arrays-2d": "0d463fd19936fb16",
+	"lists/converting": "e58ecf227207fd98",
 	"collections-iii/hashset-basics": "5bdcfe96f5c87490",
 	"collections-iii/map-basics": "63fa1e3cd2893dca",
 	"collections-iii/hashing-inside": "2d431d286e38eb0a",
@@ -691,6 +692,7 @@ const render = async () => {
 		visibilityChapter,
 		whatNowChapter,
 		collectionsIiChapter,
+		listsChapter,
 		collectionsIiiChapter,
 		dsaToolkitChapter,
 		dsaStringsChapter,

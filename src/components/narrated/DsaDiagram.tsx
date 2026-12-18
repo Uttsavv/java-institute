@@ -144,6 +144,13 @@ const toneStyle: Record<Tone, { bg: string; border: string; fg: string }> = {
 const plain = { bg: "var(--color-surface)", border: "var(--color-line-strong)", fg: "var(--color-fg)" }
 
 const CELL = "2.3em"
+/** Word cells get a smaller font, and the whole row widens to fit its longest value. */
+const cellFont = (len: number) => (len > 3 ? 0.8 : 1)
+function rowCellWidth(values: readonly string[]): string {
+	const longest = Math.max(0, ...values.map((v) => v.length))
+	if (longest <= 3) return CELL
+	return `${Math.max(2.3, longest * 0.62 * cellFont(longest) + 0.8).toFixed(2)}em`
+}
 const spring = { type: "spring" as const, visualDuration: 0.35, bounce: 0.15 }
 
 function Cell({
@@ -152,12 +159,16 @@ function Cell({
 	dashed,
 	crossed,
 	k,
+	width = CELL,
+	font,
 }: {
 	value: string
 	tone?: Tone | undefined
 	dashed?: boolean
 	crossed?: boolean
 	k: string
+	width?: string
+	font?: number | undefined
 }) {
 	const s = crossed ? toneStyle.dim : tone ? toneStyle[tone] : plain
 	return (
@@ -170,12 +181,12 @@ function Cell({
 			transition={spring}
 			className="flex items-center justify-center tabular-nums"
 			style={{
-				width: CELL,
+				width,
 				height: CELL,
 				borderWidth: 1.5,
 				borderStyle: dashed ? "dashed" : "solid",
 				color: s.fg,
-				fontSize: value.length > 3 ? "0.75em" : "1em",
+				fontSize: `${font ?? cellFont(value.length)}em`,
 				whiteSpace: "nowrap",
 				position: "relative",
 			}}
@@ -259,6 +270,8 @@ function ArrayView({ row }: { row: ArrayRow }) {
 	const indices = row.indices ?? true
 	const ptrs = Object.entries(row.ptr ?? {})
 	const gap = row.links ? "1.1em" : "0.25em"
+	const CW = rowCellWidth(row.cells.map(show))
+	const rowFont = cellFont(Math.max(0, ...row.cells.map((c) => show(c).length)))
 	return (
 		<div className="flex items-center gap-3">
 			<Label text={row.label} />
@@ -271,8 +284,8 @@ function ArrayView({ row }: { row: ArrayRow }) {
 						style={{
 							top: "-0.45em",
 							height: "0.3em",
-							left: `calc(${row.span[0]} * (${CELL} + ${gap}))`,
-							width: `calc(${row.span[1] - row.span[0] + 1} * (${CELL} + ${gap}) - ${gap})`,
+							left: `calc(${row.span[0]} * (${CW} + ${gap}))`,
+							width: `calc(${row.span[1] - row.span[0] + 1} * (${CW} + ${gap}) - ${gap})`,
 							borderTop: "2px solid var(--color-warning)",
 							borderLeft: "2px solid var(--color-warning)",
 							borderRight: "2px solid var(--color-warning)",
@@ -291,6 +304,8 @@ function ArrayView({ row }: { row: ArrayRow }) {
 										tone={row.tones?.[i]}
 										dashed={isGhost}
 										crossed={row.crossed?.includes(i) ?? false}
+										width={CW}
+										font={rowFont}
 									/>
 									{row.links && i < total - 1 && (
 										<span
@@ -308,7 +323,7 @@ function ArrayView({ row }: { row: ArrayRow }) {
 				{indices && (
 					<div className="flex" style={{ gap }}>
 						{Array.from({ length: total }, (_, i) => (
-							<div key={`i${i}`} className="text-center tabular-nums" style={{ width: CELL, lineHeight: 1 }}>
+							<div key={`i${i}`} className="text-center tabular-nums" style={{ width: CW, lineHeight: 1 }}>
 								<span style={{ fontSize: "0.7em", color: i >= n ? "var(--color-danger)" : "var(--color-fg-faint)" }}>
 									{i}
 								</span>
@@ -319,7 +334,7 @@ function ArrayView({ row }: { row: ArrayRow }) {
 				{row.under && (
 					<div className="flex" style={{ gap }}>
 						{Array.from({ length: total }, (_, i) => (
-							<div key={`u${i}`} className="text-center" style={{ width: CELL, lineHeight: 1.1 }}>
+							<div key={`u${i}`} className="text-center" style={{ width: CW, lineHeight: 1.1 }}>
 								<span style={{ fontSize: "0.6em", color: "var(--color-fg-muted)", whiteSpace: "nowrap" }}>
 									{row.under?.[i] ?? ""}
 								</span>
@@ -335,9 +350,9 @@ function ArrayView({ row }: { row: ArrayRow }) {
 									key={`t-${name}-${idx}`}
 									className="absolute flex flex-col items-center"
 									style={{
-										width: CELL,
+										width: CW,
 										top: 0,
-										left: `calc(${idx} * (${CELL} + ${gap}))`,
+										left: `calc(${idx} * (${CW} + ${gap}))`,
 										color: "var(--color-fg-faint)",
 										opacity: 0.55,
 										lineHeight: 1.1,
@@ -352,10 +367,10 @@ function ArrayView({ row }: { row: ArrayRow }) {
 								key={name}
 								layout
 								initial={{ opacity: 0 }}
-								animate={{ opacity: 1, left: `calc(${idx} * (${CELL} + ${gap}))` }}
+								animate={{ opacity: 1, left: `calc(${idx} * (${CW} + ${gap}))` }}
 								transition={spring}
 								className="absolute flex flex-col items-center"
-								style={{ width: CELL, top: 0, color: "var(--color-info)", lineHeight: 1.1 }}
+								style={{ width: CW, top: 0, color: "var(--color-info)", lineHeight: 1.1 }}
 							>
 								<span style={{ fontSize: "0.75em" }}>↑</span>
 								<span style={{ fontSize: "0.75em", whiteSpace: "nowrap" }}>{name}</span>
