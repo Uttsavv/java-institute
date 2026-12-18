@@ -1,472 +1,440 @@
 {
 	"id": "array-basics",
-	"text": "Lists grow, but sometimes you know exactly how many values you need. Then a plain array is simpler, and the Arrays class gives it handy tools. Say you track 3 nights of sleep. new int[3] makes 3 slots. What's in them before you write anything? Guess, then look: Arrays.toString prints [0, 0, 0]. But 0 looks like a real, awful night. So Arrays.fill sets every slot to -1, meaning not logged yet. Log 8 hours, then 5. Writing by index is O(1): Java jumps straight to the slot. Arrays.sort puts them in order: [-1, 5, 8].",
+	"text": "Let's go back to the plain array, for counts that never change, like a week. The Arrays class helps with it. Let's say Ana plans her practice hours. She writes int[] hours = new int[7]. Index 0 is Monday, so 5 is Saturday and 6 is Sunday. What do you think each day holds at the start? Arrays.toString(hours) shows 0 in every slot. She wants 1 hour a day, so she calls Arrays.fill(hours, 1). She wants more at the weekend, so she sets hours[5] = 3 and hours[6] = 2. Arrays.sort puts the hours smallest first, but then the days are lost. So copy with Arrays.copyOf, and sort the copy.",
 	"code": "",
-	"contentHash": "71f509a20617d5ff",
+	"contentHash": "b08c870a8ab1dcb2",
 	"wordTimings": [
 		{
-			"word": "Lists",
+			"word": "Let's",
 			"start": 0,
-			"end": 0.32
+			"end": 0.266
 		},
 		{
-			"word": "grow,",
-			"start": 0.32,
-			"end": 0.597
+			"word": "go",
+			"start": 0.266,
+			"end": 0.492
 		},
 		{
-			"word": "but",
-			"start": 0.768,
-			"end": 1.003
+			"word": "back",
+			"start": 0.492,
+			"end": 0.717
 		},
 		{
-			"word": "sometimes",
-			"start": 1.003,
-			"end": 1.451
-		},
-		{
-			"word": "you",
-			"start": 1.451,
-			"end": 1.643
-		},
-		{
-			"word": "know",
-			"start": 1.643,
-			"end": 1.877
-		},
-		{
-			"word": "exactly",
-			"start": 1.877,
-			"end": 2.325
-		},
-		{
-			"word": "how",
-			"start": 2.325,
-			"end": 2.56
-		},
-		{
-			"word": "many",
-			"start": 2.56,
-			"end": 2.837
-		},
-		{
-			"word": "values",
-			"start": 2.837,
-			"end": 3.243
-		},
-		{
-			"word": "you",
-			"start": 3.243,
-			"end": 3.435
-		},
-		{
-			"word": "need.",
-			"start": 3.435,
-			"end": 3.712
-		},
-		{
-			"word": "Then",
-			"start": 4.032,
-			"end": 4.276
-		},
-		{
-			"word": "a",
-			"start": 4.276,
-			"end": 4.476
-		},
-		{
-			"word": "plain",
-			"start": 4.476,
-			"end": 4.809
-		},
-		{
-			"word": "array",
-			"start": 4.809,
-			"end": 5.097
-		},
-		{
-			"word": "is",
-			"start": 5.097,
-			"end": 5.253
-		},
-		{
-			"word": "simpler,",
-			"start": 5.253,
-			"end": 5.63
-		},
-		{
-			"word": "and",
-			"start": 5.807,
-			"end": 6.007
+			"word": "to",
+			"start": 0.717,
+			"end": 0.901
 		},
 		{
 			"word": "the",
-			"start": 6.007,
-			"end": 6.162
+			"start": 0.901,
+			"end": 1.045
+		},
+		{
+			"word": "plain",
+			"start": 1.045,
+			"end": 1.352
+		},
+		{
+			"word": "array,",
+			"start": 1.352,
+			"end": 1.618
+		},
+		{
+			"word": "for",
+			"start": 1.782,
+			"end": 2.007
+		},
+		{
+			"word": "counts",
+			"start": 2.007,
+			"end": 2.356
+		},
+		{
+			"word": "that",
+			"start": 2.356,
+			"end": 2.581
+		},
+		{
+			"word": "never",
+			"start": 2.581,
+			"end": 2.847
+		},
+		{
+			"word": "change,",
+			"start": 2.847,
+			"end": 3.237
+		},
+		{
+			"word": "like",
+			"start": 3.4,
+			"end": 3.667
+		},
+		{
+			"word": "a",
+			"start": 3.667,
+			"end": 3.851
+		},
+		{
+			"word": "week.",
+			"start": 3.851,
+			"end": 4.117
+		},
+		{
+			"word": "The",
+			"start": 4.437,
+			"end": 4.616
 		},
 		{
 			"word": "Arrays",
-			"start": 6.162,
-			"end": 6.495,
+			"start": 4.616,
+			"end": 4.999,
 			"style": {
 				"code": true
 			}
 		},
 		{
 			"word": "class",
-			"start": 6.495,
-			"end": 6.784
+			"start": 4.999,
+			"end": 5.331
 		},
 		{
-			"word": "gives",
-			"start": 6.784,
-			"end": 7.072
+			"word": "helps",
+			"start": 5.331,
+			"end": 5.714
 		},
 		{
-			"word": "it",
-			"start": 7.072,
-			"end": 7.228
+			"word": "with",
+			"start": 5.714,
+			"end": 5.944
 		},
 		{
-			"word": "handy",
-			"start": 7.228,
-			"end": 7.56
+			"word": "it.",
+			"start": 5.944,
+			"end": 6.123
 		},
 		{
-			"word": "tools.",
-			"start": 7.56,
-			"end": 7.893
-		},
-		{
-			"word": "Say",
-			"start": 8.543,
-			"end": 8.772,
+			"word": "Let's",
+			"start": 6.773,
+			"end": 7.083,
 			"paragraphBreak": true
 		},
 		{
-			"word": "you",
-			"start": 8.772,
-			"end": 8.96
+			"word": "say",
+			"start": 7.083,
+			"end": 7.345
 		},
 		{
-			"word": "track",
-			"start": 8.96,
-			"end": 9.23
+			"word": "Ana",
+			"start": 7.345,
+			"end": 7.655
 		},
 		{
-			"word": "3",
-			"start": 9.23,
-			"end": 9.501
+			"word": "plans",
+			"start": 7.655,
+			"end": 8.013
 		},
 		{
-			"word": "nights",
-			"start": 9.501,
-			"end": 9.813
+			"word": "her",
+			"start": 8.013,
+			"end": 8.228
 		},
 		{
-			"word": "of",
-			"start": 9.813,
-			"end": 9.959
+			"word": "practice",
+			"start": 8.228,
+			"end": 8.681
 		},
 		{
-			"word": "sleep.",
-			"start": 9.959,
-			"end": 10.271
+			"word": "hours.",
+			"start": 8.681,
+			"end": 8.991
 		},
 		{
-			"word": "new int[3]",
-			"start": 10.591,
-			"end": 11.665,
+			"word": "She",
+			"start": 9.311,
+			"end": 9.572
+		},
+		{
+			"word": "writes",
+			"start": 9.572,
+			"end": 10.006
+		},
+		{
+			"word": "int[] hours = new int[7].",
+			"start": 10.006,
+			"end": 12.584,
 			"style": {
 				"code": true
 			}
 		},
 		{
-			"word": "makes",
-			"start": 11.665,
-			"end": 12.04
-		},
-		{
-			"word": "3",
-			"start": 12.04,
-			"end": 12.364
-		},
-		{
-			"word": "slots.",
-			"start": 12.364,
-			"end": 12.789
-		},
-		{
-			"word": "What's",
-			"start": 13.109,
-			"end": 13.38
-		},
-		{
-			"word": "in",
-			"start": 13.38,
-			"end": 13.568
-		},
-		{
-			"word": "them",
-			"start": 13.568,
-			"end": 13.797
-		},
-		{
-			"word": "before",
-			"start": 13.797,
-			"end": 14.152
-		},
-		{
-			"word": "you",
-			"start": 14.152,
-			"end": 14.34
-		},
-		{
-			"word": "write",
-			"start": 14.34,
-			"end": 14.611
-		},
-		{
-			"word": "anything?",
-			"start": 14.611,
-			"end": 15.007
-		},
-		{
-			"word": "Guess,",
-			"start": 15.327,
-			"end": 15.613
-		},
-		{
-			"word": "then",
-			"start": 15.821,
-			"end": 16.106
-		},
-		{
-			"word": "look:",
-			"start": 16.106,
-			"end": 16.392
-		},
-		{
-			"word": "Arrays.toString",
-			"start": 16.6,
-			"end": 17.664,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "prints",
-			"start": 17.664,
-			"end": 18.106
-		},
-		{
-			"word": "[0, 0, 0].",
-			"start": 18.106,
-			"end": 19.274,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "But",
-			"start": 19.924,
-			"end": 20.152,
-			"paragraphBreak": true
+			"word": "Index",
+			"start": 12.584,
+			"end": 13.076
 		},
 		{
 			"word": "0",
-			"start": 20.152,
-			"end": 20.506,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "looks",
-			"start": 20.506,
-			"end": 20.776
-		},
-		{
-			"word": "like",
-			"start": 20.776,
-			"end": 21.046
-		},
-		{
-			"word": "a",
-			"start": 21.046,
-			"end": 21.233
-		},
-		{
-			"word": "real,",
-			"start": 21.233,
-			"end": 21.544
-		},
-		{
-			"word": "awful",
-			"start": 21.71,
-			"end": 22.022
-		},
-		{
-			"word": "night.",
-			"start": 22.022,
-			"end": 22.292
-		},
-		{
-			"word": "So",
-			"start": 22.612,
-			"end": 22.888
-		},
-		{
-			"word": "Arrays.fill",
-			"start": 22.888,
-			"end": 23.717,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "sets",
-			"start": 23.717,
-			"end": 24.043
-		},
-		{
-			"word": "every",
-			"start": 24.043,
-			"end": 24.369
-		},
-		{
-			"word": "slot",
-			"start": 24.369,
-			"end": 24.746
-		},
-		{
-			"word": "to",
-			"start": 24.746,
-			"end": 24.972,
-			"suffix": ""
-		},
-		{
-			"word": "-1,",
-			"start": 24.972,
-			"end": 25.599,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "meaning",
-			"start": 25.8,
-			"end": 26.227
-		},
-		{
-			"word": "not",
-			"start": 26.227,
-			"end": 26.553
-		},
-		{
-			"word": "logged",
-			"start": 26.553,
-			"end": 26.88
-		},
-		{
-			"word": "yet.",
-			"start": 26.88,
-			"end": 27.156
-		},
-		{
-			"word": "Log",
-			"start": 27.806,
-			"end": 28.093,
-			"paragraphBreak": true
-		},
-		{
-			"word": "8",
-			"start": 28.093,
-			"end": 28.379,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "hours,",
-			"start": 28.379,
-			"end": 28.718
-		},
-		{
-			"word": "then",
-			"start": 28.927,
-			"end": 29.213
-		},
-		{
-			"word": "5.",
-			"start": 29.213,
-			"end": 29.552,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "Writing",
-			"start": 29.552,
-			"end": 29.995
-		},
-		{
-			"word": "by",
-			"start": 29.995,
-			"end": 30.282
-		},
-		{
-			"word": "index",
-			"start": 30.282,
-			"end": 30.725
+			"start": 13.076,
+			"end": 13.568
 		},
 		{
 			"word": "is",
-			"start": 30.725,
-			"end": 30.908
+			"start": 13.568,
+			"end": 13.771
 		},
 		{
-			"word": "O(1):",
-			"start": 30.908,
-			"end": 31.455,
+			"word": "Monday,",
+			"start": 13.771,
+			"end": 14.263
+		},
+		{
+			"word": "so",
+			"start": 14.495,
+			"end": 14.813
+		},
+		{
+			"word": "5",
+			"start": 14.813,
+			"end": 15.19
+		},
+		{
+			"word": "is",
+			"start": 15.19,
+			"end": 15.392
+		},
+		{
+			"word": "Saturday",
+			"start": 15.392,
+			"end": 16.001
+		},
+		{
+			"word": "and",
+			"start": 16.001,
+			"end": 16.261
+		},
+		{
+			"word": "6",
+			"start": 16.261,
+			"end": 16.638
+		},
+		{
+			"word": "is",
+			"start": 16.638,
+			"end": 16.84
+		},
+		{
+			"word": "Sunday.",
+			"start": 16.84,
+			"end": 17.333
+		},
+		{
+			"word": "What",
+			"start": 17.983,
+			"end": 18.195,
+			"paragraphBreak": true
+		},
+		{
+			"word": "do",
+			"start": 18.195,
+			"end": 18.407
+		},
+		{
+			"word": "you",
+			"start": 18.407,
+			"end": 18.581
+		},
+		{
+			"word": "think",
+			"start": 18.581,
+			"end": 18.832
+		},
+		{
+			"word": "each",
+			"start": 18.832,
+			"end": 19.083
+		},
+		{
+			"word": "day",
+			"start": 19.083,
+			"end": 19.296
+		},
+		{
+			"word": "holds",
+			"start": 19.296,
+			"end": 19.624
+		},
+		{
+			"word": "at",
+			"start": 19.624,
+			"end": 19.759
+		},
+		{
+			"word": "the",
+			"start": 19.759,
+			"end": 19.894
+		},
+		{
+			"word": "start?",
+			"start": 19.894,
+			"end": 20.223
+		},
+		{
+			"word": "Arrays.toString(hours)",
+			"start": 20.873,
+			"end": 22.339,
+			"style": {
+				"code": true
+			},
+			"paragraphBreak": true
+		},
+		{
+			"word": "shows",
+			"start": 22.339,
+			"end": 22.712
+		},
+		{
+			"word": "0",
+			"start": 22.712,
+			"end": 23.201
+		},
+		{
+			"word": "in",
+			"start": 23.201,
+			"end": 23.46
+		},
+		{
+			"word": "every",
+			"start": 23.46,
+			"end": 23.833
+		},
+		{
+			"word": "slot.",
+			"start": 23.833,
+			"end": 24.265
+		},
+		{
+			"word": "She",
+			"start": 24.915,
+			"end": 25.163,
+			"paragraphBreak": true
+		},
+		{
+			"word": "wants",
+			"start": 25.163,
+			"end": 25.576
+		},
+		{
+			"word": "1",
+			"start": 25.576,
+			"end": 25.88
+		},
+		{
+			"word": "hour",
+			"start": 25.88,
+			"end": 26.183
+		},
+		{
+			"word": "a",
+			"start": 26.183,
+			"end": 26.431
+		},
+		{
+			"word": "day,",
+			"start": 26.431,
+			"end": 26.734
+		},
+		{
+			"word": "so",
+			"start": 26.955,
+			"end": 27.258
+		},
+		{
+			"word": "she",
+			"start": 27.258,
+			"end": 27.506
+		},
+		{
+			"word": "calls",
+			"start": 27.506,
+			"end": 27.92
+		},
+		{
+			"word": "Arrays.fill(hours, 1).",
+			"start": 27.92,
+			"end": 29.491,
 			"style": {
 				"code": true
 			}
 		},
 		{
-			"word": "Java",
-			"start": 31.663,
-			"end": 32.107
+			"word": "She",
+			"start": 29.491,
+			"end": 29.739
 		},
 		{
-			"word": "jumps",
-			"start": 32.107,
-			"end": 32.55
+			"word": "wants",
+			"start": 29.739,
+			"end": 30.153
 		},
 		{
-			"word": "straight",
-			"start": 32.55,
-			"end": 32.993
+			"word": "more",
+			"start": 30.153,
+			"end": 30.511
 		},
 		{
-			"word": "to",
-			"start": 32.993,
-			"end": 33.227
+			"word": "at",
+			"start": 30.511,
+			"end": 30.704
 		},
 		{
 			"word": "the",
-			"start": 33.227,
-			"end": 33.41
+			"start": 30.704,
+			"end": 30.897
 		},
 		{
-			"word": "slot.",
-			"start": 33.41,
-			"end": 33.801
+			"word": "weekend,",
+			"start": 30.897,
+			"end": 31.421
+		},
+		{
+			"word": "so",
+			"start": 31.642,
+			"end": 31.945
+		},
+		{
+			"word": "she",
+			"start": 31.945,
+			"end": 32.193
+		},
+		{
+			"word": "sets",
+			"start": 32.193,
+			"end": 32.551
+		},
+		{
+			"word": "hours[5] = 3",
+			"start": 32.551,
+			"end": 34.013,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "and",
+			"start": 34.013,
+			"end": 34.261
+		},
+		{
+			"word": "hours[6] = 2.",
+			"start": 34.261,
+			"end": 35.667,
+			"style": {
+				"code": true
+			}
 		},
 		{
 			"word": "Arrays.sort",
-			"start": 34.451,
-			"end": 35.49,
+			"start": 36.317,
+			"end": 37.226,
 			"style": {
 				"code": true
 			},
@@ -474,31 +442,101 @@
 		},
 		{
 			"word": "puts",
-			"start": 35.49,
-			"end": 35.855
+			"start": 37.226,
+			"end": 37.545
 		},
 		{
-			"word": "them",
-			"start": 35.855,
-			"end": 36.163
+			"word": "the",
+			"start": 37.545,
+			"end": 37.717
 		},
 		{
-			"word": "in",
-			"start": 36.163,
-			"end": 36.416
+			"word": "hours",
+			"start": 37.717,
+			"end": 38.037
 		},
 		{
-			"word": "order:",
-			"start": 36.416,
-			"end": 36.837
+			"word": "smallest",
+			"start": 38.037,
+			"end": 38.552
 		},
 		{
-			"word": "[-1, 5, 8].",
-			"start": 37.062,
-			"end": 38.269,
+			"word": "first,",
+			"start": 38.552,
+			"end": 38.921
+		},
+		{
+			"word": "but",
+			"start": 39.118,
+			"end": 39.388
+		},
+		{
+			"word": "then",
+			"start": 39.388,
+			"end": 39.658
+		},
+		{
+			"word": "the",
+			"start": 39.658,
+			"end": 39.83
+		},
+		{
+			"word": "days",
+			"start": 39.83,
+			"end": 40.149
+		},
+		{
+			"word": "are",
+			"start": 40.149,
+			"end": 40.371
+		},
+		{
+			"word": "lost.",
+			"start": 40.371,
+			"end": 40.69
+		},
+		{
+			"word": "So",
+			"start": 41.01,
+			"end": 41.288
+		},
+		{
+			"word": "copy",
+			"start": 41.288,
+			"end": 41.667
+		},
+		{
+			"word": "with",
+			"start": 41.667,
+			"end": 41.895
+		},
+		{
+			"word": "Arrays.copyOf,",
+			"start": 41.895,
+			"end": 42.931,
 			"style": {
 				"code": true
 			}
+		},
+		{
+			"word": "and",
+			"start": 43.133,
+			"end": 43.36
+		},
+		{
+			"word": "sort",
+			"start": 43.36,
+			"end": 43.739
+		},
+		{
+			"word": "the",
+			"start": 43.739,
+			"end": 43.916
+		},
+		{
+			"word": "copy.",
+			"start": 43.916,
+			"end": 44.295
 		}
 	],
 	"componentFlow": {
@@ -509,42 +547,57 @@
 				"at": "start"
 			},
 			{
-				"name": "new int[3]",
-				"at": "new int[3]"
+				"name": "int[] hours = new int[7]",
+				"at": "int[] hours = new int[7]"
 			},
 			{
-				"name": "[0, 0, 0]",
-				"at": "[0, 0, 0]"
+				"name": "Monday",
+				"at": "Monday"
+			},
+			{
+				"name": "Saturday",
+				"at": "Saturday"
+			},
+			{
+				"name": "Sunday",
+				"at": "Sunday"
+			},
+			{
+				"name": "each",
+				"at": "each"
 			},
 			{
 				"name": "0",
-				"at": "0"
+				"at": "0",
+				"nth": 2
 			},
 			{
-				"name": "-1",
-				"at": "-1"
+				"name": "Arrays.fill(hours, 1)",
+				"at": "Arrays.fill(hours, 1)"
 			},
 			{
-				"name": "8",
-				"at": "8"
+				"name": "hours[5] = 3",
+				"at": "hours[5] = 3"
 			},
 			{
-				"name": "5",
-				"at": "5"
+				"name": "hours[6] = 2",
+				"at": "hours[6] = 2"
 			},
 			{
-				"name": "jumps",
-				"at": "jumps"
+				"name": "Arrays.copyOf",
+				"at": "Arrays.copyOf"
 			},
 			{
-				"name": "order",
-				"at": "order"
+				"name": "copy",
+				"at": "copy",
+				"nth": 2
 			}
 		],
 		"snapshots": [
 			{
 				"state": {
-					"a": null
+					"a": null,
+					"b": null
 				}
 			},
 			{
@@ -552,12 +605,143 @@
 					"a": {
 						"kind": "array",
 						"cells": [
+							null,
+							null,
+							null,
+							null,
+							null,
+							null,
+							null
+						],
+						"label": "hours",
+						"under": {
+							"0": "Mon",
+							"1": "Tue",
+							"2": "Wed",
+							"3": "Thu",
+							"4": "Fri",
+							"5": "Sat",
+							"6": "Sun"
+						}
+					},
+					"b": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							null,
+							null,
+							null,
+							null,
+							null,
+							null,
+							null
+						],
+						"label": "hours",
+						"under": {
+							"0": "Mon",
+							"1": "Tue",
+							"2": "Wed",
+							"3": "Thu",
+							"4": "Fri",
+							"5": "Sat",
+							"6": "Sun"
+						},
+						"tones": {
+							"0": "on"
+						}
+					},
+					"b": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							null,
+							null,
+							null,
+							null,
+							null,
+							null,
+							null
+						],
+						"label": "hours",
+						"under": {
+							"0": "Mon",
+							"1": "Tue",
+							"2": "Wed",
+							"3": "Thu",
+							"4": "Fri",
+							"5": "Sat",
+							"6": "Sun"
+						},
+						"tones": {
+							"5": "on"
+						}
+					},
+					"b": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							null,
+							null,
+							null,
+							null,
+							null,
+							null,
+							null
+						],
+						"label": "hours",
+						"under": {
+							"0": "Mon",
+							"1": "Tue",
+							"2": "Wed",
+							"3": "Thu",
+							"4": "Fri",
+							"5": "Sat",
+							"6": "Sun"
+						},
+						"tones": {
+							"6": "on"
+						}
+					},
+					"b": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							"?",
+							"?",
+							"?",
+							"?",
 							"?",
 							"?",
 							"?"
 						],
-						"label": "hrs"
-					}
+						"label": "hours",
+						"under": {
+							"0": "Mon",
+							"1": "Tue",
+							"2": "Wed",
+							"3": "Thu",
+							"4": "Fri",
+							"5": "Sat",
+							"6": "Sun"
+						}
+					},
+					"b": null
 				}
 			},
 			{
@@ -565,30 +749,26 @@
 					"a": {
 						"kind": "array",
 						"cells": [
+							0,
+							0,
+							0,
+							0,
 							0,
 							0,
 							0
 						],
-						"label": "hrs"
-					}
-				}
-			},
-			{
-				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							0,
-							0,
-							0
-						],
-						"label": "hrs",
-						"tones": {
-							"0": "warn",
-							"1": "warn",
-							"2": "warn"
+						"label": "hours",
+						"under": {
+							"0": "Mon",
+							"1": "Tue",
+							"2": "Wed",
+							"3": "Thu",
+							"4": "Fri",
+							"5": "Sat",
+							"6": "Sun"
 						}
-					}
+					},
+					"b": null
 				}
 			},
 			{
@@ -596,29 +776,26 @@
 					"a": {
 						"kind": "array",
 						"cells": [
-							-1,
-							-1,
-							-1
+							1,
+							1,
+							1,
+							1,
+							1,
+							1,
+							1
 						],
-						"label": "hrs",
-						"note": "not logged"
-					}
-				}
-			},
-			{
-				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							8,
-							-1,
-							-1
-						],
-						"label": "hrs",
-						"tones": {
-							"0": "on"
+						"label": "hours",
+						"under": {
+							"0": "Mon",
+							"1": "Tue",
+							"2": "Wed",
+							"3": "Thu",
+							"4": "Fri",
+							"5": "Sat",
+							"6": "Sun"
 						}
-					}
+					},
+					"b": null
 				}
 			},
 			{
@@ -626,31 +803,106 @@
 					"a": {
 						"kind": "array",
 						"cells": [
-							8,
-							5,
-							-1
+							1,
+							1,
+							1,
+							1,
+							1,
+							3,
+							1
 						],
-						"label": "hrs",
-						"tones": {
-							"1": "on"
-						}
-					}
-				}
-			},
-			{
-				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							8,
-							5,
-							-1
-						],
-						"label": "hrs",
-						"tones": {
-							"1": "on"
+						"label": "hours",
+						"under": {
+							"0": "Mon",
+							"1": "Tue",
+							"2": "Wed",
+							"3": "Thu",
+							"4": "Fri",
+							"5": "Sat",
+							"6": "Sun"
 						},
-						"note": "1 step"
+						"tones": {
+							"5": "on"
+						}
+					},
+					"b": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							1,
+							1,
+							1,
+							1,
+							1,
+							3,
+							2
+						],
+						"label": "hours",
+						"under": {
+							"0": "Mon",
+							"1": "Tue",
+							"2": "Wed",
+							"3": "Thu",
+							"4": "Fri",
+							"5": "Sat",
+							"6": "Sun"
+						},
+						"tones": {
+							"6": "on"
+						}
+					},
+					"b": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							1,
+							1,
+							1,
+							1,
+							1,
+							3,
+							2
+						],
+						"label": "hours",
+						"under": {
+							"0": "Mon",
+							"1": "Tue",
+							"2": "Wed",
+							"3": "Thu",
+							"4": "Fri",
+							"5": "Sat",
+							"6": "Sun"
+						}
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							1,
+							1,
+							1,
+							1,
+							1,
+							3,
+							2
+						],
+						"label": "sorted",
+						"under": {
+							"0": "Mon",
+							"1": "Tue",
+							"2": "Wed",
+							"3": "Thu",
+							"4": "Fri",
+							"5": "Sat",
+							"6": "Sun"
+						}
 					}
 				}
 			},
@@ -659,11 +911,37 @@
 					"a": {
 						"kind": "array",
 						"cells": [
-							-1,
-							5,
-							8
+							1,
+							1,
+							1,
+							1,
+							1,
+							3,
+							2
 						],
-						"label": "hrs"
+						"label": "hours",
+						"under": {
+							"0": "Mon",
+							"1": "Tue",
+							"2": "Wed",
+							"3": "Thu",
+							"4": "Fri",
+							"5": "Sat",
+							"6": "Sun"
+						}
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							1,
+							1,
+							1,
+							1,
+							1,
+							2,
+							3
+						],
+						"label": "sorted"
 					}
 				}
 			}
@@ -692,7 +970,7 @@
 									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
 								},
 								{
-									"text": "hrs",
+									"text": "hours",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
 								},
@@ -732,7 +1010,7 @@
 									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
 								},
 								{
-									"text": "3",
+									"text": "7",
 									"type": "default",
 									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
 								},
@@ -750,7 +1028,7 @@
 						"p0"
 					]
 				},
-				"p0": {
+				"print": {
 					"parts": {
 						"p0": {
 							"tokens": [
@@ -773,24 +1051,6 @@
 									"text": "(",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
-								}
-							],
-							"animateEntry": false,
-							"crossfade": false
-						}
-					},
-					"partOrder": [
-						"p0"
-					]
-				},
-				"p0b": {
-					"parts": {
-						"p0": {
-							"tokens": [
-								{
-									"text": "    ",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
 								{
 									"text": "Arrays",
@@ -813,19 +1073,14 @@
 									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
 								},
 								{
-									"text": "hrs",
+									"text": "hours",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
 								{
-									"text": ")",
+									"text": "))",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
-								},
-								{
-									"text": ")",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
 								{
 									"text": ";",
@@ -835,8 +1090,15 @@
 							],
 							"animateEntry": false,
 							"crossfade": false
-						},
-						"o1:shown/0": {
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"out": {
+					"parts": {
+						"p0": {
 							"tokens": [
 								{
 									"text": "[",
@@ -879,19 +1141,78 @@
 									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
 								},
 								{
+									"text": ",",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
 									"text": "]",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
 								}
 							],
-							"animateEntry": true,
+							"animateEntry": false,
 							"crossfade": false,
 							"inline": "output"
 						}
 					},
 					"partOrder": [
-						"p0",
-						"o1:shown/0"
+						"p0"
 					]
 				},
 				"fill": {
@@ -919,7 +1240,7 @@
 									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
 								},
 								{
-									"text": "hrs",
+									"text": "hours",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
@@ -932,11 +1253,6 @@
 									"text": " ",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
-								},
-								{
-									"text": "-",
-									"type": "default",
-									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
 								},
 								{
 									"text": "1",
@@ -960,20 +1276,14 @@
 					},
 					"partOrder": [
 						"p0"
-					],
-					"brightBoundaries": [
-						{
-							"start": 17,
-							"end": 19
-						}
 					]
 				},
-				"set": {
+				"sat": {
 					"parts": {
 						"p0": {
 							"tokens": [
 								{
-									"text": "hrs",
+									"text": "hours",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
@@ -983,7 +1293,7 @@
 									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
 								},
 								{
-									"text": "0",
+									"text": "5",
 									"type": "default",
 									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
 								},
@@ -1008,7 +1318,7 @@
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
 								{
-									"text": "8",
+									"text": "3",
 									"type": "default",
 									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
 								},
@@ -1020,40 +1330,18 @@
 							],
 							"animateEntry": false,
 							"crossfade": false
-						},
-						"c1:shown/0": {
-							"tokens": [
-								{
-									"text": "  ",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
-								},
-								{
-									"text": "//",
-									"type": "default",
-									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#989FB1"
-								},
-								{
-									"text": " O(1)",
-									"type": "default",
-									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#939DBB"
-								}
-							],
-							"animateEntry": true,
-							"crossfade": false
 						}
 					},
 					"partOrder": [
-						"p0",
-						"c1:shown/0"
+						"p0"
 					]
 				},
-				"set2": {
+				"sun": {
 					"parts": {
 						"p0": {
 							"tokens": [
 								{
-									"text": "hrs",
+									"text": "hours",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
@@ -1063,7 +1351,7 @@
 									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
 								},
 								{
-									"text": "1",
+									"text": "6",
 									"type": "default",
 									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
 								},
@@ -1088,9 +1376,107 @@
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
 								{
-									"text": "5",
+									"text": "2",
 									"type": "default",
 									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"copy": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": "[]",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "sorted",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "Arrays",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "copyOf",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "hours",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "7",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
 								},
 								{
 									"text": ";",
@@ -1131,7 +1517,7 @@
 									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
 								},
 								{
-									"text": "hrs",
+									"text": "sorted",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
@@ -1152,155 +1538,6 @@
 					},
 					"partOrder": [
 						"p0"
-					]
-				},
-				"p2": {
-					"parts": {
-						"p0": {
-							"tokens": [
-								{
-									"text": "IO",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
-								},
-								{
-									"text": ".",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
-								},
-								{
-									"text": "println",
-									"type": "default",
-									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
-								},
-								{
-									"text": "(",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
-								}
-							],
-							"animateEntry": false,
-							"crossfade": false
-						}
-					},
-					"partOrder": [
-						"p0"
-					]
-				},
-				"p2b": {
-					"parts": {
-						"p0": {
-							"tokens": [
-								{
-									"text": "    ",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
-								},
-								{
-									"text": "Arrays",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
-								},
-								{
-									"text": ".",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
-								},
-								{
-									"text": "toString",
-									"type": "default",
-									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
-								},
-								{
-									"text": "(",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
-								},
-								{
-									"text": "hrs",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
-								},
-								{
-									"text": ")",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
-								},
-								{
-									"text": ")",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
-								},
-								{
-									"text": ";",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
-								}
-							],
-							"animateEntry": false,
-							"crossfade": false
-						},
-						"o2:shown/0": {
-							"tokens": [
-								{
-									"text": "[",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
-								},
-								{
-									"text": "-",
-									"type": "default",
-									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
-								},
-								{
-									"text": "1",
-									"type": "default",
-									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
-								},
-								{
-									"text": ",",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
-								},
-								{
-									"text": " ",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
-								},
-								{
-									"text": "5",
-									"type": "default",
-									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
-								},
-								{
-									"text": ",",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
-								},
-								{
-									"text": " ",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
-								},
-								{
-									"text": "8",
-									"type": "default",
-									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
-								},
-								{
-									"text": "]",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
-								}
-							],
-							"animateEntry": false,
-							"crossfade": false,
-							"inline": "output"
-						}
-					},
-					"partOrder": [
-						"p0",
-						"o2:shown/0"
 					]
 				}
 			}
@@ -1335,7 +1572,7 @@
 				"brightRanges": [],
 				"cursor": {
 					"lineIndex": 0,
-					"charOffset": 12,
+					"charOffset": 14,
 					"textLength": 10,
 					"type": "hand"
 				},
@@ -1345,8 +1582,7 @@
 				"id": 2,
 				"lineOrder": [
 					"decl",
-					"p0",
-					"p0b"
+					"print"
 				],
 				"state": {
 					"decl": {
@@ -1355,16 +1591,9 @@
 						},
 						"dimmed": true
 					},
-					"p0": {
+					"print": {
 						"parts": {
 							"p0": true
-						},
-						"entering": true
-					},
-					"p0b": {
-						"parts": {
-							"p0": true,
-							"o1:shown/0": false
 						},
 						"entering": true
 					}
@@ -1373,37 +1602,32 @@
 				"glows": [],
 				"squiggles": [],
 				"brightRanges": [],
-				"cursor": {
-					"lineIndex": 2,
-					"charOffset": 4,
-					"textLength": 15,
-					"type": "hand"
-				},
 				"bursts": []
 			},
 			{
 				"id": 3,
 				"lineOrder": [
 					"decl",
-					"p0",
-					"p0b"
+					"print",
+					"out"
 				],
 				"state": {
 					"decl": {
 						"parts": {
 							"p0": true
-						}
+						},
+						"dimmed": true
 					},
-					"p0": {
+					"print": {
 						"parts": {
 							"p0": true
 						}
 					},
-					"p0b": {
+					"out": {
 						"parts": {
-							"p0": true,
-							"o1:shown/0": true
-						}
+							"p0": true
+						},
+						"entering": true
 					}
 				},
 				"marks": [],
@@ -1417,8 +1641,8 @@
 				"id": 4,
 				"lineOrder": [
 					"decl",
-					"p0",
-					"p0b",
+					"print",
+					"out",
 					"fill"
 				],
 				"state": {
@@ -1428,16 +1652,15 @@
 						},
 						"dimmed": true
 					},
-					"p0": {
+					"print": {
 						"parts": {
 							"p0": true
 						},
 						"dimmed": true
 					},
-					"p0b": {
+					"out": {
 						"parts": {
-							"p0": true,
-							"o1:shown/0": true
+							"p0": true
 						},
 						"dimmed": true
 					},
@@ -1464,53 +1687,58 @@
 				"id": 5,
 				"lineOrder": [
 					"decl",
-					"p0",
-					"p0b",
-					"fill"
+					"print",
+					"out",
+					"fill",
+					"sat"
 				],
 				"state": {
 					"decl": {
 						"parts": {
 							"p0": true
-						}
+						},
+						"dimmed": true
 					},
-					"p0": {
+					"print": {
 						"parts": {
 							"p0": true
-						}
+						},
+						"dimmed": true
 					},
-					"p0b": {
+					"out": {
 						"parts": {
-							"p0": true,
-							"o1:shown/0": true
-						}
+							"p0": true
+						},
+						"dimmed": true
 					},
 					"fill": {
 						"parts": {
 							"p0": true
-						}
+						},
+						"dimmed": true
+					},
+					"sat": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
 					}
 				},
 				"marks": [],
 				"glows": [],
 				"squiggles": [],
-				"brightRanges": [
-					{
-						"lineIndex": 3,
-						"start": 17,
-						"end": 19
-					}
-				],
+				"brightRanges": [],
 				"bursts": []
 			},
 			{
 				"id": 6,
 				"lineOrder": [
 					"decl",
-					"p0",
-					"p0b",
+					"print",
+					"out",
 					"fill",
-					"set"
+					"sat",
+					"sun"
 				],
 				"state": {
 					"decl": {
@@ -1519,16 +1747,15 @@
 						},
 						"dimmed": true
 					},
-					"p0": {
+					"print": {
 						"parts": {
 							"p0": true
 						},
 						"dimmed": true
 					},
-					"p0b": {
+					"out": {
 						"parts": {
-							"p0": true,
-							"o1:shown/0": true
+							"p0": true
 						},
 						"dimmed": true
 					},
@@ -1538,10 +1765,15 @@
 						},
 						"dimmed": true
 					},
-					"set": {
+					"sat": {
 						"parts": {
-							"p0": true,
-							"c1:shown/0": false
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"sun": {
+						"parts": {
+							"p0": true
 						},
 						"entering": true
 					}
@@ -1550,23 +1782,18 @@
 				"glows": [],
 				"squiggles": [],
 				"brightRanges": [],
-				"cursor": {
-					"lineIndex": 4,
-					"charOffset": 0,
-					"textLength": 6,
-					"type": "hand"
-				},
 				"bursts": []
 			},
 			{
 				"id": 7,
 				"lineOrder": [
 					"decl",
-					"p0",
-					"p0b",
+					"print",
+					"out",
 					"fill",
-					"set",
-					"set2"
+					"sat",
+					"sun",
+					"copy"
 				],
 				"state": {
 					"decl": {
@@ -1575,16 +1802,15 @@
 						},
 						"dimmed": true
 					},
-					"p0": {
+					"print": {
 						"parts": {
 							"p0": true
 						},
 						"dimmed": true
 					},
-					"p0b": {
+					"out": {
 						"parts": {
-							"p0": true,
-							"o1:shown/0": true
+							"p0": true
 						},
 						"dimmed": true
 					},
@@ -1594,131 +1820,19 @@
 						},
 						"dimmed": true
 					},
-					"set": {
-						"parts": {
-							"p0": true,
-							"c1:shown/0": false
-						},
-						"dimmed": true
-					},
-					"set2": {
-						"parts": {
-							"p0": true
-						},
-						"entering": true
-					}
-				},
-				"marks": [],
-				"glows": [],
-				"squiggles": [],
-				"brightRanges": [],
-				"bursts": []
-			},
-			{
-				"id": 8,
-				"lineOrder": [
-					"decl",
-					"p0",
-					"p0b",
-					"fill",
-					"set",
-					"set2"
-				],
-				"state": {
-					"decl": {
+					"sat": {
 						"parts": {
 							"p0": true
 						},
 						"dimmed": true
 					},
-					"p0": {
+					"sun": {
 						"parts": {
 							"p0": true
 						},
 						"dimmed": true
 					},
-					"p0b": {
-						"parts": {
-							"p0": true,
-							"o1:shown/0": true
-						},
-						"dimmed": true
-					},
-					"fill": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"set": {
-						"parts": {
-							"p0": true,
-							"c1:shown/0": true
-						}
-					},
-					"set2": {
-						"parts": {
-							"p0": true
-						}
-					}
-				},
-				"marks": [],
-				"glows": [],
-				"squiggles": [],
-				"brightRanges": [],
-				"bursts": []
-			},
-			{
-				"id": 9,
-				"lineOrder": [
-					"decl",
-					"p0",
-					"p0b",
-					"fill",
-					"set",
-					"set2",
-					"sort"
-				],
-				"state": {
-					"decl": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p0": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p0b": {
-						"parts": {
-							"p0": true,
-							"o1:shown/0": true
-						},
-						"dimmed": true
-					},
-					"fill": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"set": {
-						"parts": {
-							"p0": true,
-							"c1:shown/0": true
-						},
-						"dimmed": true
-					},
-					"set2": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"sort": {
+					"copy": {
 						"parts": {
 							"p0": true
 						},
@@ -1731,24 +1845,23 @@
 				"brightRanges": [],
 				"cursor": {
 					"lineIndex": 6,
-					"charOffset": 0,
-					"textLength": 11,
+					"charOffset": 15,
+					"textLength": 13,
 					"type": "hand"
 				},
 				"bursts": []
 			},
 			{
-				"id": 10,
+				"id": 8,
 				"lineOrder": [
 					"decl",
-					"p0",
-					"p0b",
+					"print",
+					"out",
 					"fill",
-					"set",
-					"set2",
-					"sort",
-					"p2",
-					"p2b"
+					"sat",
+					"sun",
+					"copy",
+					"sort"
 				],
 				"state": {
 					"decl": {
@@ -1757,16 +1870,15 @@
 						},
 						"dimmed": true
 					},
-					"p0": {
+					"print": {
 						"parts": {
 							"p0": true
 						},
 						"dimmed": true
 					},
-					"p0b": {
+					"out": {
 						"parts": {
-							"p0": true,
-							"o1:shown/0": true
+							"p0": true
 						},
 						"dimmed": true
 					},
@@ -1776,14 +1888,19 @@
 						},
 						"dimmed": true
 					},
-					"set": {
+					"sat": {
 						"parts": {
-							"p0": true,
-							"c1:shown/0": true
+							"p0": true
 						},
 						"dimmed": true
 					},
-					"set2": {
+					"sun": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"copy": {
 						"parts": {
 							"p0": true
 						},
@@ -1793,19 +1910,6 @@
 						"parts": {
 							"p0": true
 						},
-						"dimmed": true
-					},
-					"p2": {
-						"parts": {
-							"p0": true
-						},
-						"entering": true
-					},
-					"p2b": {
-						"parts": {
-							"p0": true,
-							"o2:shown/0": true
-						},
 						"entering": true
 					}
 				},
@@ -1814,7 +1918,7 @@
 				"squiggles": [],
 				"brightRanges": [],
 				"bursts": [],
-				"sound": "pop"
+				"sound": "success"
 			}
 		]
 	},
@@ -1824,77 +1928,71 @@
 			"at": "start"
 		},
 		{
-			"name": "new int[3]",
-			"at": "new int[3]"
+			"name": "int[] hours = new int[7]",
+			"at": "int[] hours = new int[7]"
 		},
 		{
-			"name": "Guess",
-			"at": "Guess"
+			"name": "Arrays.toString(hours)",
+			"at": "Arrays.toString(hours)"
 		},
 		{
-			"name": "[0, 0, 0]",
-			"at": "[0, 0, 0]"
-		},
-		{
-			"name": "Arrays.fill",
-			"at": "Arrays.fill"
-		},
-		{
-			"name": "-1",
-			"at": "-1"
-		},
-		{
-			"name": "Log",
-			"at": "Log",
+			"name": "0",
+			"at": "0",
 			"nth": 2
 		},
 		{
-			"name": "5",
-			"at": "5"
+			"name": "Arrays.fill(hours, 1)",
+			"at": "Arrays.fill(hours, 1)"
 		},
 		{
-			"name": "index",
-			"at": "index"
+			"name": "hours[5] = 3",
+			"at": "hours[5] = 3"
 		},
 		{
-			"name": "Arrays.sort",
-			"at": "Arrays.sort"
+			"name": "hours[6] = 2",
+			"at": "hours[6] = 2"
 		},
 		{
-			"name": "order",
-			"at": "order"
+			"name": "Arrays.copyOf",
+			"at": "Arrays.copyOf"
+		},
+		{
+			"name": "copy",
+			"at": "copy",
+			"nth": 2
 		}
 	],
 	"stepTimes": [
 		0,
-		10.440999999999999,
-		15.177,
-		17.956000000000003,
-		22.738000000000003,
-		24.822000000000003,
-		27.656000000000002,
-		29.063000000000002,
-		30.132,
-		34.301,
-		36.266
+		9.856,
+		20.723000000000003,
+		22.562,
+		27.770000000000003,
+		32.401,
+		34.111000000000004,
+		41.745000000000005,
+		43.766
 	],
 	"componentStepTimes": [
 		0,
-		10.440999999999999,
-		17.956000000000003,
-		20.002000000000002,
-		24.822000000000003,
-		27.943,
-		29.063000000000002,
-		31.957,
-		36.266
+		9.856,
+		13.621,
+		15.241999999999999,
+		16.69,
+		18.682000000000002,
+		22.562,
+		27.770000000000003,
+		32.401,
+		34.111000000000004,
+		41.745000000000005,
+		43.766
 	],
 	"_debug": {
 		"timingsStatus": "matched",
-		"dslWordCount": 91
+		"dslWordCount": 101
 	},
 	"groupId": "lists-arrays",
 	"groupTitle": "Array Toolbox",
 	"isFirstInGroup": true,
-	"audioFile": "array-basics.d2cf1f0f.webm"
+	"audioFile": "array-basics.52f2a4bd.webm"
 }

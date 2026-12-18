@@ -1,166 +1,155 @@
-import { arr, chapter, diagram, family, flow, group, line, on, output, section, slot, stack } from "@/lib/content"
+import {
+	arr,
+	chapter,
+	diagram,
+	family,
+	flow,
+	group,
+	kv,
+	line,
+	linked,
+	on,
+	output,
+	section,
+	slot,
+	stack,
+	vars,
+} from "@/lib/content"
 
 // Not in the book: added for DSA practice. Lesson text and examples are original.
 
-const roadmap = (lit: string, note?: string) =>
-	family("Collection", ["List", "Set", "Queue"], { apart: "Map", lit: [lit], ...(note ? { note } : {}) })
+const week = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+const allOn = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [i, "on" as const]))
 
 const whyCollections = section("why-collections", {
 	transcript: `
-		This part of the course is about **data structures**: ways to store data so a program can use it fast. In Java, most of them are **collections**.
+		A variable holds one value. Often we need a group. A **collection** is a group of things, like a stamp collection. The right kind depends on the situation.
 
-		A collection is just a group of things, like a coin collection. In Java, it's an object that holds other objects. You've used a few already: ArrayList, HashSet and HashMap.
+		Let's say we store the days of the week. There are always 7, so an array of 7 fits. An array can't grow, so adding an 8th day gives an error.
 
-		Why not use arrays? \`new int[3]\` gives exactly 3 slots, numbered \`0\` to \`2\`. Write to \`a[3]\` and Java crashes: there's no slot 3. An array's size is **fixed**.
+		Now say students sign up for a workshop, and nobody knows how many. An **ArrayList** fits, because it grows as needed.
 
-		A collection grows. Add 5, 8, 2 and 9 to an ArrayList, and \`size()\` says \`4\`. It made room by itself.
+		Both hold items in one line, one after another. We call that **linear** data.
+
+		So a fixed count needs an array, and a growing one needs an ArrayList.
 	`,
 	code: {
 		animation: stack(
-			slot.optional(
-				"known",
-				stack(
-					line("k1", "List<String> names = new ArrayList<>();"),
-					slot.optional("k2l", line("k2", "Set<String> tags = new HashSet<>();")),
-					slot.optional("k3l", line("k3", "Map<String, Integer> ages = new HashMap<>();")),
-				),
-			),
-			slot.optional("arrl", line("arr", "int[] a = new int[3];")),
-			slot.optional("badl", line("bad", ["a[3] = 7;", slot.optional("o1", output("ArrayIndexOutOfBoundsException"))])),
-			slot.optional("decl", line("ldecl", "ArrayList<Integer> nums = new ArrayList<>();")),
-			slot.optional("a12", stack(line("add1", "nums.add(5);"), line("add2", "nums.add(8);"))),
-			slot.optional("a34", stack(line("add3", "nums.add(2);"), line("add4", "nums.add(9);"))),
-			slot.optional("sizel", line("size", ["IO.println(nums.size());", slot.optional("o2", output("4"))])),
-			slot.optional("printl", line("print", ["IO.println(nums);", output("[5, 8, 2, 9]")])),
+			slot.optional("dl", line("days", "String[] days = new String[7];")),
+			slot.optional("bl", line("bad", 'days[7] = "Extra";')),
+			slot.optional("el", line("err", output("ArrayIndexOutOfBoundsException"))),
+			slot.optional("ll", line("list", "List<String> signups = new ArrayList<>();")),
+			slot.optional("a1l", line("a1", 'signups.add("Ana");')),
+			slot.optional("a2l", line("a2", 'signups.add("Raj");')),
+			slot.optional("a3l", line("a3", 'signups.add("Mei");')),
 		),
 		flow: [
-			on("ArrayList").slots({ known: "shown" }).focus("k1").bright("ArrayList"),
-			on("HashSet").slots({ k2l: "shown" }).focus("k2").bright("HashSet"),
-			on("HashMap").slots({ k3l: "shown" }).focus("k3").bright("HashMap"),
-			on("Why").slots({ known: "hidden" }),
-			on("new int[3]").slots({ arrl: "shown" }).focus("arr").cursor("new int[3]"),
-			on("Write").slots({ badl: "shown" }).focus("bad").cursor("a[3]"),
-			on("crashes").slots({ o1: "shown" }).squiggle("a[3] = 7", { color: "red" }).sound("derp"),
-			on("fixed").focus("arr").bright("new int[3]"),
-			on("grows").slots({ decl: "shown" }).focus("ldecl").bright("ArrayList"),
-			on("Add").slots({ a12: "shown" }).focus("add1", "add2"),
-			on("2").nth(2).slots({ a34: "shown" }).focus("add3", "add4"),
-			on("size()").nth(2).slots({ sizel: "shown" }).focus("size").bright("size()"),
-			on("4").slots({ o2: "shown" }).sound("pop"),
-			on("room").slots({ printl: "shown" }).focus("print").sound("success"),
+			on("array").slots({ dl: "shown" }).focus("days").cursor("new String[7]"),
+			on("8th").slots({ bl: "shown" }).focus("bad"),
+			on("error").slots({ el: "shown" }).squiggle("days[7]", { color: "red" }).sound("derp"),
+			on("sign").slots({ ll: "shown" }).focus("list"),
+			on("workshop").slots({ a1l: "shown" }).focus("a1"),
+			on("nobody").slots({ a2l: "shown" }).focus("a2"),
+			on("many").slots({ a3l: "shown" }).focus("a3"),
+			on("ArrayList").focus("list").bright("ArrayList"),
+			on("fixed").focus("days"),
+			on("growing").focus("list").sound("success"),
 		],
 	},
-	component: diagram({ coins: null, a: null, nums: null, order: ["coins", "a", "nums"] }, [
-		on("group").state({ coins: arr([1, 2, 5, 10], { indices: false, label: "coins" }) }),
-		on("objects").state({ coins: arr([1, 2, 5, 10], { indices: false, label: "coins", note: "one group" }) }),
-		on("Why").state({ coins: null }),
-		on("new int[3]").state({ a: arr([0, 0, 0], { label: "a" }) }),
-		on("0").state({ a: arr([0, 0, 0], { label: "a", tones: { 0: "on", 1: "on", 2: "on" } }) }),
-		on("Write").state({ a: arr([0, 0, 0], { label: "a", ghosts: 1, tones: { 3: "bad" } }) }),
-		on("crashes").state({
-			a: arr([0, 0, 0], { label: "a", ghosts: 1, tones: { 3: "bad" }, crossed: [3], note: "no slot 3" }),
+	component: diagram({ a: null, b: null, c: null }, [
+		on("7").state({ a: arr([null, null, null, null, null, null, null]) }),
+		on("fits").state({ a: arr(week) }),
+		on("grow").state({ a: arr(week, { ghosts: 1 }) }),
+		on("8th").state({ a: arr(week, { ghosts: 1, tones: { 7: "bad" } }) }),
+		on("error").state({ a: arr(week, { ghosts: 1, tones: { 7: "bad" }, crossed: [7], note: "no slot 7" }) }),
+		on("sign").state({ b: arr([], { indices: false, ghosts: 2, note: "spare room" }) }),
+		on("workshop").state({ b: arr(["Ana"], { indices: false, ghosts: 1, note: "spare room" }) }),
+		on("nobody").state({ b: arr(["Ana", "Raj"], { indices: false }) }),
+		on("many").state({ b: arr(["Ana", "Raj", "Mei"], { indices: false, tones: { 2: "warn" }, note: "full" }) }),
+		on("grows").state({ b: arr(["Ana", "Raj", "Mei"], { indices: false, ghosts: 2, note: "grew" }) }),
+		on("linear").state({
+			a: arr(week, { links: true, tones: allOn(7) }),
+			b: arr(["Ana", "Raj", "Mei"], { indices: false, links: true, tones: allOn(3) }),
 		}),
-		on("fixed").state({ a: arr([0, 0, 0], { label: "a", ghosts: 1, crossed: [3], note: "size fixed" }) }),
-		on("grows").state({ nums: arr([], { label: "nums" }) }),
-		on("5").state({ nums: arr([5], { label: "nums" }) }),
-		on("8").state({ nums: arr([5, 8], { label: "nums" }) }),
-		on("2")
-			.nth(2)
-			.state({ nums: arr([5, 8, 2], { label: "nums" }) }),
-		on("9").state({ nums: arr([5, 8, 2, 9], { label: "nums" }) }),
-		on("size()")
-			.nth(2)
-			.state({ nums: arr([5, 8, 2, 9], { label: "nums", note: "size ?" }) }),
-		on("4").state({ nums: arr([5, 8, 2, 9], { label: "nums", note: "size 4" }) }),
-		on("room").state({
-			nums: arr([5, 8, 2, 9], { label: "nums", tones: { 0: "good", 1: "good", 2: "good", 3: "good" }, note: "size 4" }),
+		on("fixed").state({ c: kv([["fixed count", "array"]]) }),
+		on("growing").state({
+			c: kv([
+				["fixed count", "array"],
+				["growing count", "ArrayList"],
+			]),
 		}),
 	]),
 })
 
+const tree = (lit: readonly string[]) => family("Collection", ["List", "Set", "Queue"], { apart: "Map", lit })
+
 const family_ = section("interface-family", {
 	transcript: `
-		Java's collections all belong to one family, the **Collections Framework**. Before it, early Java had separate classes like Vector and Hashtable, each with its own method names. Code for one didn't work with another.
+		Java has other kinds of collection for other situations.
 
-		Here's the family tree. Don't memorize it. We'll come back to it in every chapter.
+		Our sign-ups keep the order students joined, and allow repeats. That's a **List**, such as an ArrayList.
 
-		At the top is \`Collection\`: any group you can add to and loop over. Each branch adds one rule. A \`List\` keeps things in order, like a to-do list. A \`Set\` has no repeats. A \`Queue\` is a line at the doctor's: first in, first out.
+		Now say nobody may sign up twice. That needs a **Set**, which never holds repeats.
 
-		\`Map\` sits apart. It links keys to values, like roll numbers to students.
+		Suppose students line up at the teacher's desk, first come, first served. That's a **Queue**.
 
-		In code, the left side names the **interface**. The right side picks the class.
+		Say the teacher looks up a student by roll number. That's a **Map**. The roll number is the **key**. The student is the **value**.
+
+		List, Set and Queue share one parent, \`Collection\`. Map stands apart, because it holds pairs. Together they're the **Collections Framework**. Don't memorize this family tree. We'll come back to it.
 	`,
 	code: {
 		animation: stack(
-			slot.optional(
-				"old",
-				stack(
-					slot.optional("vl", stack(line("v1", "var v = new Vector<String>();"), line("v2", 'v.addElement("tea");'))),
-					slot.optional(
-						"hl",
-						stack(line("h1", "var h = new Hashtable<String, Integer>();"), line("h2", 'h.put("tea", 1);')),
-					),
-				),
-			),
-			slot.optional("cl", line("c", "Collection<String> c = new ArrayList<>();")),
-			slot.optional("ll", line("l", "List<String> l = new ArrayList<>();")),
-			slot.optional("sl", line("s", "Set<String> s = new HashSet<>();")),
-			slot.optional("ql", line("q", "Queue<String> q = new ArrayDeque<>();")),
-			slot.optional("ml", line("m", "Map<String, Integer> m = new HashMap<>();")),
+			slot.optional("ll", line("l", "List<String> signups = new ArrayList<>();")),
+			slot.optional("sl", line("s", "Set<String> unique = new HashSet<>();")),
+			slot.optional("ql", line("q", "Queue<String> line = new ArrayDeque<>();")),
+			slot.optional("ml", line("m", "Map<Integer, String> roll = new HashMap<>();")),
 		),
 		flow: [
-			on("Vector").slots({ old: "shown", vl: "shown" }).focus("v1", "v2"),
-			on("Hashtable").slots({ hl: "shown" }).focus("h1", "h2"),
-			on("own").focus("v2", "h2").bright("addElement").bright("put"),
-			on("work").sound("derp"),
-			on("tree").slots({ old: "hidden" }),
-			on("Collection").after("top").slots({ cl: "shown" }).focus("c").cursor("Collection"),
-			on("List").slots({ ll: "shown" }).focus("l"),
-			on("Set").slots({ sl: "shown" }).focus("s"),
-			on("Queue").slots({ ql: "shown" }).focus("q"),
-			on("Map").slots({ ml: "shown" }).focus("m"),
-			on("left")
-				.focus("c", "l", "s", "q", "m")
-				.bright("Collection<String>")
-				.bright("List<String>")
-				.bright("Set<String>")
-				.bright("Queue<String>")
-				.bright("Map<String, Integer>"),
-			on("right")
-				.bright("new ArrayList<>()")
-				.bright("new ArrayList<>()", { nth: 2 })
-				.bright("new HashSet<>()")
-				.bright("new ArrayDeque<>()")
-				.bright("new HashMap<>()")
-				.sound("success"),
+			on("List").slots({ ll: "shown" }).focus("l").bright("List<String>"),
+			on("Set").slots({ sl: "shown" }).focus("s").bright("Set<String>"),
+			on("Queue").slots({ ql: "shown" }).focus("q").bright("Queue<String>"),
+			on("Map").slots({ ml: "shown" }).focus("m").bright("Map<Integer, String>"),
+			on("share").focus("l", "s", "q"),
+			on("apart").focus("m"),
+			on("Together").focus.all().sound("success"),
 		],
 	},
-	component: diagram({ a: null }, [
-		on("tree").state({ a: family("Collection", ["List", "Set", "Queue"], { apart: "Map" }) }),
-		on("Collection")
-			.after("top")
-			.state({ a: roadmap("Collection") }),
-		on("List").state({ a: roadmap("List") }),
-		on("Set").state({ a: roadmap("Set") }),
-		on("Queue").state({ a: roadmap("Queue") }),
-		on("Map").state({ a: roadmap("Map") }),
-		on("interface").state({
-			a: family("Collection", ["List", "Set", "Queue"], {
-				apart: "Map",
-				lit: ["Collection", "List", "Set", "Queue", "Map"],
-				note: "interfaces",
+	component: diagram({ a: null, b: null, c: null, d: null, e: null, f: null, g: null }, [
+		on("order").state({ a: arr(["Ana", "Raj", "Mei"], { label: "List" }) }),
+		on("repeats").state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "List", tones: { 0: "on", 3: "on" } }) }),
+		on("Set").state({ b: arr(["Ana", "Raj", "Mei"], { label: "Set", indices: false }) }),
+		on("repeats")
+			.nth(2)
+			.state({
+				b: arr(["Ana", "Raj", "Mei", "Ana"], { label: "Set", indices: false, tones: { 3: "bad" }, crossed: [3] }),
 			}),
+		on("line").state({ c: linked(["Ana", "Raj", "Mei"], { label: "Queue" }) }),
+		on("served").state({
+			c: linked(["Ana", "Raj", "Mei"], { label: "Queue", tones: { 0: "good" }, under: { 0: "front", 2: "back" } }),
 		}),
+		on("roll").state({ d: kv([[101, "Ana"]], { label: "Map" }) }),
+		on("key").state({ d: kv([[101, "Ana"]], { label: "Map", tones: { "101": "on" }, note: "key" }) }),
+		on("value").state({ d: kv([[101, "Ana"]], { label: "Map", tones: { "101": "on" }, note: "key → value" }) }),
+		on("share").state({ a: null, b: null, c: null, d: null, e: tree(["List", "Set", "Queue"]) }),
+		on("Collection")
+			.after("parent")
+			.state({ e: tree(["Collection"]) }),
+		on("apart").state({ e: tree(["Map"]) }),
+		on("Together").state({ e: tree(["Collection", "List", "Set", "Queue", "Map"]) }),
+		on("Framework").state({ f: arr(["ArrayList", "HashSet", "ArrayDeque", "HashMap"], { indices: false }) }),
+		on("tree").state({ g: arr(["Ana", "Raj"], { label: "String[]", indices: false, note: "not in family" }) }),
 	]),
 })
 
 const sharedMethods = section("shared-methods", {
 	transcript: `
-		Because they're one family, collections share the same basic methods. Learn them once, and they work everywhere.
+		Being one family helps. List, Set and Queue all get the same basic methods from \`Collection\`. Learn them once, and they work on all three.
 
-		Put tea, jam and tea again in a \`List\`. In code, each item is one \`add\`. \`size()\` counts them: \`3\`. \`contains\` checks for jam: \`true\`. \`remove\` takes it out. A loop over the rest prints \`tea tea\`.
+		Let's say our sign-ups are in a List. Ana, Raj and Mei sign up, and then Ana signs up again by mistake. Each sign-up is one \`add\`. Guess first. What does \`size()\` say?
 
-		Now change one word: \`List\` to \`Set\`. Same code. This time \`size()\` says \`2\`, because a Set keeps only one tea.
+		It says 4. \`contains("Raj")\` says true. Then Raj drops out, so we call \`remove("Raj")\`.
+
+		Now let's change only the type. \`List\` becomes \`Set\`, and \`ArrayList\` becomes \`HashSet\`. Nothing else changes. This time \`size()\` says 3, because the Set ignored the second Ana.
 	`,
 	code: {
 		animation: stack(
@@ -168,163 +157,142 @@ const sharedMethods = section("shared-methods", {
 				"dl",
 				line("decl", [
 					slot("t", { list: "List", set: "Set" }),
-					"<String> bag = new ",
+					"<String> signups = new ",
 					slot("t2", { list: "ArrayList", set: "HashSet" }),
 					"<>();",
 				]),
 			),
-			slot.optional("a12", stack(line("a1", 'bag.add("tea");'), line("a2", 'bag.add("jam");'))),
-			slot.optional("a3l", line("a3", 'bag.add("tea");')),
+			slot.optional("a1l", line("a1", 'signups.add("Ana");')),
+			slot.optional("a23", stack(line("a2", 'signups.add("Raj");'), line("a3", 'signups.add("Mei");'))),
+			slot.optional("a4l", line("a4", 'signups.add("Ana");')),
 			slot.optional(
 				"sl",
-				line("size", ["IO.println(bag.size());", slot.optional("o1", output("3")), slot.optional("o1b", output("2"))]),
+				line("size", [
+					"IO.println(signups.size());",
+					slot.optional("q1", output("?")),
+					slot.optional("o1", output("4")),
+					slot.optional("o1b", output("3")),
+				]),
 			),
-			slot.optional("hl", line("has", ['IO.println(bag.contains("jam"));', slot.optional("o2", output("true"))])),
-			slot.optional("rl", line("rm", 'bag.remove("jam");')),
 			slot.optional(
-				"ll",
+				"hl",
 				stack(
-					line("for", "for (String x : bag)"),
-					line("pr", ['    IO.print(x + " ");', slot.optional("o4", output("tea tea"))]),
+					line("has", "IO.println("),
+					line("has2", ['    signups.contains("Raj"));', slot.optional("o2", output("true"))]),
 				),
 			),
+			slot.optional("rl", line("rm", 'signups.remove("Raj");')),
 		),
 		base: { t: "list", t2: "list" },
 		flow: [
-			on("List").slots({ dl: "shown" }).focus("decl").bright("List"),
-			on("code").slots({ a12: "shown" }).focus("a1", "a2"),
-			on("each").slots({ a3l: "shown" }).focus("a1", "a2", "a3"),
-			on("size()").slots({ sl: "shown", o1: "shown" }).focus("size").sound("pop"),
-			on("contains").slots({ hl: "shown", o2: "shown" }).focus("has").cursor("contains").sound("pop"),
-			on("remove").slots({ rl: "shown" }).focus("rm").cursor("remove"),
-			on("loop").slots({ ll: "shown" }).focus("for", "pr"),
-			on("tea tea").slots({ o4: "shown" }).sound("pop"),
+			on("sign-ups").slots({ dl: "shown" }).focus("decl"),
+			on("Ana").slots({ a1l: "shown" }).focus("a1"),
+			on("Mei").slots({ a23: "shown" }).focus("a2", "a3"),
+			on("Ana").nth(2).slots({ a4l: "shown" }).focus("a4"),
+			on("add")
+				.focus("a1", "a2", "a3", "a4")
+				.bright("add")
+				.bright("add", { nth: 2 })
+				.bright("add", { nth: 3 })
+				.bright("add", { nth: 4 }),
+			on("size()").slots({ sl: "shown", q1: "shown" }).focus("size"),
+			on("says").slots({ q1: "hidden", o1: "shown" }).sound("pop"),
+			on("contains").slots({ hl: "shown" }).focus("has", "has2"),
+			on("true").slots({ o2: "shown" }).sound("pop"),
+			on("remove").slots({ rl: "shown" }).focus("rm"),
 			on("change").focus("decl").cursor("List"),
-			on("Set").slots({ t: "set", t2: "set", o1: "hidden", o4: "hidden" }).focus("decl").sound("whoosh"),
+			on("Set").nth(2).slots({ t: "set", t2: "set" }).cursor("Set").sound("whoosh"),
+			on("HashSet").cursor("HashSet"),
 			on("size()").nth(2).focus("size"),
-			on("2").slots({ o1b: "shown" }).sound("pop"),
-			on("keeps").focus.all().sound("success"),
+			on("3").slots({ o1: "hidden", o1b: "shown" }).sound("pop"),
+			on("ignored").focus.all().sound("success"),
 		],
 	},
 	component: diagram({ a: null }, [
-		on("tea").state({ a: arr(["tea"], { label: "bag" }) }),
-		on("jam").state({ a: arr(["tea", "jam"], { label: "bag" }) }),
-		on("again").state({ a: arr(["tea", "jam", "tea"], { label: "bag" }) }),
-		on("List").state({ a: arr(["tea", "jam", "tea"], { label: "bag", note: "List" }) }),
-		on("counts").state({ a: arr(["tea", "jam", "tea"], { label: "bag", note: "3 items" }) }),
-		on("contains").state({ a: arr(["tea", "jam", "tea"], { label: "bag", tones: { 1: "good" } }) }),
-		on("remove").state({ a: arr(["tea", "jam", "tea"], { label: "bag", tones: { 1: "bad" } }) }),
-		on("out").state({ a: arr(["tea", "jam", "tea"], { label: "bag", crossed: [1] }) }),
-		on("tea tea").state({
-			a: arr(["tea", "jam", "tea"], { label: "bag", crossed: [1], tones: { 0: "good", 2: "good" } }),
+		on("Ana").state({ a: arr(["Ana"], { label: "signups" }) }),
+		on("Mei").state({ a: arr(["Ana", "Raj", "Mei"], { label: "signups" }) }),
+		on("Ana")
+			.nth(2)
+			.state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", tones: { 3: "warn" } }) }),
+		on("says").state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", note: "size 4" }) }),
+		on("contains").state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", tones: { 1: "good" } }) }),
+		on("drops").state({
+			a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", tones: { 1: "bad" }, crossed: [1] }),
 		}),
-		on("Set").state({ a: arr(["tea", "jam", "tea"], { label: "bag", note: "Set" }) }),
-		on("2").state({ a: arr(["tea", "jam", "tea"], { label: "bag", note: "size 2" }) }),
-		on("keeps").state({
-			a: arr(["tea", "jam", "tea"], { label: "bag", crossed: [2], tones: { 0: "good" }, note: "size 2" }),
+		on("remove").state({ a: arr(["Ana", "Mei", "Ana"], { label: "signups" }) }),
+		on("HashSet").state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", note: "HashSet" }) }),
+		on("3").state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", note: "size 3" }) }),
+		on("ignored").state({
+			a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", tones: { 3: "bad" }, crossed: [3], note: "size 3" }),
 		}),
 	]),
 })
 
+type ArrOpts = NonNullable<Parameters<typeof arr>[1]>
+
+const names = (opts: ArrOpts, last = "#10,000") =>
+	arr(["Ana", "Raj", "…", "Mei"], { label: "list", indices: false, under: { 0: "#1", 3: last }, ...opts })
+
 const howFast = section("how-fast", {
-	since: { version: 9, feature: "List.of", note: "List.of, Set.of and Map.of: Java 9" },
 	transcript: `
-		Some collections answer the same question much faster than others. To compare them, we count steps.
+		The methods are the same, but their speed isn't. Let's say 10,000 people sign up, and we ask if Mei is one of them.
 
-		Say you want to know: is Mei on the guest list? Check by eye: Ana? No. Raj? No. Mei? Yes. 3 guests, 3 checks.
+		A list checks the names one at a time. If Mei is last, that's 10,000 checks. Say each check takes one second. That's almost three hours. The work grows with \`n\`, the number of items, so we write \`O(n)\`. We call this **Big O**.
 
-		In code, a list's \`contains\` works the same way, one item at a time. With 10,000 guests, that's up to 10,000 checks. The work grows with \`n\`, the number of items. We write that \`O(n)\`, which is called **Big O**.
+		But a HashSet turns Mei's name into a number, called a **hash**. That number tells it where to look, so it checks one place. That's \`O(1)\` on average, however many sign up.
 
-		A HashSet turns Mei into a slot number and jumps straight there. 1 look, at any size: \`O(1)\`. Need fast lookups? Use a HashSet.
+		So to check if something is there, use a Set.
 	`,
 	code: {
 		animation: stack(
+			slot.optional("dl", line("decl", "List<String> signups = new ArrayList<>();")),
+			slot.optional("hl", line("has", 'signups.contains("Mei");')),
 			slot.optional(
-				"dl",
-				stack(
-					line("decl", [
-						slot("t", { list: "List", set: "Set" }),
-						"<String> guests = new ",
-						slot("t2", { list: "ArrayList", set: "HashSet" }),
-						"<>(",
-					]),
-					line("decl2", '    List.of("Ana", "Raj", "Mei"));'),
-				),
+				"setl",
+				stack(line("set", "Set<String> set = new HashSet<>(signups);"), line("has2", 'set.contains("Mei");')),
 			),
-			slot.optional("cost", line("costl", ["// ", slot("big", { n: "O(n)", one: "O(1)" })])),
-			slot.optional("hl", line("has", ['IO.println(guests.contains("Mei"));', slot.optional("o1", output("true"))])),
 		),
-		base: { t: "list", t2: "list", big: "n" },
 		flow: [
-			on("code").slots({ dl: "shown" }).focus("decl", "decl2"),
-			on("contains").slots({ hl: "shown" }).focus("has").cursor("contains"),
-			on("way").slots({ o1: "shown" }).sound("pop"),
-			on("checks").nth(2).squiggle("contains", { color: "yellow" }).sound("alarm"),
-			on("write").slots({ cost: "shown" }).focus("costl", "has"),
-			on("Big").bright("O(n)"),
-			on("HashSet")
-				.slots({ t: "set", t2: "set", big: "one" })
-				.focus("decl", "costl", "has")
-				.cursor("HashSet")
-				.sound("whoosh"),
-			on("look").bright("O(1)").sound("success"),
-			on("Need").focus("decl", "decl2"),
+			on("sign").slots({ dl: "shown" }).focus("decl"),
+			on("ask").slots({ hl: "shown" }).focus("has").cursor("contains"),
+			on("HashSet").slots({ setl: "shown" }).focus("set", "has2"),
+			on("checks").after("look").focus("has2").cursor("contains"),
+			on("Set").focus("set", "has2").sound("success"),
 		],
 	},
 	component: diagram({ a: null, b: null, c: null }, [
-		on("list").state({ a: arr(["Ana", "Raj", "Mei"], { label: "guests" }) }),
-		on("Ana").state({ a: arr(["Ana", "Raj", "Mei"], { label: "guests", ptr: { i: 0 }, tones: { 0: "on" } }) }),
-		on("No").state({ a: arr(["Ana", "Raj", "Mei"], { label: "guests", ptr: { i: 0 }, tones: { 0: "dim" } }) }),
-		on("Raj").state({
-			a: arr(["Ana", "Raj", "Mei"], {
-				label: "guests",
-				ptr: { i: 1 },
-				trail: { i: [0] },
-				tones: { 0: "dim", 1: "on" },
-			}),
-		}),
-		on("Mei")
-			.nth(2)
+		on("sign").state({ a: names({}) }),
+		on("checks").state({ a: names({ ptr: { i: 0 }, tones: { 0: "on" } }), b: vars({ checks: 1 }) }),
+		on("one")
+			.after("names")
 			.state({
-				a: arr(["Ana", "Raj", "Mei"], {
-					label: "guests",
-					ptr: { i: 2 },
-					trail: { i: [0, 1] },
-					tones: { 0: "dim", 1: "dim", 2: "on" },
-				}),
+				a: names({ ptr: { i: 1 }, trail: { i: [0] }, tones: { 0: "dim", 1: "on" } }),
+				b: vars({ checks: 2 }),
 			}),
-		on("Yes").state({
-			a: arr(["Ana", "Raj", "Mei"], {
-				label: "guests",
-				ptr: { i: 2 },
-				trail: { i: [0, 1] },
-				tones: { 0: "dim", 1: "dim", 2: "good" },
-			}),
+		on("last").state({
+			a: names({ ptr: { i: 3 }, trail: { i: [0, 1, 2] }, tones: { 0: "dim", 1: "dim", 2: "dim", 3: "good" } }),
 		}),
-		on("checks").state({
-			a: arr(["Ana", "Raj", "Mei"], {
-				label: "guests",
-				ptr: { i: 2 },
-				trail: { i: [0, 1] },
-				tones: { 0: "dim", 1: "dim", 2: "good" },
-				note: "3 checks",
-			}),
-		}),
-		on("checks")
+		on("10,000")
 			.nth(2)
-			.state({
-				a: arr(["Ana", "Raj", "Mei"], {
-					label: "guests",
-					ptr: { i: 2 },
-					trail: { i: [0, 1] },
-					tones: { 0: "dim", 1: "dim", 2: "good" },
-					note: "n checks",
-				}),
-			}),
-		on("turns").state({ b: flow(["Mei", "hash", "slot 2"], { active: 0 }) }),
-		on("slot").state({ b: flow(["Mei", "hash", "slot 2"], { active: 2 }) }),
-		on("jumps").state({ c: arr(["Raj", null, "Mei", "Ana"], { label: "set", tones: { 2: "good" } }) }),
-		on("look").state({ c: arr(["Raj", null, "Mei", "Ana"], { label: "set", tones: { 2: "good" }, note: "1 look" }) }),
+			.state({ b: vars({ checks: "10,000" }) }),
+		on("hours").state({ b: vars({ checks: "10,000", time: "2 h 46 min" }) }),
+		on("grows").state({
+			a: names(
+				{ ptr: { i: 3 }, trail: { i: [0, 1, 2] }, tones: { 0: "dim", 1: "dim", 2: "dim", 3: "good" } },
+				"#20,000",
+			),
+			b: vars({ checks: "20,000", time: "5 h 33 min" }, { prev: { checks: "10,000", time: "2 h 46 min" } }),
+		}),
+		on("O(n)").state({
+			a: names({ tones: { 0: "dim", 1: "dim", 2: "dim", 3: "good" }, note: "O(n)" }, "#20,000"),
+		}),
+		on("HashSet").state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 0 }) }),
+		on("hash")
+			.after("called")
+			.state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 1 }) }),
+		on("look").state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 2 }) }),
+		on("place").state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 2, note: "1 check" }) }),
+		on("O(1)").state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 2, note: "O(1) average" }) }),
 	]),
 })
 

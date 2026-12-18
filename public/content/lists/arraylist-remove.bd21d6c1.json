@@ -1,509 +1,595 @@
 {
 	"id": "arraylist-remove",
-	"text": "Now let's take items out. Removing has one famous trap. Your list is [7, 5, 1, 9]. You want the 1 gone, so you call remove(1). You'd expect [7, 5, 9]. But you get [7, 1, 9]. The 5 vanished. Why? A plain int means an index, a spot number. Index 1 holds the 5. Everything after it shifts left to close the gap. To remove by value, pass an object instead: Integer.valueOf(1). Now the 1 goes and the 5 stays. Either way, every item after the gap shifts. That's O(n). Remove from the end, and nothing shifts.",
+	"text": "We've used get and set. Now let's remove. With numbers, remove hides a trap, so we switch from names to numbers. Let's say 4 students take a quiz, scoring [9, 7, 1, 9]. The one with 1 quits, so that mark must go. The teacher calls remove(1). What's left? Most people expect [9, 7, 9]. We get [9, 1, 9]. A plain number means a position, so the 7 at index 1 is gone. To remove the value 1, pass an object with remove(Integer.valueOf(1)). That removes the 1, and the last 9 slides left to fill its gap. Let's say we remove the first of 1,000 marks. Then 999 slide, so removing anywhere but the end is O(n).",
 	"code": "",
-	"contentHash": "f166ebd46a3352db",
+	"contentHash": "64b76d1881543f45",
 	"wordTimings": [
 		{
-			"word": "Now",
+			"word": "We've",
 			"start": 0,
-			"end": 0.253
+			"end": 0.271
 		},
 		{
-			"word": "let's",
-			"start": 0.253,
-			"end": 0.551
-		},
-		{
-			"word": "take",
-			"start": 0.551,
-			"end": 0.85
-		},
-		{
-			"word": "items",
-			"start": 0.85,
-			"end": 1.241
-		},
-		{
-			"word": "out.",
-			"start": 1.241,
-			"end": 1.493
-		},
-		{
-			"word": "Removing",
-			"start": 1.813,
-			"end": 2.353
-		},
-		{
-			"word": "has",
-			"start": 2.353,
-			"end": 2.636
-		},
-		{
-			"word": "one",
-			"start": 2.636,
-			"end": 2.919
-		},
-		{
-			"word": "famous",
-			"start": 2.919,
-			"end": 3.356
-		},
-		{
-			"word": "trap.",
-			"start": 3.356,
-			"end": 3.691
-		},
-		{
-			"word": "Your",
-			"start": 4.341,
-			"end": 4.603,
-			"paragraphBreak": true
-		},
-		{
-			"word": "list",
-			"start": 4.603,
-			"end": 4.982
-		},
-		{
-			"word": "is",
-			"start": 4.982,
-			"end": 5.186
-		},
-		{
-			"word": "[7, 5, 1, 9].",
-			"start": 5.186,
-			"end": 6.439,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "You",
-			"start": 6.439,
-			"end": 6.701
-		},
-		{
-			"word": "want",
-			"start": 6.701,
-			"end": 7.08
-		},
-		{
-			"word": "the",
-			"start": 7.08,
-			"end": 7.284
-		},
-		{
-			"word": "1",
-			"start": 7.284,
-			"end": 7.605,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "gone,",
-			"start": 7.605,
-			"end": 7.926
-		},
-		{
-			"word": "so",
-			"start": 8.159,
-			"end": 8.479
-		},
-		{
-			"word": "you",
-			"start": 8.479,
-			"end": 8.742
-		},
-		{
-			"word": "call",
-			"start": 8.742,
-			"end": 9.121
-		},
-		{
-			"word": "remove(1).",
-			"start": 9.121,
-			"end": 9.849,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "You'd",
-			"start": 9.849,
-			"end": 10.17
-		},
-		{
-			"word": "expect",
-			"start": 10.17,
-			"end": 10.724
-		},
-		{
-			"word": "[7, 5, 9].",
-			"start": 10.724,
-			"end": 11.744,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "But",
-			"start": 11.744,
-			"end": 12.064
-		},
-		{
-			"word": "you",
-			"start": 12.064,
-			"end": 12.327
+			"word": "used",
+			"start": 0.271,
+			"end": 0.64
 		},
 		{
 			"word": "get",
-			"start": 12.327,
-			"end": 12.647
+			"start": 0.64,
+			"end": 0.91,
+			"style": {
+				"code": true
+			}
 		},
 		{
-			"word": "[7, 1, 9].",
-			"start": 12.647,
-			"end": 13.609,
+			"word": "and",
+			"start": 0.91,
+			"end": 1.132
+		},
+		{
+			"word": "set.",
+			"start": 1.132,
+			"end": 1.402,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "Now",
+			"start": 1.402,
+			"end": 1.673
+		},
+		{
+			"word": "let's",
+			"start": 1.673,
+			"end": 1.992
+		},
+		{
+			"word": "remove.",
+			"start": 1.992,
+			"end": 2.411
+		},
+		{
+			"word": "With",
+			"start": 2.731,
+			"end": 2.921
+		},
+		{
+			"word": "numbers,",
+			"start": 2.921,
+			"end": 3.279
+		},
+		{
+			"word": "remove",
+			"start": 3.448,
+			"end": 3.807,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "hides",
+			"start": 3.807,
+			"end": 4.123
+		},
+		{
+			"word": "a",
+			"start": 4.123,
+			"end": 4.313
+		},
+		{
+			"word": "trap,",
+			"start": 4.313,
+			"end": 4.587
+		},
+		{
+			"word": "so",
+			"start": 4.756,
+			"end": 4.988
+		},
+		{
+			"word": "we",
+			"start": 4.988,
+			"end": 5.178
+		},
+		{
+			"word": "switch",
+			"start": 5.178,
+			"end": 5.495
+		},
+		{
+			"word": "from",
+			"start": 5.495,
+			"end": 5.727
+		},
+		{
+			"word": "names",
+			"start": 5.727,
+			"end": 6.043
+		},
+		{
+			"word": "to",
+			"start": 6.043,
+			"end": 6.233
+		},
+		{
+			"word": "numbers.",
+			"start": 6.233,
+			"end": 6.592
+		},
+		{
+			"word": "Let's",
+			"start": 7.242,
+			"end": 7.562,
+			"paragraphBreak": true
+		},
+		{
+			"word": "say",
+			"start": 7.562,
+			"end": 7.832
+		},
+		{
+			"word": "4",
+			"start": 7.832,
+			"end": 8.152
+		},
+		{
+			"word": "students",
+			"start": 8.152,
+			"end": 8.718
+		},
+		{
+			"word": "take",
+			"start": 8.718,
+			"end": 9.038
+		},
+		{
+			"word": "a",
+			"start": 9.038,
+			"end": 9.26
+		},
+		{
+			"word": "quiz,",
+			"start": 9.26,
+			"end": 9.579
+		},
+		{
+			"word": "scoring",
+			"start": 9.776,
+			"end": 10.244
+		},
+		{
+			"word": "[9, 7, 1, 9].",
+			"start": 10.244,
+			"end": 11.302,
 			"style": {
 				"code": true
 			}
 		},
 		{
 			"word": "The",
-			"start": 13.609,
-			"end": 13.813
+			"start": 11.302,
+			"end": 11.474
 		},
 		{
-			"word": "5",
-			"start": 13.813,
-			"end": 14.192,
-			"style": {
-				"code": true
-			}
+			"word": "one",
+			"start": 11.474,
+			"end": 11.745
 		},
 		{
-			"word": "vanished.",
-			"start": 14.192,
-			"end": 14.687
-		},
-		{
-			"word": "Why?",
-			"start": 15.337,
-			"end": 16.02,
-			"paragraphBreak": true
-		},
-		{
-			"word": "A",
-			"start": 16.34,
-			"end": 16.53
-		},
-		{
-			"word": "plain",
-			"start": 16.53,
-			"end": 16.848
-		},
-		{
-			"word": "int",
-			"start": 16.848,
-			"end": 17.08,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "means",
-			"start": 17.08,
-			"end": 17.398
-		},
-		{
-			"word": "an",
-			"start": 17.398,
-			"end": 17.546
-		},
-		{
-			"word": "index,",
-			"start": 17.546,
-			"end": 17.906,
-			"style": {
-				"bold": true
-			}
-		},
-		{
-			"word": "a",
-			"start": 18.075,
-			"end": 18.265
-		},
-		{
-			"word": "spot",
-			"start": 18.265,
-			"end": 18.583
-		},
-		{
-			"word": "number.",
-			"start": 18.583,
-			"end": 18.9
-		},
-		{
-			"word": "Index",
-			"start": 19.22,
-			"end": 19.673
+			"word": "with",
+			"start": 11.745,
+			"end": 11.966
 		},
 		{
 			"word": "1",
-			"start": 19.673,
-			"end": 19.967,
+			"start": 11.966,
+			"end": 12.237
+		},
+		{
+			"word": "quits,",
+			"start": 12.237,
+			"end": 12.606
+		},
+		{
+			"word": "so",
+			"start": 12.802,
+			"end": 13.073
+		},
+		{
+			"word": "that",
+			"start": 13.073,
+			"end": 13.344
+		},
+		{
+			"word": "mark",
+			"start": 13.344,
+			"end": 13.713
+		},
+		{
+			"word": "must",
+			"start": 13.713,
+			"end": 14.033
+		},
+		{
+			"word": "go.",
+			"start": 14.033,
+			"end": 14.303
+		},
+		{
+			"word": "The",
+			"start": 14.953,
+			"end": 15.142,
+			"paragraphBreak": true
+		},
+		{
+			"word": "teacher",
+			"start": 15.142,
+			"end": 15.602
+		},
+		{
+			"word": "calls",
+			"start": 15.602,
+			"end": 16.007
+		},
+		{
+			"word": "remove(1).",
+			"start": 16.007,
+			"end": 16.683,
 			"style": {
 				"code": true
 			}
 		},
 		{
-			"word": "holds",
-			"start": 19.967,
-			"end": 20.42
+			"word": "What's",
+			"start": 16.683,
+			"end": 17.034
 		},
 		{
-			"word": "the",
-			"start": 20.42,
-			"end": 20.607
+			"word": "left?",
+			"start": 17.034,
+			"end": 17.385
 		},
 		{
-			"word": "5.",
-			"start": 20.607,
-			"end": 20.953,
+			"word": "Most",
+			"start": 18.035,
+			"end": 18.451,
+			"paragraphBreak": true
+		},
+		{
+			"word": "people",
+			"start": 18.451,
+			"end": 18.923
+		},
+		{
+			"word": "expect",
+			"start": 18.923,
+			"end": 19.45
+		},
+		{
+			"word": "[9, 7, 9].",
+			"start": 19.45,
+			"end": 20.421,
 			"style": {
 				"code": true
 			}
 		},
 		{
-			"word": "Everything",
-			"start": 20.953,
-			"end": 21.513
+			"word": "We",
+			"start": 20.421,
+			"end": 20.671
 		},
 		{
-			"word": "after",
-			"start": 21.513,
-			"end": 21.86
+			"word": "get",
+			"start": 20.671,
+			"end": 20.976
 		},
 		{
-			"word": "it",
-			"start": 21.86,
-			"end": 22.047
+			"word": "[9, 1, 9].",
+			"start": 20.976,
+			"end": 21.836,
+			"style": {
+				"code": true
+			}
 		},
 		{
-			"word": "shifts",
-			"start": 22.047,
-			"end": 22.447
+			"word": "A",
+			"start": 21.836,
+			"end": 22.085
 		},
 		{
-			"word": "left",
-			"start": 22.447,
-			"end": 22.793
+			"word": "plain",
+			"start": 22.085,
+			"end": 22.501
 		},
 		{
-			"word": "to",
-			"start": 22.793,
-			"end": 23.033
+			"word": "number",
+			"start": 22.501,
+			"end": 22.918
 		},
 		{
-			"word": "close",
-			"start": 23.033,
-			"end": 23.433
+			"word": "means",
+			"start": 22.918,
+			"end": 23.334
+		},
+		{
+			"word": "a",
+			"start": 23.334,
+			"end": 23.583
+		},
+		{
+			"word": "position,",
+			"start": 23.583,
+			"end": 24.11
+		},
+		{
+			"word": "so",
+			"start": 24.332,
+			"end": 24.637
 		},
 		{
 			"word": "the",
-			"start": 23.433,
-			"end": 23.62
+			"start": 24.637,
+			"end": 24.832
 		},
 		{
-			"word": "gap.",
-			"start": 23.62,
-			"end": 23.913
+			"word": "7",
+			"start": 24.832,
+			"end": 25.248
+		},
+		{
+			"word": "at",
+			"start": 25.248,
+			"end": 25.442
+		},
+		{
+			"word": "index",
+			"start": 25.442,
+			"end": 25.914
+		},
+		{
+			"word": "1",
+			"start": 25.914,
+			"end": 26.219
+		},
+		{
+			"word": "is",
+			"start": 26.219,
+			"end": 26.413
+		},
+		{
+			"word": "gone.",
+			"start": 26.413,
+			"end": 26.718
 		},
 		{
 			"word": "To",
-			"start": 24.563,
-			"end": 24.81,
+			"start": 27.368,
+			"end": 27.612,
 			"paragraphBreak": true
 		},
 		{
 			"word": "remove",
-			"start": 24.81,
-			"end": 25.276
+			"start": 27.612,
+			"end": 28.072
 		},
 		{
-			"word": "by",
-			"start": 25.276,
-			"end": 25.577
+			"word": "the",
+			"start": 28.072,
+			"end": 28.261
 		},
 		{
-			"word": "value,",
-			"start": 25.577,
-			"end": 26.043
+			"word": "value",
+			"start": 28.261,
+			"end": 28.721
+		},
+		{
+			"word": "1,",
+			"start": 28.721,
+			"end": 29.019
 		},
 		{
 			"word": "pass",
-			"start": 26.262,
-			"end": 26.564
+			"start": 29.236,
+			"end": 29.533
 		},
 		{
 			"word": "an",
-			"start": 26.564,
-			"end": 26.756
+			"start": 29.533,
+			"end": 29.723
 		},
 		{
 			"word": "object",
-			"start": 26.756,
-			"end": 27.331
+			"start": 29.723,
+			"end": 30.291
 		},
 		{
-			"word": "instead:",
-			"start": 27.331,
-			"end": 27.797
+			"word": "with",
+			"start": 30.291,
+			"end": 30.535
 		},
 		{
-			"word": "Integer.valueOf(1).",
-			"start": 28.016,
-			"end": 29.524,
+			"word": "remove(Integer.valueOf(1)).",
+			"start": 30.535,
+			"end": 32.403,
 			"style": {
 				"code": true
 			}
 		},
 		{
-			"word": "Now",
-			"start": 29.524,
-			"end": 29.825
-		},
-		{
-			"word": "the",
-			"start": 29.825,
-			"end": 30.017
-		},
-		{
-			"word": "1",
-			"start": 30.017,
-			"end": 30.319,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "goes",
-			"start": 30.319,
-			"end": 30.675
-		},
-		{
-			"word": "and",
-			"start": 30.675,
-			"end": 30.921
-		},
-		{
-			"word": "the",
-			"start": 30.921,
-			"end": 31.113
-		},
-		{
-			"word": "5",
-			"start": 31.113,
-			"end": 31.47,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "stays.",
-			"start": 31.47,
-			"end": 31.881
-		},
-		{
-			"word": "Either",
-			"start": 32.531,
-			"end": 32.842,
+			"word": "That",
+			"start": 33.053,
+			"end": 33.304,
 			"paragraphBreak": true
 		},
 		{
-			"word": "way,",
-			"start": 32.842,
-			"end": 33.105
-		},
-		{
-			"word": "every",
-			"start": 33.297,
-			"end": 33.608
-		},
-		{
-			"word": "item",
-			"start": 33.608,
-			"end": 33.968
-		},
-		{
-			"word": "after",
-			"start": 33.968,
-			"end": 34.279
+			"word": "removes",
+			"start": 33.304,
+			"end": 33.738
 		},
 		{
 			"word": "the",
-			"start": 34.279,
-			"end": 34.447
+			"start": 33.738,
+			"end": 33.898
 		},
 		{
-			"word": "gap",
-			"start": 34.447,
-			"end": 34.71
-		},
-		{
-			"word": "shifts.",
-			"start": 34.71,
-			"end": 35.069
-		},
-		{
-			"word": "That's",
-			"start": 35.389,
-			"end": 35.707
-		},
-		{
-			"word": "O(n).",
-			"start": 35.707,
-			"end": 36.17,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "Remove",
-			"start": 36.17,
-			"end": 36.585
-		},
-		{
-			"word": "from",
-			"start": 36.585,
-			"end": 36.854
-		},
-		{
-			"word": "the",
-			"start": 36.854,
-			"end": 37.024
-		},
-		{
-			"word": "end,",
-			"start": 37.024,
-			"end": 37.293
+			"word": "1,",
+			"start": 33.898,
+			"end": 34.15
 		},
 		{
 			"word": "and",
-			"start": 37.488,
-			"end": 37.708
+			"start": 34.333,
+			"end": 34.538
 		},
 		{
-			"word": "nothing",
-			"start": 37.708,
-			"end": 38.074
+			"word": "the",
+			"start": 34.538,
+			"end": 34.698
 		},
 		{
-			"word": "shifts.",
-			"start": 38.074,
-			"end": 38.44
+			"word": "last",
+			"start": 34.698,
+			"end": 34.996
+		},
+		{
+			"word": "9",
+			"start": 34.996,
+			"end": 35.293
+		},
+		{
+			"word": "slides",
+			"start": 35.293,
+			"end": 35.681
+		},
+		{
+			"word": "left",
+			"start": 35.681,
+			"end": 35.978
+		},
+		{
+			"word": "to",
+			"start": 35.978,
+			"end": 36.184
+		},
+		{
+			"word": "fill",
+			"start": 36.184,
+			"end": 36.436
+		},
+		{
+			"word": "its",
+			"start": 36.436,
+			"end": 36.641
+		},
+		{
+			"word": "gap.",
+			"start": 36.641,
+			"end": 36.893
+		},
+		{
+			"word": "Let's",
+			"start": 37.213,
+			"end": 37.466
+		},
+		{
+			"word": "say",
+			"start": 37.466,
+			"end": 37.68
+		},
+		{
+			"word": "we",
+			"start": 37.68,
+			"end": 37.855
+		},
+		{
+			"word": "remove",
+			"start": 37.855,
+			"end": 38.186
+		},
+		{
+			"word": "the",
+			"start": 38.186,
+			"end": 38.323
+		},
+		{
+			"word": "first",
+			"start": 38.323,
+			"end": 38.615
+		},
+		{
+			"word": "of",
+			"start": 38.615,
+			"end": 38.751
+		},
+		{
+			"word": "1,000",
+			"start": 38.751,
+			"end": 39.783
+		},
+		{
+			"word": "marks.",
+			"start": 39.783,
+			"end": 40.114
+		},
+		{
+			"word": "Then",
+			"start": 40.434,
+			"end": 40.71
+		},
+		{
+			"word": "999",
+			"start": 40.71,
+			"end": 42.04
+		},
+		{
+			"word": "slide,",
+			"start": 42.04,
+			"end": 42.416
+		},
+		{
+			"word": "so",
+			"start": 42.617,
+			"end": 42.893
+		},
+		{
+			"word": "removing",
+			"start": 42.893,
+			"end": 43.42
+		},
+		{
+			"word": "anywhere",
+			"start": 43.42,
+			"end": 43.897
+		},
+		{
+			"word": "but",
+			"start": 43.897,
+			"end": 44.173
+		},
+		{
+			"word": "the",
+			"start": 44.173,
+			"end": 44.348
+		},
+		{
+			"word": "end",
+			"start": 44.348,
+			"end": 44.624
+		},
+		{
+			"word": "is",
+			"start": 44.624,
+			"end": 44.8
+		},
+		{
+			"word": "O(n).",
+			"start": 44.8,
+			"end": 45.277,
+			"style": {
+				"code": true
+			}
 		}
 	],
 	"componentFlow": {
@@ -514,74 +600,77 @@
 				"at": "start"
 			},
 			{
-				"name": "list",
-				"at": "list"
+				"name": "names",
+				"at": "names"
 			},
 			{
-				"name": "1",
-				"at": "1"
+				"name": "students",
+				"at": "students"
 			},
 			{
-				"name": "[7, 5, 9]",
-				"at": "[7, 5, 9]"
+				"name": "[9, 7, 1, 9]",
+				"at": "[9, 7, 1, 9]"
 			},
 			{
-				"name": "get",
-				"at": "get"
+				"name": "quits",
+				"at": "quits"
 			},
 			{
-				"name": "index",
-				"at": "index",
-				"nth": 2
+				"name": "[9, 7, 9]",
+				"at": "[9, 7, 9]"
 			},
 			{
-				"name": "shifts",
-				"at": "shifts"
+				"name": "[9, 1, 9]",
+				"at": "[9, 1, 9]"
 			},
 			{
-				"name": "pass",
-				"at": "pass"
+				"name": "7",
+				"at": "7"
 			},
 			{
-				"name": "object",
-				"at": "object"
+				"name": "gone",
+				"at": "gone"
 			},
 			{
-				"name": "goes",
-				"at": "goes"
+				"name": "value",
+				"at": "value"
 			},
 			{
-				"name": "stays",
-				"at": "stays"
+				"name": "removes",
+				"at": "removes"
 			},
 			{
-				"name": "shifts",
-				"at": "shifts",
-				"nth": 2
+				"name": "slides",
+				"at": "slides"
+			},
+			{
+				"name": "1,000",
+				"at": "1,000"
+			},
+			{
+				"name": "999",
+				"at": "999"
+			},
+			{
+				"name": "O(n)",
+				"at": "O(n)"
 			}
 		],
 		"snapshots": [
 			{
 				"state": {
-					"a": null,
-					"b": null,
-					"c": null
-				}
-			},
-			{
-				"state": {
 					"a": {
 						"kind": "array",
 						"cells": [
-							7,
-							5,
-							1,
-							9
+							"Ana",
+							"Bo",
+							"Mei"
 						],
-						"label": "nums"
+						"label": "signups"
 					},
 					"b": null,
-					"c": null
+					"c": null,
+					"d": null
 				}
 			},
 			{
@@ -589,51 +678,154 @@
 					"a": {
 						"kind": "array",
 						"cells": [
-							7,
-							5,
-							1,
-							9
+							"Ana",
+							"Bo",
+							"Mei"
 						],
-						"label": "nums",
+						"label": "signups",
 						"tones": {
-							"2": "on"
+							"0": "dim",
+							"1": "dim",
+							"2": "dim"
 						}
 					},
 					"b": null,
-					"c": null
+					"c": null,
+					"d": null
 				}
 			},
 			{
 				"state": {
-					"a": {
+					"a": null,
+					"b": {
 						"kind": "array",
 						"cells": [
-							7,
-							5,
-							1,
-							9
+							null,
+							null,
+							null,
+							null
 						],
-						"label": "nums",
-						"tones": {
-							"2": "on"
-						},
-						"note": "want [7, 5, 9]"
+						"label": "marks"
 					},
-					"b": null,
-					"c": null
+					"c": null,
+					"d": null
 				}
 			},
 			{
 				"state": {
-					"a": {
+					"a": null,
+					"b": {
 						"kind": "array",
 						"cells": [
+							9,
 							7,
-							5,
 							1,
 							9
 						],
-						"label": "nums",
+						"label": "marks"
+					},
+					"c": null,
+					"d": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
+						"kind": "array",
+						"cells": [
+							9,
+							7,
+							1,
+							9
+						],
+						"label": "marks",
+						"tones": {
+							"2": "warn"
+						}
+					},
+					"c": null,
+					"d": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
+						"kind": "array",
+						"cells": [
+							9,
+							7,
+							1,
+							9
+						],
+						"label": "marks",
+						"tones": {
+							"2": "warn"
+						}
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							9,
+							7,
+							9
+						],
+						"label": "guess",
+						"tones": {
+							"0": "dim",
+							"1": "dim",
+							"2": "dim"
+						}
+					},
+					"d": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
+						"kind": "array",
+						"cells": [
+							9,
+							7,
+							1,
+							9
+						],
+						"label": "marks",
+						"tones": {
+							"1": "bad"
+						}
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							9,
+							7,
+							9
+						],
+						"label": "guess",
+						"tones": {
+							"0": "dim",
+							"1": "dim",
+							"2": "dim"
+						}
+					},
+					"d": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
+						"kind": "array",
+						"cells": [
+							9,
+							7,
+							1,
+							9
+						],
+						"label": "marks",
 						"tones": {
 							"1": "bad"
 						},
@@ -641,122 +833,89 @@
 							1
 						]
 					},
-					"b": null,
-					"c": null
+					"c": {
+						"kind": "array",
+						"cells": [
+							9,
+							7,
+							9
+						],
+						"label": "guess",
+						"tones": {
+							"0": "dim",
+							"1": "dim",
+							"2": "dim"
+						}
+					},
+					"d": null
 				}
 			},
 			{
 				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							7,
-							5,
-							1,
-							9
-						],
-						"label": "nums",
-						"tones": {
-							"1": "bad"
-						},
-						"crossed": [
-							1
-						],
-						"ptr": {
-							"index 1": 1
-						}
-					},
-					"b": null,
-					"c": null
-				}
-			},
-			{
-				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							7,
-							5,
-							1,
-							9
-						],
-						"label": "nums",
-						"tones": {
-							"1": "bad"
-						},
-						"crossed": [
-							1
-						],
-						"ptr": {
-							"index 1": 1
-						}
-					},
+					"a": null,
 					"b": {
 						"kind": "array",
 						"cells": [
-							7,
+							9,
 							1,
 							9
 						],
-						"label": "after",
+						"label": "marks",
 						"tones": {
-							"1": "warn",
-							"2": "warn"
+							"1": "on",
+							"2": "on"
 						},
-						"note": "shifted left"
+						"note": "slid left"
 					},
-					"c": null
-				}
-			},
-			{
-				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							7,
-							5,
-							1,
-							9
-						],
-						"label": "nums"
-					},
-					"b": null,
-					"c": null
-				}
-			},
-			{
-				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							7,
-							5,
-							1,
-							9
-						],
-						"label": "nums"
-					},
-					"b": null,
 					"c": {
-						"kind": "compare",
-						"bad": "remove(int)",
-						"good": "remove(Object)",
-						"badNote": "by index",
-						"goodNote": "by value"
-					}
+						"kind": "array",
+						"cells": [
+							9,
+							7,
+							9
+						],
+						"label": "guess",
+						"tones": {
+							"0": "dim",
+							"1": "dim",
+							"2": "dim"
+						}
+					},
+					"d": null
 				}
 			},
 			{
 				"state": {
-					"a": {
+					"a": null,
+					"b": {
 						"kind": "array",
 						"cells": [
+							9,
 							7,
-							5,
 							1,
 							9
 						],
-						"label": "nums",
+						"label": "marks",
+						"tones": {
+							"2": "warn"
+						}
+					},
+					"c": null,
+					"d": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
+						"kind": "array",
+						"cells": [
+							9,
+							7,
+							1,
+							9
+						],
+						"label": "marks",
 						"tones": {
 							"2": "bad"
 						},
@@ -764,92 +923,131 @@
 							2
 						]
 					},
-					"b": null,
-					"c": {
-						"kind": "compare",
-						"bad": "remove(int)",
-						"good": "remove(Object)",
-						"badNote": "by index",
-						"goodNote": "by value"
+					"c": null,
+					"d": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
+						"kind": "array",
+						"cells": [
+							9,
+							7,
+							9
+						],
+						"label": "marks",
+						"tones": {
+							"2": "on"
+						},
+						"note": "slid left"
+					},
+					"c": null,
+					"d": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
+						"kind": "array",
+						"cells": [
+							9,
+							7,
+							9
+						],
+						"label": "marks",
+						"tones": {
+							"2": "on"
+						},
+						"note": "slid left"
+					},
+					"c": null,
+					"d": {
+						"kind": "array",
+						"cells": [
+							8,
+							6,
+							9,
+							"…",
+							7
+						],
+						"label": "1,000",
+						"indices": false,
+						"tones": {
+							"0": "bad"
+						},
+						"crossed": [
+							0
+						]
 					}
 				}
 			},
 			{
 				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							7,
-							5,
-							1,
-							9
-						],
-						"label": "nums",
-						"tones": {
-							"1": "good"
-						},
-						"crossed": [
-							2
-						]
-					},
+					"a": null,
 					"b": {
 						"kind": "array",
 						"cells": [
+							9,
 							7,
-							5,
 							9
 						],
-						"label": "after",
+						"label": "marks",
 						"tones": {
-							"2": "warn"
-						}
+							"2": "on"
+						},
+						"note": "slid left"
 					},
-					"c": {
-						"kind": "compare",
-						"bad": "remove(int)",
-						"good": "remove(Object)",
-						"badNote": "by index",
-						"goodNote": "by value"
+					"c": null,
+					"d": {
+						"kind": "array",
+						"cells": [
+							6,
+							9,
+							"…",
+							7
+						],
+						"label": "1,000",
+						"indices": false,
+						"tones": {
+							"0": "on",
+							"1": "on",
+							"3": "on"
+						},
+						"note": "999 slid"
 					}
 				}
 			},
 			{
 				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							7,
-							5,
-							1,
-							9
-						],
-						"label": "nums",
-						"tones": {
-							"1": "good"
-						},
-						"crossed": [
-							2
-						]
-					},
+					"a": null,
 					"b": {
 						"kind": "array",
 						"cells": [
+							9,
 							7,
-							5,
 							9
 						],
-						"label": "after",
+						"label": "marks",
 						"tones": {
-							"2": "warn"
+							"2": "on"
 						},
-						"note": "O(n) shifts"
+						"note": "slid left"
 					},
-					"c": {
-						"kind": "compare",
-						"bad": "remove(int)",
-						"good": "remove(Object)",
-						"badNote": "by index",
-						"goodNote": "by value"
+					"c": null,
+					"d": {
+						"kind": "array",
+						"cells": [
+							6,
+							9,
+							"…",
+							7
+						],
+						"label": "1,000",
+						"indices": false,
+						"note": "O(n)"
 					}
 				}
 			}
@@ -858,7 +1056,7 @@
 	"slideshowData": {
 		"template": {
 			"lines": {
-				"nums": {
+				"decl": {
 					"parts": {
 						"p0": {
 							"tokens": [
@@ -888,7 +1086,7 @@
 									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
 								},
 								{
-									"text": "nums",
+									"text": "marks",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
 								},
@@ -901,22 +1099,9 @@
 									"text": "=",
 									"type": "default",
 									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
-								}
-							],
-							"animateEntry": false,
-							"crossfade": false
-						}
-					},
-					"partOrder": [
-						"p0"
-					]
-				},
-				"nums2": {
-					"parts": {
-						"p0": {
-							"tokens": [
+								},
 								{
-									"text": "    ",
+									"text": " ",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
@@ -939,6 +1124,24 @@
 									"text": "<>(",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"decl2": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
 								{
 									"text": "List",
@@ -961,7 +1164,7 @@
 									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
 								},
 								{
-									"text": "7",
+									"text": "9",
 									"type": "default",
 									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
 								},
@@ -976,7 +1179,7 @@
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
 								{
-									"text": "5",
+									"text": "7",
 									"type": "default",
 									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
 								},
@@ -1016,7 +1219,12 @@
 									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
 								},
 								{
-									"text": ");",
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ";",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
 								}
@@ -1034,7 +1242,7 @@
 						"p0": {
 							"tokens": [
 								{
-									"text": "nums",
+									"text": "marks",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
 								},
@@ -1132,7 +1340,7 @@
 						"p1"
 					]
 				},
-				"p1": {
+				"print": {
 					"parts": {
 						"p0": {
 							"tokens": [
@@ -1157,7 +1365,7 @@
 									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
 								},
 								{
-									"text": "nums",
+									"text": "marks",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
@@ -1175,6 +1383,18 @@
 							"animateEntry": false,
 							"crossfade": false
 						},
+						"q:shown/0": {
+							"tokens": [
+								{
+									"text": "?",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false,
+							"inline": "output"
+						},
 						"o1:shown/0": {
 							"tokens": [
 								{
@@ -1183,7 +1403,7 @@
 									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
 								},
 								{
-									"text": "7",
+									"text": "9",
 									"type": "default",
 									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
 								},
@@ -1223,7 +1443,7 @@
 									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
 								}
 							],
-							"animateEntry": false,
+							"animateEntry": true,
 							"crossfade": false,
 							"inline": "output"
 						},
@@ -1235,7 +1455,7 @@
 									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
 								},
 								{
-									"text": "7",
+									"text": "9",
 									"type": "default",
 									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
 								},
@@ -1250,7 +1470,7 @@
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
 								{
-									"text": "5",
+									"text": "7",
 									"type": "default",
 									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
 								},
@@ -1282,31 +1502,9 @@
 					},
 					"partOrder": [
 						"p0",
+						"q:shown/0",
 						"o1:shown/0",
 						"o2:shown/0"
-					]
-				},
-				"cost": {
-					"parts": {
-						"p0": {
-							"tokens": [
-								{
-									"text": "//",
-									"type": "default",
-									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#989FB1"
-								},
-								{
-									"text": " O(n): items after the gap shift",
-									"type": "default",
-									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#939DBB"
-								}
-							],
-							"animateEntry": false,
-							"crossfade": false
-						}
-					},
-					"partOrder": [
-						"p0"
 					]
 				}
 			}
@@ -1325,17 +1523,17 @@
 			{
 				"id": 1,
 				"lineOrder": [
-					"nums",
-					"nums2"
+					"decl",
+					"decl2"
 				],
 				"state": {
-					"nums": {
+					"decl": {
 						"parts": {
 							"p0": true
 						},
 						"entering": true
 					},
-					"nums2": {
+					"decl2": {
 						"parts": {
 							"p0": true
 						},
@@ -1351,18 +1549,18 @@
 			{
 				"id": 2,
 				"lineOrder": [
-					"nums",
-					"nums2",
+					"decl",
+					"decl2",
 					"rm"
 				],
 				"state": {
-					"nums": {
+					"decl": {
 						"parts": {
 							"p0": true
 						},
 						"dimmed": true
 					},
-					"nums2": {
+					"decl2": {
 						"parts": {
 							"p0": true
 						},
@@ -1381,30 +1579,24 @@
 				"glows": [],
 				"squiggles": [],
 				"brightRanges": [],
-				"cursor": {
-					"lineIndex": 2,
-					"charOffset": 5,
-					"textLength": 9,
-					"type": "hand"
-				},
 				"bursts": []
 			},
 			{
 				"id": 3,
 				"lineOrder": [
-					"nums",
-					"nums2",
+					"decl",
+					"decl2",
 					"rm",
-					"p1"
+					"print"
 				],
 				"state": {
-					"nums": {
+					"decl": {
 						"parts": {
 							"p0": true
 						},
 						"dimmed": true
 					},
-					"nums2": {
+					"decl2": {
 						"parts": {
 							"p0": true
 						},
@@ -1418,13 +1610,55 @@
 						},
 						"dimmed": true
 					},
-					"p1": {
+					"print": {
 						"parts": {
 							"p0": true,
-							"o1:shown/0": true,
+							"q:shown/0": true,
+							"o1:shown/0": false,
 							"o2:shown/0": false
 						},
 						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"decl",
+					"decl2",
+					"rm",
+					"print"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"decl2": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"rm": {
+						"parts": {
+							"p0": true,
+							"call:*/0": "1",
+							"p1": true
+						}
+					},
+					"print": {
+						"parts": {
+							"p0": true,
+							"q:shown/0": false,
+							"o1:shown/0": true,
+							"o2:shown/0": false
+						}
 					}
 				},
 				"marks": [],
@@ -1435,68 +1669,21 @@
 				"sound": "derp"
 			},
 			{
-				"id": 4,
-				"lineOrder": [
-					"nums",
-					"nums2",
-					"rm",
-					"p1"
-				],
-				"state": {
-					"nums": {
-						"parts": {
-							"p0": true
-						}
-					},
-					"nums2": {
-						"parts": {
-							"p0": true
-						}
-					},
-					"rm": {
-						"parts": {
-							"p0": true,
-							"call:*/0": "1",
-							"p1": true
-						}
-					},
-					"p1": {
-						"parts": {
-							"p0": true,
-							"o1:shown/0": true,
-							"o2:shown/0": false
-						}
-					}
-				},
-				"marks": [],
-				"glows": [],
-				"squiggles": [
-					{
-						"lineIndex": 2,
-						"start": 5,
-						"end": 14,
-						"color": "red"
-					}
-				],
-				"brightRanges": [],
-				"bursts": []
-			},
-			{
 				"id": 5,
 				"lineOrder": [
-					"nums",
-					"nums2",
+					"decl",
+					"decl2",
 					"rm",
-					"p1"
+					"print"
 				],
 				"state": {
-					"nums": {
+					"decl": {
 						"parts": {
 							"p0": true
 						},
 						"dimmed": true
 					},
-					"nums2": {
+					"decl2": {
 						"parts": {
 							"p0": true
 						},
@@ -1509,9 +1696,10 @@
 							"p1": true
 						}
 					},
-					"p1": {
+					"print": {
 						"parts": {
 							"p0": true,
+							"q:shown/0": false,
 							"o1:shown/0": false,
 							"o2:shown/0": false
 						},
@@ -1524,7 +1712,7 @@
 				"brightRanges": [],
 				"cursor": {
 					"lineIndex": 2,
-					"charOffset": 12,
+					"charOffset": 13,
 					"textLength": 18,
 					"type": "hand"
 				},
@@ -1534,19 +1722,19 @@
 			{
 				"id": 6,
 				"lineOrder": [
-					"nums",
-					"nums2",
+					"decl",
+					"decl2",
 					"rm",
-					"p1"
+					"print"
 				],
 				"state": {
-					"nums": {
+					"decl": {
 						"parts": {
 							"p0": true
 						},
 						"dimmed": true
 					},
-					"nums2": {
+					"decl2": {
 						"parts": {
 							"p0": true
 						},
@@ -1560,9 +1748,10 @@
 						},
 						"dimmed": true
 					},
-					"p1": {
+					"print": {
 						"parts": {
 							"p0": true,
+							"q:shown/0": false,
 							"o1:shown/0": false,
 							"o2:shown/0": true
 						}
@@ -1573,35 +1762,28 @@
 				"squiggles": [],
 				"brightRanges": [],
 				"bursts": [],
-				"sound": "success"
+				"sound": "pop"
 			},
 			{
 				"id": 7,
 				"lineOrder": [
-					"nums",
-					"nums2",
-					"cost",
+					"decl",
+					"decl2",
 					"rm",
-					"p1"
+					"print"
 				],
 				"state": {
-					"nums": {
+					"decl": {
 						"parts": {
 							"p0": true
 						},
 						"dimmed": true
 					},
-					"nums2": {
+					"decl2": {
 						"parts": {
 							"p0": true
 						},
 						"dimmed": true
-					},
-					"cost": {
-						"parts": {
-							"p0": true
-						},
-						"entering": true
 					},
 					"rm": {
 						"parts": {
@@ -1610,9 +1792,10 @@
 							"p1": true
 						}
 					},
-					"p1": {
+					"print": {
 						"parts": {
 							"p0": true,
+							"q:shown/0": false,
 							"o1:shown/0": false,
 							"o2:shown/0": true
 						},
@@ -1623,7 +1806,8 @@
 				"glows": [],
 				"squiggles": [],
 				"brightRanges": [],
-				"bursts": []
+				"bursts": [],
+				"sound": "success"
 			}
 		]
 	},
@@ -1633,66 +1817,69 @@
 			"at": "start"
 		},
 		{
-			"name": "list",
-			"at": "list"
+			"name": "[9, 7, 1, 9]",
+			"at": "[9, 7, 1, 9]"
 		},
 		{
 			"name": "remove(1)",
 			"at": "remove(1)"
 		},
 		{
-			"name": "get",
-			"at": "get"
+			"name": "left",
+			"at": "left"
 		},
 		{
-			"name": "vanished",
-			"at": "vanished"
+			"name": "[9, 1, 9]",
+			"at": "[9, 1, 9]"
 		},
 		{
-			"name": "pass",
-			"at": "pass"
+			"name": "remove(Integer.valueOf(1))",
+			"at": "remove(Integer.valueOf(1))"
 		},
 		{
-			"name": "stays",
-			"at": "stays"
+			"name": "slides",
+			"at": "slides"
 		},
 		{
-			"name": "Either",
-			"at": "Either"
+			"name": "O(n)",
+			"at": "O(n)"
 		}
 	],
 	"stepTimes": [
 		0,
-		4.452999999999999,
-		8.971,
-		12.177,
-		14.042,
-		26.112000000000002,
-		31.32,
-		32.381
+		10.094,
+		15.857000000000001,
+		16.884,
+		20.826,
+		30.385,
+		35.143,
+		44.65
 	],
 	"componentStepTimes": [
 		0,
-		4.452999999999999,
-		7.1339999999999995,
-		10.574,
-		12.177,
-		19.07,
-		21.897000000000002,
-		26.112000000000002,
-		26.606,
-		30.169,
-		31.32,
-		34.56
+		5.577,
+		8.001999999999999,
+		10.094,
+		12.087,
+		19.3,
+		20.826,
+		24.682000000000002,
+		26.263,
+		28.111,
+		33.154,
+		35.143,
+		38.601,
+		40.56,
+		44.65
 	],
 	"_debug": {
 		"timingsStatus": "matched",
-		"dslWordCount": 91
+		"dslWordCount": 111
 	},
 	"groupId": "lists-arraylist",
 	"groupTitle": "ArrayList and LinkedList",
 	"isFirstInGroup": false,
-	"audioFile": "arraylist-remove.73078d91.webm",
+	"audioFile": "arraylist-remove.bfb296b9.webm",
 	"since": {
 		"version": 9,
 		"feature": "List.of",
