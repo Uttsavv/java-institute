@@ -1,6 +1,49 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import type { Tone } from "@/components/narrated/DsaDiagram"
+import { arr, chapter, diagram, grid, group, kv, line, on, output, section, slot, stack } from "@/lib/content"
 
 // Not in the book: added for DSA practice. Lesson text and examples are original.
+
+const E4 = [null, null, null, null]
+const E6 = [null, null, null, null, null, null]
+const LCS0 = [
+	[0, 0, 0, 0, 0, 0],
+	[0, null, null, null, null, null],
+	[0, null, null, null, null, null],
+	[0, null, null, null, null, null],
+]
+const LCS1 = [
+	[0, 0, 0, 0, 0, 0],
+	[0, 1, 1, 1, 1, 1],
+	[0, 1, 1, null, null, null],
+	[0, null, null, null, null, null],
+]
+const LCS2 = [
+	[0, 0, 0, 0, 0, 0],
+	[0, 1, 1, 1, 1, 1],
+	[0, 1, 1, 2, null, null],
+	[0, null, null, null, null, null],
+]
+const LCS3 = [
+	[0, 0, 0, 0, 0, 0],
+	[0, 1, 1, 1, 1, 1],
+	[0, 1, 1, 2, 2, null],
+	[0, null, null, null, null, null],
+]
+const LCS_END = [
+	[0, 0, 0, 0, 0, 0],
+	[0, 1, 1, 1, 1, 1],
+	[0, 1, 1, 2, 2, 2],
+	[0, 1, 1, 2, 2, 3],
+]
+const ITEMS = (tones: Record<string, Tone> = {}) =>
+	kv(
+		[
+			["1kg", 15],
+			["3kg", 20],
+			["4kg", 30],
+		],
+		{ label: "items", tones },
+	)
 
 const whatIsDp = section("what-is-dp", {
 	transcript: `
@@ -35,6 +78,21 @@ const whatIsDp = section("what-is-dp", {
 			on("Dynamic").focus.all(),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("with").state({ a: arr([0, 1], { label: "fib" }) }),
+		on("added").state({ a: arr([0, 1, 1, 2, 3, 5], { label: "fib", tones: { 3: "pick", 4: "pick", 5: "good" } }) }),
+		on("asks").state({ a: arr([0, 1, 1, 2, 3, 5], { label: "fib", tones: { 5: "on", 3: "bad" } }) }),
+		on("does").state({
+			a: arr([0, 1, 1, 2, 3, 5], { label: "fib", tones: { 4: "on", 3: "bad" }, note: "fib(3) twice" }),
+		}),
+		on("remember").state({
+			a: arr([0, 1, 1, 2, 3, 5], {
+				label: "fib",
+				tones: { 0: "good", 1: "good", 2: "good", 3: "good", 4: "good", 5: "good" },
+				note: "each once",
+			}),
+		}),
+	]),
 })
 
 const memoization = section("memoization", {
@@ -72,6 +130,17 @@ const memoization = section("memoization", {
 			on("memoization").focus.all(),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("memo")
+			.nth(1)
+			.state({ a: arr([0, 0, 0, 0, 0, 0], { label: "memo", ghosts: 1 }) }),
+		on("Check")
+			.nth(2)
+			.state({ a: arr([0, 0, 0, 0, 0, 0], { label: "memo", ghosts: 1, ptr: { n: 5 }, tones: { 5: "on" } }) }),
+		on("write")
+			.nth(1)
+			.state({ a: arr([0, 0, 1, 2, 3, 5], { label: "memo", ghosts: 1, ptr: { n: 5 }, tones: { 5: "good" } }) }),
+	]),
 })
 
 const tabulation = section("tabulation", {
@@ -106,6 +175,27 @@ const tabulation = section("tabulation", {
 			on("tabulation").focus.all(),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("table").state({ a: arr([0, 0, 0, 0, 0, 0], { label: "ways" }) }),
+		on("Steps")
+			.nth(2)
+			.state({ a: arr([1, 1, 0, 0, 0, 0], { label: "ways", tones: { 0: "good", 1: "good" } }) }),
+		on("loop").state({
+			a: arr([1, 1, 2, 0, 0, 0], { label: "ways", ptr: { i: 2 }, tones: { 0: "pick", 1: "pick", 2: "on" } }),
+		}),
+		on("every").state({
+			a: arr([1, 1, 2, 3, 0, 0], { label: "ways", ptr: { i: 3 }, tones: { 1: "pick", 2: "pick", 3: "on" } }),
+		}),
+		on("two")
+			.nth(2)
+			.state({
+				a: arr([1, 1, 2, 3, 5, 0], { label: "ways", ptr: { i: 4 }, tones: { 2: "pick", 3: "pick", 4: "on" } }),
+			}),
+		on("Print").state({
+			a: arr([1, 1, 2, 3, 5, 8], { label: "ways", ptr: { i: 5 }, tones: { 3: "pick", 4: "pick", 5: "on" } }),
+		}),
+		on("8").state({ a: arr([1, 1, 2, 3, 5, 8], { label: "ways", tones: { 5: "good" } }) }),
+	]),
 })
 
 const rolling = section("rolling-variables", {
@@ -152,6 +242,53 @@ const rolling = section("rolling-variables", {
 			on("memory").focus.all(),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("loop").state({ a: arr([1, 1, 2, 3, 5, 8], { label: "ways" }) }),
+		on("two")
+			.nth(1)
+			.state({ a: arr([1, 1, 2, 3, 5, 8], { label: "ways", tones: { 3: "pick", 4: "pick", 5: "on" } }) }),
+		on("older").state({
+			a: arr([1, 1, 2, 3, 5, 8], {
+				label: "ways",
+				tones: { 0: "dim", 1: "dim", 2: "dim", 3: "pick", 4: "pick", 5: "on" },
+			}),
+		}),
+		on("drop").state({
+			a: null,
+			b: kv([
+				["prev", 1],
+				["cur", 1],
+			]),
+		}),
+		on("next").state({
+			b: kv(
+				[
+					["prev", 1],
+					["cur", 1],
+					["next", 2],
+				],
+				{ tones: { next: "on" } },
+			),
+		}),
+		on("slide").state({
+			b: kv(
+				[
+					["prev", 1],
+					["cur", 2],
+				],
+				{ tones: { prev: "pick", cur: "pick" } },
+			),
+		}),
+		on("8").state({
+			b: kv(
+				[
+					["prev", 5],
+					["cur", 8],
+				],
+				{ tones: { cur: "good" } },
+			),
+		}),
+	]),
 })
 
 const houseRobber = section("house-robber", {
@@ -185,6 +322,30 @@ const houseRobber = section("house-robber", {
 			on("over").focus.all(),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("cash")
+			.nth(1)
+			.state({ a: arr([2, 7, 9, 3, 1], { label: "cash" }) }),
+		on("Let").state({ b: arr([0, 0, 0, 0, 0, 0], { label: "best" }) }),
+		on("each").state({
+			a: arr([2, 7, 9, 3, 1], { label: "cash", tones: { 2: "on" } }),
+			b: arr([0, 2, 7, 0, 0, 0], { label: "best", ptr: { i: 3 }, tones: { 3: "on" } }),
+		}),
+		on("skip")
+			.nth(1)
+			.state({ b: arr([0, 2, 7, 0, 0, 0], { label: "best", ptr: { i: 3 }, tones: { 2: "pick", 3: "on" } }) }),
+		on("take")
+			.nth(1)
+			.state({ b: arr([0, 2, 7, 0, 0, 0], { label: "best", ptr: { i: 3 }, tones: { 1: "pick", 3: "on" } }) }),
+		on("back").state({ b: arr([0, 2, 7, 11, 0, 0], { label: "best", ptr: { i: 3 }, tones: { 3: "good" } }) }),
+		on("ends").state({
+			a: arr([2, 7, 9, 3, 1], { label: "cash" }),
+			b: arr([0, 2, 7, 11, 11, 12], { label: "best", tones: { 5: "good" } }),
+		}),
+		on("rob")
+			.nth(2)
+			.state({ a: arr([2, 7, 9, 3, 1], { label: "cash", tones: { 0: "good", 2: "good", 4: "good" } }) }),
+	]),
 })
 
 const gridPaths = section("grid-paths", {
@@ -220,6 +381,63 @@ const gridPaths = section("grid-paths", {
 			on("10").slots({ out: "shown" }).focus("print").sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("grid").state({ a: grid([E4, E4, E4], { label: "ways", tones: { "0,0": "on" } }) }),
+		on("bottom")
+			.nth(1)
+			.state({ a: grid([E4, E4, E4], { label: "ways", tones: { "0,0": "on", "2,3": "good" } }) }),
+		on("cell")
+			.nth(1)
+			.state({ a: grid([E4, E4, E4], { label: "ways", tones: { "1,2": "on" } }) }),
+		on("above").state({ a: grid([E4, E4, E4], { label: "ways", tones: { "1,2": "on", "0,2": "pick" } }) }),
+		on("left")
+			.nth(2)
+			.state({ a: grid([E4, E4, E4], { label: "ways", tones: { "1,2": "on", "0,2": "pick", "1,1": "pick" } }) }),
+		on("top")
+			.nth(2)
+			.state({
+				a: grid(
+					[
+						[1, 1, 1, 1],
+						[1, null, null, null],
+						[1, null, null, null],
+					],
+					{ label: "ways" },
+				),
+			}),
+		on("Fill").state({
+			a: grid(
+				[
+					[1, 1, 1, 1],
+					[1, 2, 3, 4],
+					[1, null, null, null],
+				],
+				{ label: "ways" },
+			),
+		}),
+		on("bottom")
+			.nth(2)
+			.state({
+				a: grid(
+					[
+						[1, 1, 1, 1],
+						[1, 2, 3, 4],
+						[1, 3, 6, 10],
+					],
+					{ label: "ways" },
+				),
+			}),
+		on("10").state({
+			a: grid(
+				[
+					[1, 1, 1, 1],
+					[1, 2, 3, 4],
+					[1, 3, 6, 10],
+				],
+				{ label: "ways", tones: { "2,3": "good" } },
+			),
+		}),
+	]),
 })
 
 const lcs = section("lcs-2d", {
@@ -258,6 +476,22 @@ const lcs = section("lcs-2d", {
 			on("ends").slots({ out: "shown" }).focus("print").sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("Build").state({ a: grid([E6, E6, E6, E6], { label: "dp", note: "ace vs abcde" }) }),
+		on("extra").state({ a: grid(LCS0, { label: "dp", note: "ace vs abcde" }) }),
+		on("If")
+			.nth(1)
+			.state({ a: grid(LCS1, { label: "dp", note: "ace vs abcde" }) }),
+		on("match").state({ a: grid(LCS1, { label: "dp", note: "c = c", tones: { "2,3": "on" } }) }),
+		on("diagonal").state({ a: grid(LCS1, { label: "dp", note: "c = c", tones: { "2,3": "on", "1,2": "pick" } }) }),
+		on("1").state({ a: grid(LCS2, { label: "dp", note: "c = c", tones: { "2,3": "good" } }) }),
+		on("not").state({ a: grid(LCS2, { label: "dp", note: "c vs d", tones: { "2,4": "on" } }) }),
+		on("bigger").state({
+			a: grid(LCS2, { label: "dp", note: "c vs d", tones: { "2,4": "on", "1,4": "pick", "2,3": "pick" } }),
+		}),
+		on("left").state({ a: grid(LCS3, { label: "dp", note: "c vs d", tones: { "2,4": "good" } }) }),
+		on("ends").state({ a: grid(LCS_END, { label: "dp", note: "ace vs abcde", tones: { "3,5": "good" } }) }),
+	]),
 })
 
 const knapsack = section("knapsack-1d", {
@@ -291,6 +525,25 @@ const knapsack = section("knapsack-1d", {
 			on("35").slots({ out: "shown" }).focus("print").sound("success"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("weight").state({ a: ITEMS() }),
+		on("Let").state({ b: arr([0, 0, 0, 0, 0], { label: "dp" }) }),
+		on("For")
+			.nth(2)
+			.state({ b: arr([0, 15, 15, 15, 15], { label: "dp", note: "after 1kg" }) }),
+		on("take")
+			.nth(1)
+			.state({ a: ITEMS({ "3kg": "on" }) }),
+		on("Skip")
+			.nth(2)
+			.state({ b: arr([0, 15, 15, 15, 15], { label: "dp", ptr: { c: 4 }, tones: { 4: "pick" } }) }),
+		on("Take")
+			.nth(2)
+			.state({ b: arr([0, 15, 15, 15, 15], { label: "dp", ptr: { c: 4 }, tones: { 1: "pick" } }) }),
+		on("left").state({ b: arr([0, 15, 15, 15, 35], { label: "dp", ptr: { c: 4 }, tones: { 4: "good" } }) }),
+		on("backwards").state({ b: arr([0, 15, 15, 20, 35], { label: "dp", ptr: { c: 3 }, tones: { 3: "on" } }) }),
+		on("35").state({ a: ITEMS(), b: arr([0, 15, 15, 20, 35], { label: "dp", tones: { 4: "good" } }) }),
+	]),
 })
 
 const knapsackDirection = section("knapsack-direction", {
@@ -339,6 +592,25 @@ const knapsackDirection = section("knapsack-direction", {
 				.sound("whoosh"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("Flip").state({ a: arr([0, 0, 0, 0, 0], { label: "dp", note: "1kg item, 15" }) }),
+		on("small")
+			.nth(1)
+			.state({ a: arr([0, 15, 0, 0, 0], { label: "dp", note: "1kg item, 15", ptr: { c: 1 }, tones: { 1: "on" } }) }),
+		on("bigger").state({
+			a: arr([0, 15, 0, 0, 0], { label: "dp", note: "1kg item, 15", ptr: { c: 2 }, tones: { 2: "on" } }),
+		}),
+		on("reads").state({
+			a: arr([0, 15, 0, 0, 0], { label: "dp", note: "1kg item, 15", ptr: { c: 2 }, tones: { 1: "bad", 2: "on" } }),
+		}),
+		on("again").state({
+			a: arr([0, 15, 30, 0, 0], { label: "dp", note: "1kg item, 15", ptr: { c: 2 }, tones: { 2: "bad" } }),
+		}),
+		on("60").state({ a: arr([0, 15, 30, 45, 60], { label: "dp", note: "4 copies", tones: { 4: "bad" } }) }),
+		on("backwards")
+			.nth(2)
+			.state({ a: arr([0, 15, 15, 15, 15], { label: "dp", note: "1 copy", tones: { 4: "good" } }) }),
+	]),
 })
 
 const coinChange = section("coin-change", {
@@ -378,6 +650,32 @@ const coinChange = section("coin-change", {
 			on("takes").slots({ out: "shown" }).focus("ans").sound("success"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("table").state({ a: arr([null, null, null, null, null, null, null], { label: "dp", note: "first 7 of 12" }) }),
+		on("Amount")
+			.nth(2)
+			.state({
+				a: arr([0, null, null, null, null, null, null], { label: "dp", note: "first 7 of 12", tones: { 0: "good" } }),
+			}),
+		on("every").state({
+			a: arr([0, 1, 1, 2, 2, 1, null], { label: "dp", note: "first 7 of 12", ptr: { i: 6 }, tones: { 6: "on" } }),
+		}),
+		on("plus").state({
+			a: arr([0, 1, 1, 2, 2, 1, null], {
+				label: "dp",
+				note: "first 7 of 12",
+				ptr: { i: 6 },
+				tones: { 1: "pick", 4: "pick", 5: "pick", 6: "on" },
+			}),
+		}),
+		on("Keep").state({
+			a: arr([0, 1, 1, 2, 2, 1, 2], { label: "dp", note: "first 7 of 12", ptr: { i: 6 }, tones: { 6: "good" } }),
+		}),
+		on("takes").state({
+			a: arr([0, 1, 1, 2, 2, 1, 2], { label: "dp", note: "first 7 of 12" }),
+			b: arr([5, 5, 1], { label: "11 =", indices: false, tones: { 0: "good", 1: "good", 2: "good" } }),
+		}),
+	]),
 })
 
 const approach = section("dp-recipe", {

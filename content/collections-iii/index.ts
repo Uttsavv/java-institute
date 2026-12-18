@@ -1,4 +1,4 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, group, kv, line, linked, on, output, section, slot, stack } from "@/lib/content"
 
 // Not in the book: added for DSA practice. Lesson text and examples are original.
 
@@ -42,6 +42,22 @@ const hashsetBasics = section("hashset-basics", {
 			on("All").slots({ cost: "shown" }).focus.all().sound("success"),
 		],
 	},
+	component: diagram({ s: null }, [
+		on("HashSet").state({ s: arr([], { label: "seen", indices: false }) }),
+		on("true")
+			.nth(1)
+			.state({ s: arr(["robin"], { label: "seen", indices: false, tones: { 0: "good" } }) }),
+		on("true")
+			.nth(2)
+			.state({ s: arr(["robin", "crow"], { label: "seen", indices: false, tones: { 1: "good" } }) }),
+		on("false")
+			.nth(1)
+			.state({ s: arr(["robin", "crow"], { label: "seen", indices: false, tones: { 0: "bad" }, note: "already in" }) }),
+		on("contains").state({ s: arr(["robin", "crow"], { label: "seen", indices: false, tones: { 1: "on" } }) }),
+		on("remove").state({ s: arr(["robin", "crow"], { label: "seen", indices: false, tones: { 1: "bad" } }) }),
+		on("fly").state({ s: arr(["robin"], { label: "seen", indices: false }) }),
+		on("size").state({ s: arr(["robin"], { label: "seen", indices: false, note: "size 1" }) }),
+	]),
 })
 
 const mapBasics = section("map-basics", {
@@ -86,6 +102,70 @@ const mapBasics = section("map-basics", {
 			on("HashSet").slots({ cost: "shown" }).focus.all().sound("success"),
 		],
 	},
+	component: diagram({ m: null }, [
+		on("put").state({ m: kv([["Mia", 204]], { label: "tel" }) }),
+		on("Leo")
+			.nth(1)
+			.state({
+				m: kv(
+					[
+						["Mia", 204],
+						["Leo", 317],
+					],
+					{ label: "tel" },
+				),
+			}),
+		on("get")
+			.nth(1)
+			.state({
+				m: kv(
+					[
+						["Mia", 204],
+						["Leo", 317],
+					],
+					{ label: "tel", tones: { Mia: "on" } },
+				),
+			}),
+		on("204")
+			.nth(2)
+			.state({
+				m: kv(
+					[
+						["Mia", 204],
+						["Leo", 317],
+					],
+					{ label: "tel", tones: { Mia: "good" } },
+				),
+			}),
+		on("null").state({
+			m: kv(
+				[
+					["Mia", 204],
+					["Leo", 317],
+				],
+				{ label: "tel", note: "no Zed: null" },
+			),
+		}),
+		on("containsKey").state({
+			m: kv(
+				[
+					["Mia", 204],
+					["Leo", 317],
+				],
+				{ label: "tel", tones: { Leo: "on" } },
+			),
+		}),
+		on("deletes").state({
+			m: kv(
+				[
+					["Mia", 204],
+					["Leo", 317],
+				],
+				{ label: "tel", tones: { Leo: "bad" } },
+			),
+		}),
+		on("drops").state({ m: kv([["Mia", 204]], { label: "tel", note: "size 1" }) }),
+	]),
 })
 
 const hashingInside = section("hashing-inside", {
@@ -134,6 +214,42 @@ const hashingInside = section("hashing-inside", {
 			on("keys").focus.all().sound("success"),
 		],
 	},
+	component: diagram({ a: null, b: null, c: null }, [
+		on("98262").state({ a: kv([["cat", 98262]], { label: "hash" }) }),
+		on("buckets").state({
+			b: arr([null, null, null, null, null, null, null, null], { label: "buckets", note: "… to 15" }),
+		}),
+		on("6").state({
+			b: arr([null, null, null, null, null, null, "cat", null], {
+				label: "buckets",
+				note: "… to 15",
+				tones: { 6: "good" },
+			}),
+		}),
+		on("goes").state({
+			b: arr([null, null, null, null, null, null, "cat", null], {
+				label: "buckets",
+				note: "… to 15",
+				tones: { 6: "on" },
+			}),
+		}),
+		on("rat").state({
+			a: null,
+			b: arr([null, null, null, null, null, null, "cat", null], { label: "buckets", note: "… to 15" }),
+		}),
+		on("land").state({
+			b: arr([null, null, null, null, null, "rat", "cat", null], {
+				label: "buckets",
+				note: "… to 15",
+				tones: { 5: "warn" },
+			}),
+			c: linked(["rat", "bat"], { label: "bucket 5" }),
+		}),
+		on("equals")
+			.nth(1)
+			.state({ c: linked(["rat", "bat"], { label: "bucket 5", tones: { 1: "pick" } }) }),
+		on("right").state({ c: linked(["rat", "bat"], { label: "bucket 5", tones: { 1: "good" } }) }),
+	]),
 })
 
 const counting = section("counting", {
@@ -173,6 +289,42 @@ const counting = section("counting", {
 			on("answer").slots({ o1: "shown" }).focus("merge", "print").sound("success"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("banana").state({ a: arr(["b", "a", "n", "a", "n", "a"], { label: "word" }) }),
+		on("read").state({
+			a: arr(["b", "a", "n", "a", "n", "a"], { label: "word", ptr: { ch: 0 }, tones: { 0: "on" } }),
+			b: kv([], { label: "freq" }),
+		}),
+		on("put")
+			.nth(1)
+			.state({ b: kv([["b", 1]], { label: "freq", tones: { b: "good" } }) }),
+		on("new")
+			.nth(1)
+			.state({ a: arr(["b", "a", "n", "a", "n", "a"], { label: "word", ptr: { ch: 1 }, tones: { 1: "on" } }) }),
+		on("means").state({
+			b: kv(
+				[
+					["b", 1],
+					["a", 1],
+				],
+				{ label: "freq", tones: { a: "good" }, note: "0 + 1" },
+			),
+		}),
+		on("result").state({
+			a: arr(["b", "a", "n", "a", "n", "a"], {
+				label: "word",
+				tones: { 0: "dim", 1: "dim", 2: "dim", 3: "dim", 4: "dim", 5: "dim" },
+			}),
+			b: kv(
+				[
+					["a", 3],
+					["b", 1],
+					["n", 2],
+				],
+				{ label: "freq", tones: { a: "good", b: "good", n: "good" } },
+			),
+		}),
+	]),
 })
 
 const grouping = section("grouping", {
@@ -211,6 +363,26 @@ const grouping = section("grouping", {
 			on("hands").focus("add").cursor(".add(w)").sound("success"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("anagrams").state({ a: arr(["eat", "tea", "tan", "ate", "nat"], { label: "words" }) }),
+		on("sort").state({
+			a: arr(["eat", "tea", "tan", "ate", "nat"], { label: "words", tones: { 0: "on" }, note: "eat → aet" }),
+		}),
+		on("eat").state({
+			a: arr(["eat", "tea", "tan", "ate", "nat"], { label: "words", tones: { 0: "pick", 1: "pick", 3: "pick" } }),
+		}),
+		on("aet").state({ b: kv([["aet", "[eat, tea, ate]"]], { label: "groups", tones: { aet: "pick" } }) }),
+		on("share").state({
+			a: arr(["eat", "tea", "tan", "ate", "nat"], { label: "words" }),
+			b: kv(
+				[
+					["aet", "[eat, tea, ate]"],
+					["ant", "[tan, nat]"],
+				],
+				{ label: "groups" },
+			),
+		}),
+	]),
 })
 
 const looping = section("looping-maps", {
@@ -254,6 +426,60 @@ const looping = section("looping-maps", {
 			on("loop").nth(2).slots({ cost: "shown" }).focus("kf", "vf", "ef", "cost").sound("success"),
 		],
 	},
+	component: diagram({ m: null }, [
+		on("fruit").state({
+			m: kv(
+				[
+					["apple", 5],
+					["pear", 2],
+					["fig", 0],
+				],
+				{ label: "shop" },
+			),
+		}),
+		on("keySet").state({
+			m: kv(
+				[
+					["apple", 5],
+					["pear", 2],
+					["fig", 0],
+				],
+				{ label: "shop", tones: { apple: "on", pear: "on", fig: "on" } },
+			),
+		}),
+		on("values").state({
+			m: kv(
+				[
+					["apple", 5],
+					["pear", 2],
+					["fig", 0],
+				],
+				{ label: "shop" },
+			),
+		}),
+		on("spot").state({
+			m: kv(
+				[
+					["apple", 5],
+					["pear", 2],
+					["fig", 0],
+				],
+				{ label: "shop", tones: { fig: "on" } },
+			),
+		}),
+		on("figs")
+			.nth(2)
+			.state({
+				m: kv(
+					[
+						["apple", 5],
+						["pear", 2],
+						["fig", 0],
+					],
+					{ label: "shop", tones: { fig: "good" }, note: "sold out" },
+				),
+			}),
+	]),
 })
 
 const sortedSetsMaps = section("sorted-sets-and-maps", {
@@ -297,6 +523,44 @@ const sortedSetsMaps = section("sorted-sets-and-maps", {
 			on("Ali").focus("mpr").slots({ o4: "shown" }).sound("success"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("TreeSet").state({ a: arr([], { label: "scores" }) }),
+		on("70")
+			.nth(1)
+			.state({ a: arr([70], { label: "scores" }) }),
+		on("95")
+			.nth(1)
+			.state({ a: arr([70, 95], { label: "scores" }) }),
+		on("40")
+			.nth(1)
+			.state({ a: arr([40, 70, 95], { label: "scores", tones: { 0: "on" } }) }),
+		on("prints").state({ a: arr([40, 70, 95], { label: "scores" }) }),
+		on("first")
+			.nth(1)
+			.state({ a: arr([40, 70, 95], { label: "scores", tones: { 0: "good" }, note: "first" }) }),
+		on("last")
+			.nth(1)
+			.state({ a: arr([40, 70, 95], { label: "scores", tones: { 2: "good" }, note: "last" }) }),
+		on("TreeMap").state({
+			a: null,
+			b: kv(
+				[
+					["Ali", 7],
+					["Zoe", 9],
+				],
+				{ label: "ages" },
+			),
+		}),
+		on("Ali").state({
+			b: kv(
+				[
+					["Ali", 7],
+					["Zoe", 9],
+				],
+				{ label: "ages", tones: { Ali: "good" } },
+			),
+		}),
+	]),
 })
 
 const treeNav = section("tree-navigation", {
@@ -331,6 +595,34 @@ const treeNav = section("tree-navigation", {
 			on("null").slots({ o3: "shown" }).sound("sad"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("bronze").state({ a: arr([0], { label: "tier" }) }),
+		on("silver")
+			.nth(1)
+			.state({ a: arr([0, 500], { label: "tier" }) }),
+		on("gold").state({ a: arr([0, 500, 1000], { label: "tier" }) }),
+		on("730")
+			.nth(1)
+			.state({ a: arr([0, 500, 1000], { label: "tier", note: "you: 730" }) }),
+		on("finds").state({
+			a: arr([0, 500, 1000], { label: "tier", note: "you: 730", ptr: { floor: 1 }, tones: { 1: "on" } }),
+		}),
+		on("silver")
+			.nth(2)
+			.state({ a: arr([0, 500, 1000], { label: "tier", note: "you: 730", ptr: { floor: 1 }, tones: { 1: "good" } }) }),
+		on("ceilingKey").state({
+			a: arr([0, 500, 1000], { label: "tier", note: "you: 730", ptr: { ceil: 2 }, tones: { 2: "on" } }),
+		}),
+		on("1000")
+			.nth(2)
+			.state({ a: arr([0, 500, 1000], { label: "tier", note: "you: 730", ptr: { ceil: 2 }, tones: { 2: "good" } }) }),
+		on("top").state({
+			a: arr([0, 500, 1000], { label: "tier", note: "ask 2000", ptr: { ceil: 3 }, ghosts: 1, tones: { 3: "bad" } }),
+		}),
+		on("null").state({
+			a: arr([0, 500, 1000], { label: "tier", note: "null", ptr: { ceil: 3 }, ghosts: 1, tones: { 3: "bad" } }),
+		}),
+	]),
 })
 
 const keepingOrder = section("keeping-order", {
@@ -375,6 +667,16 @@ const keepingOrder = section("keeping-order", {
 			on("Both").slots({ cost: "shown" }).focus("cost").sound("success"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("Print").state({ a: arr(["pear", "apple", "fig", "apple"], { label: "words" }) }),
+		on("scrambled").state({ b: arr(["apple", "pear", "fig"], { label: "set", indices: false, note: "hash order" }) }),
+		on("LinkedHashSet").state({ b: linked(["pear", "apple", "fig"], { label: "set", note: "add order" }) }),
+		on("went").state({ a: arr(["pear", "apple", "fig", "apple"], { label: "words", tones: { 0: "on" } }) }),
+		on("comes").state({
+			b: linked(["pear", "apple", "fig"], { label: "set", note: "add order", tones: { 0: "good" } }),
+		}),
+		on("second").state({ a: arr(["pear", "apple", "fig", "apple"], { label: "words", tones: { 3: "bad" } }) }),
+	]),
 })
 
 const keys = section("good-keys", {
@@ -461,6 +763,16 @@ const pitfalls = section("iteration-pitfalls", {
 			on("survive").slots({ print: "shown" }).focus("rif", "print").sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("even")
+			.nth(1)
+			.state({ a: arr([1, 2, 3, 4], { label: "nums" }) }),
+		on("removes").state({ a: arr([1, 2, 3, 4], { label: "nums", ptr: { n: 1 }, tones: { 1: "bad" } }) }),
+		on("stops").state({ a: arr([1, 3, 4], { label: "nums", ptr: { n: 1 }, note: "list changed" }) }),
+		on("fix").state({ a: arr([1, 2, 3, 4], { label: "nums" }) }),
+		on("rule").state({ a: arr([1, 2, 3, 4], { label: "nums", tones: { 1: "bad", 3: "bad" } }) }),
+		on("survive").state({ a: arr([1, 3], { label: "nums", tones: { 0: "good", 1: "good" } }) }),
+	]),
 })
 
 const immutable = section("immutable-vs-unmodifiable", {
@@ -499,6 +811,25 @@ const immutable = section("immutable-vs-unmodifiable", {
 			on("reach").slots({ ps: "shown" }).focus("psnap").sound("success"),
 		],
 	},
+	component: diagram({ a: null, b: null, c: null }, [
+		on("hand").state({ a: arr([1, 2], { label: "base" }) }),
+		on("Collections.unmodifiableList").state({ b: arr([1, 2], { label: "view", note: "read-only" }) }),
+		on("touch").state({ b: arr([1, 2], { label: "view", note: "can't add" }) }),
+		on("gets").state({
+			a: arr([1, 2, 3], { label: "base", tones: { 2: "on" } }),
+			b: arr([1, 2], { label: "view", note: "read-only" }),
+		}),
+		on("shows").state({ b: arr([1, 2, 3], { label: "view", note: "read-only", tones: { 2: "on" } }) }),
+		on("frozen").state({
+			a: arr([1, 2, 3], { label: "base" }),
+			b: null,
+			c: arr([1, 2, 3], { label: "snap", note: "a copy" }),
+		}),
+		on("Later").state({ a: arr([1, 2, 3, 4], { label: "base", tones: { 3: "on" } }) }),
+		on("reach").state({
+			c: arr([1, 2, 3], { label: "snap", note: "unchanged", tones: { 0: "good", 1: "good", 2: "good" } }),
+		}),
+	]),
 })
 
 export default chapter(

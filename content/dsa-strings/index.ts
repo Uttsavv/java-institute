@@ -1,4 +1,21 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, group, kv, line, on, output, section, slot, stack } from "@/lib/content"
+
+const PANCAKE = ["p", "a", "n", "c", "a", "k", "e"]
+const BANANA = ["b", "a", "n", "a", "n", "a"]
+const DIGITS = ["'0'", "'1'", "'2'", "'3'", "'4'", "'5'", "'6'", "'7'"]
+const counts = (a: number, b: number, n: number) =>
+	kv(
+		[
+			["[0] a", a],
+			["[1] b", b],
+			["[13] n", n],
+		],
+		{ label: "count" },
+	)
+const countsTone = (a: number, b: number, n: number, key: string, tone: "on" | "good") => ({
+	...counts(a, b, n),
+	tones: { [key]: tone },
+})
 
 // Not in the book: added for DSA practice. Lesson text and examples are original.
 
@@ -44,6 +61,29 @@ const stringBasics = section("string-basics", {
 			on("Breakfast").focus.all().sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("pancake").state({ a: arr(PANCAKE, { label: "s" }) }),
+		on("length").state({ a: arr(PANCAKE, { label: "s", note: "length 7" }) }),
+		on("0").state({ a: arr(PANCAKE, { label: "s", tones: { 0: "on" } }) }),
+		on("3").state({ a: arr(PANCAKE, { label: "s", tones: { 3: "on" } }) }),
+		on("substring").state({ a: arr(PANCAKE, { label: "s" }) }),
+		on("0")
+			.nth(2)
+			.state({ a: arr(PANCAKE, { label: "s", span: [0, 2] }) }),
+		on("pan")
+			.nth(2)
+			.state({ a: arr(PANCAKE, { label: "s", span: [0, 2], tones: { 0: "good", 1: "good", 2: "good" } }) }),
+		on("left").state({
+			a: arr(PANCAKE, { label: "s", span: [0, 2], tones: { 0: "good", 1: "good", 2: "good", 3: "dim" } }),
+		}),
+		on("With").state({ a: arr(PANCAKE, { label: "s", span: [3, 6] }) }),
+		on("cake")
+			.nth(1)
+			.state({ a: arr(PANCAKE, { label: "s", span: [3, 6], tones: { 3: "good", 4: "good", 5: "good", 6: "good" } }) }),
+		on("indexOf").state({ a: arr(PANCAKE, { label: "s" }) }),
+		on("starts").state({ a: arr(PANCAKE, { label: "s", ptr: { start: 3 }, tones: { 3: "on" } }) }),
+		on("contains").state({ a: arr(PANCAKE, { label: "s", span: [0, 2], tones: { 0: "good", 1: "good", 2: "good" } }) }),
+	]),
 })
 
 const stringChanges = section("string-changes", {
@@ -116,6 +156,22 @@ const split = section("split-and-join", {
 			on("walk").slots({ cx: "shown" }).focus("split", "join", "cx"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("chops").state({ a: arr(["eggs", "milk", "jam"], { label: "items" }) }),
+		on("pieces").state({ a: arr(["eggs", "milk", "jam"], { label: "items", note: "length 3" }) }),
+		on("milk").state({ a: arr(["eggs", "milk", "jam"], { label: "items", tones: { 1: "on" } }) }),
+		on("opposite").state({ a: arr(["eggs", "milk", "jam"], { label: "items" }) }),
+		on("between").state({
+			b: arr(["eggs", "and", "milk", "and", "jam"], { label: "j", indices: false, tones: { 1: "warn", 3: "warn" } }),
+		}),
+		on("eggs").state({
+			b: arr(["eggs", "and", "milk", "and", "jam"], {
+				label: "j",
+				indices: false,
+				tones: { 0: "good", 1: "good", 2: "good", 3: "good", 4: "good" },
+			}),
+		}),
+	]),
 })
 
 const stringEquality = section("string-equality", {
@@ -227,6 +283,15 @@ const builderEdits = section("builder-edits", {
 			on("shift").focus("ins", "rev", "del").bright("O(n)"),
 		],
 	},
+	component: diagram({ a: arr(["s", "t", "r", "e", "s", "e", "d"], { label: "sb" }) }, [
+		on("insert").state({ a: arr(["s", "t", "r", "e", "s", "e", "d"], { label: "sb", ptr: { here: 4 } }) }),
+		on("Fixed").state({ a: arr(["s", "t", "r", "e", "s", "s", "e", "d"], { label: "sb", tones: { 4: "good" } }) }),
+		on("flips").state({ a: arr(["d", "e", "s", "s", "e", "r", "t", "s"], { label: "sb" }) }),
+		on("last").state({ a: arr(["d", "e", "s", "s", "e", "r", "t", "s"], { label: "sb", tones: { 7: "bad" } }) }),
+		on("dessert")
+			.nth(2)
+			.state({ a: arr(["d", "e", "s", "s", "e", "r", "t"], { label: "sb" }) }),
+	]),
 })
 
 const charArrays = section("char-arrays", {
@@ -260,6 +325,21 @@ const charArrays = section("char-arrays", {
 			on("true").slots({ r2: "shown" }).sound("success"),
 		],
 	},
+	component: diagram({ a: arr(["l", "i", "s", "t", "e", "n"], { label: "a" }), b: null }, [
+		on("silent").state({ b: arr(["s", "i", "l", "e", "n", "t"], { label: "b" }) }),
+		on("Arrays.sort").state({ a: arr(["e", "i", "l", "n", "s", "t"], { label: "a" }) }),
+		on("alphabetical").state({ b: arr(["e", "i", "l", "n", "s", "t"], { label: "b" }) }),
+		on("match").state({
+			a: arr(["e", "i", "l", "n", "s", "t"], {
+				label: "a",
+				tones: { 0: "good", 1: "good", 2: "good", 3: "good", 4: "good", 5: "good" },
+			}),
+			b: arr(["e", "i", "l", "n", "s", "t"], {
+				label: "b",
+				tones: { 0: "good", 1: "good", 2: "good", 3: "good", 4: "good", 5: "good" },
+			}),
+		}),
+	]),
 })
 
 const characterHelpers = section("character-helpers", {
@@ -300,6 +380,11 @@ const characterHelpers = section("character-helpers", {
 			on("these").slots({ cx: "shown" }).focus.all(),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("side").state({ a: arr(DIGITS, { label: "chars" }) }),
+		on("c - '0'").state({ a: arr(DIGITS, { label: "chars", tones: { 0: "pick", 7: "on" } }) }),
+		on("real").state({ a: arr(DIGITS, { label: "chars", tones: { 0: "pick", 7: "good" }, note: "7 apart" }) }),
+	]),
 })
 
 const letterIndex = section("letter-index", {
@@ -333,6 +418,33 @@ const letterIndex = section("letter-index", {
 			on("2").slots({ pn: "shown", o13: "shown" }).focus("pn"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("banana").state({ a: arr(BANANA, { label: "word" }) }),
+		on("26").state({ b: counts(0, 0, 0) }),
+		on("0").state({ b: countsTone(0, 0, 0, "[0] a", "on") }),
+		on("1").state({ b: countsTone(0, 0, 0, "[1] b", "on") }),
+		on("Add").state({
+			a: arr(BANANA, { label: "word", ptr: { c: 0 }, tones: { 0: "on" } }),
+			b: countsTone(0, 1, 0, "[1] b", "on"),
+		}),
+		on("each")
+			.nth(2)
+			.state({
+				a: arr(BANANA, { label: "word", ptr: { c: 1 }, tones: { 1: "on" } }),
+				b: countsTone(1, 1, 0, "[0] a", "on"),
+			}),
+		on("pass").state({
+			a: arr(BANANA, { label: "word", tones: { 0: "dim", 1: "dim", 2: "dim", 3: "dim", 4: "dim", 5: "dim" } }),
+			b: counts(3, 1, 2),
+		}),
+		on("Banana")
+			.nth(2)
+			.state({ b: countsTone(3, 1, 2, "[0] a", "good") }),
+		on("1")
+			.nth(3)
+			.state({ b: countsTone(3, 1, 2, "[1] b", "good") }),
+		on("2").state({ b: countsTone(3, 1, 2, "[13] n", "good") }),
+	]),
 })
 
 const numberHelpers = section("number-helpers", {

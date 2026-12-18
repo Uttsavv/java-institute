@@ -204,16 +204,10 @@ function ArrayView({ row }: { row: ArrayRow }) {
 				{indices && (
 					<div className="flex" style={{ gap }}>
 						{Array.from({ length: total }, (_, i) => (
-							<div
-								key={`i${i}`}
-								className="text-center tabular-nums"
-								style={{
-									width: CELL,
-									fontSize: "0.7em",
-									color: i >= n ? "var(--color-danger)" : "var(--color-fg-faint)",
-								}}
-							>
-								{i}
+							<div key={`i${i}`} className="text-center tabular-nums" style={{ width: CELL, lineHeight: 1 }}>
+								<span style={{ fontSize: "0.7em", color: i >= n ? "var(--color-danger)" : "var(--color-fg-faint)" }}>
+									{i}
+								</span>
 							</div>
 						))}
 					</div>
@@ -228,10 +222,10 @@ function ArrayView({ row }: { row: ArrayRow }) {
 								animate={{ opacity: 1, left: `calc(${idx} * (${CELL} + ${gap}))` }}
 								transition={spring}
 								className="absolute flex flex-col items-center"
-								style={{ width: CELL, top: 0, color: "var(--color-info)", fontSize: "0.75em", lineHeight: 1.1 }}
+								style={{ width: CELL, top: 0, color: "var(--color-info)", lineHeight: 1.1 }}
 							>
-								<span>↑</span>
-								<span>{name}</span>
+								<span style={{ fontSize: "0.75em" }}>↑</span>
+								<span style={{ fontSize: "0.75em", whiteSpace: "nowrap" }}>{name}</span>
 							</motion.div>
 						))}
 					</div>
@@ -350,14 +344,10 @@ function GridView({ row }: { row: GridRow }) {
 			<Label text={row.label} />
 			<div className="flex flex-col" style={{ gap: "0.25em" }}>
 				{indices && (
-					<div className="flex" style={{ gap: "0.25em", marginLeft: "1.4em" }}>
+					<div className="flex" style={{ gap: "0.25em", marginLeft: "1.45em" }}>
 						{Array.from({ length: cols }, (_, c) => (
-							<div
-								key={c}
-								className="text-center text-fg-faint tabular-nums"
-								style={{ width: CELL, fontSize: "0.7em" }}
-							>
-								{c}
+							<div key={c} className="text-center text-fg-faint tabular-nums" style={{ width: CELL, lineHeight: 1 }}>
+								<span style={{ fontSize: "0.7em" }}>{c}</span>
 							</div>
 						))}
 					</div>
@@ -365,8 +355,8 @@ function GridView({ row }: { row: GridRow }) {
 				{row.cells.map((r, ri) => (
 					<div key={ri} className="flex items-center" style={{ gap: "0.25em" }}>
 						{indices && (
-							<div className="text-fg-faint tabular-nums" style={{ width: "1.2em", fontSize: "0.7em" }}>
-								{ri}
+							<div className="text-fg-faint tabular-nums" style={{ width: "1.2em" }}>
+								<span style={{ fontSize: "0.7em" }}>{ri}</span>
 							</div>
 						)}
 						{r.map((v, ci) => (

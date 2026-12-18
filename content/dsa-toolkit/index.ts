@@ -1,4 +1,4 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, group, kv, line, on, output, pile, section, slot, stack } from "@/lib/content"
 
 // Not in the book: added for DSA practice. Lesson text and examples are original.
 
@@ -45,6 +45,23 @@ const stackSection = section("stack", {
 			on("these").slots({ big: "shown" }).focus.all().bright("O(1)"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("push").state({ a: pile([], { label: "undo" }) }),
+		on("type")
+			.nth(2)
+			.state({ a: pile(["type hi"], { label: "undo" }) }),
+		on("bold").state({ a: pile(["type hi", "bold"], { label: "undo" }) }),
+		on("delete").state({ a: pile(["type hi", "bold", "delete all"], { label: "undo" }) }),
+		on("peek").state({ a: pile(["type hi", "bold", "delete all"], { label: "undo", tones: { 2: "on" } }) }),
+		on("pop").state({ a: pile(["type hi", "bold"], { label: "undo" }) }),
+		on("top")
+			.nth(3)
+			.state({ a: pile(["type hi", "bold"], { label: "undo", tones: { 1: "on" } }) }),
+		on("size").state({ a: pile(["type hi", "bold"], { label: "undo", tones: { 1: "on" }, note: "size 2" }) }),
+		on("isEmpty").state({
+			a: pile(["type hi", "bold"], { label: "undo", tones: { 1: "on" }, note: "not empty" }),
+		}),
+	]),
 })
 
 const queue = section("queue", {
@@ -86,6 +103,30 @@ const queue = section("queue", {
 			on("method").slots({ big: "shown" }).focus.all().bright("O(1)"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("essay").state({ a: arr(["essay"], { label: "printer", indices: false }) }),
+		on("photo").state({ a: arr(["essay", "photo"], { label: "printer", indices: false }) }),
+		on("cat").state({ a: arr(["essay", "photo", "meme"], { label: "printer", indices: false }) }),
+		on("peek").state({ a: arr(["essay", "photo", "meme"], { label: "printer", indices: false, tones: { 0: "on" } }) }),
+		on("front").state({
+			a: arr(["essay", "photo", "meme"], { label: "printer", indices: false, tones: { 0: "on" }, ptr: { front: 0 } }),
+		}),
+		on("poll").state({ a: arr(["photo", "meme"], { label: "printer", indices: false, ptr: { front: 0 } }) }),
+		on("size").state({
+			a: arr(["photo", "meme"], { label: "printer", indices: false, ptr: { front: 0 }, note: "size 2" }),
+		}),
+		on("shows")
+			.nth(2)
+			.state({
+				a: arr(["photo", "meme"], {
+					label: "printer",
+					indices: false,
+					ptr: { front: 0 },
+					tones: { 0: "good", 1: "good" },
+					note: "size 2",
+				}),
+			}),
+	]),
 })
 
 const deque = section("deque", {
@@ -131,6 +172,28 @@ const deque = section("deque", {
 			on("Both").nth(2).slots({ big: "shown" }).focus.all().bright("O(1)"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("jazz").state({ a: arr(["jazz"], { label: "songs", indices: false }) }),
+		on("rock").state({ a: arr(["jazz", "rock"], { label: "songs", indices: false }) }),
+		on("polka").state({ a: arr(["polka", "jazz", "rock"], { label: "songs", indices: false }) }),
+		on("peekFirst").state({
+			a: arr(["polka", "jazz", "rock"], { label: "songs", indices: false, tones: { 0: "on" } }),
+		}),
+		on("peekLast").state({
+			a: arr(["polka", "jazz", "rock"], { label: "songs", indices: false, tones: { 0: "on", 2: "on" } }),
+		}),
+		on("pollLast").state({
+			a: arr(["polka", "jazz", "rock"], { label: "songs", indices: false, tones: { 2: "bad" } }),
+		}),
+		on("rock")
+			.nth(3)
+			.state({ a: arr(["polka", "jazz"], { label: "songs", indices: false }) }),
+		on("pollFirst").state({ a: arr(["polka", "jazz"], { label: "songs", indices: false, tones: { 0: "bad" } }) }),
+		on("polka")
+			.nth(3)
+			.state({ a: arr(["jazz"], { label: "songs", indices: false }) }),
+		on("Only").state({ a: arr(["jazz"], { label: "songs", indices: false, tones: { 0: "good" } }) }),
+	]),
 })
 
 const emptyBehaviour = section("empty-behaviour", {
@@ -209,6 +272,16 @@ const priorityQueue = section("priority-queue", {
 			on("assignment").slots({ r4: "shown" }).focus("sz").sound("pop"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("offer").state({ a: arr([2, 5, 9], { label: "due", indices: false }) }),
+		on("peek").state({ a: arr([2, 5, 9], { label: "due", indices: false, tones: { 0: "on" }, note: "front" }) }),
+		on("poll").state({ a: arr([5, 9], { label: "due", indices: false, note: "front" }) }),
+		on("next").state({ a: arr([5, 9], { label: "due", indices: false, tones: { 0: "on" }, note: "front" }) }),
+		on("5")
+			.nth(2)
+			.state({ a: arr([9], { label: "due", indices: false, note: "front" }) }),
+		on("assignment").state({ a: arr([9], { label: "due", indices: false, note: "size 1" }) }),
+	]),
 })
 
 const maxHeap = section("max-heap", {
@@ -248,6 +321,20 @@ const maxHeap = section("max-heap", {
 			on("heap").focus.all().sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("poll").state({ a: arr([40, 95, 70], { label: "scores", indices: false }) }),
+		on("smallest").state({
+			a: arr([40, 95, 70], { label: "scores", indices: false, tones: { 0: "on" }, note: "min first" }),
+		}),
+		on("champion").state({
+			a: arr([40, 95, 70], { label: "scores", indices: false, tones: { 0: "bad" }, note: "min first" }),
+		}),
+		on("Big")
+			.nth(2)
+			.state({ a: arr([95, 40, 70], { label: "scores", indices: false, tones: { 0: "on" }, note: "max first" }) }),
+		on("95").state({ a: arr([70, 40], { label: "scores", indices: false, tones: { 0: "on" }, note: "max first" }) }),
+		on("70").state({ a: arr([40], { label: "scores", indices: false, note: "max first" }) }),
+	]),
 })
 
 const heapComparator = section("heap-with-comparator", {
@@ -292,6 +379,68 @@ const heapComparator = section("heap-with-comparator", {
 			on("coffee").focus.all().sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("Each").state({
+			a: kv(
+				[
+					["Ana", 7],
+					["Raj", 2],
+					["Mei", 4],
+				],
+				{ label: "near" },
+			),
+		}),
+		on("throws").state({
+			a: kv(
+				[
+					["Ana", 7],
+					["Raj", 2],
+					["Mei", 4],
+				],
+				{ label: "near", tones: { Ana: "bad" } },
+			),
+		}),
+		on("tell").state({
+			a: kv(
+				[
+					["Ana", 7],
+					["Raj", 2],
+					["Mei", 4],
+				],
+				{ label: "near", tones: { Ana: "bad" }, note: "which first?" },
+			),
+		}),
+		on("rule").state({
+			a: kv(
+				[
+					["Ana", 7],
+					["Raj", 2],
+					["Mei", 4],
+				],
+				{ label: "near" },
+			),
+		}),
+		on("kilometres").state({
+			a: kv(
+				[
+					["Raj", 2],
+					["Mei", 4],
+					["Ana", 7],
+				],
+				{ label: "near", note: "by km" },
+			),
+		}),
+		on("Raj").state({
+			a: kv(
+				[
+					["Mei", 4],
+					["Ana", 7],
+				],
+				{ label: "near", note: "by km" },
+			),
+		}),
+		on("Mei").state({ a: kv([["Ana", 7]], { label: "near", note: "by km" }) }),
+	]),
 })
 
 export default chapter(

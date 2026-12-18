@@ -1,4 +1,4 @@
-import { chapter, empty, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, empty, grid, group, kv, line, on, output, section, slot, stack } from "@/lib/content"
 
 // Not in the book: added for DSA practice. Lesson text and examples are original.
 
@@ -42,6 +42,59 @@ const representation = section("graph-representation", {
 			on("straight").slots({ o: "shown" }).sound("success"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("edges").state({ a: arr(["0-1", "0-2", "1-3"], { label: "edges", indices: false }) }),
+		on("single").state({
+			a: arr(["0-1", "0-2", "1-3"], { label: "edges", indices: false, tones: { 0: "on", 1: "on", 2: "on" } }),
+		}),
+		on("own").state({
+			a: arr(["0-1", "0-2", "1-3"], { label: "edges", indices: false }),
+			b: kv(
+				[
+					[0, "[]"],
+					[1, "[]"],
+					[2, "[]"],
+					[3, "[]"],
+				],
+				{ label: "adj" },
+			),
+		}),
+		on("Friendship")
+			.nth(2)
+			.state({
+				b: kv(
+					[
+						[0, "[1, 2]"],
+						[1, "[3]"],
+						[2, "[]"],
+						[3, "[]"],
+					],
+					{ label: "adj" },
+				),
+			}),
+		on("twice").state({
+			b: kv(
+				[
+					[0, "[1, 2]"],
+					[1, "[3, 0]"],
+					[2, "[0]"],
+					[3, "[1]"],
+				],
+				{ label: "adj" },
+			),
+		}),
+		on("straight").state({
+			b: kv(
+				[
+					[0, "[1, 2]"],
+					[1, "[3, 0]"],
+					[2, "[0]"],
+					[3, "[1]"],
+				],
+				{ label: "adj", tones: { 0: "good" } },
+			),
+		}),
+	]),
 })
 
 const bfs = section("bfs-shortest-path", {
@@ -84,6 +137,23 @@ const bfs = section("bfs-shortest-path", {
 			on("4").slots({ out: "shown" }).focus("print").sound("success"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("queue")
+			.nth(1)
+			.state({ a: arr([0], { label: "queue", indices: false }) }),
+		on("towns")
+			.nth(2)
+			.state({ a: arr([0, 1, 2], { label: "queue", indices: false, tones: { 1: "on", 2: "on" } }) }),
+		on("leave").state({
+			a: arr([0, 1, 2], { label: "queue", indices: false, tones: { 0: "dim" }, note: "front out" }),
+		}),
+		on("-1").state({ b: arr([0, -1, -1, -1, -1], { label: "dist" }) }),
+		on("newly").state({ b: arr([0, 1, 1, -1, -1], { label: "dist", tones: { 1: "on", 2: "on" }, note: "0 + 1" }) }),
+		on("breadth").state({ a: null, b: arr([0, 1, 1, 2, 3], { label: "dist" }) }),
+		on("4")
+			.nth(1)
+			.state({ b: arr([0, 1, 1, 2, 3], { label: "dist", tones: { 4: "good" }, note: "3 stops" }) }),
+	]),
 })
 
 const markEarly = section("bfs-mark-early", {
@@ -131,6 +201,33 @@ const markEarly = section("bfs-mark-early", {
 			on("Mark").nth(4).slots({ mode: "early", o2: "hidden", o1: "shown" }).focus("seen0", "mark").sound("whoosh"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("order").state({ a: arr([0, 1, 2, 3, 4], { label: "out", indices: false }) }),
+		on("once").state({
+			a: arr([0, 1, 2, 3, 4], {
+				label: "out",
+				indices: false,
+				tones: { 0: "good", 1: "good", 2: "good", 3: "good", 4: "good" },
+			}),
+		}),
+		on("move").state({ a: null }),
+		on("next").state({
+			b: arr([3, 3], { label: "queue", indices: false, tones: { 0: "warn", 1: "warn" }, note: "from 1 and 2" }),
+		}),
+		on("twice").state({
+			a: arr([0, 1, 2, 3, 3, 4], { label: "out", indices: false, tones: { 4: "bad" } }),
+			b: null,
+		}),
+		on("Mark")
+			.nth(4)
+			.state({
+				a: arr([0, 1, 2, 3, 4], {
+					label: "out",
+					indices: false,
+					tones: { 0: "good", 1: "good", 2: "good", 3: "good", 4: "good" },
+				}),
+			}),
+	]),
 })
 
 const gridGraphs = section("grid-graphs", {
@@ -187,6 +284,92 @@ const gridGraphs = section("grid-graphs", {
 			on("just").slots({ o3: "shown" }).focus("print").sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("Mazes").state({
+			a: grid(
+				[
+					["a", "b", "c"],
+					["d", "e", "f"],
+					["g", "h", "i"],
+				],
+				{ label: "g" },
+			),
+		}),
+		on("neighbors").state({
+			a: grid(
+				[
+					["a", "b", "c"],
+					["d", "e", "f"],
+					["g", "h", "i"],
+				],
+				{ label: "g", tones: { "1,1": "on", "0,1": "pick", "2,1": "pick", "1,0": "pick", "1,2": "pick" } },
+			),
+		}),
+		on("arrays").state({
+			a: grid(
+				[
+					["a", "b", "c"],
+					["d", "e", "f"],
+					["g", "h", "i"],
+				],
+				{ label: "g" },
+			),
+		}),
+		on("middle").state({
+			a: grid(
+				[
+					["a", "b", "c"],
+					["d", "e", "f"],
+					["g", "h", "i"],
+				],
+				{ label: "g", tones: { "1,1": "on" } },
+			),
+		}),
+		on("get")
+			.nth(1)
+			.state({
+				a: grid(
+					[
+						["a", "b", "c"],
+						["d", "e", "f"],
+						["g", "h", "i"],
+					],
+					{ label: "g", tones: { "1,1": "on", "0,1": "good", "2,1": "good", "1,0": "good", "1,2": "good" } },
+				),
+			}),
+		on("corner")
+			.nth(1)
+			.state({
+				a: grid(
+					[
+						["a", "b", "c"],
+						["d", "e", "f"],
+						["g", "h", "i"],
+					],
+					{ label: "g", tones: { "0,0": "on" } },
+				),
+			}),
+		on("off").state({
+			a: grid(
+				[
+					["a", "b", "c"],
+					["d", "e", "f"],
+					["g", "h", "i"],
+				],
+				{ label: "g", tones: { "0,0": "bad" }, note: "up: row -1" },
+			),
+		}),
+		on("just").state({
+			a: grid(
+				[
+					["a", "b", "c"],
+					["d", "e", "f"],
+					["g", "h", "i"],
+				],
+				{ label: "g", tones: { "0,0": "on", "1,0": "good", "0,1": "good" } },
+			),
+		}),
+	]),
 })
 
 const dfs = section("dfs-islands", {
@@ -224,6 +407,74 @@ const dfs = section("dfs-islands", {
 			on("answer").slots({ out: "shown" }).focus("print").sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("map").state({
+			a: grid(
+				[
+					["1", "1", "0", "0", "1"],
+					["1", "0", "0", "1", "1"],
+					["0", "0", "1", "0", "0"],
+				],
+				{ label: "map" },
+			),
+		}),
+		on("Walk").state({
+			a: grid(
+				[
+					["1", "1", "0", "0", "1"],
+					["1", "0", "0", "1", "1"],
+					["0", "0", "1", "0", "0"],
+				],
+				{ label: "map", tones: { "0,0": "on" } },
+			),
+		}),
+		on("add").state({
+			a: grid(
+				[
+					["1", "1", "0", "0", "1"],
+					["1", "0", "0", "1", "1"],
+					["0", "0", "1", "0", "0"],
+				],
+				{ label: "map", tones: { "0,0": "good" }, note: "count 1" },
+			),
+		}),
+		on("again").state({
+			a: grid(
+				[
+					["1", "1", "0", "0", "1"],
+					["1", "0", "0", "1", "1"],
+					["0", "0", "1", "0", "0"],
+				],
+				{ label: "map", tones: { "0,0": "warn", "0,1": "warn", "1,0": "warn" }, note: "count 1" },
+			),
+		}),
+		on("sink")
+			.nth(1)
+			.state({
+				a: grid(
+					[
+						["0", "0", "0", "0", "1"],
+						["0", "0", "0", "1", "1"],
+						["0", "0", "1", "0", "0"],
+					],
+					{ label: "map", tones: { "0,0": "dim", "0,1": "dim", "1,0": "dim" }, note: "count 1" },
+				),
+			}),
+		on("answer").state({
+			a: grid(
+				[
+					["0", "0", "0", "0", "0"],
+					["0", "0", "0", "0", "0"],
+					["0", "0", "0", "0", "0"],
+				],
+				{
+					label: "map",
+					tones: { "0,0": "dim", "0,1": "dim", "1,0": "dim", "0,4": "dim", "1,3": "dim", "1,4": "dim", "2,2": "dim" },
+					note: "count 3",
+				},
+			),
+		}),
+	]),
 })
 
 const sink = section("dfs-sink", {
@@ -264,6 +515,62 @@ const sink = section("dfs-sink", {
 			on("back").nth(1).focus("rec2"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("does").state({
+			a: grid(
+				[
+					["1", "1", "0", "0", "1"],
+					["1", "0", "0", "1", "1"],
+					["0", "0", "1", "0", "0"],
+				],
+				{ label: "map" },
+			),
+		}),
+		on("Otherwise").state({
+			a: grid(
+				[
+					["0", "1", "0", "0", "1"],
+					["1", "0", "0", "1", "1"],
+					["0", "0", "1", "0", "0"],
+				],
+				{ label: "map", tones: { "0,0": "on" } },
+			),
+		}),
+		on("neighbors").state({
+			a: grid(
+				[
+					["0", "1", "0", "0", "1"],
+					["1", "0", "0", "1", "1"],
+					["0", "0", "1", "0", "0"],
+				],
+				{ label: "map", tones: { "0,0": "dim", "0,1": "pick", "1,0": "pick" } },
+			),
+		}),
+		on("disappears").state({
+			a: grid(
+				[
+					["0", "0", "0", "0", "1"],
+					["0", "0", "0", "1", "1"],
+					["0", "0", "1", "0", "0"],
+				],
+				{ label: "map", tones: { "0,0": "dim", "0,1": "dim", "1,0": "dim" } },
+			),
+		}),
+		on("becomes").state({
+			a: grid(
+				[
+					["0", "0", "0", "0", "1"],
+					["0", "0", "0", "1", "1"],
+					["0", "0", "1", "0", "0"],
+				],
+				{
+					label: "map",
+					tones: { "0,0": "good", "0,1": "good", "0,2": "good", "0,3": "good", "0,4": "good" },
+					note: "00001",
+				},
+			),
+		}),
+	]),
 })
 
 const trees = section("binary-trees", {
@@ -304,6 +611,27 @@ const trees = section("binary-trees", {
 			on("9").nth(2).slots({ p2: "shown", o2: "shown" }).focus("p2").sound("success"),
 		],
 	},
+	component: diagram({ a: null, b: null, c: null }, [
+		on("root")
+			.nth(1)
+			.state({ a: arr([8], { label: "level 1", indices: false, tones: { 0: "on" } }) }),
+		on("3")
+			.nth(1)
+			.state({ a: arr([8], { label: "level 1", indices: false }), b: arr([3], { label: "level 2", indices: false }) }),
+		on("10").state({ b: arr([3, 10], { label: "level 2", indices: false }) }),
+		on("9")
+			.nth(1)
+			.state({ c: arr([9, 12], { label: "level 3", indices: false }) }),
+		on("3")
+			.nth(2)
+			.state({ b: arr([3, 10], { label: "level 2", indices: false, tones: { 0: "good" } }) }),
+		on("9")
+			.nth(2)
+			.state({
+				b: arr([3, 10], { label: "level 2", indices: false }),
+				c: arr([9, 12], { label: "level 3", indices: false, tones: { 0: "good" } }),
+			}),
+	]),
 })
 
 const height = section("tree-height", {
@@ -343,6 +671,21 @@ const height = section("tree-height", {
 			on("combine").focus("left", "right", "ret"),
 		],
 	},
+	component: diagram({ a: null, b: null, c: null }, [
+		on("floors").state({
+			a: arr([8], { label: "level 1", indices: false }),
+			b: arr([3, 10], { label: "level 2", indices: false }),
+			c: arr([9, 12], { label: "level 3", indices: false }),
+		}),
+		on("lone").state({ b: arr([3, 10], { label: "level 2", indices: false, tones: { 0: "good" }, note: "height 1" }) }),
+		on("10").state({ b: arr([3, 10], { label: "level 2", indices: false, tones: { 1: "good" }, note: "height 2" }) }),
+		on("root")
+			.nth(2)
+			.state({
+				a: arr([8], { label: "level 1", indices: false, tones: { 0: "good" }, note: "height 3" }),
+				b: arr([3, 10], { label: "level 2", indices: false }),
+			}),
+	]),
 })
 
 const visit = line("visit", "    order.add(n.val());")
@@ -440,6 +783,29 @@ const levelOrder = section("level-order", {
 			on("breadth").focus.all(),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("queue")
+			.nth(1)
+			.state({ a: arr([8], { label: "queue", indices: false }) }),
+		on("size").state({ a: arr([8], { label: "queue", indices: false, note: "size 1" }) }),
+		on("Take").state({ a: arr([8], { label: "queue", indices: false, tones: { 0: "on" }, note: "size 1" }) }),
+		on("children").state({ a: arr([3, 10], { label: "queue", indices: false, note: "size 2" }) }),
+		on("It")
+			.nth(2)
+			.state({ b: arr([8], { label: "level", indices: false, tones: { 0: "good" } }) }),
+		on("Then")
+			.nth(2)
+			.state({
+				a: arr([9, 12], { label: "queue", indices: false, note: "size 2" }),
+				b: arr([3, 10], { label: "level", indices: false, tones: { 0: "good", 1: "good" } }),
+			}),
+		on("Then")
+			.nth(3)
+			.state({
+				a: arr([], { label: "queue", indices: false, note: "empty" }),
+				b: arr([9, 12], { label: "level", indices: false, tones: { 0: "good", 1: "good" } }),
+			}),
+	]),
 })
 
 const topo = section("topological-sort", {
@@ -505,6 +871,87 @@ const topo = section("topological-sort", {
 			on("sort").slots({ out: "shown" }).focus("out").sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("count").state({
+			a: kv(
+				[
+					["underwear", 0],
+					["pants", 1],
+					["socks", 0],
+					["shoes", 2],
+				],
+				{ label: "waits" },
+			),
+		}),
+		on("Shoes")
+			.nth(2)
+			.state({
+				a: kv(
+					[
+						["underwear", 0],
+						["pants", 1],
+						["socks", 0],
+						["shoes", 2],
+					],
+					{ label: "waits", tones: { shoes: "on" } },
+				),
+			}),
+		on("nothing").state({
+			a: kv(
+				[
+					["underwear", 0],
+					["pants", 1],
+					["socks", 0],
+					["shoes", 2],
+				],
+				{ label: "waits", tones: { underwear: "good", socks: "good" } },
+			),
+		}),
+		on("Finishing").state({
+			a: kv(
+				[
+					["underwear", 0],
+					["pants", 1],
+					["socks", 0],
+					["shoes", 2],
+				],
+				{ label: "waits", tones: { underwear: "dim", socks: "good" } },
+			),
+		}),
+		on("less").state({
+			a: kv(
+				[
+					["underwear", 0],
+					["pants", 0],
+					["socks", 0],
+					["shoes", 2],
+				],
+				{ label: "waits", tones: { underwear: "dim", pants: "on", socks: "good" } },
+			),
+		}),
+		on("joins").state({
+			a: kv(
+				[
+					["underwear", 0],
+					["pants", 0],
+					["socks", 0],
+					["shoes", 2],
+				],
+				{ label: "waits", tones: { underwear: "dim", pants: "good", socks: "good" } },
+			),
+		}),
+		on("result").state({
+			a: kv(
+				[
+					["underwear", 0],
+					["pants", 0],
+					["socks", 0],
+					["shoes", 0],
+				],
+				{ label: "waits", tones: { underwear: "dim", pants: "dim", socks: "dim", shoes: "dim" } },
+			),
+		}),
+	]),
 })
 
 const dijkstra = section("dijkstra", {
@@ -574,6 +1021,20 @@ const dijkstra = section("dijkstra", {
 			on("algorithm").focus.all(),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("shortest").state({ b: arr([0, "∞", "∞", "∞"], { label: "dist" }) }),
+		on("fresh").state({
+			a: arr(["1,3", "1,4"], { label: "pq", indices: false, tones: { 0: "on" }, note: "town, km" }),
+		}),
+		on("skip").state({
+			a: arr(["1,3", "1,4"], { label: "pq", indices: false, tones: { 0: "on", 1: "dim" }, note: "old entry" }),
+		}),
+		on("Town")
+			.nth(4)
+			.state({ a: null, b: arr([0, 4, 1, "∞"], { label: "dist", tones: { 1: "on" } }) }),
+		on("3").state({ b: arr([0, 3, 1, "∞"], { label: "dist", tones: { 1: "good", 2: "pick" }, note: "via town 2" }) }),
+		on("algorithm").state({ b: arr([0, 3, 1, 4], { label: "dist" }) }),
+	]),
 })
 
 const unionFind = section("union-find", {
@@ -625,6 +1086,13 @@ const unionFind = section("union-find", {
 			on("union").nth(2).focus.all().sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("starts").state({ a: arr([0, 1, 2, 3, 4], { label: "boss" }) }),
+		on("Join").state({ a: arr([1, 1, 2, 3, 4], { label: "boss", tones: { 0: "on" } }) }),
+		on("then").state({ a: arr([1, 2, 2, 3, 4], { label: "boss", tones: { 1: "on" } }) }),
+		on("true").state({ a: arr([2, 2, 2, 3, 4], { label: "boss", tones: { 0: "good", 2: "good" }, note: "boss 2" }) }),
+		on("don't").state({ a: arr([2, 2, 2, 3, 4], { label: "boss", tones: { 0: "good", 3: "bad" } }) }),
+	]),
 })
 
 export default chapter(

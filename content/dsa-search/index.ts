@@ -1,4 +1,4 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, group, kv, line, on, output, section, slot, stack } from "@/lib/content"
 
 // Not in the book: added for DSA practice. Lesson text and examples are original.
 
@@ -43,7 +43,42 @@ const guessing = section("guessing-game", {
 			on("binary").focus("mid", "lo", "hi"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("100").state({ a: arr([1, 25, 37, 50, 100], { label: "range", indices: false }) }),
+		on("50").state({ a: arr([1, 25, 37, 50, 100], { label: "range", indices: false, tones: { 3: "on" } }) }),
+		on("everything").state({
+			a: arr([1, 25, 37, 50, 100], { label: "range", indices: false, tones: { 3: "dim", 4: "dim" }, note: "too high" }),
+		}),
+		on("25").state({
+			a: arr([1, 25, 37, 50, 100], { label: "range", indices: false, tones: { 1: "on", 3: "dim", 4: "dim" } }),
+		}),
+		on("low").state({
+			a: arr([1, 25, 37, 50, 100], {
+				label: "range",
+				indices: false,
+				tones: { 0: "dim", 1: "dim", 3: "dim", 4: "dim" },
+				note: "too low",
+			}),
+		}),
+		on("37").state({
+			a: arr([1, 25, 37, 50, 100], {
+				label: "range",
+				indices: false,
+				tones: { 0: "dim", 1: "dim", 2: "good", 3: "dim", 4: "dim" },
+			}),
+		}),
+		on("guesses").state({
+			a: arr([1, 25, 37, 50, 100], {
+				label: "range",
+				indices: false,
+				tones: { 0: "dim", 1: "dim", 2: "good", 3: "dim", 4: "dim" },
+				note: "3 guesses",
+			}),
+		}),
+	]),
 })
+
+const A = [2, 5, 8, 12, 16, 23, 38]
 
 const classic = section("classic-binary-search", {
 	transcript: `
@@ -95,7 +130,59 @@ const classic = section("classic-binary-search", {
 			on("nothing").focus("lo", "hi"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("sorted").state({ a: arr(A, { label: "a" }) }),
+		on("mark").state({ a: arr(A, { label: "a", ptr: { lo: 0, hi: 6 } }) }),
+		on("16").state({ a: arr(A, { label: "a", ptr: { lo: 0, hi: 6 }, note: "find 16" }) }),
+		on("12").state({ a: arr(A, { label: "a", ptr: { lo: 0, hi: 6 }, tones: { 3: "on" }, note: "find 16" }) }),
+		on("jumps").state({
+			a: arr(A, {
+				label: "a",
+				ptr: { lo: 4, hi: 6 },
+				tones: { 0: "dim", 1: "dim", 2: "dim", 3: "dim" },
+				note: "find 16",
+			}),
+		}),
+		on("23").state({
+			a: arr(A, {
+				label: "a",
+				ptr: { lo: 4, hi: 6 },
+				tones: { 0: "dim", 1: "dim", 2: "dim", 3: "dim", 5: "on" },
+				note: "find 16",
+			}),
+		}),
+		on("drops").state({
+			a: arr(A, {
+				label: "a",
+				ptr: { "lo=hi": 4 },
+				tones: { 0: "dim", 1: "dim", 2: "dim", 3: "dim", 5: "dim", 6: "dim" },
+				note: "find 16",
+			}),
+		}),
+		on("16")
+			.nth(2)
+			.state({
+				a: arr(A, {
+					label: "a",
+					ptr: { "lo=hi": 4 },
+					tones: { 0: "dim", 1: "dim", 2: "dim", 3: "dim", 4: "on", 5: "dim", 6: "dim" },
+					note: "find 16",
+				}),
+			}),
+		on("found").state({
+			a: arr(A, {
+				label: "a",
+				ptr: { "lo=hi": 4 },
+				tones: { 0: "dim", 1: "dim", 2: "dim", 3: "dim", 4: "good", 5: "dim", 6: "dim" },
+				note: "index 4",
+			}),
+		}),
+		on("cross").state({ a: arr(A, { label: "a", ptr: { hi: 1, lo: 2 }, note: "find 7" }) }),
+		on("-1").state({ a: arr(A, { label: "a", ptr: { hi: 1, lo: 2 }, note: "7 → -1" }) }),
+	]),
 })
+
+const LB = [1, 3, 3, 3, 7, 9]
 
 const lowerBound = section("lower-bound", {
 	transcript: `
@@ -134,7 +221,19 @@ const lowerBound = section("lower-bound", {
 			on("10").slots({ p2: "shown", o2: "shown" }).focus("p2").sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("score").state({ a: arr(LB, { label: "a", note: "insert 4" }) }),
+		on("least").state({ a: arr(LB, { label: "a", tones: { 4: "on" }, note: "insert 4" }) }),
+		on("lower").state({ a: arr(LB, { label: "a", tones: { 4: "good" }, note: "lower bound" }) }),
+		on("past").state({ a: arr(LB, { label: "a", ghosts: 1, ptr: { lo: 0, hi: 6 }, tones: { 4: "good" } }) }),
+		on("4")
+			.nth(3)
+			.state({ a: arr(LB, { label: "a", ghosts: 1, tones: { 4: "good" }, note: "4 → idx 4" }) }),
+		on("10").state({ a: arr(LB, { label: "a", ghosts: 1, tones: { 6: "good" }, note: "10 → idx 6" }) }),
+	]),
 })
+
+const S = [1, 1, 3, 3, 3, 7]
 
 const countWithBounds = section("pick-your-search", {
 	transcript: `
@@ -167,7 +266,24 @@ const countWithBounds = section("pick-your-search", {
 			on("counting").focus.all(),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("scored").state({ a: arr(S, { label: "scores" }) }),
+		on("together").state({ a: arr(S, { label: "scores", span: [2, 4] }) }),
+		on("2").state({ a: arr(S, { label: "scores", span: [2, 4], ptr: { start: 2 } }) }),
+		on("5").state({ a: arr(S, { label: "scores", span: [2, 4], ptr: { start: 2, stop: 5 } }) }),
+		on("5 - 2").state({
+			a: arr(S, {
+				label: "scores",
+				span: [2, 4],
+				ptr: { start: 2, stop: 5 },
+				tones: { 2: "good", 3: "good", 4: "good" },
+				note: "5 - 2 = 3",
+			}),
+		}),
+	]),
 })
+
+const P = [3, 6, 7, 11]
 
 const canFinish = section("can-finish-check", {
 	since: { version: 18, feature: "Math.ceilDiv" },
@@ -204,7 +320,40 @@ const canFinish = section("can-finish-check", {
 			on("10").slots({ o2: "shown" }).focus("p3").sound("sad"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("monkey").state({ a: arr(P, { label: "piles", note: "8 hours" }) }),
+		on("4")
+			.nth(2)
+			.state({ a: arr(P, { label: "piles", note: "speed 4" }) }),
+		on("7").state({ a: arr(P, { label: "piles", tones: { 2: "on" }, note: "speed 4" }) }),
+		on("2").state({ b: arr([null, null, 2, null], { label: "hours" }) }),
+		on("Add").state({
+			a: arr(P, { label: "piles", note: "speed 4" }),
+			b: arr([1, 2, 2, 3], { label: "hours" }),
+		}),
+		on("8")
+			.nth(2)
+			.state({
+				b: arr([1, 2, 2, 3], {
+					label: "hours",
+					tones: { 0: "good", 1: "good", 2: "good", 3: "good" },
+					note: "8: in time",
+				}),
+			}),
+		on("At")
+			.nth(2)
+			.state({
+				a: arr(P, { label: "piles", note: "speed 3" }),
+				b: arr([1, 2, 3, 4], { label: "hours" }),
+			}),
+		on("10").state({
+			b: arr([1, 2, 3, 4], { label: "hours", tones: { 0: "bad", 1: "bad", 2: "bad", 3: "bad" }, note: "10: too late" }),
+		}),
+	]),
 })
+
+const SP = [1, "…", 3, 4, 5, 6, "…", 11]
+const ALL_SLOW_FAST = { 0: "bad", 1: "bad", 2: "bad", 3: "good", 4: "good", 5: "good", 6: "good", 7: "good" } as const
 
 const onTheAnswer = section("search-the-answer", {
 	transcript: `
@@ -254,7 +403,74 @@ const onTheAnswer = section("search-the-answer", {
 			on("answer").slots({ out: "shown" }).focus("ret", "p").sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("speed").state({ a: arr(SP, { label: "speed", indices: false }) }),
+		on("slow")
+			.nth(2)
+			.state({ a: arr(SP, { label: "speed", indices: false, tones: { 0: "bad", 1: "bad", 2: "bad" } }) }),
+		on("works")
+			.nth(3)
+			.state({ a: arr(SP, { label: "speed", indices: false, tones: ALL_SLOW_FAST }) }),
+		on("first").state({ a: arr(SP, { label: "speed", indices: false, tones: { ...ALL_SLOW_FAST, 3: "pick" } }) }),
+		on("Speeds")
+			.nth(2)
+			.state({ a: arr(SP, { label: "speed", indices: false }) }),
+		on("11").state({ a: arr(SP, { label: "speed", indices: false, ptr: { lo: 0, hi: 7 } }) }),
+		on("Try").state({ a: arr(SP, { label: "speed", indices: false, ptr: { lo: 0, hi: 7 }, tones: { 5: "on" } }) }),
+		on("drops").state({
+			a: arr(SP, { label: "speed", indices: false, ptr: { lo: 0, hi: 5 }, tones: { 6: "dim", 7: "dim" } }),
+		}),
+		on("3").state({
+			a: arr(SP, { label: "speed", indices: false, ptr: { lo: 0, hi: 5 }, tones: { 2: "on", 6: "dim", 7: "dim" } }),
+		}),
+		on("jumps").state({
+			a: arr(SP, {
+				label: "speed",
+				indices: false,
+				ptr: { lo: 3, hi: 5 },
+				tones: { 0: "dim", 1: "dim", 2: "dim", 6: "dim", 7: "dim" },
+			}),
+		}),
+		on("5").state({
+			a: arr(SP, {
+				label: "speed",
+				indices: false,
+				ptr: { lo: 3, hi: 5 },
+				tones: { 0: "dim", 1: "dim", 2: "dim", 4: "on", 6: "dim", 7: "dim" },
+			}),
+		}),
+		on("4")
+			.nth(2)
+			.state({
+				a: arr(SP, {
+					label: "speed",
+					indices: false,
+					ptr: { lo: 3, hi: 4 },
+					tones: { 0: "dim", 1: "dim", 2: "dim", 3: "on", 5: "dim", 6: "dim", 7: "dim" },
+				}),
+			}),
+		on("lo")
+			.nth(2)
+			.state({
+				a: arr(SP, {
+					label: "speed",
+					indices: false,
+					ptr: { "lo=hi": 3 },
+					tones: { 0: "dim", 1: "dim", 2: "dim", 4: "dim", 5: "dim", 6: "dim", 7: "dim" },
+				}),
+			}),
+		on("answer").state({
+			a: arr(SP, {
+				label: "speed",
+				indices: false,
+				ptr: { "lo=hi": 3 },
+				tones: { 0: "dim", 1: "dim", 2: "dim", 3: "good", 4: "dim", 5: "dim", 6: "dim", 7: "dim" },
+			}),
+		}),
+	]),
 })
+
+const PR = [3, 8, 4, 5]
 
 const hashLookups = section("hash-lookups", {
 	transcript: `
@@ -311,7 +527,50 @@ const hashLookups = section("hash-lookups", {
 			on("walk").nth(2).slots({ p: "shown", out: "shown" }).focus("call", "p").sound("success"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("budget").state({ a: arr(PR, { label: "prices" }) }),
+		on("budget")
+			.nth(2)
+			.state({ a: arr(PR, { label: "prices", note: "budget 9" }) }),
+		on("3").state({ a: arr(PR, { label: "prices", tones: { 0: "on" }, note: "need 6" }) }),
+		on("not").state({ b: kv([[3, 0]], { label: "seen" }) }),
+		on("8").state({ a: arr(PR, { label: "prices", tones: { 1: "on" }, note: "need 1" }) }),
+		on("4").state({
+			a: arr(PR, { label: "prices", tones: { 2: "on" }, note: "need 5" }),
+			b: kv(
+				[
+					[3, 0],
+					[8, 1],
+				],
+				{ label: "seen" },
+			),
+		}),
+		on("Then").state({
+			a: arr(PR, { label: "prices", tones: { 3: "on" }, note: "need 4" }),
+			b: kv(
+				[
+					[3, 0],
+					[8, 1],
+					[4, 2],
+				],
+				{ label: "seen" },
+			),
+		}),
+		on("finds").state({
+			a: arr(PR, { label: "prices", tones: { 2: "good", 3: "good" }, note: "[2, 3]" }),
+			b: kv(
+				[
+					[3, 0],
+					[8, 1],
+					[4, 2],
+				],
+				{ label: "seen", tones: { 4: "good" } },
+			),
+		}),
+	]),
 })
+
+const T = [4, 1, 2, 1, 4]
 
 const seenSet = section("seen-set", {
 	transcript: `
@@ -346,6 +605,18 @@ const seenSet = section("seen-set", {
 			on("[1, 4]").slots({ p: "shown", out: "shown" }).focus("p").sound("success"),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("twice").state({ a: arr(T, { label: "tickets" }) }),
+		on("7").state({ b: arr([7], { label: "seen", indices: false, tones: { 0: "good" }, note: "true" }) }),
+		on("7")
+			.nth(2)
+			.state({ b: arr([7], { label: "seen", indices: false, tones: { 0: "on" } }) }),
+		on("false")
+			.nth(2)
+			.state({ b: arr([7], { label: "seen", indices: false, tones: { 0: "bad" }, note: "false" }) }),
+		on("remembers").state({ b: arr([7, 4, 1, 2], { label: "seen", indices: false }) }),
+		on("repeat").state({ a: arr(T, { label: "tickets", tones: { 3: "bad", 4: "bad" } }) }),
+	]),
 })
 
 const priorityQueue = section("priority-queue", {
@@ -381,7 +652,24 @@ const priorityQueue = section("priority-queue", {
 			on("ready").focus("p1", "pk"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("5").state({ a: arr([5], { label: "queue", indices: false }) }),
+		on("9").state({ a: arr([1, 5, 9], { label: "queue", indices: false }) }),
+		on("smallest").state({ a: arr([1, 5, 9], { label: "queue", indices: false, tones: { 0: "on" } }) }),
+		on("1")
+			.nth(2)
+			.state({ a: arr([5, 9], { label: "queue", indices: false, note: "took 1" }) }),
+		on("5")
+			.nth(2)
+			.state({ a: arr([9], { label: "queue", indices: false, note: "took 5" }) }),
+		on("peek").state({ a: arr([9], { label: "queue", indices: false, tones: { 0: "on" } }) }),
+		on("9")
+			.nth(2)
+			.state({ a: arr([9], { label: "queue", indices: false, tones: { 0: "good" }, note: "still there" }) }),
+	]),
 })
+
+const K = [5, 1, 9, 3, 7, 2, 8]
 
 const topK = section("top-k", {
 	transcript: `
@@ -421,6 +709,28 @@ const topK = section("top-k", {
 			on("biggest").slots({ p: "shown", o2: "shown" }).focus("sort", "p").bright("reverseOrder()"),
 		],
 	},
+	component: diagram({ a: null, b: null, c: null }, [
+		on("highest").state({ a: arr(K, { label: "scores" }) }),
+		on("most").state({ b: arr([], { label: "best", indices: false, ghosts: 3 }) }),
+		on("offer").state({
+			a: arr(K, { label: "scores", tones: { 0: "on", 1: "on", 2: "on" } }),
+			b: arr([1, 5, 9], { label: "best", indices: false }),
+		}),
+		on("fourth").state({
+			a: arr(K, { label: "scores", tones: { 0: "dim", 1: "dim", 2: "dim", 3: "on" } }),
+			b: arr([1, 3, 5, 9], { label: "best", indices: false, note: "4 > k" }),
+		}),
+		on("kicks").state({ b: arr([1, 3, 5, 9], { label: "best", indices: false, tones: { 0: "bad" }, note: "4 > k" }) }),
+		on("smallest").state({ b: arr([3, 5, 9], { label: "best", indices: false }) }),
+		on("ends").state({
+			a: arr(K, { label: "scores", tones: { 0: "dim", 1: "dim", 2: "dim", 3: "dim", 4: "dim", 5: "dim", 6: "dim" } }),
+			b: arr([7, 8, 9], { label: "best", indices: false }),
+		}),
+		on("peek").state({ b: arr([7, 8, 9], { label: "best", indices: false, tones: { 0: "good" }, note: "peek 7" }) }),
+		on("biggest").state({
+			c: arr([9, 8, 7], { label: "top", indices: false, tones: { 0: "good", 1: "good", 2: "good" } }),
+		}),
+	]),
 })
 
 export default chapter(

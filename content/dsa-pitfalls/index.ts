@@ -1,4 +1,4 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, group, line, on, output, pile, section, slot, stack } from "@/lib/content"
 
 // Not in the book: added for DSA practice. Lesson text and examples are original.
 
@@ -159,6 +159,24 @@ const midpoint = section("overflow-midpoint", {
 			on("Same").slots({ o2: "shown" }).focus("mid", "pm").sound("whoosh"),
 		],
 	},
+	component: diagram({ a: null, b: null, c: null }, [
+		on("billion")
+			.nth(1)
+			.state({ a: arr(["1.5B"], { label: "lo", indices: false }) }),
+		on("billion")
+			.nth(2)
+			.state({ a: arr(["1.5B", "2B"], { label: "lo, hi", indices: false }) }),
+		on("sum").state({ b: arr(["3.5B"], { label: "lo + hi", indices: false, tones: { 0: "bad" } }) }),
+		on("limit").state({
+			b: arr(["3.5B"], { label: "lo + hi", indices: false, tones: { 0: "bad" }, note: "max is 2.1B" }),
+		}),
+		on("negative").state({ c: arr(["-397M"], { label: "mid", indices: false, tones: { 0: "bad" } }) }),
+		on("gap").state({
+			b: arr(["0.25B"], { label: "gap / 2", indices: false, tones: { 0: "warn" } }),
+			c: null,
+		}),
+		on("Same").state({ c: arr(["1.75B"], { label: "mid", indices: false, tones: { 0: "good" } }) }),
+	]),
 })
 
 const boxedEquality = section("boxed-equality", {
@@ -269,6 +287,27 @@ const modulo = section("modulo", {
 			on("fits").slots({ o3: "shown" }).focus("pw").sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("table").state({ a: arr([0, 1, 2, 3, 4], { label: "seats", indices: false }) }),
+		on("From").state({
+			a: arr([0, 1, 2, 3, 4], { label: "seats", indices: false, ptr: { at: 1 }, tones: { 1: "on" } }),
+		}),
+		on("land").state({
+			a: arr([0, 1, 2, 3, 4], { label: "seats", indices: false, ptr: { at: 3 }, tones: { 3: "good" }, note: "back 3" }),
+		}),
+		on("-2")
+			.nth(1)
+			.state({ a: arr([0, 1, 2, 3, 4], { label: "seats", indices: false, note: "-2: no seat" }) }),
+		on("becomes").state({
+			a: arr([0, 1, 2, 3, 4], {
+				label: "seats",
+				indices: false,
+				ptr: { at: 3 },
+				tones: { 3: "good" },
+				note: "floorMod: 3",
+			}),
+		}),
+	]),
 })
 
 const recursionDepth = section("recursion-depth", {
@@ -313,6 +352,32 @@ const recursionDepth = section("recursion-depth", {
 			on("need").slots({ done: "shown", o3: "shown" }).focus("pd").sound("success"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("stack")
+			.nth(1)
+			.state({ a: pile(["n=5000"], { label: "calls", tones: { 0: "on" } }) }),
+		on("Frames").state({ a: pile(["n=5000", "n=4999", "n=4998"], { label: "calls" }) }),
+		on("limit").state({ a: pile(["n=5000", "n=4999", "n=4998"], { label: "calls", note: "size limit" }) }),
+		on("5,000").state({
+			a: pile(["n=5000", "n=4999", "n=4998"], {
+				label: "calls",
+				tones: { 0: "good", 1: "good", 2: "good" },
+				note: "5,000: fine",
+			}),
+		}),
+		on("1,000,000").state({
+			a: pile(["n=1000000", "n=999999", "n=999998", "..."], { label: "calls", note: "1,000,000 deep" }),
+		}),
+		on("StackOverflowError").state({
+			a: pile(["n=1000000", "n=999999", "n=999998", "..."], {
+				label: "calls",
+				tones: { 0: "bad", 1: "bad", 2: "bad", 3: "bad" },
+				note: "overflow",
+			}),
+		}),
+		on("fix").state({ a: pile(["1000000"], { label: "todo" }) }),
+		on("calling").state({ a: pile(["999999"], { label: "todo", tones: { 0: "on" }, note: "pop, push n-1" }) }),
+	]),
 })
 
 const binary = section("binary-numbers", {
@@ -350,6 +415,24 @@ const binary = section("binary-numbers", {
 			on("combine").focus.all(),
 		],
 	},
+	component: diagram({ a: null, b: null }, [
+		on("worth").state({ a: arr([null, null, null, 1], { label: "worth", indices: false }) }),
+		on("then")
+			.nth(1)
+			.state({ a: arr([null, null, 2, 1], { label: "worth", indices: false }) }),
+		on("then")
+			.nth(2)
+			.state({ a: arr([null, 4, 2, 1], { label: "worth", indices: false }) }),
+		on("then")
+			.nth(3)
+			.state({ a: arr([8, 4, 2, 1], { label: "worth", indices: false }) }),
+		on("6").state({
+			b: arr([0, 1, 1, 0], { label: "6", indices: false, tones: { 1: "good", 2: "good" }, note: "4 + 2" }),
+		}),
+		on("3").state({
+			b: arr([0, 0, 1, 1], { label: "3", indices: false, tones: { 2: "good", 3: "good" }, note: "2 + 1" }),
+		}),
+	]),
 })
 
 const bitOps = section("bit-operators", {
@@ -400,6 +483,37 @@ const bitOps = section("bit-operators", {
 			on("5").slots({ x2: "shown" }).focus("r", "p").sound("pop"),
 		],
 	},
+	component: diagram({ a: null, b: null, c: null }, [
+		on("take").state({
+			a: arr([1, 1, 0], { label: "6", indices: false }),
+			b: arr([0, 1, 1], { label: "3", indices: false }),
+		}),
+		on("share").state({
+			a: arr([1, 1, 0], { label: "6", indices: false, tones: { 1: "pick" } }),
+			b: arr([0, 1, 1], { label: "3", indices: false, tones: { 1: "pick" } }),
+		}),
+		on("get").state({ c: arr([0, 1, 0], { label: "6 & 3", indices: false, tones: { 1: "good" }, note: "2" }) }),
+		on("|").state({
+			a: arr([1, 1, 0], { label: "6", indices: false }),
+			b: arr([0, 1, 1], { label: "3", indices: false }),
+			c: null,
+		}),
+		on("giving").state({
+			c: arr([1, 1, 1], { label: "6 | 3", indices: false, tones: { 0: "good", 1: "good", 2: "good" }, note: "7" }),
+		}),
+		on("^").state({ c: null }),
+		on("exactly").state({
+			a: arr([1, 1, 0], { label: "6", indices: false, tones: { 0: "pick" } }),
+			b: arr([0, 1, 1], { label: "3", indices: false, tones: { 2: "pick" } }),
+		}),
+		on("shared").state({
+			a: arr([1, 1, 0], { label: "6", indices: false, tones: { 0: "pick", 1: "bad" } }),
+			b: arr([0, 1, 1], { label: "3", indices: false, tones: { 1: "bad", 2: "pick" } }),
+		}),
+		on("5").state({
+			c: arr([1, 0, 1], { label: "6 ^ 3", indices: false, tones: { 0: "good", 2: "good" }, note: "5" }),
+		}),
+	]),
 })
 
 const shiftsMasks = section("shifts-and-masks", {
@@ -431,6 +545,41 @@ const shiftsMasks = section("shifts-and-masks", {
 			on("gives").slots({ c2: "shown", o4: "shown" }).focus("c2"),
 		],
 	},
+	component: diagram({ a: null, b: null, c: null }, [
+		on("Shift")
+			.nth(2)
+			.state({ a: arr([0, 0, 0, 1], { label: "1", indices: false, tones: { 3: "on" } }) }),
+		on("get").state({ a: arr([1, 0, 0, 0], { label: "1 << 3", indices: false, tones: { 0: "on" } }) }),
+		on("8").state({ a: arr([1, 0, 0, 0], { label: "1 << 3", indices: false, tones: { 0: "good" }, note: "8" }) }),
+		on("10").state({ a: null, b: arr([1, 0, 1, 0], { label: "10", indices: false }) }),
+		on("switched").state({
+			b: arr([1, 0, 1, 0], { label: "10", indices: false, ptr: { "bit 1": 2 }, tones: { 2: "on" } }),
+		}),
+		on("right")
+			.nth(2)
+			.state({ c: arr([0, 1, 0, 1], { label: "10 >> 1", indices: false }) }),
+		on("lands").state({ c: arr([0, 1, 0, 1], { label: "10 >> 1", indices: false, tones: { 3: "on" } }) }),
+		on("& 1").state({
+			c: arr([0, 1, 0, 1], { label: "10 >> 1", indices: false, tones: { 0: "dim", 1: "dim", 2: "dim", 3: "on" } }),
+		}),
+		on("yes").state({
+			c: arr([0, 1, 0, 1], {
+				label: "10 >> 1",
+				indices: false,
+				tones: { 0: "dim", 1: "dim", 2: "dim", 3: "good" },
+				note: "1",
+			}),
+		}),
+		on("gives").state({
+			b: arr([1, 0, 1, 0], { label: "10", indices: false, ptr: { "bit 2": 1 }, tones: { 1: "on" } }),
+			c: arr([0, 0, 1, 0], {
+				label: "10 >> 2",
+				indices: false,
+				tones: { 0: "dim", 1: "dim", 2: "dim", 3: "on" },
+				note: "0",
+			}),
+		}),
+	]),
 })
 
 const subsets = section("bitmask-subsets", {
@@ -470,6 +619,23 @@ const subsets = section("bitmask-subsets", {
 			on("doubles").focus("for").sound("doom"),
 		],
 	},
+	component: diagram({ a: null }, [
+		on("lunchbox").state({ a: arr(["a", "b", "c"], { label: "food" }) }),
+		on("0")
+			.nth(1)
+			.state({ a: arr(["a", "b", "c"], { label: "food", tones: { 0: "on" } }) }),
+		on("1")
+			.nth(1)
+			.state({ a: arr(["a", "b", "c"], { label: "food", tones: { 1: "on" } }) }),
+		on("2")
+			.nth(1)
+			.state({ a: arr(["a", "b", "c"], { label: "food", tones: { 2: "on" } }) }),
+		on("7").state({ a: arr(["a", "b", "c"], { label: "food" }) }),
+		on("5").state({
+			a: arr(["a", "b", "c"], { label: "food", tones: { 0: "good", 2: "good" }, note: "mask 5 = 101" }),
+		}),
+		on("listed").state({ a: arr(["a", "b", "c"], { label: "food", note: "8 subsets" }) }),
+	]),
 })
 
 export default chapter(
