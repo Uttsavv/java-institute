@@ -62,6 +62,30 @@ def speak_value(text):
 
 VALUE_RE = re.compile(r"""-?\d[\d_.,]*|[\[{][^\[\]{}();]*[\]}]|\[\[.*\]\]|-?\d+(\s*,\s*-?\d+)+|true|false|null""")
 
+def humanize_code(text, pron):
+    """Rewrite common Java shapes the way people say them, before symbol reading."""
+    t = text
+    t = re.sub(r"\bnew (\w+)\[(\w+)\]\[(\w+)\]", r"new \1 grid \2 by \3", t)
+    t = re.sub(r"\bnew (\w+)\[(\w+)\]", r"new \1 array of \2", t)
+    t = re.sub(r"\b(\w+)\[([^\[\]]+)\]\[([^\[\]]+)\]", r"\1 of \2 and \3", t)
+    t = re.sub(r"\b(\w+)\[([^\[\]]+)\]", r"\1 of \2", t)
+    t = re.sub(r"\b(\w+)\[\]", r"\1 array", t)
+    for _ in range(2):
+        t = re.sub(r"\b(\w+)<([\w ,?]*)>", lambda m: m.group(1) + (" of " + m.group(2).replace(",", " and") if m.group(2).strip() else ""), t)
+    t = re.sub(r"\(\)", "", t)
+    def call(m):
+        name, args = m.group(1), m.group(2).strip().replace('"', "")
+        if not args:
+            return name
+        args = re.sub(r"\s*,\s*", " and ", args)
+        short = name in ("fib", "f", "g", "h") or name[:1].isupper()
+        return name + (" of " if short else " ") + args
+    t = re.sub(r"(\b\w+)\(([^()]*)\)", call, t)
+    t = t.replace("::", " double colon ").replace("==", " double equals ").replace("%", " mod ").replace(";", "")
+    t = re.sub(r"'(.)'", r"\1", t)
+    t = re.sub(r"\s+,", ",", t).strip().rstrip(",")
+    return t
+
 def speak_code(text, pron):
     if text in pron:
         return pron[text]
@@ -70,6 +94,7 @@ def speak_code(text, pron):
         return speak_big_o(m.group(1))
     if VALUE_RE.fullmatch(text):
         return speak_value(text)
+    text = humanize_code(text, pron)
     out = text
     for k, v in pron.items():
         if len(k) > 1 and k in out and not k.isalpha():

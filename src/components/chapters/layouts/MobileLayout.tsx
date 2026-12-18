@@ -166,6 +166,7 @@ export function MobileLayout({
 					onRestart={() => controller.restart()}
 					onPrev={() => controller.prevSection()}
 					onNext={() => controller.nextSection()}
+					compact
 				/>
 			</div>
 

@@ -203,10 +203,14 @@ function WordContent({
 			<>
 				<span
 					style={{
+						display: "inline-block",
+						whiteSpace: "nowrap",
+						lineHeight: 1.35,
+						verticalAlign: "baseline",
 						fontFamily: "var(--font-mono, monospace)",
 						fontSize: "0.9em",
 						backgroundColor: "color-mix(in srgb, var(--color-fg) 8%, transparent)",
-						padding: "0.15em 0.4em",
+						padding: "0 0.35em",
 						border: "1px solid color-mix(in srgb, var(--color-fg) 15%, transparent)",
 						...underlineStyle,
 					}}
@@ -350,8 +354,6 @@ const Word = memo(function Word({
 			onMouseEnter={handleMouseEnter}
 			onMouseLeave={handleMouseLeave}
 			style={{
-				willChange: "opacity",
-				backfaceVisibility: "hidden",
 				fontWeight: word.style?.bold ? 700 : undefined,
 				fontStyle: word.style?.italic ? "italic" : undefined,
 				color: showSeekIndicator ? "var(--color-warning)" : undefined, // yellow-400 when seeking

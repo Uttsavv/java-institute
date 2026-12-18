@@ -1,5 +1,11 @@
 import NumberFlow from "@number-flow/react"
-import { ArrowCounterClockwiseIcon, ArrowDownIcon, ArrowUpIcon } from "@phosphor-icons/react"
+import {
+	ArrowCounterClockwiseIcon,
+	ArrowDownIcon,
+	ArrowUpIcon,
+	CaretLeftIcon,
+	CaretRightIcon,
+} from "@phosphor-icons/react"
 import { AnimatePresence, animate, motion } from "motion/react"
 import React, { useCallback, useEffect, useMemo, useRef } from "react"
 import { NavIconButton } from "@/components/chapters/NavIconButton"
@@ -18,6 +24,8 @@ interface SectionIndicatorProps {
 	onRestart: () => void
 	onPrev: () => void
 	onNext: () => void
+	/** Phone layout: labelled Back / Next buttons instead of bare up/down arrows */
+	compact?: boolean
 }
 
 export const SectionIndicator = React.memo(function SectionIndicator({
@@ -30,6 +38,7 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 	onRestart,
 	onPrev,
 	onNext,
+	compact = false,
 }: SectionIndicatorProps) {
 	const hasPrev = activeIndex > 0
 	const hasNext = activeIndex < totalSections - 1
@@ -207,10 +216,18 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 					className={`relative disabled:cursor-not-allowed transition-opacity duration-150 ${hasPrev ? "opacity-100" : "opacity-30"}`}
 					offsetTop={1}
 					aria-label="Previous section"
+					{...(compact && { style: { width: "auto", paddingInline: 12 } })}
 					{...prevTooltip}
 				>
 					<div ref={prevRef} style={{ color: "color-mix(in srgb, var(--color-fg) 60%, transparent)" }}>
-						<ArrowUpIcon size={16} weight="bold" />
+						{compact ? (
+							<span className="flex items-center gap-1 text-xs uppercase tracking-wider">
+								<CaretLeftIcon size={14} weight="bold" />
+								Back
+							</span>
+						) : (
+							<ArrowUpIcon size={16} weight="bold" />
+						)}
 					</div>
 				</NavIconButton>
 				<span className="tabular-nums px-1 inline-flex items-center">
@@ -234,10 +251,18 @@ export const SectionIndicator = React.memo(function SectionIndicator({
 					className={`relative disabled:cursor-not-allowed transition-opacity duration-150 ${hasNext ? "opacity-100" : "opacity-30"}`}
 					offsetTop={1}
 					aria-label="Next section"
+					{...(compact && { style: { width: "auto", paddingInline: 12 } })}
 					{...nextTooltip}
 				>
 					<div ref={nextRef} style={{ color: "color-mix(in srgb, var(--color-fg) 60%, transparent)" }}>
-						<ArrowDownIcon size={16} weight="bold" />
+						{compact ? (
+							<span className="flex items-center gap-1 text-xs uppercase tracking-wider">
+								Next
+								<CaretRightIcon size={14} weight="bold" />
+							</span>
+						) : (
+							<ArrowDownIcon size={16} weight="bold" />
+						)}
 					</div>
 				</NavIconButton>
 			</div>
