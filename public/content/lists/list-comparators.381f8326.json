@@ -1,583 +1,579 @@
 {
 	"id": "list-comparators",
-	"text": "Let's put a name on each mark. Say Cy got 9, Bo got 7 and Ana got 9. Each pair goes in a Student record. Collections.sort(students) won't compile. Should Java sort by name, or by mark? A Student has no natural order. We give the rule with a Comparator. It looks at two students and says which goes first. You only think about two, and sort does the rest. Comparator.comparing(Student::mark) sorts by mark, lowest first. Student::mark means each student's mark. We get Bo, Cy, Ana. Adding .reversed() flips that rule, giving Cy, Ana, Bo. Cy and Ana still tie, so .thenComparing(Student::name) sorts them by name. Now it's Ana, Cy, Bo.",
+	"text": "A mark doesn't say whose it is, so let's give each a name in a Student record. Say Mei got 9, Bo 7 and Ana 9. Now Collections.sort(students) won't compile, because students have no natural order. Java can't tell whether name or mark decides. So we give Java a Comparator, a rule for which of 2 students goes first. We only think about those 2, and sort handles the rest. Comparator.comparing(Student::mark) puts the lowest mark first, giving Bo, Mei, Ana. To get the top mark first, .reversed() flips that rule, giving Mei, Ana, Bo. Mei and Ana tie on 9, so .thenComparing(Student::name) orders them by name, giving Ana, Mei, Bo.",
 	"code": "",
-	"contentHash": "f19d1c5b03d605b6",
+	"contentHash": "374df7a8262cfc1e",
 	"wordTimings": [
 		{
-			"word": "Let's",
+			"word": "A",
 			"start": 0,
-			"end": 0.261
+			"end": 0.17
 		},
 		{
-			"word": "put",
-			"start": 0.261,
-			"end": 0.481
+			"word": "mark",
+			"start": 0.17,
+			"end": 0.454
 		},
 		{
-			"word": "a",
-			"start": 0.481,
-			"end": 0.662
+			"word": "doesn't",
+			"start": 0.454,
+			"end": 0.775
 		},
 		{
-			"word": "name",
-			"start": 0.662,
-			"end": 0.922
+			"word": "say",
+			"start": 0.775,
+			"end": 0.983
 		},
 		{
-			"word": "on",
-			"start": 0.922,
-			"end": 1.103
+			"word": "whose",
+			"start": 0.983,
+			"end": 1.229
+		},
+		{
+			"word": "it",
+			"start": 1.229,
+			"end": 1.361
+		},
+		{
+			"word": "is,",
+			"start": 1.361,
+			"end": 1.494
+		},
+		{
+			"word": "so",
+			"start": 1.645,
+			"end": 1.853
+		},
+		{
+			"word": "let's",
+			"start": 1.853,
+			"end": 2.099
+		},
+		{
+			"word": "give",
+			"start": 2.099,
+			"end": 2.307
 		},
 		{
 			"word": "each",
-			"start": 1.103,
-			"end": 1.363
-		},
-		{
-			"word": "mark.",
-			"start": 1.363,
-			"end": 1.664
-		},
-		{
-			"word": "Say",
-			"start": 1.984,
-			"end": 2.23
-		},
-		{
-			"word": "Cy",
-			"start": 2.23,
-			"end": 2.476
-		},
-		{
-			"word": "got",
-			"start": 2.476,
-			"end": 2.767
-		},
-		{
-			"word": "9,",
-			"start": 2.767,
-			"end": 3.058
-		},
-		{
-			"word": "Bo",
-			"start": 3.237,
-			"end": 3.483
-		},
-		{
-			"word": "got",
-			"start": 3.483,
-			"end": 3.774
-		},
-		{
-			"word": "7",
-			"start": 3.774,
-			"end": 4.11
-		},
-		{
-			"word": "and",
-			"start": 4.11,
-			"end": 4.311
-		},
-		{
-			"word": "Ana",
-			"start": 4.311,
-			"end": 4.602
-		},
-		{
-			"word": "got",
-			"start": 4.602,
-			"end": 4.893
-		},
-		{
-			"word": "9.",
-			"start": 4.893,
-			"end": 5.184
-		},
-		{
-			"word": "Each",
-			"start": 5.504,
-			"end": 5.766
-		},
-		{
-			"word": "pair",
-			"start": 5.766,
-			"end": 5.988
-		},
-		{
-			"word": "goes",
-			"start": 5.988,
-			"end": 6.25
-		},
-		{
-			"word": "in",
-			"start": 6.25,
-			"end": 6.431
+			"start": 2.307,
+			"end": 2.552
 		},
 		{
 			"word": "a",
-			"start": 6.431,
-			"end": 6.613
+			"start": 2.552,
+			"end": 2.723
+		},
+		{
+			"word": "name",
+			"start": 2.723,
+			"end": 2.968
+		},
+		{
+			"word": "in",
+			"start": 2.968,
+			"end": 3.139
+		},
+		{
+			"word": "a",
+			"start": 3.139,
+			"end": 3.309
 		},
 		{
 			"word": "Student",
-			"start": 6.613,
-			"end": 7.036,
+			"start": 3.309,
+			"end": 3.706,
 			"style": {
 				"code": true
 			}
 		},
 		{
 			"word": "record.",
-			"start": 7.036,
-			"end": 7.339
+			"start": 3.706,
+			"end": 3.989
+		},
+		{
+			"word": "Say",
+			"start": 4.309,
+			"end": 4.55
+		},
+		{
+			"word": "Mei",
+			"start": 4.55,
+			"end": 4.791
+		},
+		{
+			"word": "got",
+			"start": 4.791,
+			"end": 5.075
+		},
+		{
+			"word": "9,",
+			"start": 5.075,
+			"end": 5.36
+		},
+		{
+			"word": "Bo",
+			"start": 5.535,
+			"end": 5.775
+		},
+		{
+			"word": "7",
+			"start": 5.775,
+			"end": 6.104
+		},
+		{
+			"word": "and",
+			"start": 6.104,
+			"end": 6.3
+		},
+		{
+			"word": "Ana",
+			"start": 6.3,
+			"end": 6.585
+		},
+		{
+			"word": "9.",
+			"start": 6.585,
+			"end": 6.869
+		},
+		{
+			"word": "Now",
+			"start": 7.519,
+			"end": 7.783,
+			"paragraphBreak": true
 		},
 		{
 			"word": "Collections.sort(students)",
-			"start": 7.989,
-			"end": 9.571,
+			"start": 7.783,
+			"end": 9.338,
 			"style": {
 				"code": true
-			},
-			"paragraphBreak": true
+			}
 		},
 		{
 			"word": "won't",
-			"start": 9.571,
-			"end": 9.937
+			"start": 9.338,
+			"end": 9.697
 		},
 		{
-			"word": "compile.",
-			"start": 9.937,
-			"end": 10.399
+			"word": "compile,",
+			"start": 9.697,
+			"end": 10.151
 		},
 		{
-			"word": "Should",
-			"start": 10.719,
-			"end": 10.941
+			"word": "because",
+			"start": 10.343,
+			"end": 10.701
 		},
 		{
-			"word": "Java",
-			"start": 10.941,
-			"end": 11.284
+			"word": "students",
+			"start": 10.701,
+			"end": 11.252
 		},
 		{
-			"word": "sort",
-			"start": 11.284,
-			"end": 11.587
-		},
-		{
-			"word": "by",
-			"start": 11.587,
-			"end": 11.808
-		},
-		{
-			"word": "name,",
-			"start": 11.808,
-			"end": 12.071
-		},
-		{
-			"word": "or",
-			"start": 12.232,
-			"end": 12.414
-		},
-		{
-			"word": "by",
-			"start": 12.414,
-			"end": 12.635
-		},
-		{
-			"word": "mark?",
-			"start": 12.635,
-			"end": 12.938
-		},
-		{
-			"word": "A",
-			"start": 13.258,
-			"end": 13.467
-		},
-		{
-			"word": "Student",
-			"start": 13.467,
-			"end": 13.956
-		},
-		{
-			"word": "has",
-			"start": 13.956,
-			"end": 14.212
+			"word": "have",
+			"start": 11.252,
+			"end": 11.515
 		},
 		{
 			"word": "no",
-			"start": 14.212,
-			"end": 14.468
+			"start": 11.515,
+			"end": 11.778
 		},
 		{
 			"word": "natural",
-			"start": 14.468,
-			"end": 14.957
+			"start": 11.778,
+			"end": 12.28
 		},
 		{
 			"word": "order.",
-			"start": 14.957,
-			"end": 15.306
+			"start": 12.28,
+			"end": 12.639
 		},
 		{
-			"word": "We",
-			"start": 15.956,
-			"end": 16.16,
+			"word": "Java",
+			"start": 12.959,
+			"end": 13.365
+		},
+		{
+			"word": "can't",
+			"start": 13.365,
+			"end": 13.675
+		},
+		{
+			"word": "tell",
+			"start": 13.675,
+			"end": 13.937
+		},
+		{
+			"word": "whether",
+			"start": 13.937,
+			"end": 14.247
+		},
+		{
+			"word": "name",
+			"start": 14.247,
+			"end": 14.558
+		},
+		{
+			"word": "or",
+			"start": 14.558,
+			"end": 14.772
+		},
+		{
+			"word": "mark",
+			"start": 14.772,
+			"end": 15.13
+		},
+		{
+			"word": "decides.",
+			"start": 15.13,
+			"end": 15.583
+		},
+		{
+			"word": "So",
+			"start": 16.233,
+			"end": 16.462,
 			"paragraphBreak": true
 		},
 		{
+			"word": "we",
+			"start": 16.462,
+			"end": 16.65
+		},
+		{
 			"word": "give",
-			"start": 16.16,
-			"end": 16.408
+			"start": 16.65,
+			"end": 16.879
 		},
 		{
-			"word": "the",
-			"start": 16.408,
-			"end": 16.567
-		},
-		{
-			"word": "rule",
-			"start": 16.567,
-			"end": 16.861
-		},
-		{
-			"word": "with",
-			"start": 16.861,
-			"end": 17.064
+			"word": "Java",
+			"start": 16.879,
+			"end": 17.232
 		},
 		{
 			"word": "a",
-			"start": 17.064,
-			"end": 17.268
+			"start": 17.232,
+			"end": 17.42
 		},
 		{
-			"word": "Comparator.",
-			"start": 17.268,
-			"end": 17.833,
+			"word": "Comparator,",
+			"start": 17.42,
+			"end": 17.94,
 			"style": {
 				"bold": true
 			}
 		},
 		{
-			"word": "It",
-			"start": 18.153,
-			"end": 18.303
+			"word": "a",
+			"start": 18.107,
+			"end": 18.294
 		},
 		{
-			"word": "looks",
-			"start": 18.303,
-			"end": 18.58
+			"word": "rule",
+			"start": 18.294,
+			"end": 18.564
 		},
 		{
-			"word": "at",
-			"start": 18.58,
-			"end": 18.729
-		},
-		{
-			"word": "two",
-			"start": 18.729,
-			"end": 18.964
-		},
-		{
-			"word": "students",
-			"start": 18.964,
-			"end": 19.455
-		},
-		{
-			"word": "and",
-			"start": 19.455,
-			"end": 19.647
-		},
-		{
-			"word": "says",
-			"start": 19.647,
-			"end": 19.881
+			"word": "for",
+			"start": 18.564,
+			"end": 18.793
 		},
 		{
 			"word": "which",
-			"start": 19.881,
-			"end": 20.159
+			"start": 18.793,
+			"end": 19.064
+		},
+		{
+			"word": "of",
+			"start": 19.064,
+			"end": 19.21
+		},
+		{
+			"word": "2",
+			"start": 19.21,
+			"end": 19.439
+		},
+		{
+			"word": "students",
+			"start": 19.439,
+			"end": 19.917
 		},
 		{
 			"word": "goes",
-			"start": 20.159,
-			"end": 20.436
+			"start": 19.917,
+			"end": 20.188
 		},
 		{
 			"word": "first.",
-			"start": 20.436,
-			"end": 20.756
+			"start": 20.188,
+			"end": 20.5
 		},
 		{
-			"word": "You",
-			"start": 21.076,
-			"end": 21.253
+			"word": "We",
+			"start": 20.82,
+			"end": 21.003
 		},
 		{
 			"word": "only",
-			"start": 21.253,
-			"end": 21.547
+			"start": 21.003,
+			"end": 21.308
 		},
 		{
 			"word": "think",
-			"start": 21.547,
-			"end": 21.803
+			"start": 21.308,
+			"end": 21.572
 		},
 		{
 			"word": "about",
-			"start": 21.803,
-			"end": 22.097
+			"start": 21.572,
+			"end": 21.877
 		},
 		{
-			"word": "two,",
-			"start": 22.097,
-			"end": 22.313
+			"word": "those",
+			"start": 21.877,
+			"end": 22.141
+		},
+		{
+			"word": "2,",
+			"start": 22.141,
+			"end": 22.364
 		},
 		{
 			"word": "and",
-			"start": 22.47,
-			"end": 22.647
+			"start": 22.527,
+			"end": 22.71
 		},
 		{
 			"word": "sort",
-			"start": 22.647,
-			"end": 22.942
+			"start": 22.71,
+			"end": 23.014
 		},
 		{
-			"word": "does",
-			"start": 22.942,
-			"end": 23.158
+			"word": "handles",
+			"start": 23.014,
+			"end": 23.4
 		},
 		{
 			"word": "the",
-			"start": 23.158,
-			"end": 23.295
+			"start": 23.4,
+			"end": 23.543
 		},
 		{
 			"word": "rest.",
-			"start": 23.295,
-			"end": 23.551
+			"start": 23.543,
+			"end": 23.807
 		},
 		{
 			"word": "Comparator.comparing(Student::mark)",
-			"start": 24.201,
-			"end": 26.962,
+			"start": 24.457,
+			"end": 27.201,
 			"style": {
 				"code": true
 			},
 			"paragraphBreak": true
 		},
 		{
-			"word": "sorts",
-			"start": 26.962,
-			"end": 27.393
+			"word": "puts",
+			"start": 27.201,
+			"end": 27.528
 		},
 		{
-			"word": "by",
-			"start": 27.393,
-			"end": 27.671
-		},
-		{
-			"word": "mark,",
-			"start": 27.671,
-			"end": 28.051
+			"word": "the",
+			"start": 27.528,
+			"end": 27.704
 		},
 		{
 			"word": "lowest",
-			"start": 28.254,
-			"end": 28.685
+			"start": 27.704,
+			"end": 28.132
 		},
 		{
-			"word": "first.",
-			"start": 28.685,
-			"end": 29.065
+			"word": "mark",
+			"start": 28.132,
+			"end": 28.51
 		},
 		{
-			"word": "Student::mark",
-			"start": 29.385,
-			"end": 30.804,
-			"style": {
-				"code": true
-			}
+			"word": "first,",
+			"start": 28.51,
+			"end": 28.887
 		},
 		{
-			"word": "means",
-			"start": 30.804,
-			"end": 31.165
-		},
-		{
-			"word": "each",
-			"start": 31.165,
-			"end": 31.478
-		},
-		{
-			"word": "student's",
-			"start": 31.478,
-			"end": 32.032
-		},
-		{
-			"word": "mark.",
-			"start": 32.032,
-			"end": 32.393
-		},
-		{
-			"word": "We",
-			"start": 32.713,
-			"end": 32.897
-		},
-		{
-			"word": "get",
-			"start": 32.897,
-			"end": 33.121
+			"word": "giving",
+			"start": 29.089,
+			"end": 29.466
 		},
 		{
 			"word": "Bo,",
-			"start": 33.121,
-			"end": 33.346
+			"start": 29.466,
+			"end": 29.743
 		},
 		{
-			"word": "Cy,",
-			"start": 33.51,
-			"end": 33.734
+			"word": "Mei,",
+			"start": 29.944,
+			"end": 30.221
 		},
 		{
 			"word": "Ana.",
-			"start": 33.898,
-			"end": 34.163
+			"start": 30.423,
+			"end": 30.75
 		},
 		{
-			"word": "Adding",
-			"start": 34.813,
-			"end": 35.125,
-			"paragraphBreak": true
+			"word": "To",
+			"start": 31.07,
+			"end": 31.264
+		},
+		{
+			"word": "get",
+			"start": 31.264,
+			"end": 31.501
+		},
+		{
+			"word": "the",
+			"start": 31.501,
+			"end": 31.651
+		},
+		{
+			"word": "top",
+			"start": 31.651,
+			"end": 31.931
+		},
+		{
+			"word": "mark",
+			"start": 31.931,
+			"end": 32.254
+		},
+		{
+			"word": "first,",
+			"start": 32.254,
+			"end": 32.577
 		},
 		{
 			"word": ".reversed()",
-			"start": 35.125,
-			"end": 35.819,
+			"start": 32.749,
+			"end": 33.373,
 			"style": {
 				"code": true
 			}
 		},
 		{
 			"word": "flips",
-			"start": 35.819,
-			"end": 36.178
+			"start": 33.373,
+			"end": 33.696
 		},
 		{
 			"word": "that",
-			"start": 36.178,
-			"end": 36.442
+			"start": 33.696,
+			"end": 33.933
 		},
 		{
 			"word": "rule,",
-			"start": 36.442,
-			"end": 36.753
+			"start": 33.933,
+			"end": 34.213
 		},
 		{
 			"word": "giving",
-			"start": 36.945,
-			"end": 37.304
+			"start": 34.385,
+			"end": 34.708
 		},
 		{
-			"word": "Cy,",
-			"start": 37.304,
-			"end": 37.567
+			"word": "Mei,",
+			"start": 34.708,
+			"end": 34.945
 		},
 		{
 			"word": "Ana,",
-			"start": 37.759,
-			"end": 38.07
+			"start": 35.117,
+			"end": 35.397
 		},
 		{
 			"word": "Bo.",
-			"start": 38.262,
-			"end": 38.525
+			"start": 35.569,
+			"end": 35.806
 		},
 		{
-			"word": "Cy",
-			"start": 38.845,
-			"end": 39.136
+			"word": "Mei",
+			"start": 36.126,
+			"end": 36.402
 		},
 		{
 			"word": "and",
-			"start": 39.136,
-			"end": 39.374
+			"start": 36.402,
+			"end": 36.628
 		},
 		{
 			"word": "Ana",
-			"start": 39.374,
-			"end": 39.718
+			"start": 36.628,
+			"end": 36.955
 		},
 		{
-			"word": "still",
-			"start": 39.718,
-			"end": 40.062
+			"word": "tie",
+			"start": 36.955,
+			"end": 37.231
 		},
 		{
-			"word": "tie,",
-			"start": 40.062,
-			"end": 40.353
+			"word": "on",
+			"start": 37.231,
+			"end": 37.458
+		},
+		{
+			"word": "9,",
+			"start": 37.458,
+			"end": 37.784
 		},
 		{
 			"word": "so",
-			"start": 40.565,
-			"end": 40.855
+			"start": 37.985,
+			"end": 38.261
 		},
 		{
 			"word": ".thenComparing(Student::name)",
-			"start": 40.855,
-			"end": 43.315,
+			"start": 38.261,
+			"end": 40.598,
 			"style": {
 				"code": true
 			}
 		},
 		{
-			"word": "sorts",
-			"start": 43.315,
-			"end": 43.765
+			"word": "orders",
+			"start": 40.598,
+			"end": 41.025
 		},
 		{
 			"word": "them",
-			"start": 43.765,
-			"end": 44.056
+			"start": 41.025,
+			"end": 41.301
 		},
 		{
 			"word": "by",
-			"start": 44.056,
-			"end": 44.347
+			"start": 41.301,
+			"end": 41.578
 		},
 		{
-			"word": "name.",
-			"start": 44.347,
-			"end": 44.691
+			"word": "name,",
+			"start": 41.578,
+			"end": 41.904
 		},
 		{
-			"word": "Now",
-			"start": 45.011,
-			"end": 45.252
-		},
-		{
-			"word": "it's",
-			"start": 45.252,
-			"end": 45.449
+			"word": "giving",
+			"start": 42.105,
+			"end": 42.482
 		},
 		{
 			"word": "Ana,",
-			"start": 45.449,
-			"end": 45.734
+			"start": 42.482,
+			"end": 42.809
 		},
 		{
-			"word": "Cy,",
-			"start": 45.91,
-			"end": 46.151
+			"word": "Mei,",
+			"start": 43.01,
+			"end": 43.286
 		},
 		{
 			"word": "Bo.",
-			"start": 46.327,
-			"end": 46.568
+			"start": 43.487,
+			"end": 43.763
 		}
 	],
 	"componentFlow": {
@@ -588,8 +584,16 @@
 				"at": "start"
 			},
 			{
-				"name": "Cy",
-				"at": "Cy"
+				"name": "mark",
+				"at": "mark"
+			},
+			{
+				"name": "whose",
+				"at": "whose"
+			},
+			{
+				"name": "Mei",
+				"at": "Mei"
 			},
 			{
 				"name": "Bo",
@@ -600,26 +604,32 @@
 				"at": "Ana"
 			},
 			{
-				"name": "mark",
-				"at": "mark",
-				"nth": 2
+				"name": "whether",
+				"at": "whether"
 			},
 			{
-				"name": "two",
-				"at": "two"
+				"name": "2",
+				"at": "2"
 			},
 			{
 				"name": "first",
 				"at": "first"
 			},
 			{
+				"name": "sort",
+				"at": "sort"
+			},
+			{
 				"name": "Comparator.comparing(Student::mark)",
 				"at": "Comparator.comparing(Student::mark)"
 			},
 			{
-				"name": "Bo",
-				"at": "Bo",
-				"nth": 2
+				"name": "lowest",
+				"at": "lowest"
+			},
+			{
+				"name": "giving",
+				"at": "giving"
 			},
 			{
 				"name": "rule",
@@ -627,14 +637,18 @@
 				"nth": 2
 			},
 			{
-				"name": "Cy",
-				"at": "Cy",
-				"after": "giving"
+				"name": "Mei",
+				"at": "Mei",
+				"after": "flips"
+			},
+			{
+				"name": "tie",
+				"at": "tie"
 			},
 			{
 				"name": "Ana",
 				"at": "Ana",
-				"after": "Now"
+				"after": "orders"
 			}
 		],
 		"snapshots": [
@@ -649,7 +663,9 @@
 					"a": {
 						"kind": "array",
 						"cells": [
-							"Cy 9"
+							9,
+							7,
+							9
 						],
 						"label": "students",
 						"indices": false
@@ -662,8 +678,9 @@
 					"a": {
 						"kind": "array",
 						"cells": [
-							"Cy 9",
-							"Bo 7"
+							"? 9",
+							"? 7",
+							"? 9"
 						],
 						"label": "students",
 						"indices": false
@@ -676,7 +693,37 @@
 					"a": {
 						"kind": "array",
 						"cells": [
-							"Cy 9",
+							"Mei 9",
+							"? 7",
+							"? 9"
+						],
+						"label": "students",
+						"indices": false
+					},
+					"b": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							"Mei 9",
+							"Bo 7",
+							"? 9"
+						],
+						"label": "students",
+						"indices": false
+					},
+					"b": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							"Mei 9",
 							"Bo 7",
 							"Ana 9"
 						],
@@ -691,7 +738,7 @@
 					"a": {
 						"kind": "array",
 						"cells": [
-							"Cy 9",
+							"Mei 9",
 							"Bo 7",
 							"Ana 9"
 						],
@@ -707,7 +754,7 @@
 					"a": {
 						"kind": "array",
 						"cells": [
-							"Cy 9",
+							"Mei 9",
 							"Bo 7",
 							"Ana 9"
 						],
@@ -717,10 +764,10 @@
 					"b": {
 						"kind": "array",
 						"cells": [
-							"Cy 9",
+							"Mei 9",
 							"Bo 7"
 						],
-						"label": "     two",
+						"label": "       2",
 						"indices": false,
 						"tones": {
 							"0": "pick",
@@ -734,7 +781,7 @@
 					"a": {
 						"kind": "array",
 						"cells": [
-							"Cy 9",
+							"Mei 9",
 							"Bo 7",
 							"Ana 9"
 						],
@@ -745,9 +792,9 @@
 						"kind": "array",
 						"cells": [
 							"Bo 7",
-							"Cy 9"
+							"Mei 9"
 						],
-						"label": "     two",
+						"label": "       2",
 						"indices": false,
 						"ptr": {
 							"first": 0
@@ -760,7 +807,26 @@
 					"a": {
 						"kind": "array",
 						"cells": [
-							"Cy 9",
+							"Mei 9",
+							"Bo 7",
+							"Ana 9"
+						],
+						"label": "students",
+						"indices": false,
+						"tones": {
+							"0": "pick",
+							"2": "pick"
+						}
+					},
+					"b": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							"Mei 9",
 							"Bo 7",
 							"Ana 9"
 						],
@@ -775,15 +841,14 @@
 					"a": {
 						"kind": "array",
 						"cells": [
+							"Mei 9",
 							"Bo 7",
-							"Cy 9",
 							"Ana 9"
 						],
 						"label": "students",
 						"indices": false,
 						"tones": {
-							"1": "warn",
-							"2": "warn"
+							"1": "on"
 						}
 					},
 					"b": null
@@ -795,15 +860,26 @@
 						"kind": "array",
 						"cells": [
 							"Bo 7",
-							"Cy 9",
+							"Mei 9",
+							"Ana 9"
+						],
+						"label": "students",
+						"indices": false
+					},
+					"b": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							"Bo 7",
+							"Mei 9",
 							"Ana 9"
 						],
 						"label": "students",
 						"indices": false,
-						"tones": {
-							"1": "warn",
-							"2": "warn"
-						},
 						"note": "flips the rule"
 					},
 					"b": null
@@ -814,7 +890,23 @@
 					"a": {
 						"kind": "array",
 						"cells": [
-							"Cy 9",
+							"Mei 9",
+							"Ana 9",
+							"Bo 7"
+						],
+						"label": "students",
+						"indices": false,
+						"note": "flips the rule"
+					},
+					"b": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							"Mei 9",
 							"Ana 9",
 							"Bo 7"
 						],
@@ -824,7 +916,7 @@
 							"0": "warn",
 							"1": "warn"
 						},
-						"note": "flips the rule"
+						"note": "tie on 9"
 					},
 					"b": null
 				}
@@ -835,7 +927,7 @@
 						"kind": "array",
 						"cells": [
 							"Ana 9",
-							"Cy 9",
+							"Mei 9",
 							"Bo 7"
 						],
 						"label": "students",
@@ -849,6 +941,84 @@
 	"slideshowData": {
 		"template": {
 			"lines": {
+				"rec": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "record",
+									"type": "default",
+									"color": "#F97583|#D73A49|#9D7CD8|#7847BD|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "Student",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#C0CAF5|#3760BF|#D6DEEB|#403F53"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "String",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " name",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ",",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " mark",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "{}",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
 				"list": {
 					"parts": {
 						"p0": {
@@ -967,7 +1137,7 @@
 									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
 								},
 								{
-									"text": "Cy",
+									"text": "Mei",
 									"type": "default",
 									"color": "#9ECBFF|#032F62|#9ECE6A|#587539|#ECC48D|#C96765"
 								},
@@ -1171,84 +1341,6 @@
 						"p0"
 					]
 				},
-				"rec": {
-					"parts": {
-						"p0": {
-							"tokens": [
-								{
-									"text": "record",
-									"type": "default",
-									"color": "#F97583|#D73A49|#9D7CD8|#7847BD|#C792EA|#994CC3"
-								},
-								{
-									"text": " ",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
-								},
-								{
-									"text": "Student",
-									"type": "default",
-									"color": "#B392F0|#6F42C1|#C0CAF5|#3760BF|#D6DEEB|#403F53"
-								},
-								{
-									"text": "(",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
-								},
-								{
-									"text": "String",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#BB9AF7|#9854F1|#C792EA|#994CC3"
-								},
-								{
-									"text": " name",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
-								},
-								{
-									"text": ",",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
-								},
-								{
-									"text": " ",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
-								},
-								{
-									"text": "int",
-									"type": "default",
-									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
-								},
-								{
-									"text": " mark",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
-								},
-								{
-									"text": ")",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
-								},
-								{
-									"text": " ",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
-								},
-								{
-									"text": "{}",
-									"type": "default",
-									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D6DEEB|#403F53"
-								}
-							],
-							"animateEntry": false,
-							"crossfade": false
-						}
-					},
-					"partOrder": [
-						"p0"
-					]
-				},
 				"cs": {
 					"parts": {
 						"p0": {
@@ -1418,12 +1510,6 @@
 					"partOrder": [
 						"p0",
 						"e1:*/0"
-					],
-					"brightBoundaries": [
-						{
-							"start": 13,
-							"end": 26
-						}
 					]
 				},
 				"for": {
@@ -1581,7 +1667,14 @@
 							],
 							"animateEntry": false,
 							"crossfade": false
-						},
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"out": {
+					"parts": {
 						"o1:shown/0": {
 							"tokens": [
 								{
@@ -1595,7 +1688,7 @@
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
 								{
-									"text": "Cy",
+									"text": "Mei",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#BB9AF7|#9854F1|#C792EA|#994CC3"
 								},
@@ -1617,7 +1710,7 @@
 						"o2:shown/0": {
 							"tokens": [
 								{
-									"text": "Cy",
+									"text": "Mei",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#BB9AF7|#9854F1|#C792EA|#994CC3"
 								},
@@ -1659,7 +1752,7 @@
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
 								{
-									"text": "Cy",
+									"text": "Mei",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#BB9AF7|#9854F1|#C792EA|#994CC3"
 								},
@@ -1680,7 +1773,6 @@
 						}
 					},
 					"partOrder": [
-						"p0",
 						"o1:shown/0",
 						"o2:shown/0",
 						"o3:shown/0"
@@ -1749,12 +1841,6 @@
 					"partOrder": [
 						"p0",
 						"e2:*/0"
-					],
-					"brightBoundaries": [
-						{
-							"start": 2,
-							"end": 13
-						}
 					]
 				},
 				"s4": {
@@ -1818,12 +1904,6 @@
 					},
 					"partOrder": [
 						"p0"
-					],
-					"brightBoundaries": [
-						{
-							"start": 3,
-							"end": 16
-						}
 					]
 				}
 			}
@@ -1842,17 +1922,10 @@
 			{
 				"id": 1,
 				"lineOrder": [
-					"list",
-					"p1"
+					"rec"
 				],
 				"state": {
-					"list": {
-						"parts": {
-							"p0": true
-						},
-						"entering": true
-					},
-					"p1": {
+					"rec": {
 						"parts": {
 							"p0": true
 						},
@@ -1868,24 +1941,24 @@
 			{
 				"id": 2,
 				"lineOrder": [
+					"rec",
 					"list",
-					"p1",
-					"p2"
+					"p1"
 				],
 				"state": {
+					"rec": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
 					"list": {
 						"parts": {
 							"p0": true
 						},
-						"dimmed": true
+						"entering": true
 					},
 					"p1": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p2": {
 						"parts": {
 							"p0": true
 						},
@@ -1901,12 +1974,18 @@
 			{
 				"id": 3,
 				"lineOrder": [
+					"rec",
 					"list",
 					"p1",
-					"p2",
-					"p3"
+					"p2"
 				],
 				"state": {
+					"rec": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
 					"list": {
 						"parts": {
 							"p0": true
@@ -1920,12 +1999,6 @@
 						"dimmed": true
 					},
 					"p2": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p3": {
 						"parts": {
 							"p0": true
 						},
@@ -1952,7 +2025,7 @@
 						"parts": {
 							"p0": true
 						},
-						"entering": true
+						"dimmed": true
 					},
 					"list": {
 						"parts": {
@@ -1976,7 +2049,7 @@
 						"parts": {
 							"p0": true
 						},
-						"dimmed": true
+						"entering": true
 					}
 				},
 				"marks": [],
@@ -2098,40 +2171,30 @@
 			{
 				"id": 7,
 				"lineOrder": [
-					"rec",
-					"list",
-					"p1",
-					"p2",
-					"p3",
-					"s1",
-					"s2"
+					"rec"
 				],
 				"state": {
 					"rec": {
 						"parts": {
 							"p0": true
-						},
-						"dimmed": true
-					},
-					"list": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p1": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p2": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p3": {
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 8,
+				"lineOrder": [
+					"rec",
+					"s1",
+					"s2"
+				],
+				"state": {
+					"rec": {
 						"parts": {
 							"p0": true
 						},
@@ -2158,74 +2221,9 @@
 				"bursts": []
 			},
 			{
-				"id": 8,
-				"lineOrder": [
-					"rec",
-					"list",
-					"p1",
-					"p2",
-					"p3",
-					"s1",
-					"s2"
-				],
-				"state": {
-					"rec": {
-						"parts": {
-							"p0": true
-						}
-					},
-					"list": {
-						"parts": {
-							"p0": true
-						}
-					},
-					"p1": {
-						"parts": {
-							"p0": true
-						}
-					},
-					"p2": {
-						"parts": {
-							"p0": true
-						}
-					},
-					"p3": {
-						"parts": {
-							"p0": true
-						}
-					},
-					"s1": {
-						"parts": {
-							"p0": true
-						}
-					},
-					"s2": {
-						"parts": {
-							"p0": true,
-							"e1:*/0": ");"
-						}
-					}
-				},
-				"marks": [],
-				"glows": [],
-				"squiggles": [],
-				"brightRanges": [
-					{
-						"lineIndex": 6,
-						"start": 13,
-						"end": 26
-					}
-				],
-				"bursts": []
-			},
-			{
 				"id": 9,
 				"lineOrder": [
 					"rec",
-					"list",
-					"p1",
-					"p2",
-					"p3",
 					"s1",
 					"s2",
 					"for",
@@ -2233,30 +2231,6 @@
 				],
 				"state": {
 					"rec": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"list": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p1": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p2": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p3": {
 						"parts": {
 							"p0": true
 						},
@@ -2283,7 +2257,56 @@
 					},
 					"pr": {
 						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 10,
+				"lineOrder": [
+					"rec",
+					"s1",
+					"s2",
+					"for",
+					"pr",
+					"out"
+				],
+				"state": {
+					"rec": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"s1": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"s2": {
+						"parts": {
 							"p0": true,
+							"e1:*/0": ");"
+						}
+					},
+					"for": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"pr": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"out": {
+						"parts": {
 							"o1:shown/0": true,
 							"o2:shown/0": false,
 							"o3:shown/0": false
@@ -2299,13 +2322,8 @@
 				"sound": "pop"
 			},
 			{
-				"id": 10,
+				"id": 11,
 				"lineOrder": [
-					"rec",
-					"list",
-					"p1",
-					"p2",
-					"p3",
 					"s1",
 					"s2",
 					"s3",
@@ -2313,36 +2331,6 @@
 					"pr"
 				],
 				"state": {
-					"rec": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"list": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p1": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p2": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p3": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
 					"s1": {
 						"parts": {
 							"p0": true
@@ -2371,10 +2359,7 @@
 					},
 					"pr": {
 						"parts": {
-							"p0": true,
-							"o1:shown/0": false,
-							"o2:shown/0": false,
-							"o3:shown/0": false
+							"p0": true
 						},
 						"dimmed": true
 					}
@@ -2382,60 +2367,20 @@
 				"marks": [],
 				"glows": [],
 				"squiggles": [],
-				"brightRanges": [
-					{
-						"lineIndex": 7,
-						"start": 2,
-						"end": 13
-					}
-				],
+				"brightRanges": [],
 				"bursts": []
 			},
 			{
-				"id": 11,
+				"id": 12,
 				"lineOrder": [
-					"rec",
-					"list",
-					"p1",
-					"p2",
-					"p3",
 					"s1",
 					"s2",
 					"s3",
 					"for",
-					"pr"
+					"pr",
+					"out"
 				],
 				"state": {
-					"rec": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"list": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p1": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p2": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p3": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
 					"s1": {
 						"parts": {
 							"p0": true
@@ -2464,11 +2409,17 @@
 					},
 					"pr": {
 						"parts": {
-							"p0": true,
+							"p0": true
+						}
+					},
+					"out": {
+						"parts": {
 							"o1:shown/0": false,
 							"o2:shown/0": true,
 							"o3:shown/0": false
-						}
+						},
+						"entering": true,
+						"dimmed": true
 					}
 				},
 				"marks": [],
@@ -2479,13 +2430,8 @@
 				"sound": "pop"
 			},
 			{
-				"id": 12,
+				"id": 13,
 				"lineOrder": [
-					"rec",
-					"list",
-					"p1",
-					"p2",
-					"p3",
 					"s1",
 					"s2",
 					"s3",
@@ -2494,36 +2440,6 @@
 					"pr"
 				],
 				"state": {
-					"rec": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"list": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p1": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p2": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p3": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
 					"s1": {
 						"parts": {
 							"p0": true
@@ -2558,10 +2474,7 @@
 					},
 					"pr": {
 						"parts": {
-							"p0": true,
-							"o1:shown/0": false,
-							"o2:shown/0": false,
-							"o3:shown/0": false
+							"p0": true
 						},
 						"dimmed": true
 					}
@@ -2569,61 +2482,21 @@
 				"marks": [],
 				"glows": [],
 				"squiggles": [],
-				"brightRanges": [
-					{
-						"lineIndex": 8,
-						"start": 3,
-						"end": 16
-					}
-				],
+				"brightRanges": [],
 				"bursts": []
 			},
 			{
-				"id": 13,
+				"id": 14,
 				"lineOrder": [
-					"rec",
-					"list",
-					"p1",
-					"p2",
-					"p3",
 					"s1",
 					"s2",
 					"s3",
 					"s4",
 					"for",
-					"pr"
+					"pr",
+					"out"
 				],
 				"state": {
-					"rec": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"list": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p1": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p2": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"p3": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
 					"s1": {
 						"parts": {
 							"p0": true
@@ -2658,11 +2531,17 @@
 					},
 					"pr": {
 						"parts": {
-							"p0": true,
+							"p0": true
+						}
+					},
+					"out": {
+						"parts": {
 							"o1:shown/0": false,
 							"o2:shown/0": false,
 							"o3:shown/0": true
-						}
+						},
+						"entering": true,
+						"dimmed": true
 					}
 				},
 				"marks": [],
@@ -2680,8 +2559,12 @@
 			"at": "start"
 		},
 		{
-			"name": "Cy",
-			"at": "Cy"
+			"name": "Student",
+			"at": "Student"
+		},
+		{
+			"name": "Mei",
+			"at": "Mei"
 		},
 		{
 			"name": "Bo",
@@ -2692,10 +2575,6 @@
 			"at": "Ana"
 		},
 		{
-			"name": "Student",
-			"at": "Student"
-		},
-		{
 			"name": "Collections.sort(students)",
 			"at": "Collections.sort(students)"
 		},
@@ -2704,26 +2583,30 @@
 			"at": "compile"
 		},
 		{
+			"name": "Comparator",
+			"at": "Comparator"
+		},
+		{
 			"name": "Comparator.comparing(Student::mark)",
 			"at": "Comparator.comparing(Student::mark)"
 		},
 		{
-			"name": "Student::mark",
-			"at": "Student::mark"
+			"name": "giving",
+			"at": "giving"
 		},
 		{
-			"name": "Bo",
-			"at": "Bo",
-			"nth": 2
+			"name": "Ana",
+			"at": "Ana",
+			"after": "giving"
 		},
 		{
 			"name": ".reversed()",
 			"at": ".reversed()"
 		},
 		{
-			"name": "Cy",
-			"at": "Cy",
-			"after": "giving"
+			"name": "Mei",
+			"at": "Mei",
+			"after": "flips"
 		},
 		{
 			"name": ".thenComparing(Student::name)",
@@ -2732,38 +2615,44 @@
 		{
 			"name": "Ana",
 			"at": "Ana",
-			"after": "Now"
+			"after": "orders"
 		}
 	],
 	"stepTimes": [
 		0,
-		2.08,
-		3.087,
-		4.161,
-		6.463,
-		7.8389999999999995,
-		9.786999999999999,
-		24.051000000000002,
-		29.235000000000003,
-		32.971000000000004,
-		34.975,
-		37.154,
-		40.705,
-		45.299
+		3.1590000000000003,
+		4.3999999999999995,
+		5.385,
+		6.1499999999999995,
+		7.633,
+		9.546999999999999,
+		17.270000000000003,
+		24.307000000000002,
+		28.939,
+		30.273,
+		32.599000000000004,
+		34.558,
+		38.111000000000004,
+		42.332
 	],
 	"componentStepTimes": [
 		0,
-		2.08,
-		3.087,
-		4.161,
-		12.485,
-		18.579,
-		20.286,
-		24.051000000000002,
-		32.971000000000004,
-		36.292,
-		37.154,
-		45.299
+		0.020000000000000018,
+		0.833,
+		4.3999999999999995,
+		5.385,
+		6.1499999999999995,
+		13.786999999999999,
+		19.060000000000002,
+		20.038,
+		22.560000000000002,
+		24.307000000000002,
+		27.554000000000002,
+		28.939,
+		33.783,
+		34.558,
+		36.805,
+		42.332
 	],
 	"_debug": {
 		"timingsStatus": "matched",
@@ -2772,10 +2661,10 @@
 	"groupId": "lists-arraylist",
 	"groupTitle": "ArrayList and LinkedList",
 	"isFirstInGroup": false,
-	"audioFile": "list-comparators.d2a4a14b.webm",
+	"audioFile": "list-comparators.7c98df74.webm",
 	"since": {
 		"version": 16,
 		"feature": "Records",
-		"note": "Records: Java 16. List.of: Java 9"
+		"note": "Records: Java 16. var: Java 10. List.of: Java 9"
 	}
 }

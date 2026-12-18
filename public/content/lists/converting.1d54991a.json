@@ -1,193 +1,188 @@
 {
 	"id": "converting",
-	"text": "We've used arrays for fixed counts and grids. Sometimes an array arrives, and we'd rather have a list. Let's say the workshop is full, and a waiting list arrives as an array of Eli and Fay. Arrays.asList(waitlist) lets us use it as a list. It works on that same array, without copying it. Then Gus asks to join. Can we add him? It throws UnsupportedOperationException, because the array underneath can't grow. The fix is to copy them into a new ArrayList, with new ArrayList<>(Arrays.asList(waitlist)). Now we can add Gus. To go back, we call toArray(String[]::new) on the new ArrayList. It copies Eli, Fay and Gus into a new array. String[]::new tells Java what kind of array to make.",
+	"text": "We've been choosing between arrays and lists, but sometimes data arrives in the other form. Let's say our class is full, and another program sends the waiting list as an array of Eli and Fay. Arrays.asList(waitlist) lets us use that array as a list without copying it. Now Gus wants to join. Can we add him? We can't, because underneath it's still that array, which can't grow. Java throws UnsupportedOperationException. So we copy the names into a real ArrayList with new ArrayList<>(Arrays.asList(waitlist)), and now Gus fits. If that program wants an array back, toArray(String[]::new) copies all 3 names into a new one. String[]::new says what kind of array to make.",
 	"code": "",
-	"contentHash": "19d4d08f52d65611",
+	"contentHash": "36241b95c1302c59",
 	"wordTimings": [
 		{
 			"word": "We've",
 			"start": 0,
-			"end": 0.243
+			"end": 0.263
 		},
 		{
-			"word": "used",
-			"start": 0.243,
-			"end": 0.575
+			"word": "been",
+			"start": 0.263,
+			"end": 0.527
+		},
+		{
+			"word": "choosing",
+			"start": 0.527,
+			"end": 0.981
+		},
+		{
+			"word": "between",
+			"start": 0.981,
+			"end": 1.436
 		},
 		{
 			"word": "arrays",
-			"start": 0.575,
-			"end": 0.907
-		},
-		{
-			"word": "for",
-			"start": 0.907,
-			"end": 1.15
-		},
-		{
-			"word": "fixed",
-			"start": 1.15,
-			"end": 1.482
-		},
-		{
-			"word": "counts",
-			"start": 1.482,
-			"end": 1.858
+			"start": 1.436,
+			"end": 1.795
 		},
 		{
 			"word": "and",
-			"start": 1.858,
-			"end": 2.057
+			"start": 1.795,
+			"end": 2.011
 		},
 		{
-			"word": "grids.",
-			"start": 2.057,
-			"end": 2.389
+			"word": "lists,",
+			"start": 2.011,
+			"end": 2.37
 		},
 		{
-			"word": "Sometimes",
-			"start": 2.709,
-			"end": 3.178
+			"word": "but",
+			"start": 2.561,
+			"end": 2.825
 		},
 		{
-			"word": "an",
-			"start": 3.178,
-			"end": 3.334
+			"word": "sometimes",
+			"start": 2.825,
+			"end": 3.327
 		},
 		{
-			"word": "array",
-			"start": 3.334,
-			"end": 3.624
-		},
-		{
-			"word": "arrives,",
-			"start": 3.624,
-			"end": 4.003
-		},
-		{
-			"word": "and",
-			"start": 4.181,
-			"end": 4.382
-		},
-		{
-			"word": "we'd",
-			"start": 4.382,
-			"end": 4.627
-		},
-		{
-			"word": "rather",
-			"start": 4.627,
-			"end": 4.917
-		},
-		{
-			"word": "have",
-			"start": 4.917,
-			"end": 5.163
-		},
-		{
-			"word": "a",
-			"start": 5.163,
-			"end": 5.363
-		},
-		{
-			"word": "list.",
-			"start": 5.363,
-			"end": 5.653
-		},
-		{
-			"word": "Let's",
-			"start": 5.973,
-			"end": 6.274
-		},
-		{
-			"word": "say",
-			"start": 6.274,
-			"end": 6.528
-		},
-		{
-			"word": "the",
-			"start": 6.528,
-			"end": 6.689
-		},
-		{
-			"word": "workshop",
-			"start": 6.689,
-			"end": 7.174
-		},
-		{
-			"word": "is",
-			"start": 7.174,
-			"end": 7.336
-		},
-		{
-			"word": "full,",
-			"start": 7.336,
-			"end": 7.59
-		},
-		{
-			"word": "and",
-			"start": 7.775,
-			"end": 7.982
-		},
-		{
-			"word": "a",
-			"start": 7.982,
-			"end": 8.19
-		},
-		{
-			"word": "waiting",
-			"start": 8.19,
-			"end": 8.583
-		},
-		{
-			"word": "list",
-			"start": 8.583,
-			"end": 8.883
+			"word": "data",
+			"start": 3.327,
+			"end": 3.686
 		},
 		{
 			"word": "arrives",
-			"start": 8.883,
-			"end": 9.276
+			"start": 3.686,
+			"end": 4.093
 		},
 		{
-			"word": "as",
-			"start": 9.276,
-			"end": 9.437
+			"word": "in",
+			"start": 4.093,
+			"end": 4.309
 		},
 		{
-			"word": "an",
-			"start": 9.437,
-			"end": 9.599
+			"word": "the",
+			"start": 4.309,
+			"end": 4.476
 		},
 		{
-			"word": "array",
-			"start": 9.599,
-			"end": 9.899
+			"word": "other",
+			"start": 4.476,
+			"end": 4.74
 		},
 		{
-			"word": "of",
-			"start": 9.899,
-			"end": 10.061
+			"word": "form.",
+			"start": 4.74,
+			"end": 5.099
 		},
 		{
-			"word": "Eli",
-			"start": 10.061,
-			"end": 10.269
+			"word": "Let's",
+			"start": 5.419,
+			"end": 5.727
+		},
+		{
+			"word": "say",
+			"start": 5.727,
+			"end": 5.988
+		},
+		{
+			"word": "our",
+			"start": 5.988,
+			"end": 6.248
+		},
+		{
+			"word": "class",
+			"start": 6.248,
+			"end": 6.556
+		},
+		{
+			"word": "is",
+			"start": 6.556,
+			"end": 6.722
+		},
+		{
+			"word": "full,",
+			"start": 6.722,
+			"end": 6.983
 		},
 		{
 			"word": "and",
-			"start": 10.269,
-			"end": 10.477
+			"start": 7.173,
+			"end": 7.386
+		},
+		{
+			"word": "another",
+			"start": 7.386,
+			"end": 7.742
+		},
+		{
+			"word": "program",
+			"start": 7.742,
+			"end": 8.239
+		},
+		{
+			"word": "sends",
+			"start": 8.239,
+			"end": 8.595
+		},
+		{
+			"word": "the",
+			"start": 8.595,
+			"end": 8.761
+		},
+		{
+			"word": "waiting",
+			"start": 8.761,
+			"end": 9.164
+		},
+		{
+			"word": "list",
+			"start": 9.164,
+			"end": 9.472
+		},
+		{
+			"word": "as",
+			"start": 9.472,
+			"end": 9.638
+		},
+		{
+			"word": "an",
+			"start": 9.638,
+			"end": 9.804
+		},
+		{
+			"word": "array",
+			"start": 9.804,
+			"end": 10.112
+		},
+		{
+			"word": "of",
+			"start": 10.112,
+			"end": 10.278
+		},
+		{
+			"word": "Eli",
+			"start": 10.278,
+			"end": 10.491
+		},
+		{
+			"word": "and",
+			"start": 10.491,
+			"end": 10.705
 		},
 		{
 			"word": "Fay.",
-			"start": 10.477,
-			"end": 10.731
+			"start": 10.705,
+			"end": 10.965
 		},
 		{
 			"word": "Arrays.asList(waitlist)",
-			"start": 11.381,
-			"end": 12.92,
+			"start": 11.615,
+			"end": 13.174,
 			"style": {
 				"code": true
 			},
@@ -195,419 +190,383 @@
 		},
 		{
 			"word": "lets",
-			"start": 12.92,
-			"end": 13.271
+			"start": 13.174,
+			"end": 13.53
 		},
 		{
 			"word": "us",
-			"start": 13.271,
-			"end": 13.514
+			"start": 13.53,
+			"end": 13.776
 		},
 		{
 			"word": "use",
-			"start": 13.514,
-			"end": 13.865
-		},
-		{
-			"word": "it",
-			"start": 13.865,
-			"end": 14.054
-		},
-		{
-			"word": "as",
-			"start": 14.054,
-			"end": 14.243
-		},
-		{
-			"word": "a",
-			"start": 14.243,
-			"end": 14.486
-		},
-		{
-			"word": "list.",
-			"start": 14.486,
-			"end": 14.837
-		},
-		{
-			"word": "It",
-			"start": 15.157,
-			"end": 15.309
-		},
-		{
-			"word": "works",
-			"start": 15.309,
-			"end": 15.634
-		},
-		{
-			"word": "on",
-			"start": 15.634,
-			"end": 15.829
+			"start": 13.776,
+			"end": 14.131
 		},
 		{
 			"word": "that",
-			"start": 15.829,
-			"end": 16.068
+			"start": 14.131,
+			"end": 14.432
 		},
 		{
-			"word": "same",
-			"start": 16.068,
-			"end": 16.35
+			"word": "array",
+			"start": 14.432,
+			"end": 14.788
 		},
 		{
-			"word": "array,",
-			"start": 16.35,
-			"end": 16.632
+			"word": "as",
+			"start": 14.788,
+			"end": 14.979
+		},
+		{
+			"word": "a",
+			"start": 14.979,
+			"end": 15.225
+		},
+		{
+			"word": "list",
+			"start": 15.225,
+			"end": 15.581
 		},
 		{
 			"word": "without",
-			"start": 16.805,
-			"end": 17.174
+			"start": 15.581,
+			"end": 16.046
 		},
 		{
 			"word": "copying",
-			"start": 17.174,
-			"end": 17.586
+			"start": 16.046,
+			"end": 16.565
 		},
 		{
 			"word": "it.",
-			"start": 17.586,
-			"end": 17.738
-		},
-		{
-			"word": "Then",
-			"start": 18.388,
-			"end": 18.67,
-			"paragraphBreak": true
-		},
-		{
-			"word": "Gus",
-			"start": 18.67,
-			"end": 18.953
-		},
-		{
-			"word": "asks",
-			"start": 18.953,
-			"end": 19.287
-		},
-		{
-			"word": "to",
-			"start": 19.287,
-			"end": 19.518
-		},
-		{
-			"word": "join.",
-			"start": 19.518,
-			"end": 19.903
-		},
-		{
-			"word": "Can",
-			"start": 20.223,
-			"end": 20.498
-		},
-		{
-			"word": "we",
-			"start": 20.498,
-			"end": 20.724
-		},
-		{
-			"word": "add",
-			"start": 20.724,
-			"end": 20.95
-		},
-		{
-			"word": "him?",
-			"start": 20.95,
-			"end": 21.225
-		},
-		{
-			"word": "It",
-			"start": 21.875,
-			"end": 22.059,
-			"paragraphBreak": true
-		},
-		{
-			"word": "throws",
-			"start": 22.059,
-			"end": 22.452
-		},
-		{
-			"word": "UnsupportedOperationException,",
-			"start": 22.452,
-			"end": 24.262,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "because",
-			"start": 24.472,
-			"end": 24.865
-		},
-		{
-			"word": "the",
-			"start": 24.865,
-			"end": 25.049
-		},
-		{
-			"word": "array",
-			"start": 25.049,
-			"end": 25.39
-		},
-		{
-			"word": "underneath",
-			"start": 25.39,
-			"end": 25.993
-		},
-		{
-			"word": "can't",
-			"start": 25.993,
-			"end": 26.334
-		},
-		{
-			"word": "grow.",
-			"start": 26.334,
-			"end": 26.675
-		},
-		{
-			"word": "The",
-			"start": 27.325,
-			"end": 27.523,
-			"paragraphBreak": true
-		},
-		{
-			"word": "fix",
-			"start": 27.523,
-			"end": 27.889
-		},
-		{
-			"word": "is",
-			"start": 27.889,
-			"end": 28.086
-		},
-		{
-			"word": "to",
-			"start": 28.086,
-			"end": 28.34
-		},
-		{
-			"word": "copy",
-			"start": 28.34,
-			"end": 28.763
-		},
-		{
-			"word": "them",
-			"start": 28.763,
-			"end": 29.073
-		},
-		{
-			"word": "into",
-			"start": 29.073,
-			"end": 29.439
-		},
-		{
-			"word": "a",
-			"start": 29.439,
-			"end": 29.693
-		},
-		{
-			"word": "new",
-			"start": 29.693,
-			"end": 30.003
-		},
-		{
-			"word": "ArrayList,",
-			"start": 30.003,
-			"end": 30.651
-		},
-		{
-			"word": "with",
-			"start": 30.876,
-			"end": 31.13
-		},
-		{
-			"word": "new ArrayList<>(Arrays.asList(waitlist)).",
-			"start": 31.13,
-			"end": 33.525,
-			"style": {
-				"code": true
-			}
+			"start": 16.565,
+			"end": 16.757
 		},
 		{
 			"word": "Now",
-			"start": 33.525,
-			"end": 33.835
-		},
-		{
-			"word": "we",
-			"start": 33.835,
-			"end": 34.089
-		},
-		{
-			"word": "can",
-			"start": 34.089,
-			"end": 34.399
-		},
-		{
-			"word": "add",
-			"start": 34.399,
-			"end": 34.653
-		},
-		{
-			"word": "Gus.",
-			"start": 34.653,
-			"end": 34.963
-		},
-		{
-			"word": "To",
-			"start": 35.613,
-			"end": 35.842,
-			"paragraphBreak": true
-		},
-		{
-			"word": "go",
-			"start": 35.842,
-			"end": 36.123
-		},
-		{
-			"word": "back,",
-			"start": 36.123,
-			"end": 36.403
-		},
-		{
-			"word": "we",
-			"start": 36.607,
-			"end": 36.837
-		},
-		{
-			"word": "call",
-			"start": 36.837,
-			"end": 37.169
-		},
-		{
-			"word": "toArray(String[]::new)",
-			"start": 37.169,
-			"end": 39.031,
-			"style": {
-				"code": true
-			}
-		},
-		{
-			"word": "on",
-			"start": 39.031,
-			"end": 39.26
-		},
-		{
-			"word": "the",
-			"start": 39.26,
-			"end": 39.439
-		},
-		{
-			"word": "new",
-			"start": 39.439,
-			"end": 39.719
-		},
-		{
-			"word": "ArrayList.",
-			"start": 39.719,
-			"end": 40.306
-		},
-		{
-			"word": "It",
-			"start": 40.626,
-			"end": 40.793
-		},
-		{
-			"word": "copies",
-			"start": 40.793,
-			"end": 41.199
-		},
-		{
-			"word": "Eli,",
-			"start": 41.199,
-			"end": 41.414
-		},
-		{
-			"word": "Fay",
-			"start": 41.604,
-			"end": 41.867
-		},
-		{
-			"word": "and",
-			"start": 41.867,
-			"end": 42.082
+			"start": 17.077,
+			"end": 17.342
 		},
 		{
 			"word": "Gus",
-			"start": 42.082,
-			"end": 42.344
+			"start": 17.342,
+			"end": 17.608
 		},
 		{
-			"word": "into",
-			"start": 42.344,
-			"end": 42.654
+			"word": "wants",
+			"start": 17.608,
+			"end": 17.97
 		},
 		{
-			"word": "a",
-			"start": 42.654,
-			"end": 42.869
+			"word": "to",
+			"start": 17.97,
+			"end": 18.187
 		},
 		{
-			"word": "new",
-			"start": 42.869,
-			"end": 43.132
+			"word": "join.",
+			"start": 18.187,
+			"end": 18.549
 		},
 		{
-			"word": "array.",
-			"start": 43.132,
-			"end": 43.442
+			"word": "Can",
+			"start": 18.869,
+			"end": 19.144
 		},
 		{
-			"word": "String[]::new",
-			"start": 43.762,
-			"end": 45.277,
+			"word": "we",
+			"start": 19.144,
+			"end": 19.37
+		},
+		{
+			"word": "add",
+			"start": 19.37,
+			"end": 19.596
+		},
+		{
+			"word": "him?",
+			"start": 19.596,
+			"end": 19.871
+		},
+		{
+			"word": "We",
+			"start": 20.521,
+			"end": 20.71,
+			"paragraphBreak": true
+		},
+		{
+			"word": "can't,",
+			"start": 20.71,
+			"end": 20.982
+		},
+		{
+			"word": "because",
+			"start": 21.149,
+			"end": 21.463
+		},
+		{
+			"word": "underneath",
+			"start": 21.463,
+			"end": 21.945
+		},
+		{
+			"word": "it's",
+			"start": 21.945,
+			"end": 22.133
+		},
+		{
+			"word": "still",
+			"start": 22.133,
+			"end": 22.406
+		},
+		{
+			"word": "that",
+			"start": 22.406,
+			"end": 22.636
+		},
+		{
+			"word": "array,",
+			"start": 22.636,
+			"end": 22.908
+		},
+		{
+			"word": "which",
+			"start": 23.076,
+			"end": 23.348
+		},
+		{
+			"word": "can't",
+			"start": 23.348,
+			"end": 23.62
+		},
+		{
+			"word": "grow.",
+			"start": 23.62,
+			"end": 23.892
+		},
+		{
+			"word": "Java",
+			"start": 24.212,
+			"end": 24.697
+		},
+		{
+			"word": "throws",
+			"start": 24.697,
+			"end": 25.124
+		},
+		{
+			"word": "UnsupportedOperationException.",
+			"start": 25.124,
+			"end": 27.092,
 			"style": {
 				"code": true
 			}
 		},
 		{
-			"word": "tells",
-			"start": 45.277,
-			"end": 45.611
+			"word": "So",
+			"start": 27.742,
+			"end": 28.038,
+			"paragraphBreak": true
 		},
 		{
-			"word": "Java",
-			"start": 45.611,
-			"end": 46.048
+			"word": "we",
+			"start": 28.038,
+			"end": 28.281
 		},
 		{
-			"word": "what",
-			"start": 46.048,
-			"end": 46.33
+			"word": "copy",
+			"start": 28.281,
+			"end": 28.685
 		},
 		{
-			"word": "kind",
-			"start": 46.33,
-			"end": 46.715
+			"word": "the",
+			"start": 28.685,
+			"end": 28.873
 		},
 		{
-			"word": "of",
-			"start": 46.715,
-			"end": 46.895
+			"word": "names",
+			"start": 28.873,
+			"end": 29.277
+		},
+		{
+			"word": "into",
+			"start": 29.277,
+			"end": 29.627
+		},
+		{
+			"word": "a",
+			"start": 29.627,
+			"end": 29.869
+		},
+		{
+			"word": "real",
+			"start": 29.869,
+			"end": 30.273
+		},
+		{
+			"word": "ArrayList",
+			"start": 30.273,
+			"end": 30.893
+		},
+		{
+			"word": "with",
+			"start": 30.893,
+			"end": 31.135
+		},
+		{
+			"word": "new ArrayList<>(Arrays.asList(waitlist)),",
+			"start": 31.135,
+			"end": 33.424,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "and",
+			"start": 33.64,
+			"end": 33.882
+		},
+		{
+			"word": "now",
+			"start": 33.882,
+			"end": 34.178
+		},
+		{
+			"word": "Gus",
+			"start": 34.178,
+			"end": 34.475
+		},
+		{
+			"word": "fits.",
+			"start": 34.475,
+			"end": 34.825
+		},
+		{
+			"word": "If",
+			"start": 35.475,
+			"end": 35.654,
+			"paragraphBreak": true
+		},
+		{
+			"word": "that",
+			"start": 35.654,
+			"end": 35.937
+		},
+		{
+			"word": "program",
+			"start": 35.937,
+			"end": 36.476
+		},
+		{
+			"word": "wants",
+			"start": 36.476,
+			"end": 36.861
+		},
+		{
+			"word": "an",
+			"start": 36.861,
+			"end": 37.04
 		},
 		{
 			"word": "array",
-			"start": 46.895,
-			"end": 47.229
+			"start": 37.04,
+			"end": 37.374
+		},
+		{
+			"word": "back,",
+			"start": 37.374,
+			"end": 37.656
+		},
+		{
+			"word": "toArray(String[]::new)",
+			"start": 37.861,
+			"end": 39.735,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "copies",
+			"start": 39.735,
+			"end": 40.171
+		},
+		{
+			"word": "all",
+			"start": 40.171,
+			"end": 40.454
+		},
+		{
+			"word": "3",
+			"start": 40.454,
+			"end": 40.787
+		},
+		{
+			"word": "names",
+			"start": 40.787,
+			"end": 41.172
+		},
+		{
+			"word": "into",
+			"start": 41.172,
+			"end": 41.506
+		},
+		{
+			"word": "a",
+			"start": 41.506,
+			"end": 41.737
+		},
+		{
+			"word": "new",
+			"start": 41.737,
+			"end": 42.019
+		},
+		{
+			"word": "one.",
+			"start": 42.019,
+			"end": 42.301
+		},
+		{
+			"word": "String[]::new",
+			"start": 42.621,
+			"end": 44.081,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "says",
+			"start": 44.081,
+			"end": 44.353
+		},
+		{
+			"word": "what",
+			"start": 44.353,
+			"end": 44.625
+		},
+		{
+			"word": "kind",
+			"start": 44.625,
+			"end": 44.996
+		},
+		{
+			"word": "of",
+			"start": 44.996,
+			"end": 45.169
+		},
+		{
+			"word": "array",
+			"start": 45.169,
+			"end": 45.491
 		},
 		{
 			"word": "to",
-			"start": 47.229,
-			"end": 47.46
+			"start": 45.491,
+			"end": 45.713
 		},
 		{
 			"word": "make.",
-			"start": 47.46,
-			"end": 47.794
+			"start": 45.713,
+			"end": 46.035
 		}
 	],
 	"componentFlow": {
@@ -618,29 +577,44 @@
 				"at": "start"
 			},
 			{
+				"name": "arrays",
+				"at": "arrays"
+			},
+			{
+				"name": "lists",
+				"at": "lists"
+			},
+			{
+				"name": "form",
+				"at": "form"
+			},
+			{
+				"name": "full",
+				"at": "full"
+			},
+			{
 				"name": "Eli",
 				"at": "Eli"
 			},
 			{
-				"name": "list",
-				"at": "list",
-				"nth": 3
+				"name": "use",
+				"at": "use"
 			},
 			{
-				"name": "same",
-				"at": "same"
-			},
-			{
-				"name": "copying",
-				"at": "copying"
+				"name": "without",
+				"at": "without"
 			},
 			{
 				"name": "Gus",
 				"at": "Gus"
 			},
 			{
-				"name": "throws",
-				"at": "throws"
+				"name": "underneath",
+				"at": "underneath"
+			},
+			{
+				"name": "grow",
+				"at": "grow"
 			},
 			{
 				"name": "copy",
@@ -650,30 +624,147 @@
 			{
 				"name": "Gus",
 				"at": "Gus",
-				"after": "Now"
-			},
-			{
-				"name": "toArray(String[]::new)",
-				"at": "toArray(String[]::new)"
-			},
-			{
-				"name": "Eli",
-				"at": "Eli",
 				"nth": 2
+			},
+			{
+				"name": "wants",
+				"at": "wants",
+				"nth": 2
+			},
+			{
+				"name": "3",
+				"at": "3"
+			},
+			{
+				"name": "kind",
+				"at": "kind"
 			}
 		],
 		"snapshots": [
 			{
 				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay"
+						],
+						"label": "   array",
+						"indices": false
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay"
+						],
+						"label": "    list",
+						"indices": false
+					},
+					"c": null,
+					"d": null,
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay"
+						],
+						"label": "   array",
+						"indices": false,
+						"note": "fixed size"
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay"
+						],
+						"label": "    list",
+						"indices": false
+					},
+					"c": null,
+					"d": null,
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay"
+						],
+						"label": "   array",
+						"indices": false,
+						"note": "fixed size"
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay"
+						],
+						"label": "    list",
+						"indices": false,
+						"note": "can grow"
+					},
+					"c": null,
+					"d": null,
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay"
+						],
+						"label": "   array",
+						"indices": false,
+						"note": "fixed size"
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay"
+						],
+						"label": "    list",
+						"indices": false,
+						"note": "convert?"
+					},
+					"c": null,
+					"d": null,
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
+						"kind": "vars",
+						"vars": {
+							"class": "full"
+						}
+					},
+					"c": null,
+					"d": null,
+					"e": null
+				}
+			},
+			{
+				"state": {
 					"a": null,
 					"b": null,
-					"c": null,
-					"d": null
-				}
-			},
-			{
-				"state": {
-					"a": {
+					"c": {
 						"kind": "array",
 						"cells": [
 							"Eli",
@@ -681,36 +772,32 @@
 						],
 						"label": "waitlist"
 					},
+					"d": null,
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
 					"b": null,
-					"c": null,
-					"d": null
-				}
-			},
-			{
-				"state": {
-					"a": {
+					"c": {
 						"kind": "array",
 						"cells": [
 							"Eli",
 							"Fay"
 						],
-						"label": "waitlist"
+						"label": "waitlist",
+						"note": "as a list"
 					},
-					"b": {
-						"kind": "array",
-						"cells": [
-							"Eli",
-							"Fay"
-						],
-						"label": "    list"
-					},
-					"c": null,
-					"d": null
+					"d": null,
+					"e": null
 				}
 			},
 			{
 				"state": {
-					"a": {
+					"a": null,
+					"b": null,
+					"c": {
 						"kind": "array",
 						"cells": [
 							"Eli",
@@ -720,85 +807,93 @@
 						"tones": {
 							"0": "on",
 							"1": "on"
-						}
-					},
-					"b": {
-						"kind": "array",
-						"cells": [
-							"Eli",
-							"Fay"
-						],
-						"label": "    list",
-						"tones": {
-							"0": "on",
-							"1": "on"
 						},
-						"note": "same array"
+						"note": "same, no copy"
 					},
-					"c": null,
-					"d": null
+					"d": null,
+					"e": null
 				}
 			},
 			{
 				"state": {
-					"a": {
+					"a": null,
+					"b": null,
+					"c": {
 						"kind": "array",
 						"cells": [
 							"Eli",
 							"Fay"
 						],
 						"label": "waitlist",
-						"tones": {
-							"0": "on",
-							"1": "on"
-						}
-					},
-					"b": {
-						"kind": "array",
-						"cells": [
-							"Eli",
-							"Fay"
-						],
-						"label": "    list",
-						"tones": {
-							"0": "on",
-							"1": "on"
-						},
-						"note": "no copy, O(1)"
-					},
-					"c": null,
-					"d": null
-				}
-			},
-			{
-				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							"Eli",
-							"Fay"
-						],
-						"label": "waitlist"
-					},
-					"b": {
-						"kind": "array",
-						"cells": [
-							"Eli",
-							"Fay"
-						],
-						"label": "    list",
 						"ghosts": 1,
 						"tones": {
 							"2": "on"
+						},
+						"under": {
+							"2": "Gus"
 						}
 					},
-					"c": null,
-					"d": null
+					"d": null,
+					"e": null
 				}
 			},
 			{
 				"state": {
-					"a": {
+					"a": null,
+					"b": null,
+					"c": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay"
+						],
+						"label": "waitlist",
+						"ghosts": 1,
+						"tones": {
+							"0": "on",
+							"1": "on"
+						},
+						"under": {
+							"2": "Gus"
+						},
+						"note": "still an array"
+					},
+					"d": null,
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": null,
+					"c": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay"
+						],
+						"label": "waitlist",
+						"ghosts": 1,
+						"tones": {
+							"2": "bad"
+						},
+						"crossed": [
+							2
+						],
+						"under": {
+							"2": "Gus"
+						},
+						"note": "can't grow"
+					},
+					"d": null,
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": null,
+					"c": {
 						"kind": "array",
 						"cells": [
 							"Eli",
@@ -806,92 +901,16 @@
 						],
 						"label": "waitlist"
 					},
-					"b": {
+					"d": {
 						"kind": "array",
 						"cells": [
 							"Eli",
 							"Fay"
 						],
-						"label": "    list",
-						"ghosts": 1,
-						"tones": {
-							"2": "bad"
-						},
-						"crossed": [
-							2
-						],
-						"note": "can't grow"
+						"label": "   names",
+						"note": "a copy"
 					},
-					"c": null,
-					"d": null
-				}
-			},
-			{
-				"state": {
-					"a": null,
-					"b": {
-						"kind": "array",
-						"cells": [
-							"Eli",
-							"Fay"
-						],
-						"label": "    list",
-						"ghosts": 1,
-						"tones": {
-							"2": "bad"
-						},
-						"crossed": [
-							2
-						],
-						"note": "can't grow"
-					},
-					"c": {
-						"kind": "array",
-						"cells": [
-							"Eli",
-							"Fay"
-						],
-						"label": "    copy",
-						"ghosts": 2,
-						"note": "copy, O(n)"
-					},
-					"d": null
-				}
-			},
-			{
-				"state": {
-					"a": null,
-					"b": {
-						"kind": "array",
-						"cells": [
-							"Eli",
-							"Fay"
-						],
-						"label": "    list",
-						"ghosts": 1,
-						"tones": {
-							"2": "bad"
-						},
-						"crossed": [
-							2
-						],
-						"note": "can't grow"
-					},
-					"c": {
-						"kind": "array",
-						"cells": [
-							"Eli",
-							"Fay",
-							"Gus"
-						],
-						"label": "    copy",
-						"ghosts": 1,
-						"tones": {
-							"2": "good"
-						},
-						"note": "copy, O(n)"
-					},
-					"d": null
+					"e": null
 				}
 			},
 			{
@@ -902,36 +921,9 @@
 						"kind": "array",
 						"cells": [
 							"Eli",
-							"Fay",
-							"Gus"
+							"Fay"
 						],
-						"label": "    copy",
-						"ghosts": 1,
-						"tones": {
-							"2": "good"
-						},
-						"note": "copy, O(n)"
-					},
-					"d": null
-				}
-			},
-			{
-				"state": {
-					"a": null,
-					"b": null,
-					"c": {
-						"kind": "array",
-						"cells": [
-							"Eli",
-							"Fay",
-							"Gus"
-						],
-						"label": "    copy",
-						"ghosts": 1,
-						"tones": {
-							"2": "good"
-						},
-						"note": "copy, O(n)"
+						"label": "waitlist"
 					},
 					"d": {
 						"kind": "array",
@@ -940,8 +932,81 @@
 							"Fay",
 							"Gus"
 						],
+						"label": "   names",
+						"tones": {
+							"2": "good"
+						},
+						"note": "a copy"
+					},
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": null,
+					"c": null,
+					"d": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay",
+							"Gus"
+						],
+						"label": "   names"
+					},
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": null,
+					"c": null,
+					"d": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay",
+							"Gus"
+						],
+						"label": "   names"
+					},
+					"e": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay",
+							"Gus"
+						],
 						"label": "    back",
-						"note": "length 3, O(n)"
+						"note": "length 3"
+					}
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": null,
+					"c": null,
+					"d": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay",
+							"Gus"
+						],
+						"label": "   names"
+					},
+					"e": {
+						"kind": "array",
+						"cells": [
+							"Eli",
+							"Fay",
+							"Gus"
+						],
+						"label": "    back",
+						"note": "a String[]"
 					}
 				}
 			}
@@ -1215,12 +1280,6 @@
 					"partOrder": [
 						"p0",
 						"q:shown/0"
-					],
-					"brightBoundaries": [
-						{
-							"start": 0,
-							"end": 15
-						}
 					]
 				},
 				"err": {
@@ -1272,7 +1331,7 @@
 									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
 								},
 								{
-									"text": "copy",
+									"text": "names",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
 								},
@@ -1310,14 +1369,62 @@
 									"text": "<>(",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
-								},
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"copy2": {
+					"parts": {
+						"p0": {
+							"tokens": [
 								{
-									"text": "list",
+									"text": "    ",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
 								{
-									"text": ");",
+									"text": "Arrays",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "asList",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "waitlist",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ";",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
 								}
@@ -1335,7 +1442,7 @@
 						"p0": {
 							"tokens": [
 								{
-									"text": "copy",
+									"text": "names",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
 								},
@@ -1421,14 +1528,27 @@
 									"text": "=",
 									"type": "default",
 									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
-								},
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"back2": {
+					"parts": {
+						"p0": {
+							"tokens": [
 								{
-									"text": " ",
+									"text": "    ",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
 								},
 								{
-									"text": "copy",
+									"text": "names",
 									"type": "default",
 									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
 								},
@@ -1482,8 +1602,8 @@
 					],
 					"brightBoundaries": [
 						{
-							"start": 29,
-							"end": 42
+							"start": 18,
+							"end": 31
 						}
 					]
 				}
@@ -1543,12 +1663,6 @@
 				"glows": [],
 				"squiggles": [],
 				"brightRanges": [],
-				"cursor": {
-					"lineIndex": 1,
-					"charOffset": 20,
-					"textLength": 13,
-					"type": "hand"
-				},
 				"bursts": []
 			},
 			{
@@ -1597,53 +1711,6 @@
 					"wait": {
 						"parts": {
 							"p0": true
-						}
-					},
-					"as": {
-						"parts": {
-							"p0": true
-						}
-					},
-					"bad": {
-						"parts": {
-							"p0": true,
-							"q:shown/0": false
-						}
-					},
-					"err": {
-						"parts": {
-							"p0": true
-						},
-						"entering": true
-					}
-				},
-				"marks": [],
-				"glows": [],
-				"squiggles": [],
-				"brightRanges": [
-					{
-						"lineIndex": 2,
-						"start": 0,
-						"end": 15,
-						"color": "red"
-					}
-				],
-				"bursts": [],
-				"sound": "derp"
-			},
-			{
-				"id": 5,
-				"lineOrder": [
-					"wait",
-					"as",
-					"bad",
-					"err",
-					"copy"
-				],
-				"state": {
-					"wait": {
-						"parts": {
-							"p0": true
 						},
 						"dimmed": true
 					},
@@ -1657,16 +1724,9 @@
 						"parts": {
 							"p0": true,
 							"q:shown/0": false
-						},
-						"dimmed": true
+						}
 					},
 					"err": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"copy": {
 						"parts": {
 							"p0": true
 						},
@@ -1677,22 +1737,48 @@
 				"glows": [],
 				"squiggles": [],
 				"brightRanges": [],
-				"cursor": {
-					"lineIndex": 4,
-					"charOffset": 20,
-					"textLength": 13,
-					"type": "hand"
+				"bursts": [],
+				"sound": "derp"
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"wait",
+					"copy",
+					"copy2"
+				],
+				"state": {
+					"wait": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"copy": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"copy2": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
 				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
 				"bursts": []
 			},
 			{
 				"id": 6,
 				"lineOrder": [
 					"wait",
-					"as",
-					"bad",
-					"err",
 					"copy",
+					"copy2",
 					"gus"
 				],
 				"state": {
@@ -1702,26 +1788,13 @@
 						},
 						"dimmed": true
 					},
-					"as": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"bad": {
-						"parts": {
-							"p0": true,
-							"q:shown/0": false
-						},
-						"dimmed": true
-					},
-					"err": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
 					"copy": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"copy2": {
 						"parts": {
 							"p0": true
 						},
@@ -1745,12 +1818,11 @@
 				"id": 7,
 				"lineOrder": [
 					"wait",
-					"as",
-					"bad",
-					"err",
 					"copy",
+					"copy2",
 					"gus",
-					"back"
+					"back",
+					"back2"
 				],
 				"state": {
 					"wait": {
@@ -1759,26 +1831,13 @@
 						},
 						"dimmed": true
 					},
-					"as": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
-					"bad": {
-						"parts": {
-							"p0": true,
-							"q:shown/0": false
-						},
-						"dimmed": true
-					},
-					"err": {
-						"parts": {
-							"p0": true
-						},
-						"dimmed": true
-					},
 					"copy": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"copy2": {
 						"parts": {
 							"p0": true
 						},
@@ -1795,30 +1854,29 @@
 							"p0": true
 						},
 						"entering": true
+					},
+					"back2": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
 					}
 				},
 				"marks": [],
 				"glows": [],
 				"squiggles": [],
 				"brightRanges": [],
-				"cursor": {
-					"lineIndex": 6,
-					"charOffset": 21,
-					"textLength": 7,
-					"type": "hand"
-				},
 				"bursts": []
 			},
 			{
 				"id": 8,
 				"lineOrder": [
 					"wait",
-					"as",
-					"bad",
-					"err",
 					"copy",
+					"copy2",
 					"gus",
-					"back"
+					"back",
+					"back2"
 				],
 				"state": {
 					"wait": {
@@ -1826,23 +1884,12 @@
 							"p0": true
 						}
 					},
-					"as": {
-						"parts": {
-							"p0": true
-						}
-					},
-					"bad": {
-						"parts": {
-							"p0": true,
-							"q:shown/0": false
-						}
-					},
-					"err": {
-						"parts": {
-							"p0": true
-						}
-					},
 					"copy": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"copy2": {
 						"parts": {
 							"p0": true
 						}
@@ -1856,6 +1903,11 @@
 						"parts": {
 							"p0": true
 						}
+					},
+					"back2": {
+						"parts": {
+							"p0": true
+						}
 					}
 				},
 				"marks": [],
@@ -1863,9 +1915,9 @@
 				"squiggles": [],
 				"brightRanges": [
 					{
-						"lineIndex": 6,
-						"start": 29,
-						"end": 42
+						"lineIndex": 5,
+						"start": 18,
+						"end": 31
 					}
 				],
 				"bursts": [],
@@ -1901,7 +1953,7 @@
 		{
 			"name": "Gus",
 			"at": "Gus",
-			"after": "Now"
+			"nth": 2
 		},
 		{
 			"name": "toArray(String[]::new)",
@@ -1914,36 +1966,41 @@
 	],
 	"stepTimes": [
 		0,
-		9.911,
-		11.231,
-		20.574,
-		21.909000000000002,
-		30.98,
-		34.503,
-		37.019,
-		43.612
+		10.128,
+		11.465,
+		19.220000000000002,
+		24.547,
+		30.985000000000003,
+		34.028,
+		37.711,
+		42.471000000000004
 	],
 	"componentStepTimes": [
 		0,
-		9.911,
-		14.336,
-		15.918000000000001,
-		17.024,
-		18.520000000000003,
-		21.909000000000002,
-		28.19,
-		34.503,
-		37.019,
-		41.049
+		1.286,
+		1.8610000000000002,
+		4.59,
+		6.572,
+		10.128,
+		13.626,
+		15.431,
+		17.192,
+		21.313000000000002,
+		23.470000000000002,
+		28.131,
+		34.028,
+		36.326,
+		40.304,
+		44.475
 	],
 	"_debug": {
 		"timingsStatus": "matched",
-		"dslWordCount": 117
+		"dslWordCount": 109
 	},
 	"groupId": "lists-arrays",
 	"groupTitle": "Array Toolbox",
 	"isFirstInGroup": false,
-	"audioFile": "converting.94d67236.webm",
+	"audioFile": "converting.81de680a.webm",
 	"since": {
 		"version": 11,
 		"feature": "toArray(String[]::new)",

@@ -1,562 +1,574 @@
 {
 	"id": "arraylist-basics",
-	"text": "A Set can't tell us who is where. A List can. Each item has a numbered place, its index, starting at 0. List is an interface, so it only says what a list can do. ArrayList does the work, with an array inside. We write List<String> signups = new ArrayList<>(). Let's say Ana, Raj and Mei sign up. Who do you think is at index 1? It's Raj, and get(1) returns him. Say Raj drops out, and Bo takes his place. set(1, \"Bo\") puts Bo there. Since the names sit in an array, Java jumps straight to any index. So get and set are O(1), even with a million names.",
+	"text": "A HashSet can say whether Mei signed up, but not who was first, because it keeps no positions. A List gives every item a numbered position, called its index, counting from 0. Let's say Ana, Raj and Mei sign up in that order, and we keep them in an ArrayList. Who is at index 1? It's Raj, because Ana took index 0, so get(1) returns Raj. Now say Raj drops out and Bo takes his place, so we call set(1, \"Bo\"). An ArrayList keeps its names in an array inside, so Java can jump straight to any index. That's why get and set are O(1), even with a million names.",
 	"code": "",
-	"contentHash": "18bda88bbbbb8157",
+	"contentHash": "997ead74f74aea1c",
 	"wordTimings": [
 		{
 			"word": "A",
 			"start": 0,
-			"end": 0.194
+			"end": 0.196
 		},
 		{
-			"word": "Set",
-			"start": 0.194,
-			"end": 0.432
+			"word": "HashSet",
+			"start": 0.196,
+			"end": 0.61
 		},
 		{
-			"word": "can't",
-			"start": 0.432,
-			"end": 0.713
+			"word": "can",
+			"start": 0.61,
+			"end": 0.849
 		},
 		{
-			"word": "tell",
-			"start": 0.713,
-			"end": 0.95
+			"word": "say",
+			"start": 0.849,
+			"end": 1.089
 		},
 		{
-			"word": "us",
-			"start": 0.95,
-			"end": 1.144
+			"word": "whether",
+			"start": 1.089,
+			"end": 1.372
+		},
+		{
+			"word": "Mei",
+			"start": 1.372,
+			"end": 1.611
+		},
+		{
+			"word": "signed",
+			"start": 1.611,
+			"end": 1.938
+		},
+		{
+			"word": "up,",
+			"start": 1.938,
+			"end": 2.134
+		},
+		{
+			"word": "but",
+			"start": 2.308,
+			"end": 2.548
+		},
+		{
+			"word": "not",
+			"start": 2.548,
+			"end": 2.831
 		},
 		{
 			"word": "who",
-			"start": 1.144,
-			"end": 1.382
+			"start": 2.831,
+			"end": 3.07
 		},
 		{
-			"word": "is",
-			"start": 1.382,
-			"end": 1.533
+			"word": "was",
+			"start": 3.07,
+			"end": 3.266
 		},
 		{
-			"word": "where.",
-			"start": 1.533,
-			"end": 1.771
+			"word": "first,",
+			"start": 3.266,
+			"end": 3.593
+		},
+		{
+			"word": "because",
+			"start": 3.767,
+			"end": 4.094
+		},
+		{
+			"word": "it",
+			"start": 4.094,
+			"end": 4.246
+		},
+		{
+			"word": "keeps",
+			"start": 4.246,
+			"end": 4.573
+		},
+		{
+			"word": "no",
+			"start": 4.573,
+			"end": 4.812
+		},
+		{
+			"word": "positions.",
+			"start": 4.812,
+			"end": 5.269
 		},
 		{
 			"word": "A",
-			"start": 2.091,
-			"end": 2.347
+			"start": 5.589,
+			"end": 5.801
 		},
 		{
 			"word": "List",
-			"start": 2.347,
-			"end": 2.716
+			"start": 5.801,
+			"end": 6.107
 		},
 		{
-			"word": "can.",
-			"start": 2.716,
-			"end": 3.029
+			"word": "gives",
+			"start": 6.107,
+			"end": 6.413
 		},
 		{
-			"word": "Each",
-			"start": 3.349,
-			"end": 3.637
+			"word": "every",
+			"start": 6.413,
+			"end": 6.72
 		},
 		{
 			"word": "item",
-			"start": 3.637,
-			"end": 3.968
-		},
-		{
-			"word": "has",
-			"start": 3.968,
-			"end": 4.211
+			"start": 6.72,
+			"end": 7.073
 		},
 		{
 			"word": "a",
-			"start": 4.211,
-			"end": 4.41
+			"start": 7.073,
+			"end": 7.285
 		},
 		{
 			"word": "numbered",
-			"start": 4.41,
-			"end": 4.786
+			"start": 7.285,
+			"end": 7.685
 		},
 		{
-			"word": "place,",
-			"start": 4.786,
-			"end": 5.117
+			"word": "position,",
+			"start": 7.685,
+			"end": 8.132
+		},
+		{
+			"word": "called",
+			"start": 8.321,
+			"end": 8.674
 		},
 		{
 			"word": "its",
-			"start": 5.294,
-			"end": 5.493
+			"start": 8.674,
+			"end": 8.886
 		},
 		{
 			"word": "index,",
-			"start": 5.493,
-			"end": 5.869,
+			"start": 8.886,
+			"end": 9.286,
 			"style": {
 				"bold": true
 			}
 		},
 		{
-			"word": "starting",
-			"start": 6.046,
-			"end": 6.51
+			"word": "counting",
+			"start": 9.475,
+			"end": 9.922
 		},
 		{
-			"word": "at",
-			"start": 6.51,
-			"end": 6.664
+			"word": "from",
+			"start": 9.922,
+			"end": 10.181
 		},
 		{
 			"word": "0.",
-			"start": 6.664,
-			"end": 7.04
-		},
-		{
-			"word": "List",
-			"start": 7.69,
-			"end": 7.959,
-			"style": {
-				"code": true
-			},
-			"paragraphBreak": true
-		},
-		{
-			"word": "is",
-			"start": 7.959,
-			"end": 8.103
-		},
-		{
-			"word": "an",
-			"start": 8.103,
-			"end": 8.248
-		},
-		{
-			"word": "interface,",
-			"start": 8.248,
-			"end": 8.723
-		},
-		{
-			"word": "so",
-			"start": 8.888,
-			"end": 9.115
-		},
-		{
-			"word": "it",
-			"start": 9.115,
-			"end": 9.26
-		},
-		{
-			"word": "only",
-			"start": 9.26,
-			"end": 9.57
-		},
-		{
-			"word": "says",
-			"start": 9.57,
-			"end": 9.797
-		},
-		{
-			"word": "what",
-			"start": 9.797,
-			"end": 10.024
-		},
-		{
-			"word": "a",
-			"start": 10.024,
-			"end": 10.21
-		},
-		{
-			"word": "list",
-			"start": 10.21,
-			"end": 10.478
-		},
-		{
-			"word": "can",
-			"start": 10.478,
-			"end": 10.705
-		},
-		{
-			"word": "do.",
-			"start": 10.705,
-			"end": 10.933
-		},
-		{
-			"word": "ArrayList",
-			"start": 11.253,
-			"end": 11.811
-		},
-		{
-			"word": "does",
-			"start": 11.811,
-			"end": 12.079
-		},
-		{
-			"word": "the",
-			"start": 12.079,
-			"end": 12.249
-		},
-		{
-			"word": "work,",
-			"start": 12.249,
-			"end": 12.565
-		},
-		{
-			"word": "with",
-			"start": 12.759,
-			"end": 12.978
-		},
-		{
-			"word": "an",
-			"start": 12.978,
-			"end": 13.148
-		},
-		{
-			"word": "array",
-			"start": 13.148,
-			"end": 13.464
-		},
-		{
-			"word": "inside.",
-			"start": 13.464,
-			"end": 13.877
-		},
-		{
-			"word": "We",
-			"start": 14.197,
-			"end": 14.444
-		},
-		{
-			"word": "write",
-			"start": 14.444,
-			"end": 14.801
-		},
-		{
-			"word": "List<String> signups = new ArrayList<>().",
-			"start": 14.801,
-			"end": 17.247,
-			"style": {
-				"code": true
-			}
+			"start": 10.181,
+			"end": 10.581
 		},
 		{
 			"word": "Let's",
-			"start": 17.897,
-			"end": 18.191,
+			"start": 11.231,
+			"end": 11.506,
 			"paragraphBreak": true
 		},
 		{
 			"word": "say",
-			"start": 18.191,
-			"end": 18.439
+			"start": 11.506,
+			"end": 11.739
 		},
 		{
 			"word": "Ana,",
-			"start": 18.439,
-			"end": 18.733
+			"start": 11.739,
+			"end": 12.014
 		},
 		{
 			"word": "Raj",
-			"start": 18.914,
-			"end": 19.253
+			"start": 12.183,
+			"end": 12.5
 		},
 		{
 			"word": "and",
-			"start": 19.253,
-			"end": 19.456
+			"start": 12.5,
+			"end": 12.69
 		},
 		{
 			"word": "Mei",
-			"start": 19.456,
-			"end": 19.704
+			"start": 12.69,
+			"end": 12.923
 		},
 		{
 			"word": "sign",
-			"start": 19.704,
-			"end": 19.998
+			"start": 12.923,
+			"end": 13.198
 		},
 		{
-			"word": "up.",
-			"start": 19.998,
-			"end": 20.201
+			"word": "up",
+			"start": 13.198,
+			"end": 13.388
+		},
+		{
+			"word": "in",
+			"start": 13.388,
+			"end": 13.578
+		},
+		{
+			"word": "that",
+			"start": 13.578,
+			"end": 13.811
+		},
+		{
+			"word": "order,",
+			"start": 13.811,
+			"end": 14.128
+		},
+		{
+			"word": "and",
+			"start": 14.297,
+			"end": 14.488
+		},
+		{
+			"word": "we",
+			"start": 14.488,
+			"end": 14.678
+		},
+		{
+			"word": "keep",
+			"start": 14.678,
+			"end": 14.953
+		},
+		{
+			"word": "them",
+			"start": 14.953,
+			"end": 15.185
+		},
+		{
+			"word": "in",
+			"start": 15.185,
+			"end": 15.376
+		},
+		{
+			"word": "an",
+			"start": 15.376,
+			"end": 15.524
+		},
+		{
+			"word": "ArrayList.",
+			"start": 15.524,
+			"end": 16.01
 		},
 		{
 			"word": "Who",
-			"start": 20.521,
-			"end": 20.767
-		},
-		{
-			"word": "do",
-			"start": 20.767,
-			"end": 21.012
-		},
-		{
-			"word": "you",
-			"start": 21.012,
-			"end": 21.213
-		},
-		{
-			"word": "think",
-			"start": 21.213,
-			"end": 21.504
+			"start": 16.33,
+			"end": 16.6
 		},
 		{
 			"word": "is",
-			"start": 21.504,
-			"end": 21.66
+			"start": 16.6,
+			"end": 16.772
 		},
 		{
 			"word": "at",
-			"start": 21.66,
-			"end": 21.816
+			"start": 16.772,
+			"end": 16.944
 		},
 		{
 			"word": "index",
-			"start": 21.816,
-			"end": 22.196
+			"start": 16.944,
+			"end": 17.361
 		},
 		{
 			"word": "1?",
-			"start": 22.196,
-			"end": 22.441
+			"start": 17.361,
+			"end": 17.631
 		},
 		{
 			"word": "It's",
-			"start": 23.091,
-			"end": 23.301,
+			"start": 18.281,
+			"end": 18.485,
 			"paragraphBreak": true
 		},
 		{
 			"word": "Raj,",
-			"start": 23.301,
-			"end": 23.65
+			"start": 18.485,
+			"end": 18.826
 		},
 		{
-			"word": "and",
-			"start": 23.836,
-			"end": 24.046
+			"word": "because",
+			"start": 19.007,
+			"end": 19.347
+		},
+		{
+			"word": "Ana",
+			"start": 19.347,
+			"end": 19.642
+		},
+		{
+			"word": "took",
+			"start": 19.642,
+			"end": 19.891
+		},
+		{
+			"word": "index",
+			"start": 19.891,
+			"end": 20.277
+		},
+		{
+			"word": "0,",
+			"start": 20.277,
+			"end": 20.662
+		},
+		{
+			"word": "so",
+			"start": 20.844,
+			"end": 21.093
 		},
 		{
 			"word": "get(1)",
-			"start": 24.046,
-			"end": 24.441,
+			"start": 21.093,
+			"end": 21.478,
 			"style": {
 				"code": true
 			}
 		},
 		{
 			"word": "returns",
-			"start": 24.441,
-			"end": 24.883
+			"start": 21.478,
+			"end": 21.909
 		},
 		{
-			"word": "him.",
-			"start": 24.883,
-			"end": 25.139
+			"word": "Raj.",
+			"start": 21.909,
+			"end": 22.249
 		},
 		{
-			"word": "Say",
-			"start": 25.789,
-			"end": 26.034,
-			"paragraphBreak": true
+			"word": "Now",
+			"start": 22.569,
+			"end": 22.813
+		},
+		{
+			"word": "say",
+			"start": 22.813,
+			"end": 23.057
 		},
 		{
 			"word": "Raj",
-			"start": 26.034,
-			"end": 26.367
+			"start": 23.057,
+			"end": 23.39
 		},
 		{
 			"word": "drops",
-			"start": 26.367,
-			"end": 26.744
+			"start": 23.39,
+			"end": 23.767
 		},
 		{
-			"word": "out,",
-			"start": 26.744,
-			"end": 26.988
+			"word": "out",
+			"start": 23.767,
+			"end": 24.011
 		},
 		{
 			"word": "and",
-			"start": 27.166,
-			"end": 27.366
+			"start": 24.011,
+			"end": 24.211
 		},
 		{
 			"word": "Bo",
-			"start": 27.366,
-			"end": 27.61
+			"start": 24.211,
+			"end": 24.455
 		},
 		{
 			"word": "takes",
-			"start": 27.61,
-			"end": 27.943
+			"start": 24.455,
+			"end": 24.788
 		},
 		{
 			"word": "his",
-			"start": 27.943,
-			"end": 28.187
+			"start": 24.788,
+			"end": 25.032
 		},
 		{
-			"word": "place.",
-			"start": 28.187,
-			"end": 28.52
+			"word": "place,",
+			"start": 25.032,
+			"end": 25.365
 		},
 		{
-			"word": "set(1, \"Bo\")",
-			"start": 28.84,
-			"end": 29.751,
+			"word": "so",
+			"start": 25.542,
+			"end": 25.786
+		},
+		{
+			"word": "we",
+			"start": 25.786,
+			"end": 25.986
+		},
+		{
+			"word": "call",
+			"start": 25.986,
+			"end": 26.275
+		},
+		{
+			"word": "set(1, \"Bo\").",
+			"start": 26.275,
+			"end": 27.007,
 			"style": {
 				"code": true
 			}
 		},
 		{
-			"word": "puts",
-			"start": 29.751,
-			"end": 30.11
-		},
-		{
-			"word": "Bo",
-			"start": 30.11,
-			"end": 30.414
-		},
-		{
-			"word": "there.",
-			"start": 30.414,
-			"end": 30.717
-		},
-		{
-			"word": "Since",
-			"start": 31.367,
-			"end": 31.654,
+			"word": "An",
+			"start": 27.657,
+			"end": 27.821,
 			"paragraphBreak": true
 		},
 		{
-			"word": "the",
-			"start": 31.654,
-			"end": 31.809
+			"word": "ArrayList",
+			"start": 27.821,
+			"end": 28.36
+		},
+		{
+			"word": "keeps",
+			"start": 28.36,
+			"end": 28.712
+		},
+		{
+			"word": "its",
+			"start": 28.712,
+			"end": 28.923
 		},
 		{
 			"word": "names",
-			"start": 31.809,
-			"end": 32.14
-		},
-		{
-			"word": "sit",
-			"start": 32.14,
-			"end": 32.383
+			"start": 28.923,
+			"end": 29.275
 		},
 		{
 			"word": "in",
-			"start": 32.383,
-			"end": 32.582
+			"start": 29.275,
+			"end": 29.486
 		},
 		{
 			"word": "an",
-			"start": 32.582,
-			"end": 32.736
+			"start": 29.486,
+			"end": 29.651
 		},
 		{
-			"word": "array,",
-			"start": 32.736,
-			"end": 33.023
+			"word": "array",
+			"start": 29.651,
+			"end": 29.955
+		},
+		{
+			"word": "inside,",
+			"start": 29.955,
+			"end": 30.354
+		},
+		{
+			"word": "so",
+			"start": 30.542,
+			"end": 30.8
 		},
 		{
 			"word": "Java",
-			"start": 33.2,
-			"end": 33.576
+			"start": 30.8,
+			"end": 31.199
 		},
 		{
-			"word": "jumps",
-			"start": 33.576,
-			"end": 33.951
+			"word": "can",
+			"start": 31.199,
+			"end": 31.457
+		},
+		{
+			"word": "jump",
+			"start": 31.457,
+			"end": 31.809
 		},
 		{
 			"word": "straight",
-			"start": 33.951,
-			"end": 34.326
+			"start": 31.809,
+			"end": 32.207
 		},
 		{
 			"word": "to",
-			"start": 34.326,
-			"end": 34.525
+			"start": 32.207,
+			"end": 32.419
 		},
 		{
 			"word": "any",
-			"start": 34.525,
-			"end": 34.768
+			"start": 32.419,
+			"end": 32.677
 		},
 		{
 			"word": "index.",
-			"start": 34.768,
-			"end": 35.143
+			"start": 32.677,
+			"end": 33.075
 		},
 		{
-			"word": "So",
-			"start": 35.463,
-			"end": 35.714
+			"word": "That's",
+			"start": 33.395,
+			"end": 33.69
+		},
+		{
+			"word": "why",
+			"start": 33.69,
+			"end": 33.94
 		},
 		{
 			"word": "get",
-			"start": 35.714,
-			"end": 35.965,
+			"start": 33.94,
+			"end": 34.189,
 			"style": {
 				"code": true
 			}
 		},
 		{
 			"word": "and",
-			"start": 35.965,
-			"end": 36.17
+			"start": 34.189,
+			"end": 34.393
 		},
 		{
 			"word": "set",
-			"start": 36.17,
-			"end": 36.421,
+			"start": 34.393,
+			"end": 34.643,
 			"style": {
 				"code": true
 			}
 		},
 		{
 			"word": "are",
-			"start": 36.421,
-			"end": 36.626
+			"start": 34.643,
+			"end": 34.847
 		},
 		{
 			"word": "O(1),",
-			"start": 36.626,
-			"end": 37.105,
+			"start": 34.847,
+			"end": 35.323,
 			"style": {
 				"code": true
 			}
 		},
 		{
 			"word": "even",
-			"start": 37.288,
-			"end": 37.63
+			"start": 35.505,
+			"end": 35.845
 		},
 		{
 			"word": "with",
-			"start": 37.63,
-			"end": 37.835
+			"start": 35.845,
+			"end": 36.049
 		},
 		{
 			"word": "a",
-			"start": 37.835,
-			"end": 38.04
+			"start": 36.049,
+			"end": 36.253
 		},
 		{
 			"word": "million",
-			"start": 38.04,
-			"end": 38.428
+			"start": 36.253,
+			"end": 36.639
 		},
 		{
 			"word": "names.",
-			"start": 38.428,
-			"end": 38.77
+			"start": 36.639,
+			"end": 36.979
 		}
 	],
 	"componentFlow": {
@@ -567,20 +579,20 @@
 				"at": "start"
 			},
 			{
+				"name": "HashSet",
+				"at": "HashSet"
+			},
+			{
+				"name": "first",
+				"at": "first"
+			},
+			{
 				"name": "List",
 				"at": "List"
 			},
 			{
-				"name": "interface",
-				"at": "interface"
-			},
-			{
-				"name": "ArrayList",
-				"at": "ArrayList"
-			},
-			{
-				"name": "List<String>",
-				"at": "List<String>"
+				"name": "index",
+				"at": "index"
 			},
 			{
 				"name": "Ana",
@@ -588,16 +600,21 @@
 			},
 			{
 				"name": "Mei",
-				"at": "Mei"
+				"at": "Mei",
+				"after": "Ana"
 			},
 			{
-				"name": "index",
-				"at": "index",
-				"nth": 2
+				"name": "1",
+				"at": "1"
 			},
 			{
 				"name": "Raj",
 				"at": "Raj",
+				"nth": 2
+			},
+			{
+				"name": "0",
+				"at": "0",
 				"nth": 2
 			},
 			{
@@ -609,123 +626,102 @@
 				"at": "set(1, \"Bo\")"
 			},
 			{
-				"name": "jumps",
-				"at": "jumps"
+				"name": "inside",
+				"at": "inside"
+			},
+			{
+				"name": "jump",
+				"at": "jump"
 			},
 			{
 				"name": "O(1)",
 				"at": "O(1)"
+			},
+			{
+				"name": "million",
+				"at": "million"
 			}
 		],
 		"snapshots": [
 			{
 				"state": {
 					"a": null,
-					"b": null,
-					"c": null
+					"b": null
 				}
 			},
 			{
 				"state": {
 					"a": {
-						"kind": "family",
-						"root": "Collection",
-						"children": [
-							"List",
-							"Set",
-							"Queue"
-						],
-						"apart": "Map",
-						"lit": [
-							"List"
-						]
-					},
-					"b": null,
-					"c": null
-				}
-			},
-			{
-				"state": {
-					"a": {
-						"kind": "family",
-						"root": "Collection",
-						"children": [
-							"List",
-							"Set",
-							"Queue"
-						],
-						"apart": "Map",
-						"lit": [
-							"List"
-						]
-					},
-					"b": {
-						"kind": "map",
-						"pairs": [
-							[
-								"List",
-								"what it can do"
-							]
-						]
-					},
-					"c": null
-				}
-			},
-			{
-				"state": {
-					"a": {
-						"kind": "family",
-						"root": "List",
-						"children": [
-							"ArrayList"
-						],
-						"lit": [
-							"List"
-						]
-					},
-					"b": {
-						"kind": "map",
-						"pairs": [
-							[
-								"List",
-								"what it can do"
-							],
-							[
-								"ArrayList",
-								"how it does it"
-							]
-						]
-					},
-					"c": null
-				}
-			},
-			{
-				"state": {
-					"a": null,
-					"b": {
-						"kind": "map",
-						"pairs": [
-							[
-								"List",
-								"what it can do"
-							],
-							[
-								"ArrayList",
-								"how it does it"
-							]
-						]
-					},
-					"c": null
-				}
-			},
-			{
-				"state": {
-					"a": null,
-					"b": null,
-					"c": {
 						"kind": "array",
 						"cells": [
+							null,
+							"Raj",
+							null,
+							"Mei",
 							"Ana"
+						],
+						"label": "set",
+						"indices": false
+					},
+					"b": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							null,
+							"Raj",
+							null,
+							"Mei",
+							"Ana"
+						],
+						"label": "set",
+						"indices": false,
+						"note": "who's first?"
+					},
+					"b": null
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
+						"kind": "array",
+						"cells": [
+							null,
+							null,
+							null
+						],
+						"label": "list"
+					}
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
+						"kind": "array",
+						"cells": [
+							null,
+							null,
+							null
+						],
+						"label": "list",
+						"note": "index from 0"
+					}
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							null,
+							null
 						],
 						"label": "signups"
 					}
@@ -734,8 +730,7 @@
 			{
 				"state": {
 					"a": null,
-					"b": null,
-					"c": {
+					"b": {
 						"kind": "array",
 						"cells": [
 							"Ana",
@@ -749,8 +744,7 @@
 			{
 				"state": {
 					"a": null,
-					"b": null,
-					"c": {
+					"b": {
 						"kind": "array",
 						"cells": [
 							"Ana",
@@ -763,16 +757,14 @@
 						},
 						"ptr": {
 							"?": 1
-						},
-						"note": "who's at 1?"
+						}
 					}
 				}
 			},
 			{
 				"state": {
 					"a": null,
-					"b": null,
-					"c": {
+					"b": {
 						"kind": "array",
 						"cells": [
 							"Ana",
@@ -789,8 +781,25 @@
 			{
 				"state": {
 					"a": null,
-					"b": null,
-					"c": {
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Raj",
+							"Mei"
+						],
+						"label": "signups",
+						"tones": {
+							"0": "dim",
+							"1": "good"
+						}
+					}
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
 						"kind": "array",
 						"cells": [
 							"Ana",
@@ -808,8 +817,7 @@
 			{
 				"state": {
 					"a": null,
-					"b": null,
-					"c": {
+					"b": {
 						"kind": "array",
 						"cells": [
 							"Ana",
@@ -826,8 +834,7 @@
 			{
 				"state": {
 					"a": null,
-					"b": null,
-					"c": {
+					"b": {
 						"kind": "array",
 						"cells": [
 							"Ana",
@@ -835,20 +842,14 @@
 							"Mei"
 						],
 						"label": "signups",
-						"ptr": {
-							"jump": 1
-						},
-						"tones": {
-							"1": "on"
-						}
+						"note": "array inside"
 					}
 				}
 			},
 			{
 				"state": {
 					"a": null,
-					"b": null,
-					"c": {
+					"b": {
 						"kind": "array",
 						"cells": [
 							"Ana",
@@ -856,13 +857,55 @@
 							"Mei"
 						],
 						"label": "signups",
-						"ptr": {
-							"jump": 1
-						},
 						"tones": {
 							"1": "on"
 						},
+						"ptr": {
+							"jump": 1
+						},
+						"note": "array inside"
+					}
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei"
+						],
+						"label": "signups",
+						"tones": {
+							"1": "on"
+						},
+						"ptr": {
+							"jump": 1
+						},
 						"note": "O(1)"
+					}
+				}
+			},
+			{
+				"state": {
+					"a": null,
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei"
+						],
+						"label": "signups",
+						"tones": {
+							"1": "on"
+						},
+						"ptr": {
+							"jump": 1
+						},
+						"note": "O(1), 1M names"
 					}
 				}
 			}
@@ -1293,31 +1336,6 @@
 			{
 				"id": 1,
 				"lineOrder": [
-					"decl"
-				],
-				"state": {
-					"decl": {
-						"parts": {
-							"p0": true
-						},
-						"entering": true
-					}
-				},
-				"marks": [],
-				"glows": [],
-				"squiggles": [],
-				"brightRanges": [],
-				"cursor": {
-					"lineIndex": 0,
-					"charOffset": 0,
-					"textLength": 12,
-					"type": "hand"
-				},
-				"bursts": []
-			},
-			{
-				"id": 2,
-				"lineOrder": [
 					"decl",
 					"add1"
 				],
@@ -1326,7 +1344,7 @@
 						"parts": {
 							"p0": true
 						},
-						"dimmed": true
+						"entering": true
 					},
 					"add1": {
 						"parts": {
@@ -1342,7 +1360,7 @@
 				"bursts": []
 			},
 			{
-				"id": 3,
+				"id": 2,
 				"lineOrder": [
 					"decl",
 					"add1",
@@ -1373,6 +1391,45 @@
 							"p0": true
 						},
 						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"decl",
+					"add1",
+					"add2",
+					"add3"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"add1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"add2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"add3": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
 					}
 				},
 				"marks": [],
@@ -1526,12 +1583,6 @@
 				"glows": [],
 				"squiggles": [],
 				"brightRanges": [],
-				"cursor": {
-					"lineIndex": 5,
-					"charOffset": 8,
-					"textLength": 5,
-					"type": "hand"
-				},
 				"bursts": []
 			},
 			{
@@ -1596,65 +1647,71 @@
 			"at": "start"
 		},
 		{
-			"name": "List<String>",
-			"at": "List<String>"
-		},
-		{
 			"name": "Ana",
 			"at": "Ana"
 		},
 		{
 			"name": "Mei",
-			"at": "Mei"
+			"at": "Mei",
+			"after": "Ana"
+		},
+		{
+			"name": "ArrayList",
+			"at": "ArrayList"
 		},
 		{
 			"name": "get(1)",
 			"at": "get(1)"
 		},
 		{
-			"name": "him",
-			"at": "him"
+			"name": "Raj",
+			"at": "Raj",
+			"nth": 3
 		},
 		{
 			"name": "set(1, \"Bo\")",
 			"at": "set(1, \"Bo\")"
 		},
 		{
-			"name": "O(1)",
-			"at": "O(1)"
+			"name": "get",
+			"at": "get",
+			"nth": 2
 		}
 	],
 	"stepTimes": [
 		0,
-		14.651,
-		18.289,
-		19.306,
-		23.896,
-		24.733,
-		28.69,
-		36.476
+		11.589,
+		12.54,
+		15.373999999999999,
+		20.943,
+		21.759,
+		26.125,
+		33.79
 	],
 	"componentStepTimes": [
 		0,
-		2.197,
-		8.097999999999999,
-		11.103,
-		14.651,
-		18.289,
-		19.306,
-		21.666,
-		23.151,
-		26.217000000000002,
-		28.69,
-		33.426,
-		36.476
+		0.04600000000000001,
+		3.116,
+		5.651,
+		8.735999999999999,
+		11.589,
+		12.54,
+		17.211000000000002,
+		18.335,
+		20.127000000000002,
+		23.240000000000002,
+		26.125,
+		29.805,
+		31.307000000000002,
+		34.697,
+		36.103
 	],
 	"_debug": {
 		"timingsStatus": "matched",
-		"dslWordCount": 105
+		"dslWordCount": 109
 	},
 	"groupId": "lists-arraylist",
 	"groupTitle": "ArrayList and LinkedList",
 	"isFirstInGroup": true,
-	"audioFile": "arraylist-basics.314a0ae8.webm"
+	"audioFile": "arraylist-basics.cb3f7b88.webm"
 }

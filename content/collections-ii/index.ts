@@ -7,7 +7,6 @@ import {
 	group,
 	kv,
 	line,
-	linked,
 	on,
 	output,
 	section,
@@ -19,160 +18,169 @@ import {
 // Not in the book: added for DSA practice. Lesson text and examples are original.
 
 const week = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-const allOn = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [i, "on" as const]))
+const topics = { 0: "vars", 1: "if", 2: "loops", 3: "array", 4: "lists", 5: "maps", 6: "quiz" }
 /** Right-aligned row labels of equal length keep the cells of stacked rows lined up */
 const pad = (label: string, width: number) => "\u00a0".repeat(Math.max(0, width - label.length)) + label
 
 type ArrOpts = NonNullable<Parameters<typeof arr>[1]>
+type Cells = Parameters<typeof arr>[0]
 
-const days = (cells: Parameters<typeof arr>[0], opts: ArrOpts = {}) => arr(cells, { label: pad("days", 7), ...opts })
-const signups = (cells: Parameters<typeof arr>[0], opts: ArrOpts = {}) =>
-	arr(cells, { label: "signups", indices: false, ...opts })
+const three = ["Ana", "Raj", "Mei"]
+const sheet = (cells: Cells, opts: ArrOpts = {}) => arr(cells, { label: "signups", ...opts })
 
 const whyCollections = section("why-collections", {
 	transcript: `
-		A variable holds one value. Often we need a group. A **collection** is a group of things, like a stamp collection. The right kind depends on the situation.
+		A **collection** is a group of things, like a coin collection or a playlist. Java has several kinds, and the situation decides which one we use.
 
-		Let's say we store the days of the week. There are always 7, so an array of 7 fits. An array can't grow, so adding an 8th day gives an error.
+		Let's say we run a coding class with a topic for each day of the week. We know there are exactly 7 days and that never changes, so a fixed-size array is perfect.
 
-		Now say students sign up for a workshop, and nobody knows how many. An **ArrayList** fits, because it grows as needed.
-
-		Both hold items in one line, one after another. We call that **linear** data.
-
-		So a fixed count needs an array, and a growing one needs an ArrayList.
+		But nobody knows how many students will sign up. Suppose we guess 3 and use an array again. Ana, Raj and Mei fill it. Then Dev signs up, and Java stops with an error, because an array can't grow. So sign-ups go in an ArrayList, which grows as students join.
 	`,
 	code: {
 		animation: stack(
-			slot.optional("dl", line("days", "String[] days = new String[7];")),
-			slot.optional("bl", line("bad", 'days[7] = "Extra";')),
+			slot.optional("tl", line("topics", "String[] topics = new String[7];")),
+			slot.optional(
+				"dl",
+				line("decl", [
+					slot("d", { arr: "String[] signups = new String[3];", list: "List<String> signups = new ArrayList<>();" }),
+				]),
+			),
+			slot.optional("vl", line("dev", [slot("dv", { arr: 'signups[3] = "Dev";', list: 'signups.add("Dev");' })])),
 			slot.optional("el", line("err", output("ArrayIndexOutOfBoundsException"))),
-			slot.optional("ll", line("list", "List<String> signups = new ArrayList<>();")),
-			slot.optional("a1l", line("a1", 'signups.add("Ana");')),
-			slot.optional("a2l", line("a2", 'signups.add("Raj");')),
-			slot.optional("a3l", line("a3", 'signups.add("Mei");')),
 		),
+		base: { d: "arr", dv: "arr" },
 		flow: [
-			on("array").slots({ dl: "shown" }).focus("days").cursor("new String[7]"),
-			on("8th").slots({ bl: "shown" }).focus("bad"),
-			on("error").slots({ el: "shown" }).bright("days[7]", { color: "red" }).sound("derp"),
-			on("sign").slots({ ll: "shown" }).focus("list"),
-			on("workshop").slots({ a1l: "shown" }).focus("a1"),
-			on("nobody").slots({ a2l: "shown" }).focus("a2"),
-			on("many").slots({ a3l: "shown" }).focus("a3"),
-			on("ArrayList").focus("list").bright("ArrayList"),
-			on("fixed").focus("days"),
-			on("growing").focus("list").sound("success"),
+			on("array").slots({ tl: "shown" }).focus("topics"),
+			on("3").slots({ dl: "shown" }).focus("decl"),
+			on("Dev").slots({ vl: "shown" }).focus("dev"),
+			on("error").slots({ el: "shown" }).focus("dev", "err").sound("derp"),
+			on("ArrayList").slots({ tl: "hidden", el: "hidden", d: "list", dv: "list" }).focus("decl", "dev").sound("whoosh"),
 		],
 	},
 	component: diagram({ a: null, b: null, c: null }, [
-		on("7").state({ a: days([null, null, null, null, null, null, null]) }),
-		on("fits").state({ a: days(week) }),
-		on("grow").state({ a: days(week, { ghosts: 1 }) }),
-		on("8th").state({ a: days(week, { ghosts: 1, tones: { 7: "bad" } }) }),
-		on("error").state({ a: days(week, { ghosts: 1, tones: { 7: "bad" }, crossed: [7], under: { 7: "none" } }) }),
-		on("sign").state({ b: signups([], { ghosts: 2, note: "spare room" }) }),
-		on("workshop").state({ b: signups(["Ana"], { ghosts: 1, note: "spare room" }) }),
-		on("nobody").state({ b: signups(["Ana", "Raj"], { tones: { 0: "warn", 1: "warn" }, note: "full" }) }),
-		on("many").state({ b: signups(["Ana", "Raj", "Mei"], { tones: { 2: "good" }, note: "grew" }) }),
-		on("linear").state({
-			a: days(week, { links: true, tones: allOn(7) }),
-			b: signups(["Ana", "Raj", "Mei"], { links: true, tones: allOn(3) }),
+		on("collection").state({ a: arr(["1¢", "5¢", "25¢"], { label: "coins", indices: false }) }),
+		on("playlist").state({
+			a: arr(["Hello", "Yellow", "Help!"], { label: "playlist", indices: false, note: "a collection" }),
 		}),
-		on("fixed").state({ a: null, b: null, c: kv([["fixed count", "array"]]) }),
-		on("growing").state({
-			c: kv([
-				["fixed count", "array"],
-				["growing count", "ArrayList"],
-			]),
+		on("kinds").state({
+			a: arr(["Hello", "Yellow", "Help!"], { label: "playlist", indices: false, note: "which kind?" }),
 		}),
+		on("coding").state({ a: arr(week, { label: "class", indices: false }) }),
+		on("topic").state({ a: arr(week, { label: "class", indices: false, under: topics }) }),
+		on("7").state({ b: vars({ days: 7 }) }),
+		on("never").state({ b: vars({ days: 7 }, { note: "never changes" }) }),
+		on("many").state({
+			a: null,
+			b: null,
+			c: sheet([], { indices: false, ghosts: 3, note: "how many?" }),
+		}),
+		on("3").state({ c: sheet([null, null, null]) }),
+		on("Ana").state({ c: sheet(["Ana", null, null]) }),
+		on("Mei").state({ c: sheet(three) }),
+		on("Dev").state({ c: sheet(three, { ghosts: 1, tones: { 3: "warn" }, under: { 3: "Dev" } }) }),
+		on("error").state({ c: sheet(three, { ghosts: 1, tones: { 3: "bad" }, crossed: [3], under: { 3: "Dev" } }) }),
+		on("grow").state({
+			c: sheet(three, { ghosts: 1, tones: { 3: "bad" }, crossed: [3], under: { 3: "Dev" }, note: "can't grow" }),
+		}),
+		on("grows").state({ c: sheet([...three, "Dev"], { tones: { 3: "good" }, note: "ArrayList" }) }),
 	]),
 })
 
-const tree = (lit: readonly string[]) => family("Collection", ["List", "Set", "Queue"], { apart: "Map", lit })
+const tree = (lit: readonly string[], note?: string) =>
+	family("Collection", ["List", "Set", "Queue"], { apart: "Map", lit, ...(note ? { note } : {}) })
+const four = ["Ana", "Raj", "Mei", "Dev"]
+const row = (label: string, cells: Cells, opts: ArrOpts = {}) =>
+	arr(cells, { label: pad(label, 9), indices: false, ...opts })
+const tiles = (names: readonly string[], lit: number) =>
+	row("3 more", names, {
+		ghosts: 3 - names.length,
+		tones: Object.fromEntries(names.map((_, i) => [i, i === lit ? ("on" as const) : ("dim" as const)])),
+	})
 
 const family_ = section("interface-family", {
 	transcript: `
-		Java has other kinds of collection for other situations.
+		An array and an ArrayList cover 2 situations. Our class has 3 more.
 
-		Our sign-ups keep the order students joined, and allow repeats. That's a **List**, such as an ArrayList.
+		Suppose Ana signs up twice by mistake. An ArrayList is a **List**, which keeps everything in order, repeats included. When each student should appear once, we use a **Set**, which refuses repeats.
 
-		Now say nobody may sign up twice. That needs a **Set**, which never holds repeats.
+		Now say students line up for help. Whoever came first is helped first, and that's a **Queue**.
 
-		Suppose students line up at the teacher's desk, first come, first served. That's a **Queue**.
+		And say we look up a student by roll number. A **Map** does that by pairing each number with a student.
 
-		Say the teacher looks up a student by roll number. That's a **Map**. The roll number is the **key**. The student is the **value**.
-
-		List, Set and Queue share one parent, \`Collection\`. Map stands apart, because it holds pairs. Together they're the **Collections Framework**. Don't memorize this family tree. We'll come back to it.
+		List, Set and Queue share one parent, \`Collection\`, while Map stands apart because it holds pairs. Don't memorize this family tree. We'll keep coming back to it.
 	`,
 	code: {
 		animation: stack(
 			slot.optional("ll", line("l", "List<String> signups = new ArrayList<>();")),
-			slot.optional("sl", line("s", "Set<String> unique = new HashSet<>();")),
-			slot.optional("ql", line("q", "Queue<String> line = new ArrayDeque<>();")),
+			slot.optional("sl", line("s", "Set<String> once = new HashSet<>();")),
+			slot.optional("ql", line("q", "Queue<String> help = new ArrayDeque<>();")),
 			slot.optional("ml", line("m", "Map<Integer, String> roll = new HashMap<>();")),
 		),
 		flow: [
-			on("List").slots({ ll: "shown" }).focus("l").bright("List<String>"),
-			on("Set").slots({ sl: "shown" }).focus("s").bright("Set<String>"),
-			on("Queue").slots({ ql: "shown" }).focus("q").bright("Queue<String>"),
-			on("Map").slots({ ml: "shown" }).focus("m").bright("Map<Integer, String>"),
+			on("List").slots({ ll: "shown" }).focus("l"),
+			on("Set").slots({ sl: "shown" }).focus("s"),
+			on("Queue").slots({ ql: "shown" }).focus("q"),
+			on("Map").slots({ ml: "shown" }).focus("m"),
 			on("share").focus("l", "s", "q"),
 			on("apart").focus("m"),
-			on("Together").focus.all().sound("success"),
+			on("memorize").focus.all().sound("success"),
 		],
 	},
-	component: diagram({ a: null, b: null, c: null, d: null, e: null, g: null }, [
-		on("order").state({ a: arr(["Ana", "Raj", "Mei"], { label: "List" }) }),
-		on("repeats").state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "List", tones: { 0: "on", 3: "on" } }) }),
-		on("Set").state({ b: arr(["Ana", "Raj", "Mei"], { label: "Set", indices: false }) }),
-		on("repeats")
-			.nth(2)
-			.state({
-				b: arr(["Ana", "Raj", "Mei", "Ana"], {
-					label: "Set",
-					indices: false,
-					tones: { 3: "bad" },
-					note: "no repeats",
-				}),
-			}),
-		on("line").state({ c: linked(["Ana", "Raj", "Mei"], { label: "Queue" }) }),
-		on("served").state({
-			c: linked(["Ana", "Raj", "Mei"], { label: "Queue", tones: { 0: "good" }, under: { 0: "front", 2: "back" } }),
+	component: diagram({ a: null, b: null, c: null, d: null, e: null }, [
+		on("array").state({ a: row("array", week) }),
+		on("ArrayList").state({ b: row("ArrayList", four) }),
+		on("more").state({ a: null, d: row("3 more", [], { ghosts: 3 }) }),
+		on("twice").state({
+			b: row("ArrayList", [...four, "Ana"], { tones: { 4: "warn" }, under: { 4: "again" } }),
 		}),
-		on("roll").state({ a: null, d: linked([101, "Ana"], { label: "Map" }) }),
-		on("key").state({ d: linked([101, "Ana"], { label: "Map", tones: { 0: "on" }, under: { 0: "key" } }) }),
-		on("value").state({
-			d: linked([101, "Ana"], { label: "Map", tones: { 0: "on", 1: "on" }, under: { 0: "key", 1: "value" } }),
+		on("List").state({ b: row("List", [...four, "Ana"], { tones: { 4: "warn" }, under: { 4: "again" } }) }),
+		on("order").state({
+			b: row("List", [...four, "Ana"], { indices: true, tones: { 4: "warn" }, under: { 4: "again" } }),
 		}),
-		on("share").state({ a: null, b: null, c: null, d: null, e: tree(["List", "Set", "Queue"]) }),
-		on("Collection")
-			.after("parent")
-			.state({ e: tree(["Collection"]) }),
+		on("Set").state({ c: row("Set", four), d: tiles(["Set"], 0) }),
+		on("refuses").state({
+			c: row("Set", four, { ghosts: 1, tones: { 4: "bad" }, crossed: [4], under: { 4: "Ana" } }),
+		}),
+		on("line").state({ b: null, c: row("line", ["Mei", "Raj", "Ana"]), d: tiles(["Set"], -1) }),
+		on("first").state({ c: row("line", ["Mei", "Raj", "Ana"], { tones: { 0: "good" }, under: { 0: "first" } }) }),
+		on("Queue").state({
+			c: row("Queue", ["Mei", "Raj", "Ana"], { tones: { 0: "good" }, under: { 0: "first" } }),
+			d: tiles(["Set", "Queue"], 1),
+		}),
+		on("roll").state({ c: kv([[102, "?"]], { label: pad("roll no.", 9) }) }),
+		on("Map").state({ c: kv([[102, "Raj"]], { label: pad("Map", 9) }), d: tiles(["Set", "Queue", "Map"], 2) }),
+		on("pairing").state({
+			c: kv(
+				[
+					[101, "Ana"],
+					[102, "Raj"],
+				],
+				{ label: pad("Map", 9) },
+			),
+		}),
+		on("share").state({ c: null, d: null, e: tree(["List", "Set", "Queue"]) }),
+		on("Collection").state({ e: tree(["Collection"]) }),
 		on("apart").state({ e: tree(["Map"]) }),
-		on("Together").state({ e: tree(["Collection", "List", "Set", "Queue", "Map"]) }),
-		on("tree").state({
-			g: arr(["Ana", "Raj"], {
-				label: "String[]",
-				indices: false,
-				tones: { 0: "dim", 1: "dim" },
-				note: "not in family",
-			}),
-		}),
+		on("memorize").state({ e: tree([], "don't memorize") }),
+		on("back").state({ e: tree([], "we'll be back") }),
 	]),
 })
 
-const set = (cells: Parameters<typeof arr>[0], opts: ArrOpts = {}) =>
-	arr(cells, { label: "signups", indices: false, ...opts })
+const named = (label: string, cells: Cells, opts: ArrOpts = {}) => arr(cells, { label: pad(label, 7), ...opts })
+const setRow = (label: string, cells: Cells, opts: ArrOpts = {}) => named(label, cells, { indices: false, ...opts })
+const dup = ["Ana", "Raj", "Mei", "Ana"]
 
 const sharedMethods = section("shared-methods", {
 	transcript: `
-		Being one family helps. List, Set and Queue all get the same basic methods from \`Collection\`. Learn them once, and they work on all three.
+		Because List, Set and Queue are one family, they get the same methods from \`Collection\`. So what we learn on one works on the others.
 
-		Let's say our sign-ups are in a List. Ana, Raj and Mei sign up, and then Ana signs up again by mistake. Each sign-up is one \`add\`. Guess first. What does \`size()\` say?
+		Let's replay Ana's double sign-up in code. Ana, Raj and Mei sign up, then Ana again, so we call \`add\` 4 times on a List. \`size()\` says 4, because a List keeps repeats.
 
-		It says 4. \`contains("Raj")\` says true. Then Raj drops out, so we call \`remove("Raj")\`.
+		Now let's change only the first line, so \`List\` becomes \`Set\` and \`ArrayList\` becomes \`HashSet\`. Every other line stays the same. What will \`size()\` say now?
 
-		Now let's change only the type. \`List\` becomes \`Set\`, and \`ArrayList\` becomes \`HashSet\`. Nothing else changes. This time \`size()\` says 3, because the Set ignored the second Ana.
+		It says 3, because the Set refused Ana's second sign-up.
+
+		\`contains("Raj")\` says true either way, and when Raj drops out, \`remove("Raj")\` takes him out.
 	`,
 	code: {
 		animation: stack(
@@ -192,9 +200,9 @@ const sharedMethods = section("shared-methods", {
 				"sl",
 				line("size", [
 					"IO.println(signups.size());",
-					slot.optional("q1", output("?")),
-					slot.optional("o1", output("4")),
-					slot.optional("o1b", output("3")),
+					slot.optional("o4", output("4")),
+					slot.optional("q", output("?")),
+					slot.optional("o3", output("3")),
 				]),
 			),
 			slot.optional(
@@ -208,118 +216,144 @@ const sharedMethods = section("shared-methods", {
 		),
 		base: { t: "list", t2: "list" },
 		flow: [
-			on("sign-ups").slots({ dl: "shown" }).focus("decl"),
-			on("Ana").slots({ a1l: "shown" }).focus("a1"),
+			on("replay").slots({ dl: "shown" }).focus("decl"),
+			on("Ana").after("code").slots({ a1l: "shown" }).focus("a1"),
 			on("Mei").slots({ a23: "shown" }).focus("a2", "a3"),
-			on("Ana").nth(2).slots({ a4l: "shown" }).focus("a4"),
-			on("add")
-				.focus("a1", "a2", "a3", "a4")
-				.bright("add")
-				.bright("add", { nth: 2 })
-				.bright("add", { nth: 3 })
-				.bright("add", { nth: 4 }),
-			on("size()").slots({ sl: "shown", q1: "shown" }).focus("size"),
-			on("says").slots({ q1: "hidden", o1: "shown" }).sound("pop"),
-			on("contains").slots({ hl: "shown" }).focus("has", "has2"),
+			on("again").slots({ a4l: "shown" }).focus("a4"),
+			on("add").focus("a1", "a2", "a3", "a4"),
+			on("size()").slots({ sl: "shown" }).focus("size"),
+			on("4").after("says").slots({ o4: "shown" }).sound("pop"),
+			on("change").focus("decl"),
+			on("Set").after("becomes").slots({ t: "set", t2: "set" }).sound("whoosh"),
+			on("Every").slots({ o4: "hidden" }).focus("a1", "a2", "a3", "a4", "size"),
+			on("size()").nth(2).slots({ q: "shown" }).focus("size"),
+			on("3").slots({ q: "hidden", o3: "shown" }).sound("pop"),
+			on("contains").slots({ sl: "hidden", hl: "shown" }).focus("has", "has2"),
 			on("true").slots({ o2: "shown" }).sound("pop"),
-			on("remove").slots({ rl: "shown" }).focus("rm"),
-			on("change").focus("decl").bright("List"),
-			on("Set").nth(2).slots({ t: "set", t2: "set" }).bright("Set").sound("whoosh"),
-			on("HashSet").bright("HashSet"),
-			on("size()").nth(2).focus("size"),
-			on("3").slots({ o1: "hidden", o1b: "shown" }).sound("pop"),
-			on("ignored").focus.all().sound("success"),
-			on("Ana").nth(3).focus("rm"),
-		],
-	},
-	component: diagram({ a: null }, [
-		on("Ana").state({ a: arr(["Ana"], { label: "signups" }) }),
-		on("Mei").state({ a: arr(["Ana", "Raj", "Mei"], { label: "signups" }) }),
-		on("Ana")
-			.nth(2)
-			.state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", tones: { 3: "warn" } }) }),
-		on("says").state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", note: "size 4" }) }),
-		on("contains").state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", tones: { 1: "good" } }) }),
-		on("drops").state({
-			a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", tones: { 1: "bad" }, note: "drops out" }),
-		}),
-		on("remove").state({ a: arr(["Ana", "Mei", "Ana"], { label: "signups" }) }),
-		on("Set")
-			.nth(2)
-			.state({ a: set(["Ana", "Raj", "Mei"], { note: "HashSet" }) }),
-		on("3").state({ a: set(["Ana", "Raj", "Mei"], { note: "size 3" }) }),
-		on("ignored").state({
-			a: set(["Ana", "Raj", "Mei"], { ghosts: 1, tones: { 3: "bad" }, crossed: [3], note: "Ana ignored" }),
-		}),
-		on("Ana")
-			.nth(3)
-			.state({ a: set(["Ana", "Mei"], { note: "Raj removed" }) }),
-	]),
-})
-
-const names = (opts: ArrOpts, last = "#10,000") =>
-	arr(["Ana", "Raj", "…", "Mei"], { label: "list", indices: false, under: { 0: "#1", 3: last }, ...opts })
-
-const howFast = section("how-fast", {
-	transcript: `
-		The methods are the same, but their speed isn't. Let's say 10,000 people sign up, and we ask if Mei is one of them.
-
-		A list checks the names one at a time. If Mei is last, that's 10,000 checks. Say each check takes one second. That's almost three hours. The work grows with \`n\`, the number of items, so we write \`O(n)\`. We call this **Big O**.
-
-		But a HashSet turns Mei's name into a number, called a **hash**. That number tells it where to look, so it checks one place. That's \`O(1)\` on average, however many sign up.
-
-		So to check if something is there, use a Set.
-	`,
-	code: {
-		animation: stack(
-			slot.optional("dl", line("decl", "List<String> signups = new ArrayList<>();")),
-			slot.optional("hl", line("has", 'signups.contains("Mei");')),
-			slot.optional(
-				"setl",
-				stack(line("set", "Set<String> set = new HashSet<>(signups);"), line("has2", 'set.contains("Mei");')),
-			),
-		),
-		flow: [
-			on("sign").slots({ dl: "shown" }).focus("decl"),
-			on("ask").slots({ hl: "shown" }).focus("has").cursor("contains"),
-			on("HashSet").slots({ setl: "shown" }).focus("set", "has2"),
-			on("checks").after("look").focus("has2").cursor("set.contains"),
-			on("Set").focus("set", "has2").sound("success"),
+			on("remove").slots({ hl: "hidden", rl: "shown" }).focus("rm").sound("success"),
 		],
 	},
 	component: diagram({ a: null, b: null, c: null }, [
-		on("sign").state({ a: names({}) }),
-		on("checks").state({ a: names({ ptr: { now: 0 }, tones: { 0: "on" } }), b: vars({ checks: 1 }) }),
-		on("one")
-			.after("names")
-			.state({
-				a: names({ ptr: { now: 1 }, trail: { now: [0] }, tones: { 0: "dim", 1: "on" } }),
-				b: vars({ checks: 2 }),
+		on("List").state({ a: tree(["List", "Set", "Queue"]) }),
+		on("methods").state({
+			a: tree(["Collection"]),
+			b: arr(["add", "size", "contains", "remove"], { indices: false }),
+		}),
+		on("others").state({ a: tree(["List", "Set", "Queue"]) }),
+		on("replay").state({ a: null, b: null, c: named("signups", []) }),
+		on("Ana")
+			.after("code")
+			.state({ c: named("signups", ["Ana"]) }),
+		on("Mei").state({ c: named("signups", three) }),
+		on("again").state({ c: named("signups", dup, { tones: { 3: "warn" } }) }),
+		on("4")
+			.after("says")
+			.state({ c: named("signups", dup, { tones: { 3: "warn" }, note: "size 4" }) }),
+		on("repeats").state({ c: named("signups", dup, { tones: { 0: "warn", 3: "warn" }, note: "keeps repeats" }) }),
+		on("change").state({ c: setRow("signups", []) }),
+		on("stays").state({
+			c: setRow("signups", three, { ghosts: 1, tones: { 3: "bad" }, crossed: [3], under: { 3: "Ana" } }),
+		}),
+		on("3").state({
+			c: setRow("signups", three, {
+				ghosts: 1,
+				tones: { 3: "bad" },
+				crossed: [3],
+				under: { 3: "Ana" },
+				note: "size 3",
 			}),
-		on("last").state({
-			a: names({ ptr: { now: 3 }, trail: { now: [0, 1, 2] }, tones: { 0: "dim", 1: "dim", 2: "dim", 3: "good" } }),
 		}),
-		on("10,000")
+		on("refused").state({
+			c: setRow("signups", three, {
+				ghosts: 1,
+				tones: { 3: "bad" },
+				crossed: [3],
+				under: { 3: "refused" },
+				note: "size 3",
+			}),
+		}),
+		on("contains").state({ c: setRow("signups", three, { tones: { 1: "on" } }) }),
+		on("drops").state({
+			b: named("List", dup, { indices: false, tones: { 1: "bad" } }),
+			c: setRow("Set", three, { tones: { 1: "bad" } }),
+		}),
+		on("him").state({
+			b: named("List", ["Ana", "Mei", "Ana"], { indices: false }),
+			c: setRow("Set", ["Ana", "Mei"]),
+		}),
+	]),
+})
+
+const slots = ["Bo", null, "Ana", "Mei", null]
+const big = (note: string, opts: ArrOpts = {}) =>
+	arr(["Ana", "Raj", "…", "Mei"], { label: "list", indices: false, note, ...opts })
+const walked = (at: number, note = "10,000 names") =>
+	big(note, {
+		ptr: { check: at },
+		trail: { check: Array.from({ length: at }, (_, i) => i) },
+		tones: { ...Object.fromEntries(Array.from({ length: at }, (_, i) => [i, "dim" as const])), [at]: "on", 3: "pick" },
+	})
+const found = (note: string) => big(note, { tones: { 0: "dim", 1: "dim", 2: "dim", 3: "good" } })
+const hashSet = (opts: ArrOpts = {}) => arr(slots, { label: "set", ...opts })
+
+const howFast = section("how-fast", {
+	transcript: `
+		Those methods share their names, but not their speed.
+
+		Let's say our class goes online and 10,000 people sign up, and we ask whether Mei did. An ArrayList can only check the names one by one. If Mei is last, that's 10,000 checks. The work grows with the number of names, which we call \`n\`. We write that as \`O(n)\`, and writing speed this way is called **Big O**.
+
+		A HashSet works differently. It turns Mei's name into a number, called a **hash**, and that number tells it where to look. So it checks one place, whether there are 10 names or 10,000, which we write as \`O(1)\` on average.
+	`,
+	code: {
+		animation: stack(
+			slot.optional("ll", line("lc", 'list.contains("Mei");')),
+			slot.optional("sl", line("sc", 'set.contains("Mei");')),
+		),
+		flow: [
+			on("methods").slots({ ll: "shown", sl: "shown" }),
+			on("ArrayList").focus("lc"),
+			on("HashSet").focus("sc"),
+			on("O(1)").focus.all().sound("success"),
+		],
+	},
+	component: diagram({ a: null, b: null, c: null, d: null }, [
+		on("speed").state({ b: vars({ list: 0, set: 0 }, { label: "checks" }) }),
+		on("10,000").state({ a: big("10,000 names") }),
+		on("Mei").state({ a: big("10,000 names", { tones: { 3: "pick" } }) }),
+		on("check").state({ a: walked(0), b: vars({ list: 1, set: 0 }, { label: "checks" }) }),
+		on("one").state({ a: walked(1), b: vars({ list: 2, set: 0 }, { label: "checks" }) }),
+		on("one")
 			.nth(2)
-			.state({ b: vars({ checks: "10,000" }) }),
-		on("hours").state({ b: vars({ checks: "10,000", time: "2 h 46 min" }) }),
+			.state({ a: walked(2), b: vars({ list: 3, set: 0 }, { label: "checks" }) }),
+		on("last").state({ a: found("10,000 names") }),
+		on("checks").state({ b: vars({ list: "10,000", set: 0 }, { label: "checks" }) }),
 		on("grows").state({
-			a: names(
-				{ ptr: { now: 3 }, trail: { now: [0, 1, 2] }, tones: { 0: "dim", 1: "dim", 2: "dim", 3: "good" } },
-				"#20,000",
-			),
-			b: vars({ checks: "20,000", time: "5 h 33 min" }, { prev: { checks: "10,000", time: "2 h 46 min" } }),
+			a: found("20,000 names"),
+			b: vars({ list: "20,000", set: 0 }, { label: "checks", prev: { list: "10,000" } }),
 		}),
-		on("O(n)").state({
-			a: names({ tones: { 0: "dim", 1: "dim", 2: "dim", 3: "good" }, note: "O(n)" }, "#20,000"),
-		}),
-		on("HashSet").state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 0 }) }),
+		on("n").state({ a: found("n = names") }),
+		on("O(n)").state({ a: found("O(n)") }),
+		on("Big").state({ a: found("Big O: O(n)") }),
+		on("HashSet").state({ a: null, b: vars({ list: "20,000", set: 0 }, { label: "checks" }), c: hashSet() }),
+		on("turns").state({ d: flow(["Mei"], { active: 0 }) }),
+		on("number")
+			.nth(2)
+			.state({ d: flow(["Mei", "3"], { active: 1 }) }),
 		on("hash")
-			.after("called")
-			.state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 1 }) }),
-		on("look").state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 2 }) }),
-		on("place").state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 2, note: "1 check" }) }),
-		on("O(1)").state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 2, note: "1 check · O(1)" }) }),
+			.nth(2)
+			.state({ d: flow(["Mei", "3"], { active: 1, note: "3 is its hash" }) }),
+		on("look").state({ c: hashSet({ tones: { 3: "on" }, ptr: { look: 3 } }) }),
+		on("checks")
+			.nth(2)
+			.state({
+				b: vars({ list: "20,000", set: 1 }, { label: "checks" }),
+				c: hashSet({ tones: { 3: "good" }, ptr: { look: 3 } }),
+			}),
+		on("10").state({ c: hashSet({ tones: { 3: "good" }, ptr: { look: 3 }, note: "10 names" }) }),
+		on("10,000")
+			.nth(3)
+			.state({ c: hashSet({ tones: { 3: "good" }, ptr: { look: 3 }, note: "10,000 names" }) }),
+		on("O(1)").state({ c: hashSet({ tones: { 3: "good" }, ptr: { look: 3 }, note: "O(1) average" }) }),
 	]),
 })
 
