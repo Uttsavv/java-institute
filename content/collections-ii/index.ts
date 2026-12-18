@@ -20,6 +20,14 @@ import {
 
 const week = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 const allOn = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [i, "on" as const]))
+/** Right-aligned row labels of equal length keep the cells of stacked rows lined up */
+const pad = (label: string, width: number) => "\u00a0".repeat(Math.max(0, width - label.length)) + label
+
+type ArrOpts = NonNullable<Parameters<typeof arr>[1]>
+
+const days = (cells: Parameters<typeof arr>[0], opts: ArrOpts = {}) => arr(cells, { label: pad("days", 7), ...opts })
+const signups = (cells: Parameters<typeof arr>[0], opts: ArrOpts = {}) =>
+	arr(cells, { label: "signups", indices: false, ...opts })
 
 const whyCollections = section("why-collections", {
 	transcript: `
@@ -46,7 +54,7 @@ const whyCollections = section("why-collections", {
 		flow: [
 			on("array").slots({ dl: "shown" }).focus("days").cursor("new String[7]"),
 			on("8th").slots({ bl: "shown" }).focus("bad"),
-			on("error").slots({ el: "shown" }).squiggle("days[7]", { color: "red" }).sound("derp"),
+			on("error").slots({ el: "shown" }).bright("days[7]", { color: "red" }).sound("derp"),
 			on("sign").slots({ ll: "shown" }).focus("list"),
 			on("workshop").slots({ a1l: "shown" }).focus("a1"),
 			on("nobody").slots({ a2l: "shown" }).focus("a2"),
@@ -57,21 +65,20 @@ const whyCollections = section("why-collections", {
 		],
 	},
 	component: diagram({ a: null, b: null, c: null }, [
-		on("7").state({ a: arr([null, null, null, null, null, null, null]) }),
-		on("fits").state({ a: arr(week) }),
-		on("grow").state({ a: arr(week, { ghosts: 1 }) }),
-		on("8th").state({ a: arr(week, { ghosts: 1, tones: { 7: "bad" } }) }),
-		on("error").state({ a: arr(week, { ghosts: 1, tones: { 7: "bad" }, crossed: [7], note: "no slot 7" }) }),
-		on("sign").state({ b: arr([], { indices: false, ghosts: 2, note: "spare room" }) }),
-		on("workshop").state({ b: arr(["Ana"], { indices: false, ghosts: 1, note: "spare room" }) }),
-		on("nobody").state({ b: arr(["Ana", "Raj"], { indices: false }) }),
-		on("many").state({ b: arr(["Ana", "Raj", "Mei"], { indices: false, tones: { 2: "warn" }, note: "full" }) }),
-		on("grows").state({ b: arr(["Ana", "Raj", "Mei"], { indices: false, ghosts: 2, note: "grew" }) }),
+		on("7").state({ a: days([null, null, null, null, null, null, null]) }),
+		on("fits").state({ a: days(week) }),
+		on("grow").state({ a: days(week, { ghosts: 1 }) }),
+		on("8th").state({ a: days(week, { ghosts: 1, tones: { 7: "bad" } }) }),
+		on("error").state({ a: days(week, { ghosts: 1, tones: { 7: "bad" }, crossed: [7], under: { 7: "none" } }) }),
+		on("sign").state({ b: signups([], { ghosts: 2, note: "spare room" }) }),
+		on("workshop").state({ b: signups(["Ana"], { ghosts: 1, note: "spare room" }) }),
+		on("nobody").state({ b: signups(["Ana", "Raj"], { tones: { 0: "warn", 1: "warn" }, note: "full" }) }),
+		on("many").state({ b: signups(["Ana", "Raj", "Mei"], { tones: { 2: "good" }, note: "grew" }) }),
 		on("linear").state({
-			a: arr(week, { links: true, tones: allOn(7) }),
-			b: arr(["Ana", "Raj", "Mei"], { indices: false, links: true, tones: allOn(3) }),
+			a: days(week, { links: true, tones: allOn(7) }),
+			b: signups(["Ana", "Raj", "Mei"], { links: true, tones: allOn(3) }),
 		}),
-		on("fixed").state({ c: kv([["fixed count", "array"]]) }),
+		on("fixed").state({ a: null, b: null, c: kv([["fixed count", "array"]]) }),
 		on("growing").state({
 			c: kv([
 				["fixed count", "array"],
@@ -114,32 +121,48 @@ const family_ = section("interface-family", {
 			on("Together").focus.all().sound("success"),
 		],
 	},
-	component: diagram({ a: null, b: null, c: null, d: null, e: null, f: null, g: null }, [
+	component: diagram({ a: null, b: null, c: null, d: null, e: null, g: null }, [
 		on("order").state({ a: arr(["Ana", "Raj", "Mei"], { label: "List" }) }),
 		on("repeats").state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "List", tones: { 0: "on", 3: "on" } }) }),
 		on("Set").state({ b: arr(["Ana", "Raj", "Mei"], { label: "Set", indices: false }) }),
 		on("repeats")
 			.nth(2)
 			.state({
-				b: arr(["Ana", "Raj", "Mei", "Ana"], { label: "Set", indices: false, tones: { 3: "bad" }, crossed: [3] }),
+				b: arr(["Ana", "Raj", "Mei", "Ana"], {
+					label: "Set",
+					indices: false,
+					tones: { 3: "bad" },
+					note: "no repeats",
+				}),
 			}),
 		on("line").state({ c: linked(["Ana", "Raj", "Mei"], { label: "Queue" }) }),
 		on("served").state({
 			c: linked(["Ana", "Raj", "Mei"], { label: "Queue", tones: { 0: "good" }, under: { 0: "front", 2: "back" } }),
 		}),
-		on("roll").state({ d: kv([[101, "Ana"]], { label: "Map" }) }),
-		on("key").state({ d: kv([[101, "Ana"]], { label: "Map", tones: { "101": "on" }, note: "key" }) }),
-		on("value").state({ d: kv([[101, "Ana"]], { label: "Map", tones: { "101": "on" }, note: "key → value" }) }),
+		on("roll").state({ a: null, d: linked([101, "Ana"], { label: "Map" }) }),
+		on("key").state({ d: linked([101, "Ana"], { label: "Map", tones: { 0: "on" }, under: { 0: "key" } }) }),
+		on("value").state({
+			d: linked([101, "Ana"], { label: "Map", tones: { 0: "on", 1: "on" }, under: { 0: "key", 1: "value" } }),
+		}),
 		on("share").state({ a: null, b: null, c: null, d: null, e: tree(["List", "Set", "Queue"]) }),
 		on("Collection")
 			.after("parent")
 			.state({ e: tree(["Collection"]) }),
 		on("apart").state({ e: tree(["Map"]) }),
 		on("Together").state({ e: tree(["Collection", "List", "Set", "Queue", "Map"]) }),
-		on("Framework").state({ f: arr(["ArrayList", "HashSet", "ArrayDeque", "HashMap"], { indices: false }) }),
-		on("tree").state({ g: arr(["Ana", "Raj"], { label: "String[]", indices: false, note: "not in family" }) }),
+		on("tree").state({
+			g: arr(["Ana", "Raj"], {
+				label: "String[]",
+				indices: false,
+				tones: { 0: "dim", 1: "dim" },
+				note: "not in family",
+			}),
+		}),
 	]),
 })
+
+const set = (cells: Parameters<typeof arr>[0], opts: ArrOpts = {}) =>
+	arr(cells, { label: "signups", indices: false, ...opts })
 
 const sharedMethods = section("shared-methods", {
 	transcript: `
@@ -200,12 +223,13 @@ const sharedMethods = section("shared-methods", {
 			on("contains").slots({ hl: "shown" }).focus("has", "has2"),
 			on("true").slots({ o2: "shown" }).sound("pop"),
 			on("remove").slots({ rl: "shown" }).focus("rm"),
-			on("change").focus("decl").cursor("List"),
-			on("Set").nth(2).slots({ t: "set", t2: "set" }).cursor("Set").sound("whoosh"),
-			on("HashSet").cursor("HashSet"),
+			on("change").focus("decl").bright("List"),
+			on("Set").nth(2).slots({ t: "set", t2: "set" }).bright("Set").sound("whoosh"),
+			on("HashSet").bright("HashSet"),
 			on("size()").nth(2).focus("size"),
 			on("3").slots({ o1: "hidden", o1b: "shown" }).sound("pop"),
 			on("ignored").focus.all().sound("success"),
+			on("Ana").nth(3).focus("rm"),
 		],
 	},
 	component: diagram({ a: null }, [
@@ -217,18 +241,21 @@ const sharedMethods = section("shared-methods", {
 		on("says").state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", note: "size 4" }) }),
 		on("contains").state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", tones: { 1: "good" } }) }),
 		on("drops").state({
-			a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", tones: { 1: "bad" }, crossed: [1] }),
+			a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", tones: { 1: "bad" }, note: "drops out" }),
 		}),
 		on("remove").state({ a: arr(["Ana", "Mei", "Ana"], { label: "signups" }) }),
-		on("HashSet").state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", note: "HashSet" }) }),
-		on("3").state({ a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", note: "size 3" }) }),
+		on("Set")
+			.nth(2)
+			.state({ a: set(["Ana", "Raj", "Mei"], { note: "HashSet" }) }),
+		on("3").state({ a: set(["Ana", "Raj", "Mei"], { note: "size 3" }) }),
 		on("ignored").state({
-			a: arr(["Ana", "Raj", "Mei", "Ana"], { label: "signups", tones: { 3: "bad" }, crossed: [3], note: "size 3" }),
+			a: set(["Ana", "Raj", "Mei"], { ghosts: 1, tones: { 3: "bad" }, crossed: [3], note: "Ana ignored" }),
 		}),
+		on("Ana")
+			.nth(3)
+			.state({ a: set(["Ana", "Mei"], { note: "Raj removed" }) }),
 	]),
 })
-
-type ArrOpts = NonNullable<Parameters<typeof arr>[1]>
 
 const names = (opts: ArrOpts, last = "#10,000") =>
 	arr(["Ana", "Raj", "…", "Mei"], { label: "list", indices: false, under: { 0: "#1", 3: last }, ...opts })
@@ -256,21 +283,21 @@ const howFast = section("how-fast", {
 			on("sign").slots({ dl: "shown" }).focus("decl"),
 			on("ask").slots({ hl: "shown" }).focus("has").cursor("contains"),
 			on("HashSet").slots({ setl: "shown" }).focus("set", "has2"),
-			on("checks").after("look").focus("has2").cursor("contains"),
+			on("checks").after("look").focus("has2").cursor("set.contains"),
 			on("Set").focus("set", "has2").sound("success"),
 		],
 	},
 	component: diagram({ a: null, b: null, c: null }, [
 		on("sign").state({ a: names({}) }),
-		on("checks").state({ a: names({ ptr: { i: 0 }, tones: { 0: "on" } }), b: vars({ checks: 1 }) }),
+		on("checks").state({ a: names({ ptr: { now: 0 }, tones: { 0: "on" } }), b: vars({ checks: 1 }) }),
 		on("one")
 			.after("names")
 			.state({
-				a: names({ ptr: { i: 1 }, trail: { i: [0] }, tones: { 0: "dim", 1: "on" } }),
+				a: names({ ptr: { now: 1 }, trail: { now: [0] }, tones: { 0: "dim", 1: "on" } }),
 				b: vars({ checks: 2 }),
 			}),
 		on("last").state({
-			a: names({ ptr: { i: 3 }, trail: { i: [0, 1, 2] }, tones: { 0: "dim", 1: "dim", 2: "dim", 3: "good" } }),
+			a: names({ ptr: { now: 3 }, trail: { now: [0, 1, 2] }, tones: { 0: "dim", 1: "dim", 2: "dim", 3: "good" } }),
 		}),
 		on("10,000")
 			.nth(2)
@@ -278,7 +305,7 @@ const howFast = section("how-fast", {
 		on("hours").state({ b: vars({ checks: "10,000", time: "2 h 46 min" }) }),
 		on("grows").state({
 			a: names(
-				{ ptr: { i: 3 }, trail: { i: [0, 1, 2] }, tones: { 0: "dim", 1: "dim", 2: "dim", 3: "good" } },
+				{ ptr: { now: 3 }, trail: { now: [0, 1, 2] }, tones: { 0: "dim", 1: "dim", 2: "dim", 3: "good" } },
 				"#20,000",
 			),
 			b: vars({ checks: "20,000", time: "5 h 33 min" }, { prev: { checks: "10,000", time: "2 h 46 min" } }),
@@ -292,7 +319,7 @@ const howFast = section("how-fast", {
 			.state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 1 }) }),
 		on("look").state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 2 }) }),
 		on("place").state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 2, note: "1 check" }) }),
-		on("O(1)").state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 2, note: "O(1) average" }) }),
+		on("O(1)").state({ c: flow(["Mei", "hash", "slot 5"], { label: "set", active: 2, note: "1 check · O(1)" }) }),
 	]),
 })
 

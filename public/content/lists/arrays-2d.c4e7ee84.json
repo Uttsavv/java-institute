@@ -598,158 +598,213 @@
 		"snapshots": [
 			{
 				"state": {
-					"a": null
+					"a": null,
+					"b": null,
+					"c": null
 				}
 			},
 			{
 				"state": {
 					"a": {
-						"kind": "grid",
+						"kind": "array",
 						"cells": [
-							[
-								null,
-								null,
-								null
-							],
-							[
-								null,
-								null,
-								null
-							]
+							null,
+							null,
+							null
 						],
-						"label": "desks"
-					}
+						"label": "desks[0]",
+						"indices": false
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							null,
+							null,
+							null
+						],
+						"label": "desks[1]"
+					},
+					"c": null
 				}
 			},
 			{
 				"state": {
 					"a": {
-						"kind": "grid",
+						"kind": "array",
 						"cells": [
-							[
-								0,
-								0,
-								0
-							],
-							[
-								0,
-								0,
-								0
-							]
+							0,
+							0,
+							0
 						],
-						"label": "desks"
-					}
+						"label": "desks[0]",
+						"indices": false
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							0,
+							0,
+							0
+						],
+						"label": "desks[1]"
+					},
+					"c": null
 				}
 			},
 			{
 				"state": {
 					"a": {
-						"kind": "grid",
+						"kind": "array",
 						"cells": [
-							[
-								0,
-								0,
-								0
-							],
-							[
-								0,
-								0,
-								0
-							]
+							0,
+							0,
+							0
 						],
-						"label": "desks",
+						"label": "desks[0]",
+						"indices": false
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							0,
+							0,
+							0
+						],
+						"label": "desks[1]",
 						"tones": {
-							"1,2": "on"
+							"2": "on"
 						},
 						"note": "Mei"
-					}
+					},
+					"c": null
 				}
 			},
 			{
 				"state": {
 					"a": {
-						"kind": "grid",
+						"kind": "array",
 						"cells": [
-							[
-								0,
-								0,
-								0
-							],
-							[
-								0,
-								0,
-								1
-							]
+							0,
+							0,
+							0
 						],
-						"label": "desks",
+						"label": "desks[0]",
+						"indices": false
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							0,
+							0,
+							1
+						],
+						"label": "desks[1]",
 						"tones": {
-							"1,2": "good"
+							"2": "good"
 						},
 						"note": "Mei"
+					},
+					"c": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							0,
+							0,
+							0
+						],
+						"label": "desks[0]",
+						"indices": false
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							0,
+							0,
+							1
+						],
+						"label": "desks[1]",
+						"tones": {
+							"2": "good"
+						},
+						"note": "Mei"
+					},
+					"c": {
+						"kind": "array",
+						"cells": [],
+						"label": "desks[2]",
+						"indices": false,
+						"ghosts": 3,
+						"tones": {
+							"0": "bad",
+							"1": "bad",
+							"2": "bad"
+						},
+						"crossed": [
+							1
+						],
+						"note": "doesn't exist"
 					}
 				}
 			},
 			{
 				"state": {
 					"a": {
-						"kind": "grid",
+						"kind": "array",
 						"cells": [
-							[
-								0,
-								0,
-								0
-							],
-							[
-								0,
-								0,
-								1
-							]
+							0,
+							0,
+							0
 						],
-						"label": "desks",
-						"note": "no row 2"
-					}
+						"label": "desks[0]",
+						"indices": false,
+						"note": "row 0"
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							0,
+							0,
+							1
+						],
+						"label": "desks[1]",
+						"note": "row 1"
+					},
+					"c": null
 				}
 			},
 			{
 				"state": {
 					"a": {
-						"kind": "grid",
+						"kind": "array",
 						"cells": [
-							[
-								0,
-								0,
-								0
-							],
-							[
-								0,
-								0,
-								1
-							]
+							0,
+							0,
+							0
 						],
-						"label": "desks",
-						"note": "2 rows"
-					}
-				}
-			},
-			{
-				"state": {
-					"a": {
-						"kind": "grid",
+						"label": "desks[0]",
+						"indices": false,
+						"tones": {
+							"0": "on",
+							"1": "on",
+							"2": "on"
+						},
+						"note": "row 0: 3 desks"
+					},
+					"b": {
+						"kind": "array",
 						"cells": [
-							[
-								0,
-								0,
-								0
-							],
-							[
-								0,
-								0,
-								1
-							]
+							0,
+							0,
+							1
 						],
-						"label": "desks",
-						"note": "3 per row"
-					}
+						"label": "desks[1]",
+						"note": "row 1"
+					},
+					"c": null
 				}
 			}
 		]
@@ -992,6 +1047,12 @@
 					"partOrder": [
 						"p0",
 						"q:shown/0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 0,
+							"end": 11
+						}
 					]
 				},
 				"err": {
@@ -1297,7 +1358,8 @@
 				},
 				"marks": [],
 				"glows": [],
-				"squiggles": [
+				"squiggles": [],
+				"brightRanges": [
 					{
 						"lineIndex": 2,
 						"start": 0,
@@ -1305,7 +1367,6 @@
 						"color": "red"
 					}
 				],
-				"brightRanges": [],
 				"bursts": [],
 				"sound": "derp"
 			},

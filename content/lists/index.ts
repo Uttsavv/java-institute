@@ -3,7 +3,6 @@ import {
 	chapter,
 	diagram,
 	family,
-	grid,
 	group,
 	kv,
 	line,
@@ -17,6 +16,9 @@ import {
 } from "@/lib/content"
 
 // Not in the book: added for DSA practice. Lesson text and examples are original.
+
+/** Right-aligned row labels of equal length keep the cells of stacked rows lined up */
+const pad = (label: string, width: number) => "\u00a0".repeat(Math.max(0, width - label.length)) + label
 
 const roadmap = (lit: string, note?: string) =>
 	family("Collection", ["List", "Set", "Queue"], { apart: "Map", lit: [lit], ...(note ? { note } : {}) })
@@ -54,24 +56,27 @@ const arraylistBasics = section("arraylist-basics", {
 		],
 	},
 	component: diagram({ a: null, b: null, c: null }, [
-		on("List").state({ a: roadmap("List", "ArrayList") }),
+		on("List").state({ a: roadmap("List") }),
 		on("interface").state({ b: kv([["List", "what it can do"]]) }),
 		on("ArrayList").state({
+			a: family("List", ["ArrayList"], { lit: ["List"] }),
 			b: kv([
 				["List", "what it can do"],
 				["ArrayList", "how it does it"],
 			]),
 		}),
 		on("List<String>").state({ a: null }),
-		on("Ana").state({ c: arr(["Ana"], { label: "signups" }) }),
+		on("Ana").state({ b: null, c: arr(["Ana"], { label: "signups" }) }),
 		on("Mei").state({ c: arr(["Ana", "Raj", "Mei"], { label: "signups" }) }),
 		on("index")
 			.nth(2)
-			.state({ c: arr(["Ana", "Raj", "Mei"], { label: "signups", ptr: { "?": 1 } }) }),
+			.state({
+				c: arr(["Ana", "Raj", "Mei"], { label: "signups", tones: { 1: "on" }, ptr: { "?": 1 }, note: "who's at 1?" }),
+			}),
 		on("Raj")
 			.nth(2)
 			.state({ c: arr(["Ana", "Raj", "Mei"], { label: "signups", tones: { 1: "good" } }) }),
-		on("drops").state({ c: arr(["Ana", "Raj", "Mei"], { label: "signups", tones: { 1: "bad" }, crossed: [1] }) }),
+		on("drops").state({ c: arr(["Ana", "Raj", "Mei"], { label: "signups", tones: { 1: "bad" }, note: "drops out" }) }),
 		on('set(1, "Bo")').state({ c: arr(["Ana", "Bo", "Mei"], { label: "signups", tones: { 1: "good" } }) }),
 		on("jumps").state({ c: arr(["Ana", "Bo", "Mei"], { label: "signups", ptr: { jump: 1 }, tones: { 1: "on" } }) }),
 		on("O(1)").state({
@@ -135,28 +140,45 @@ const arraylistRemove = section("arraylist-remove", {
 		on("[9, 7, 1, 9]").state({ b: arr(marks4, { label: "marks" }) }),
 		on("quits").state({ b: arr(marks4, { label: "marks", tones: { 2: "warn" } }) }),
 		on("[9, 7, 9]").state({ c: arr([9, 7, 9], { label: "guess", tones: { 0: "dim", 1: "dim", 2: "dim" } }) }),
-		on("[9, 1, 9]").state({ b: arr(marks4, { label: "marks", tones: { 1: "bad" } }) }),
-		on("7").state({ b: arr(marks4, { label: "marks", tones: { 1: "bad" }, crossed: [1] }) }),
-		on("gone").state({ b: arr([9, 1, 9], { label: "marks", tones: { 1: "on", 2: "on" }, note: "slid left" }) }),
+		on("[9, 1, 9]").state({ b: arr([9, 1, 9], { label: "marks", tones: { 1: "on", 2: "on" }, note: "slid left" }) }),
+		on("position").state({ b: arr([9, 1, 9], { label: "marks", tones: { 1: "on", 2: "on" }, note: "7 was index 1" }) }),
 		on("value").state({ b: arr(marks4, { label: "marks", tones: { 2: "warn" } }), c: null }),
-		on("removes").state({ b: arr(marks4, { label: "marks", tones: { 2: "bad" }, crossed: [2] }) }),
+		on("removes").state({ b: arr(marks4, { label: "marks", tones: { 2: "bad" }, note: "value 1" }) }),
 		on("slides").state({ b: arr([9, 7, 9], { label: "marks", tones: { 2: "on" }, note: "slid left" }) }),
 		on("1,000").state({
-			d: arr([8, 6, 9, "…", 7], { label: "1,000", indices: false, tones: { 0: "bad" }, crossed: [0] }),
+			b: null,
+			d: arr([8, 6, 9, "…", 7], {
+				label: "marks",
+				indices: false,
+				under: { 0: "#1", 4: "#1,000" },
+				tones: { 0: "bad" },
+				note: "1,000 marks",
+			}),
 		}),
 		on("999").state({
 			d: arr([6, 9, "…", 7], {
-				label: "1,000",
+				label: "marks",
 				indices: false,
+				under: { 0: "#1", 3: "#999" },
 				tones: { 0: "on", 1: "on", 3: "on" },
 				note: "999 slid",
 			}),
 		}),
-		on("O(n)").state({ d: arr([6, 9, "…", 7], { label: "1,000", indices: false, note: "O(n)" }) }),
+		on("O(n)").state({
+			d: arr([6, 9, "…", 7], { label: "marks", indices: false, under: { 0: "#1", 3: "#999" }, note: "O(n)" }),
+		}),
 	]),
 })
 
 const names4 = ["Ana", "Bo", "Mei", "Dev"]
+
+const grown = (note?: string) =>
+	arr([...names4, "Cy", null], {
+		label: pad("new", 6),
+		tones: { 4: "good", 5: "dim" },
+		under: { 5: "spare" },
+		...(note ? { note } : {}),
+	})
 
 const arraylistInside = section("arraylist-inside", {
 	transcript: `
@@ -205,34 +227,39 @@ const arraylistInside = section("arraylist-inside", {
 		}),
 		on("Dev").state({ a: vars({ size: 4, capacity: 4 }), b: arr(names4, { label: "inside" }) }),
 		on("room").state({
-			b: arr(names4, { label: "inside", tones: { 0: "warn", 1: "warn", 2: "warn", 3: "warn" }, note: "full" }),
+			b: arr(names4, {
+				label: "inside",
+				indices: false,
+				tones: { 0: "warn", 1: "warn", 2: "warn", 3: "warn" },
+				note: "full",
+			}),
 		}),
 		on("new")
 			.after("room")
-			.state({ c: arr([null, null, null, null, null, null], { label: "new" }) }),
-		on("1.5").state({ c: arr([null, null, null, null, null, null], { label: "new", note: "4 × 1.5 = 6" }) }),
+			.state({ c: arr([null, null, null, null, null, null], { label: pad("new", 6) }) }),
+		on("1.5").state({ c: arr([null, null, null, null, null, null], { label: pad("new", 6), note: "4 × 1.5 = 6" }) }),
 		on("copies").state({
-			b: arr(names4, { label: "inside", tones: { 0: "dim", 1: "dim" } }),
-			c: arr(["Ana", "Bo", null, null, null, null], { label: "new", tones: { 0: "good", 1: "good" } }),
+			b: arr(names4, { label: "inside", indices: false, tones: { 0: "dim", 1: "dim" } }),
+			c: arr(["Ana", "Bo", null, null, null, null], { label: pad("new", 6), tones: { 0: "good", 1: "good" } }),
 		}),
 		on("across").state({
-			b: arr(names4, { label: "inside", tones: { 0: "dim", 1: "dim", 2: "dim", 3: "dim" } }),
-			c: arr([...names4, null, null], { label: "new", tones: { 0: "good", 1: "good", 2: "good", 3: "good" } }),
+			b: arr(names4, { label: "inside", indices: false, tones: { 0: "dim", 1: "dim", 2: "dim", 3: "dim" } }),
+			c: arr([...names4, null, null], { label: pad("new", 6), tones: { 0: "good", 1: "good", 2: "good", 3: "good" } }),
 		}),
 		on("Cy")
 			.nth(2)
 			.state({
 				a: vars({ size: 5, capacity: 6 }, { prev: { size: 4, capacity: 4 } }),
-				c: arr([...names4, "Cy", null], { label: "new", tones: { 4: "good", 5: "dim" } }),
+				b: null,
+				c: grown(),
 			}),
-		on("O(n)").state({
-			b: arr(names4, { label: "inside", tones: { 0: "dim", 1: "dim", 2: "dim", 3: "dim" }, note: "copy O(n)" }),
-		}),
-		on("O(1)").state({
-			c: arr([...names4, "Cy", null], { label: "new", tones: { 4: "good", 5: "dim" }, note: "O(1) avg" }),
-		}),
+		on("O(n)").state({ c: grown("copy: O(n)") }),
+		on("O(1)").state({ c: grown("add: O(1) avg") }),
 	]),
 })
+
+const marks = (cells: readonly number[], opts: { note?: string } = {}) =>
+	arr(cells, { label: pad("marks", 8), ...opts })
 
 const listSorting = section("list-sorting", {
 	since: { version: 21, feature: "reversed / getFirst", note: "Sequenced collections. List.of: Java 9" },
@@ -285,26 +312,26 @@ const listSorting = section("list-sorting", {
 		],
 	},
 	component: diagram({ a: null, b: null, c: null }, [
-		on("[9, 7, 9]").state({ a: arr([9, 7, 9], { label: "marks" }) }),
-		on("[7, 9, 9]").state({ a: arr([7, 9, 9], { label: "marks" }) }),
-		on("smallest").state({ a: arr([7, 9, 9], { label: "marks", note: "smallest first" }) }),
+		on("[9, 7, 9]").state({ a: marks([9, 7, 9]) }),
+		on("[7, 9, 9]").state({ a: marks([7, 9, 9]) }),
+		on("smallest").state({ a: marks([7, 9, 9], { note: "smallest first" }) }),
 		on("marks.reversed()").state({ b: arr([9, 9, 7], { label: "reversed" }) }),
 		on("copying").state({ b: arr([9, 9, 7], { label: "reversed", note: "no copy" }) }),
 		on("marks.reversed().getFirst()").state({ b: arr([9, 9, 7], { label: "reversed", tones: { 0: "good" } }) }),
-		on("10,000").state({ c: vars({ n: "1,000", steps: "≈ 10,000" }) }),
-		on("O(n log n)").state({ a: arr([7, 9, 9], { label: "marks", note: "O(n log n)" }) }),
-		on("alone").state({ a: arr([7, 9, 9], { label: "marks" }), b: null, c: null }),
-		on("whose").state({ a: arr([7, 9, 9], { label: "marks", under: { 0: "?", 1: "?", 2: "?" } }) }),
+		on("10,000").state({ b: null, c: vars({ "1,000 marks": "about 10,000 steps" }) }),
+		on("O(n log n)").state({ a: marks([7, 9, 9], { note: "O(n log n)" }) }),
+		on("alone").state({ a: marks([7, 9, 9]), c: null }),
+		on("whose").state({
+			b: arr(["?", "?", "?"], { label: pad("whose?", 8), indices: false, tones: { 0: "pick", 1: "pick", 2: "pick" } }),
+		}),
 	]),
 })
 
 const card = (names: readonly string[], marks: readonly number[], tones?: Record<string, "warn" | "good">) =>
-	arr(names, {
-		label: "students",
-		indices: false,
-		under: Object.fromEntries(marks.map((m, i) => [i, String(m)])),
-		...(tones ? { tones } : {}),
-	})
+	arr(
+		names.map((n, i) => `${n} ${marks[i]}`),
+		{ label: "students", indices: false, ...(tones ? { tones } : {}) },
+	)
 
 const comparators = section("list-comparators", {
 	since: { version: 16, feature: "Records", note: "Records: Java 16. List.of: Java 9" },
@@ -362,12 +389,12 @@ const comparators = section("list-comparators", {
 			on("Comparator.comparing(Student::mark)").slots({ bad: "hidden", c1: "shown" }).focus("s1", "s2"),
 			on("Student::mark").bright("Student::mark"),
 			on("Bo").nth(2).slots({ lp: "shown", o1: "shown" }).focus("for", "pr").sound("pop"),
-			on(".reversed()").slots({ e1: "more", c2: "shown", o1: "hidden" }).focus("s3").cursor("reversed()"),
+			on(".reversed()").slots({ e1: "more", c2: "shown", o1: "hidden" }).focus("s3").bright(".reversed()"),
 			on("Cy").after("giving").slots({ o2: "shown" }).focus("pr").sound("pop"),
 			on(".thenComparing(Student::name)")
 				.slots({ e2: "more", c3: "shown", o2: "hidden" })
 				.focus("s4")
-				.cursor("thenComparing"),
+				.bright("thenComparing"),
 			on("Ana").after("Now").slots({ o3: "shown" }).focus("pr").sound("success"),
 		],
 	},
@@ -380,15 +407,10 @@ const comparators = section("list-comparators", {
 			.state({ a: { ...card(["Cy", "Bo", "Ana"], [9, 7, 9]), note: "name or mark?" } }),
 		on("two").state({
 			a: card(["Cy", "Bo", "Ana"], [9, 7, 9]),
-			b: arr(["Cy", "Bo"], {
-				label: "two",
-				indices: false,
-				under: { 0: "9", 1: "7" },
-				tones: { 0: "pick", 1: "pick" },
-			}),
+			b: arr(["Cy 9", "Bo 7"], { label: pad("two", 8), indices: false, tones: { 0: "pick", 1: "pick" } }),
 		}),
 		on("first").state({
-			b: arr(["Bo", "Cy"], { label: "two", indices: false, under: { 0: "7", 1: "9" }, ptr: { first: 0 } }),
+			b: arr(["Bo 7", "Cy 9"], { label: pad("two", 8), indices: false, ptr: { first: 0 } }),
 		}),
 		on("Comparator.comparing(Student::mark)").state({ b: null }),
 		on("Bo")
@@ -408,6 +430,12 @@ const comparators = section("list-comparators", {
 
 const six = ["Zoe", "Ana", "Bo", "Mei", "Dev", "Cy"]
 const five = ["Ana", "Bo", "Mei", "Dev", "Cy"]
+
+type ArrOpts = NonNullable<Parameters<typeof arr>[1]>
+
+/** A linked list ending in a dashed null slot */
+const chain = (cells: readonly string[], opts: ArrOpts = {}) =>
+	linked(cells, { label: "linked", ghosts: 1, ...opts, under: { ...opts.under, [cells.length]: "null" } })
 
 const lists = section("list-implementations", {
 	since: { version: 9, feature: "List.of", note: "List.of, Set.of and Map.of: Java 9" },
@@ -458,7 +486,7 @@ const lists = section("list-implementations", {
 			on('add(0, "Zoe")').slots({ al: "shown" }).focus("arr", "aadd").cursor("add(0"),
 			on("List").after("LinkedList").slots({ ll: "shown" }).focus("lnk").cursor("LinkedList"),
 			on("Zoe").after("Adding").slots({ ladd: "shown" }).focus("ladd"),
-			on("finds").slots({ gl: "shown", q1: "shown", q2: "shown" }).focus("aget", "lget"),
+			on("finds").slots({ nl: "hidden", gl: "shown", q1: "shown", q2: "shown" }).focus("aget", "lget"),
 			on("jumps").slots({ q1: "hidden", o1: "shown" }).focus("aget").sound("pop"),
 			on("Bo").after("walks").slots({ q2: "hidden", o2: "shown" }).focus("lget").sound("pop"),
 			on("deck").slots({ dql: "shown" }).focus("dq").cursor("ArrayDeque"),
@@ -480,45 +508,50 @@ const lists = section("list-implementations", {
 		on("O(n)").state({ a: arr(six, { label: "array", tones: { 0: "good" }, note: "O(n)" }) }),
 		on("List")
 			.after("LinkedList")
-			.state({ b: linked(five, { label: "linked" }) }),
-		on("node").state({ b: linked(five, { label: "linked", tones: { 0: "on" }, under: { 0: "node" } }) }),
+			.state({ b: chain(five) }),
+		on("node").state({ b: chain(five, { tones: { 0: "on" }, under: { 0: "node" } }) }),
 		on("node")
 			.nth(2)
-			.state({ b: linked(six, { label: "linked", tones: { 0: "good" } }) }),
-		on("links").state({ b: linked(six, { label: "linked", tones: { 0: "good" }, note: "2 links" }) }),
-		on("O(1)").state({ b: linked(six, { label: "linked", tones: { 0: "good" }, note: "O(1)" }) }),
+			.state({ b: chain(six, { tones: { 0: "good" } }) }),
+		on("links").state({ b: chain(six, { tones: { 0: "good" }, under: { 0: "2 links" } }) }),
+		on("O(1)").state({ b: chain(six, { tones: { 0: "good" }, under: { 0: "O(1)" } }) }),
 		on("jumps").state({ a: arr(six, { label: "array", ptr: { jump: 2 }, tones: { 2: "good" } }) }),
-		on("walks").state({ b: linked(six, { label: "linked", ptr: { i: 0 }, tones: { 0: "on" } }) }),
+		on("walks").state({ b: chain(six, { ptr: { i: 0 }, tones: { 0: "on" } }) }),
 		on("Zoe")
 			.after("walks")
-			.state({ b: linked(six, { label: "linked", ptr: { i: 1 }, trail: { i: [0] }, tones: { 1: "on" } }) }),
+			.state({ b: chain(six, { ptr: { i: 1 }, trail: { i: [0] }, tones: { 1: "on" } }) }),
 		on("Bo")
 			.after("walks")
 			.state({
-				b: linked(six, { label: "linked", ptr: { i: 2 }, trail: { i: [0, 1] }, tones: { 2: "good" }, note: "2 hops" }),
+				b: chain(six, { ptr: { i: 2 }, trail: { i: [0, 1] }, tones: { 2: "good" }, under: { 2: "2 hops" } }),
 			}),
 		on("O(n)")
 			.nth(2)
 			.state({
-				b: linked(six, { label: "linked", ptr: { i: 2 }, trail: { i: [0, 1] }, tones: { 2: "good" }, note: "O(n)" }),
+				b: chain(six, { ptr: { i: 2 }, trail: { i: [0, 1] }, tones: { 2: "good" }, under: { 2: "O(n)" } }),
 			}),
-		on("deck").state({ c: arr(["Zoe", "Ana", "…", "Cy"], { label: "deque", indices: false, note: '"array deck"' }) }),
+		on("deck").state({
+			a: null,
+			b: null,
+			c: arr([], { label: "ArrayDeque", indices: false, ghosts: 3, note: 'said "array deck"' }),
+		}),
 		on("ends").state({
-			c: arr(["Zoe", "Ana", "…", "Cy"], {
-				label: "deque",
+			c: arr([], {
+				label: "ArrayDeque",
 				indices: false,
-				tones: { 0: "on", 3: "on" },
-				under: { 0: "addFirst", 3: "addLast" },
-				note: '"array deck"',
+				ghosts: 3,
+				tones: { 0: "on", 2: "on" },
+				under: { 0: "addFirst", 2: "addLast" },
+				note: 'said "array deck"',
 			}),
 		}),
-		on("Otherwise").state({ a: null, b: null, c: null, d: kv([["most jobs", "ArrayList"]]) }),
+		on("Otherwise").state({ c: null, d: kv([["most jobs", "ArrayList"]]) }),
 	]),
 })
 
 const days = { 0: "Mon", 1: "Tue", 2: "Wed", 3: "Thu", 4: "Fri", 5: "Sat", 6: "Sun" }
-const hrs = (cells: readonly (number | string | null)[], tones?: Record<string, "on">) =>
-	arr(cells, { label: "hours", under: days, ...(tones ? { tones } : {}) })
+const hrs = (cells: readonly (number | string | null)[], tones?: Record<string, "on">, indices = true) =>
+	arr(cells, { label: pad("hours", 6), under: days, indices, ...(tones ? { tones } : {}) })
 
 const arrayBasics = section("array-basics", {
 	transcript: `
@@ -569,23 +602,20 @@ const arrayBasics = section("array-basics", {
 		on("hours[5] = 3").state({ a: hrs([1, 1, 1, 1, 1, 3, 1], { 5: "on" }) }),
 		on("hours[6] = 2").state({ a: hrs([1, 1, 1, 1, 1, 3, 2], { 6: "on" }) }),
 		on("Arrays.copyOf").state({
-			a: hrs([1, 1, 1, 1, 1, 3, 2]),
-			b: arr([1, 1, 1, 1, 1, 3, 2], { label: "sorted", under: days }),
+			a: hrs([1, 1, 1, 1, 1, 3, 2], undefined, false),
+			b: arr([1, 1, 1, 1, 1, 3, 2], { label: "sorted", indices: false, under: days }),
 		}),
 		on("copy")
 			.nth(2)
-			.state({ b: arr([1, 1, 1, 1, 1, 2, 3], { label: "sorted" }) }),
+			.state({ b: arr([1, 1, 1, 1, 1, 2, 3], { label: "sorted", indices: false }) }),
 	]),
 })
 
-const empty = [
-	[null, null, null],
-	[null, null, null],
-]
-const desks = (taken: boolean) => [
-	[0, 0, 0],
-	[0, 0, taken ? 1 : 0],
-]
+const row0 = (cells: readonly (number | null)[], opts: ArrOpts = {}) =>
+	arr(cells, { label: "desks[0]", indices: false, ...opts })
+const row1 = (cells: readonly (number | null)[], opts: ArrOpts = {}) => arr(cells, { label: "desks[1]", ...opts })
+const free = [0, 0, 0]
+const taken = [0, 0, 1]
 
 const arrays2d = section("arrays-2d", {
 	transcript: `
@@ -614,27 +644,36 @@ const arrays2d = section("arrays-2d", {
 			on("int[][] desks = new int[2][3]").slots({ dl: "shown" }).focus("decl").cursor("new int[2][3]"),
 			on("desks[1][2]").slots({ ml: "shown" }).focus("mei"),
 			on("desks[2][1]").slots({ bl: "shown", q: "shown" }).focus("bad"),
-			on("throws").slots({ q: "hidden", el: "shown" }).squiggle("desks[2][1]", { color: "red" }).sound("derp"),
+			on("throws").slots({ q: "hidden", el: "shown" }).bright("desks[2][1]", { color: "red" }).sound("derp"),
 			on("desks.length").slots({ rl: "shown" }).focus("rows"),
 			on("2").after("desks.length").slots({ o1: "shown" }).sound("pop"),
 			on("desks[0].length").slots({ cl: "shown" }).focus("cols"),
 			on("3").after("desks[0].length").slots({ o2: "shown" }).sound("success"),
 		],
 	},
-	component: diagram({ a: null }, [
-		on("desks").state({ a: grid(empty, { label: "desks" }) }),
-		on("0").state({ a: grid(desks(false), { label: "desks" }) }),
+	component: diagram({ a: null, b: null, c: null }, [
+		on("desks").state({ a: row0([null, null, null]), b: row1([null, null, null]) }),
+		on("0").state({ a: row0(free), b: row1(free) }),
 		on("desk")
 			.after("third")
-			.state({ a: grid(desks(false), { label: "desks", tones: { "1,2": "on" }, note: "Mei" }) }),
-		on("1").state({ a: grid(desks(true), { label: "desks", tones: { "1,2": "good" }, note: "Mei" }) }),
-		on("throws").state({ a: grid(desks(true), { label: "desks", note: "no row 2" }) }),
+			.state({ b: row1(free, { tones: { 2: "on" }, note: "Mei" }) }),
+		on("1").state({ b: row1(taken, { tones: { 2: "good" }, note: "Mei" }) }),
+		on("throws").state({
+			c: arr([], {
+				label: "desks[2]",
+				indices: false,
+				ghosts: 3,
+				tones: { 0: "bad", 1: "bad", 2: "bad" },
+				crossed: [1],
+				note: "doesn't exist",
+			}),
+		}),
 		on("2")
 			.after("desks.length")
-			.state({ a: grid(desks(true), { label: "desks", note: "2 rows" }) }),
+			.state({ a: row0(free, { note: "row 0" }), b: row1(taken, { note: "row 1" }), c: null }),
 		on("3")
 			.after("desks[0].length")
-			.state({ a: grid(desks(true), { label: "desks", note: "3 per row" }) }),
+			.state({ a: row0(free, { tones: { 0: "on", 1: "on", 2: "on" }, note: "row 0: 3 desks" }) }),
 	]),
 })
 
@@ -667,7 +706,7 @@ const converting = section("converting", {
 			on("Eli").slots({ wl: "shown" }).focus("wait"),
 			on("Arrays.asList(waitlist)").slots({ al: "shown" }).focus("as").cursor("Arrays.asList"),
 			on("add").slots({ bl: "shown", q: "shown" }).focus("bad"),
-			on("throws").slots({ q: "hidden", el: "shown" }).squiggle('list.add("Gus")', { color: "red" }).sound("derp"),
+			on("throws").slots({ q: "hidden", el: "shown" }).bright('list.add("Gus")', { color: "red" }).sound("derp"),
 			on("new ArrayList<>(Arrays.asList(waitlist))").slots({ cl: "shown" }).focus("copy").cursor("new ArrayList"),
 			on("Gus").after("Now").slots({ gl: "shown" }).focus("gus").sound("pop"),
 			on("toArray(String[]::new)").slots({ tl: "shown" }).focus("back").cursor("toArray"),
@@ -678,31 +717,39 @@ const converting = section("converting", {
 		on("Eli").state({ a: arr(["Eli", "Fay"], { label: "waitlist" }) }),
 		on("list")
 			.nth(3)
-			.state({ b: arr(["Eli", "Fay"], { label: "list" }) }),
+			.state({ b: arr(["Eli", "Fay"], { label: pad("list", 8) }) }),
 		on("same").state({
 			a: arr(["Eli", "Fay"], { label: "waitlist", tones: { 0: "on", 1: "on" } }),
-			b: arr(["Eli", "Fay"], { label: "list", tones: { 0: "on", 1: "on" }, note: "same array" }),
+			b: arr(["Eli", "Fay"], { label: pad("list", 8), tones: { 0: "on", 1: "on" }, note: "same array" }),
 		}),
 		on("copying").state({
-			b: arr(["Eli", "Fay"], { label: "list", tones: { 0: "on", 1: "on" }, note: "no copy, O(1)" }),
+			b: arr(["Eli", "Fay"], { label: pad("list", 8), tones: { 0: "on", 1: "on" }, note: "no copy, O(1)" }),
 		}),
 		on("Gus").state({
 			a: arr(["Eli", "Fay"], { label: "waitlist" }),
-			b: arr(["Eli", "Fay"], { label: "list", ghosts: 1, tones: { 2: "on" } }),
+			b: arr(["Eli", "Fay"], { label: pad("list", 8), ghosts: 1, tones: { 2: "on" } }),
 		}),
 		on("throws").state({
-			b: arr(["Eli", "Fay"], { label: "list", ghosts: 1, tones: { 2: "bad" }, crossed: [2], note: "can't grow" }),
+			b: arr(["Eli", "Fay"], {
+				label: pad("list", 8),
+				ghosts: 1,
+				tones: { 2: "bad" },
+				crossed: [2],
+				note: "can't grow",
+			}),
 		}),
 		on("copy")
 			.nth(2)
-			.state({ c: arr(["Eli", "Fay"], { label: "copy", ghosts: 2, note: "copy, O(n)" }) }),
+			.state({ a: null, c: arr(["Eli", "Fay"], { label: pad("copy", 8), ghosts: 2, note: "copy, O(n)" }) }),
 		on("Gus")
 			.after("Now")
-			.state({ c: arr(["Eli", "Fay", "Gus"], { label: "copy", ghosts: 1, tones: { 2: "good" }, note: "copy, O(n)" }) }),
+			.state({
+				c: arr(["Eli", "Fay", "Gus"], { label: pad("copy", 8), ghosts: 1, tones: { 2: "good" }, note: "copy, O(n)" }),
+			}),
 		on("toArray(String[]::new)").state({ a: null, b: null }),
 		on("Eli")
 			.nth(2)
-			.state({ d: arr(["Eli", "Fay", "Gus"], { label: "back", note: "length 3, O(n)" }) }),
+			.state({ d: arr(["Eli", "Fay", "Gus"], { label: pad("back", 8), note: "length 3, O(n)" }) }),
 	]),
 })
 

@@ -602,10 +602,6 @@
 				"at": "many"
 			},
 			{
-				"name": "grows",
-				"at": "grows"
-			},
-			{
 				"name": "linear",
 				"at": "linear"
 			},
@@ -638,25 +634,8 @@
 							null,
 							null,
 							null
-						]
-					},
-					"b": null,
-					"c": null
-				}
-			},
-			{
-				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							"Mon",
-							"Tue",
-							"Wed",
-							"Thu",
-							"Fri",
-							"Sat",
-							"Sun"
-						]
+						],
+						"label": "   days"
 					},
 					"b": null,
 					"c": null
@@ -675,6 +654,26 @@
 							"Sat",
 							"Sun"
 						],
+						"label": "   days"
+					},
+					"b": null,
+					"c": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							"Mon",
+							"Tue",
+							"Wed",
+							"Thu",
+							"Fri",
+							"Sat",
+							"Sun"
+						],
+						"label": "   days",
 						"ghosts": 1
 					},
 					"b": null,
@@ -694,6 +693,7 @@
 							"Sat",
 							"Sun"
 						],
+						"label": "   days",
 						"ghosts": 1,
 						"tones": {
 							"7": "bad"
@@ -716,6 +716,7 @@
 							"Sat",
 							"Sun"
 						],
+						"label": "   days",
 						"ghosts": 1,
 						"tones": {
 							"7": "bad"
@@ -723,7 +724,9 @@
 						"crossed": [
 							7
 						],
-						"note": "no slot 7"
+						"under": {
+							"7": "none"
+						}
 					},
 					"b": null,
 					"c": null
@@ -742,6 +745,7 @@
 							"Sat",
 							"Sun"
 						],
+						"label": "   days",
 						"ghosts": 1,
 						"tones": {
 							"7": "bad"
@@ -749,11 +753,14 @@
 						"crossed": [
 							7
 						],
-						"note": "no slot 7"
+						"under": {
+							"7": "none"
+						}
 					},
 					"b": {
 						"kind": "array",
 						"cells": [],
+						"label": "signups",
 						"indices": false,
 						"ghosts": 2,
 						"note": "spare room"
@@ -774,6 +781,7 @@
 							"Sat",
 							"Sun"
 						],
+						"label": "   days",
 						"ghosts": 1,
 						"tones": {
 							"7": "bad"
@@ -781,13 +789,16 @@
 						"crossed": [
 							7
 						],
-						"note": "no slot 7"
+						"under": {
+							"7": "none"
+						}
 					},
 					"b": {
 						"kind": "array",
 						"cells": [
 							"Ana"
 						],
+						"label": "signups",
 						"indices": false,
 						"ghosts": 1,
 						"note": "spare room"
@@ -808,6 +819,7 @@
 							"Sat",
 							"Sun"
 						],
+						"label": "   days",
 						"ghosts": 1,
 						"tones": {
 							"7": "bad"
@@ -815,7 +827,9 @@
 						"crossed": [
 							7
 						],
-						"note": "no slot 7"
+						"under": {
+							"7": "none"
+						}
 					},
 					"b": {
 						"kind": "array",
@@ -823,43 +837,11 @@
 							"Ana",
 							"Raj"
 						],
-						"indices": false
-					},
-					"c": null
-				}
-			},
-			{
-				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							"Mon",
-							"Tue",
-							"Wed",
-							"Thu",
-							"Fri",
-							"Sat",
-							"Sun"
-						],
-						"ghosts": 1,
-						"tones": {
-							"7": "bad"
-						},
-						"crossed": [
-							7
-						],
-						"note": "no slot 7"
-					},
-					"b": {
-						"kind": "array",
-						"cells": [
-							"Ana",
-							"Raj",
-							"Mei"
-						],
+						"label": "signups",
 						"indices": false,
 						"tones": {
-							"2": "warn"
+							"0": "warn",
+							"1": "warn"
 						},
 						"note": "full"
 					},
@@ -879,6 +861,7 @@
 							"Sat",
 							"Sun"
 						],
+						"label": "   days",
 						"ghosts": 1,
 						"tones": {
 							"7": "bad"
@@ -886,7 +869,9 @@
 						"crossed": [
 							7
 						],
-						"note": "no slot 7"
+						"under": {
+							"7": "none"
+						}
 					},
 					"b": {
 						"kind": "array",
@@ -895,8 +880,11 @@
 							"Raj",
 							"Mei"
 						],
+						"label": "signups",
 						"indices": false,
-						"ghosts": 2,
+						"tones": {
+							"2": "good"
+						},
 						"note": "grew"
 					},
 					"c": null
@@ -915,6 +903,7 @@
 							"Sat",
 							"Sun"
 						],
+						"label": "   days",
 						"links": true,
 						"tones": {
 							"0": "on",
@@ -933,6 +922,7 @@
 							"Raj",
 							"Mei"
 						],
+						"label": "signups",
 						"indices": false,
 						"links": true,
 						"tones": {
@@ -946,43 +936,8 @@
 			},
 			{
 				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							"Mon",
-							"Tue",
-							"Wed",
-							"Thu",
-							"Fri",
-							"Sat",
-							"Sun"
-						],
-						"links": true,
-						"tones": {
-							"0": "on",
-							"1": "on",
-							"2": "on",
-							"3": "on",
-							"4": "on",
-							"5": "on",
-							"6": "on"
-						}
-					},
-					"b": {
-						"kind": "array",
-						"cells": [
-							"Ana",
-							"Raj",
-							"Mei"
-						],
-						"indices": false,
-						"links": true,
-						"tones": {
-							"0": "on",
-							"1": "on",
-							"2": "on"
-						}
-					},
+					"a": null,
+					"b": null,
 					"c": {
 						"kind": "map",
 						"pairs": [
@@ -996,43 +951,8 @@
 			},
 			{
 				"state": {
-					"a": {
-						"kind": "array",
-						"cells": [
-							"Mon",
-							"Tue",
-							"Wed",
-							"Thu",
-							"Fri",
-							"Sat",
-							"Sun"
-						],
-						"links": true,
-						"tones": {
-							"0": "on",
-							"1": "on",
-							"2": "on",
-							"3": "on",
-							"4": "on",
-							"5": "on",
-							"6": "on"
-						}
-					},
-					"b": {
-						"kind": "array",
-						"cells": [
-							"Ana",
-							"Raj",
-							"Mei"
-						],
-						"indices": false,
-						"links": true,
-						"tones": {
-							"0": "on",
-							"1": "on",
-							"2": "on"
-						}
-					},
+					"a": null,
+					"b": null,
 					"c": {
 						"kind": "map",
 						"pairs": [
@@ -1197,6 +1117,12 @@
 					},
 					"partOrder": [
 						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 0,
+							"end": 7
+						}
 					]
 				},
 				"err": {
@@ -1567,7 +1493,8 @@
 				},
 				"marks": [],
 				"glows": [],
-				"squiggles": [
+				"squiggles": [],
+				"brightRanges": [
 					{
 						"lineIndex": 1,
 						"start": 0,
@@ -1575,7 +1502,6 @@
 						"color": "red"
 					}
 				],
-				"brightRanges": [],
 				"bursts": [],
 				"sound": "derp"
 			},
@@ -2040,7 +1966,6 @@
 		21.269000000000002,
 		22.062,
 		23.001,
-		25.331000000000003,
 		31.03,
 		32.812000000000005,
 		34.774

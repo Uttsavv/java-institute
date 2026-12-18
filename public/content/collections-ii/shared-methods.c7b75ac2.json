@@ -575,8 +575,9 @@
 				"at": "remove"
 			},
 			{
-				"name": "HashSet",
-				"at": "HashSet"
+				"name": "Set",
+				"at": "Set",
+				"nth": 2
 			},
 			{
 				"name": "3",
@@ -585,6 +586,11 @@
 			{
 				"name": "ignored",
 				"at": "ignored"
+			},
+			{
+				"name": "Ana",
+				"at": "Ana",
+				"nth": 3
 			}
 		],
 		"snapshots": [
@@ -680,9 +686,7 @@
 						"tones": {
 							"1": "bad"
 						},
-						"crossed": [
-							1
-						]
+						"note": "drops out"
 					}
 				}
 			},
@@ -706,10 +710,10 @@
 						"cells": [
 							"Ana",
 							"Raj",
-							"Mei",
-							"Ana"
+							"Mei"
 						],
 						"label": "signups",
+						"indices": false,
 						"note": "HashSet"
 					}
 				}
@@ -721,10 +725,10 @@
 						"cells": [
 							"Ana",
 							"Raj",
-							"Mei",
-							"Ana"
+							"Mei"
 						],
 						"label": "signups",
+						"indices": false,
 						"note": "size 3"
 					}
 				}
@@ -736,17 +740,32 @@
 						"cells": [
 							"Ana",
 							"Raj",
-							"Mei",
-							"Ana"
+							"Mei"
 						],
 						"label": "signups",
+						"indices": false,
+						"ghosts": 1,
 						"tones": {
 							"3": "bad"
 						},
 						"crossed": [
 							3
 						],
-						"note": "size 3"
+						"note": "Ana ignored"
+					}
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Mei"
+						],
+						"label": "signups",
+						"indices": false,
+						"note": "Raj removed"
 					}
 				}
 			}
@@ -884,6 +903,20 @@
 						"p0",
 						"t2:*/0",
 						"p1"
+					],
+					"brightBoundaries": [
+						{
+							"start": 0,
+							"end": 4
+						},
+						{
+							"start": 0,
+							"end": 3
+						},
+						{
+							"start": 26,
+							"end": 33
+						}
 					]
 				},
 				"a1": {
@@ -2053,13 +2086,13 @@
 				"marks": [],
 				"glows": [],
 				"squiggles": [],
-				"brightRanges": [],
-				"cursor": {
-					"lineIndex": 0,
-					"charOffset": 0,
-					"textLength": 4,
-					"type": "hand"
-				},
+				"brightRanges": [
+					{
+						"lineIndex": 0,
+						"start": 0,
+						"end": 4
+					}
+				],
 				"bursts": []
 			},
 			{
@@ -2132,13 +2165,13 @@
 				"marks": [],
 				"glows": [],
 				"squiggles": [],
-				"brightRanges": [],
-				"cursor": {
-					"lineIndex": 0,
-					"charOffset": 0,
-					"textLength": 3,
-					"type": "hand"
-				},
+				"brightRanges": [
+					{
+						"lineIndex": 0,
+						"start": 0,
+						"end": 3
+					}
+				],
 				"bursts": [],
 				"sound": "whoosh"
 			},
@@ -2212,13 +2245,13 @@
 				"marks": [],
 				"glows": [],
 				"squiggles": [],
-				"brightRanges": [],
-				"cursor": {
-					"lineIndex": 0,
-					"charOffset": 26,
-					"textLength": 7,
-					"type": "hand"
-				},
+				"brightRanges": [
+					{
+						"lineIndex": 0,
+						"start": 26,
+						"end": 33
+					}
+				],
 				"bursts": []
 			},
 			{
@@ -2449,6 +2482,87 @@
 				"brightRanges": [],
 				"bursts": [],
 				"sound": "success"
+			},
+			{
+				"id": 17,
+				"lineOrder": [
+					"decl",
+					"a1",
+					"a2",
+					"a3",
+					"a4",
+					"size",
+					"has",
+					"has2",
+					"rm"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"t:*/0": "Set",
+							"p0": true,
+							"t2:*/0": "HashSet",
+							"p1": true
+						},
+						"dimmed": true
+					},
+					"a1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"a2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"a3": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"a4": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"size": {
+						"parts": {
+							"p0": true,
+							"q1:shown/0": false,
+							"o1:shown/0": false,
+							"o1b:shown/0": true
+						},
+						"dimmed": true
+					},
+					"has": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"has2": {
+						"parts": {
+							"p0": true,
+							"o2:shown/0": true
+						},
+						"dimmed": true
+					},
+					"rm": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
 			}
 		]
 	},
@@ -2523,6 +2637,11 @@
 		{
 			"name": "ignored",
 			"at": "ignored"
+		},
+		{
+			"name": "Ana",
+			"at": "Ana",
+			"nth": 3
 		}
 	],
 	"stepTimes": [
@@ -2542,7 +2661,8 @@
 		31.44,
 		34.173,
 		34.76,
-		36.079
+		36.079,
+		37.13
 	],
 	"componentStepTimes": [
 		0,
@@ -2553,9 +2673,10 @@
 		21.267000000000003,
 		23.787000000000003,
 		25.377000000000002,
-		31.44,
+		29.614,
 		34.76,
-		36.079
+		36.079,
+		37.13
 	],
 	"_debug": {
 		"timingsStatus": "matched",
