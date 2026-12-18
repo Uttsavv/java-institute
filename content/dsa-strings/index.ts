@@ -4,17 +4,15 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 
 const stringBasics = section("string-basics", {
 	transcript: `
-		Lots of puzzles hand you a word and ask about its pieces. Take pancake.
+		Take the word pancake, and pick it apart.
 
-		\`length\` says it has \`7\` letters. \`charAt\` grabs one character by its **index**.
-		Counting from \`0\`, index \`3\` is \`c\`.
+		\`length\` gives \`7\`. \`charAt\` grabs one character by its **index**, counting from \`0\`: index \`3\` is \`c\`.
 
-		\`substring\` cuts out a slice. Indexes \`0\` to \`3\` give \`pan\`, because the end is left out.
-		Leave off the end, and you get \`cake\`.
+		\`substring\` cuts a slice. \`0\` to \`3\` gives \`pan\`, since the end is left out. With no end, you get \`cake\`.
 
-		\`indexOf\` finds where \`cake\` starts: \`3\`. \`contains\` just answers yes or no: \`true\`.
+		\`indexOf\` finds where \`cake\` starts: \`3\`. \`contains\` answers \`true\`.
 
-		The first two are \`O(1)\`. The others walk through the letters, so they're \`O(n)\`. Breakfast is served.
+		The first two are \`O(1)\`. The others walk the letters: \`O(n)\`. Breakfast is served.
 	`,
 	code: {
 		animation: stack(
@@ -43,7 +41,7 @@ const stringBasics = section("string-basics", {
 			on("3").nth(1).slots({ r2: "shown" }).sound("pop"),
 			on("substring").slots({ sub: "shown" }).focus("sub").cursor("substring"),
 			on("pan").nth(2).slots({ r3: "shown" }).bright("0, 3").sound("pop"),
-			on("Leave").slots({ tail: "shown" }).focus("tail"),
+			on("With").slots({ tail: "shown" }).focus("tail"),
 			on("cake").nth(1).slots({ r4: "shown" }).sound("pop"),
 			on("indexOf").slots({ idx: "shown" }).focus("idx").cursor("indexOf"),
 			on("3").nth(3).slots({ r5: "shown" }),
@@ -59,16 +57,15 @@ const stringBasics = section("string-basics", {
 const stringChanges = section("string-changes", {
 	since: { version: 11, feature: "strip / repeat", note: "String.strip and String.repeat: Java 11" },
 	transcript: `
-		Someone types their name into a form, with stray spaces on both ends. Time to tidy it.
+		A name arrives from a form with stray spaces on both ends.
 
-		\`strip\` cuts the spaces off the ends. \`toLowerCase\` gives \`ana smith\`.
-		\`replace\` swaps every space for an underscore.
+		\`strip\` cuts them off. \`toLowerCase\` gives \`ana smith\`. \`replace\` swaps each space for an underscore.
 
-		None of these change the original. A string can **never change**, so each one hands you a brand new string.
-		The raw text is still \`13\` characters long.
+		None of these change the original. A string can **never change**, so each call returns a new one.
+		The raw text is still \`13\` characters.
 
-		Since Java 11, \`repeat\` copies a string a few times: \`hahaha\`.
-		Each of these walks the whole string, so they're \`O(n)\`.
+		\`repeat\`, from Java 11, copies a string: \`hahaha\`.
+		Each of these walks the whole string, so \`O(n)\`.
 	`,
 	code: {
 		animation: stack(
@@ -105,15 +102,13 @@ const stringChanges = section("string-changes", {
 
 const split = section("split-and-join", {
 	transcript: `
-		Input often arrives as one long line, like a shopping list with commas between the items.
+		Input often arrives as one line, like a shopping list with commas.
 
-		\`split\` chops a string wherever it finds the **separator**, and gives you back an array.
-		Here that's \`3\` pieces, and \`items[1]\` is \`milk\`.
+		\`split\` chops it at each **separator** and returns an array: \`3\` pieces, and \`items[1]\` is \`milk\`.
 
-		\`String.join\` does the opposite. It glues the pieces back together, with whatever you put between them.
-		That gives \`eggs and milk and jam\`. A strange breakfast.
+		\`String.join\` does the opposite. It glues the pieces with whatever you put between them: \`eggs and milk and jam\`. A strange breakfast.
 
-		Both walk the whole text once, so they're \`O(n)\`.
+		Both walk the text once, so \`O(n)\`.
 	`,
 	code: {
 		animation: stack(
@@ -135,7 +130,7 @@ const split = section("split-and-join", {
 			on("pieces").nth(1).slots({ len: "shown", o1: "shown" }).focus("split", "len"),
 			on("milk").nth(1).slots({ one: "shown", o2: "shown" }).focus("one"),
 			on("opposite").slots({ join: "shown" }).focus("join").cursor("String.join"),
-			on("between").nth(2).bright('" and "'),
+			on("between").bright('" and "'),
 			on("eggs").slots({ o3: "shown" }).sound("pop"),
 			on("walk").focus("split", "join").bright("O(n)"),
 		],
@@ -144,12 +139,12 @@ const split = section("split-and-join", {
 
 const stringEquality = section("string-equality", {
 	transcript: `
-		Here's the most famous Java bug. Two strings hold the same letters, yet \`==\` says \`false\`.
+		The most famous Java bug: two strings hold the same letters, yet \`==\` says \`false\`.
 
-		That's because \`==\` asks whether they are the very same **object**, not whether they spell the same thing.
+		\`==\` asks whether they're the very same **object**, not whether they spell the same thing.
 
-		Two strings typed straight into your code share one object, so it seems to work.
-		But a string built while the program runs, like a substring, is a brand new object. Now \`==\` says \`false\`.
+		Two strings typed into your code share one object, so it seems to work.
+		A string built while the program runs, like a substring, is a new object. Now \`==\` says \`false\`.
 
 		For text, always use \`equals\`.
 	`,
@@ -179,13 +174,13 @@ const stringEquality = section("string-equality", {
 
 const builder = section("string-builder", {
 	transcript: `
-		Say you want to build the string \`01234\` from the numbers \`0\` to \`4\`.
+		Build \`01234\` from the numbers \`0\` to \`4\`.
 
-		\`+=\` looks innocent. But a string can never change, so every \`+=\` makes a brand new copy of everything so far.
-		That's \`O(n)\` every time round the loop, and a long loop gets really slow.
+		\`+=\` looks innocent. But strings never change, so each \`+=\` copies everything so far.
+		That's \`O(n)\` per loop, and long loops crawl.
 
-		A \`StringBuilder\` is a string you're **allowed to change**. \`append\` adds to the end without copying, so it's \`O(1)\`.
-		When you're done, \`toString\` hands you a normal string back.
+		A \`StringBuilder\` is a string you're **allowed to change**. \`append\` adds to the end without copying: \`O(1)\`.
+		\`toString\` turns it back into a normal string.
 	`,
 	code: {
 		animation: stack(
@@ -204,8 +199,8 @@ const builder = section("string-builder", {
 		flow: [
 			on("build").nth(1).slots({ o1: "shown" }).focus.all(),
 			on("innocent").focus("loop").cursor("s += i"),
-			on("copy").squiggle("s += i", { color: "red" }),
-			on("slow").bright("O(n)").sound("derp"),
+			on("copies").squiggle("s += i", { color: "red" }),
+			on("crawl").bright("O(n)").sound("derp"),
 			on("StringBuilder")
 				.slots({ d: "fast", body: "fast", pv: "fast" })
 				.focus("decl")
@@ -219,15 +214,15 @@ const builder = section("string-builder", {
 
 const builderEdits = section("builder-edits", {
 	transcript: `
-		A \`StringBuilder\` can do more than add to the end. Say you typed \`stresed\`, missing an \`s\`.
+		A \`StringBuilder\` can edit anywhere. You typed \`stresed\`, missing an \`s\`.
 
-		\`insert\` slips a character in at an index. Put an \`s\` at index \`4\`, and the word is fixed.
+		\`insert\` puts an \`s\` at index \`4\`. Fixed.
 
-		\`reverse\` flips the whole thing around. Stressed backwards is \`desserts\`. Coincidence? Probably not.
+		\`reverse\` flips it: \`desserts\`. Stressed backwards. Coincidence? Probably not.
 
-		\`deleteCharAt\` drops one character. Remove the last one, and you get \`dessert\`.
+		\`deleteCharAt\` drops one character. Remove the last, and you get \`dessert\`.
 
-		These can shift the other letters along, so they're \`O(n)\`.
+		These shift the other letters, so they're \`O(n)\`.
 	`,
 	code: {
 		animation: stack(
@@ -255,13 +250,13 @@ const builderEdits = section("builder-edits", {
 
 const charArrays = section("char-arrays", {
 	transcript: `
-		Are listen and silent made of the same letters? Words like that are called **anagrams**.
+		Are listen and silent made of the same letters? Words like that are **anagrams**.
 
 		You can't sort a string, but you can sort an array. \`toCharArray\` copies the letters into a \`char\` array.
 
-		\`Arrays.sort\` puts them in alphabetical order. That costs \`O(n log n)\`, a little more than one walk through the letters.
+		\`Arrays.sort\` puts them in alphabetical order. That costs \`O(n log n)\`.
 
-		\`new String\` turns the sorted letters back into text: \`eilnst\`.
+		\`new String\` turns them back into text: \`eilnst\`.
 		Both arrays match, so \`Arrays.equals\` says \`true\`. Silent was listening all along.
 	`,
 	code: {
@@ -294,15 +289,15 @@ const charArrays = section("char-arrays", {
 
 const characterHelpers = section("character-helpers", {
 	transcript: `
-		A password checker looks at one character at a time. Is it a digit? Is it a letter?
+		A password checker looks at one character at a time.
 
-		The \`Character\` class answers both. Take the character \`'7'\`. \`isDigit\` says \`true\`. \`isLetter\` says \`false\`.
-		\`isLetterOrDigit\` catches symbols. An exclamation mark is neither, so \`false\`.
+		The \`Character\` class helps. For \`'7'\`, \`isDigit\` says \`true\` and \`isLetter\` says \`false\`.
+		\`isLetterOrDigit\` spots symbols: \`'!'\` is neither.
 
-		\`toUpperCase\` turns a small \`'q'\` into a capital \`'Q'\`.
+		\`toUpperCase\` turns \`'q'\` into a capital \`'Q'\`.
 
-		One more trick: characters are secretly **numbers**, and the digits sit next to each other.
-		So \`c - '0'\` turns the character \`'7'\` into the real number \`7\`. All of these are \`O(1)\`.
+		Characters are secretly **numbers**, and the digits sit side by side.
+		\`c - '0'\` turns \`'7'\` into the real number \`7\`. All of these are \`O(1)\`.
 	`,
 	code: {
 		animation: stack(
@@ -348,13 +343,12 @@ const characterHelpers = section("character-helpers", {
 
 const letterIndex = section("letter-index", {
 	transcript: `
-		How many times does each letter appear in banana?
-		A \`HashMap\` would work, but there's a lighter trick when you only have lowercase letters.
+		How often does each letter appear in banana? With only lowercase letters, there's a lighter trick than a \`HashMap\`.
 
 		Make an \`int\` array with \`26\` slots, one per letter.
 		Just like with digits, \`c - 'a'\` turns \`'a'\` into \`0\`, \`'b'\` into \`1\`, and so on up to \`'z'\`.
 
-		Add \`1\` to that slot for every letter you see. That's one **pass** over the word, so \`O(n)\`.
+		Add \`1\` to that slot for each letter: one **pass**, so \`O(n)\`.
 		Banana has 3 a's, 1 b and 2 n's.
 	`,
 	code: {
@@ -381,15 +375,14 @@ const letterIndex = section("letter-index", {
 
 const numberHelpers = section("number-helpers", {
 	transcript: `
-		Input often arrives as text, even when it's a number. Here a score comes in as the text \`"42"\`.
+		Input often arrives as text, like the score \`"42"\`.
 
-		\`Integer.parseInt\` turns it into a real \`int\`, so adding \`8\` gives \`50\`.
-		\`String.valueOf\` goes back the other way. Now \`+ 8\` just glues an \`8\` on the end: \`428\`. Oops.
+		\`Integer.parseInt\` turns it into an \`int\`, so adding \`8\` gives \`50\`.
+		\`String.valueOf\` goes back to text. Now \`+ 8\` glues on an \`8\`: \`428\`. Oops.
 
-		\`Math.max\` keeps the bigger number: \`9\`. \`Math.min\` keeps the smaller: \`3\`. \`Math.abs\` drops the minus sign: \`5\`.
+		\`Math.max\` keeps the bigger: \`9\`. \`Math.min\` keeps the smaller: \`3\`. \`Math.abs\` drops the minus: \`5\`.
 
-		\`Integer.MAX_VALUE\` is the biggest \`int\` there is. It's a great starting point when you hunt for a minimum,
-		because any real number beats it.
+		\`Integer.MAX_VALUE\` is the biggest \`int\`, a great start when you hunt for a minimum. Any real number beats it.
 	`,
 	code: {
 		animation: stack(
@@ -433,14 +426,13 @@ const numberHelpers = section("number-helpers", {
 const comparators = section("comparators", {
 	since: { version: 16, feature: "Records", note: "Records and stream.toList(): Java 16. var: Java 10" },
 	transcript: `
-		Sorting numbers is easy, because Java knows 2 is smaller than 5.
-		But what about a list of chores? Is washing smaller than cooking? Java can't guess.
+		Java knows 2 is smaller than 5. But is washing smaller than cooking? With chores, Java can't guess.
 
-		You tell it with a **Comparator**: a small rule that decides which of two things goes first.
-		\`Comparator.comparingInt\` builds that rule from a number. Here, the number is each chore's cost.
+		A **Comparator** is a rule that decides which of two things goes first.
+		\`Comparator.comparingInt\` builds one from a number, here each chore's cost.
 		Sort with it, and the cheapest chore comes first.
 
-		Add \`reversed\`, and the priciest one comes first instead.
+		Add \`reversed\`, and the priciest comes first.
 	`,
 	code: {
 		animation: stack(
@@ -461,7 +453,7 @@ const comparators = section("comparators", {
 			),
 		),
 		flow: [
-			on("easy").focus("rec"),
+			on("knows").focus("rec"),
 			on("chores").focus("list", "list2"),
 			on("guess").sound("derp"),
 			on("rule").nth(1).slots({ sort: "shown" }).focus("sort"),
@@ -476,13 +468,12 @@ const comparators = section("comparators", {
 const ties = section("comparator-ties", {
 	since: { version: 16, feature: "Records", note: "Records and stream.toList(): Java 16. var: Java 10" },
 	transcript: `
-		What if two chores cost the same? Here, wash and dust both cost \`3\`.
+		What if two chores tie? Wash and dust both cost \`3\`.
 
-		With only cost to go on, Java leaves tied items in the order they started, so wash stays ahead of dust.
-		Often you want a **tiebreaker** instead, like a sports table where teams level on points are split by goals.
+		With only cost to go on, Java keeps tied items in their starting order: wash before dust.
+		Often you want a **tiebreaker**, like goals splitting teams level on points.
 
-		\`thenComparing\` adds that second rule. Cost first, and when costs tie, sort by name.
-		Now dust comes before wash.
+		\`thenComparing\` adds a second rule: when costs tie, sort by name. Now dust comes first.
 	`,
 	code: {
 		animation: stack(
@@ -497,7 +488,7 @@ const ties = section("comparator-ties", {
 			]),
 		),
 		flow: [
-			on("same").focus("list", "list2").bright("3", { nth: 1 }),
+			on("both").focus("list", "list2").bright("3", { nth: 1 }),
 			on("order").slots({ o1: "shown" }).focus("sort", "p"),
 			on("tiebreaker").sound("pop"),
 			on("thenComparing").slots({ e1: "more", tieBy: "shown" }).focus("sort", "then").cursor("thenComparing"),
@@ -509,16 +500,14 @@ const ties = section("comparator-ties", {
 
 const safeCompare = section("safe-compare", {
 	transcript: `
-		Say you have meetings, each with a start and an end time, and you want them sorted by start.
+		Sort meetings by their start time.
 
-		You can write the rule yourself as a **lambda**. It gets two meetings and returns a number.
-		Negative means the first one goes first.
+		You can write the rule as a **lambda**: it takes two meetings and returns a number. Negative means the first goes first.
 
-		A popular shortcut is to subtract the two starts. It works here.
-		But an \`int\` only holds about 2 billion. With huge numbers, a subtraction can spill past that and wrap around to the wrong sign.
-		Then the sort is quietly wrong.
+		A popular shortcut subtracts the two starts. It works here.
+		But an \`int\` holds only about 2 billion. With huge numbers, subtraction can wrap around to the wrong sign, and the sort is quietly wrong.
 
-		\`Integer.compare\` does the same job safely.
+		\`Integer.compare\` does the job safely.
 	`,
 	code: {
 		animation: stack(

@@ -39,15 +39,13 @@ const whatIsDp = section("what-is-dp", {
 
 const memoization = section("memoization", {
 	transcript: `
-		The fix is a notebook. Before working anything out, check whether you already wrote the answer down.
+		The fix is a notebook: before working anything out, check whether you already wrote the answer down.
 
 		Add an array called **memo**, where \`0\` means not known yet.
 
-		Check it first. If the answer is there, return it. Otherwise work it out, write it down, and return it, all in one line.
+		Check it first. If the answer is there, return it. Otherwise work it out, write it down and return it, in one line.
 
-		Now \`fib(30)\` takes \`59\` calls instead of millions. Even \`fib(90)\` is instant.
-
-		Remembering answers like this is called **memoization**. Yes, memo, with no r.
+		Now \`fib(30)\` takes \`59\` calls instead of millions. Even \`fib(90)\` is instant. This is **memoization**: memo, with no r.
 	`,
 	code: {
 		animation: stack(
@@ -77,13 +75,13 @@ const memoization = section("memoization", {
 
 const tabulation = section("tabulation", {
 	transcript: `
-		A new puzzle. You climb stairs 1 or 2 steps at a time. How many different ways can you reach step \`5\`?
+		New puzzle: you climb stairs 1 or 2 steps at a time. How many ways reach step \`5\`?
 
-		Think about your very last move. You came from 1 step below, or from 2 below. So the ways to reach a step are those two counts added up.
+		Your last move came from 1 step below or 2 below, so add those two counts.
 
-		Now fill a table from the bottom. Steps \`0\` and \`1\` have 1 way each. Then a loop builds every step from the two before it.
+		Fill a table from the bottom. Steps \`0\` and \`1\` have 1 way each, and a loop builds every step from the two before it.
 
-		Print it: \`8\` ways. Building up from the smallest case, with no recursion, is called **tabulation**.
+		Print it: \`8\` ways. Building up from the smallest case is **tabulation**.
 	`,
 	code: {
 		animation: stack(
@@ -97,7 +95,7 @@ const tabulation = section("tabulation", {
 		flow: [
 			on("stairs").focus("n"),
 			on("last").focus("step"),
-			on("added").bright("ways[i - 1] + ways[i - 2]"),
+			on("add").bright("ways[i - 1] + ways[i - 2]"),
 			on("table").focus("ways").cursor("new int[n + 1]"),
 			on("Steps").nth(2).focus("init"),
 			on("loop").focus("loop", "step"),
@@ -152,13 +150,11 @@ const rolling = section("rolling-variables", {
 
 const houseRobber = section("house-robber", {
 	transcript: `
-		In lots of DP problems, you make one choice at each spot.
+		Houses in a row hold cash. Robbing two neighbors sets off the alarm. What's the biggest haul?
 
-		A row of houses holds cash. You can rob any of them, but robbing two neighbors sets off the alarm. What's the biggest haul?
+		Let \`best[i]\` be the best haul from the first \`i\` houses. At each house, one choice: **skip** it and keep the best so far, or **take** it and add its cash to the best from 2 houses back.
 
-		Let \`best[i]\` be the best you can do with the first \`i\` houses. At each house, you either **skip** it and keep the best so far, or **take** it and add its cash to the best from 2 houses back.
-
-		The table ends at \`12\`, from robbing \`2\`, \`9\` and \`1\`. Take or skip shows up all over DP.
+		The table ends at \`12\`: rob \`2\`, \`9\` and \`1\`. Take or skip shows up all over DP.
 	`,
 	code: {
 		animation: stack(
@@ -171,10 +167,10 @@ const houseRobber = section("house-robber", {
 			line("print", ["IO.println(Arrays.toString(best));", slot.optional("out", output("[0, 2, 7, 11, 11, 12]"))]),
 		),
 		flow: [
-			on("choice").focus("skip", "take"),
 			on("cash").nth(1).focus("cash"),
 			on("alarm").sound("alarm"),
 			on("Let").focus("best").cursor("best"),
+			on("choice").focus("skip", "take"),
 			on("skip").nth(1).focus("skip").bright("best[i - 1]"),
 			on("take").nth(1).focus("take").bright("best[i - 2] + cash[i - 1]"),
 			on("12").slots({ out: "shown" }).focus("print").sound("success"),
@@ -185,13 +181,13 @@ const houseRobber = section("house-robber", {
 
 const gridPaths = section("grid-paths", {
 	transcript: `
-		Now a robot sits in the top left corner of a grid. It can only move right or down. How many different paths reach the bottom right corner?
+		A robot sits in the top left corner of a grid and moves only right or down. How many paths reach the bottom right?
 
-		Look at any cell. The robot arrived either from above or from the left. So the count for this cell is those two counts added up.
+		Any cell was reached from above or from the left, so its count is those two counts added.
 
-		The top row and the left column are easy: 1 path each, in a straight line.
+		The top row and left column have 1 path each, in a straight line.
 
-		Fill the grid row by row, so both counts are always ready. The bottom row ends in \`10\`.
+		Fill row by row, so both counts are ready. The bottom row ends in \`10\`.
 	`,
 	code: {
 		animation: stack(
@@ -217,15 +213,13 @@ const gridPaths = section("grid-paths", {
 
 const lcs = section("lcs-2d", {
 	transcript: `
-		Now for two words. A **subsequence** keeps some letters, in order, and skips the rest, so \`"ace"\` hides inside \`"abcde"\`.
+		A **subsequence** keeps some letters in order, so \`"ace"\` hides inside \`"abcde"\`. What's the longest one two words share?
 
-		What's the longest subsequence that two words share?
+		Build a grid. Each entry \`dp[i][j]\` is the answer for the first \`i\` letters of one word and \`j\` of the other. The extra \`0\` row stands for an empty word.
 
-		Build a grid. Entry \`dp[i][j]\` is the answer for the first \`i\` letters of one word and the first \`j\` of the other. The extra \`0\` row and column stand for an empty word.
+		If the letters **match**, take the diagonal plus 1. If not, keep the bigger of above and left.
 
-		If the two current letters **match**, take the diagonal answer plus 1. If not, keep the bigger of the answer above or to the left.
-
-		The last row ends in \`3\`: the letters \`a\`, \`c\` and \`e\`.
+		The last row ends in \`3\`.
 	`,
 	code: {
 		animation: stack(
@@ -260,13 +254,11 @@ const lcs = section("lcs-2d", {
 
 const knapsack = section("knapsack-1d", {
 	transcript: `
-		You're packing a bag that holds 4 kilos. Each item has a weight and a value, and you have one of each.
+		You're packing a bag that holds 4 kilos. Each item has a weight and a value, and you own one of each. What's the most value that fits? That's the **knapsack** problem.
 
-		What's the most value that fits? This is the classic **knapsack** problem.
+		Let \`dp[c]\` be the best value for a bag of size \`c\`. For each item, take or skip. Skip keeps the old best. Take adds its value to the best for the room left.
 
-		Let \`dp[c]\` be the best value for a bag of size \`c\`. For each item, it's take or skip again. Skip keeps the old best. Take adds the item's value to the best for the room left over.
-
-		Notice the inner loop runs **backwards**, from big bags to small. The best for 4 kilos is \`35\`.
+		The inner loop runs **backwards**. The best for 4 kilos is \`35\`.
 	`,
 	code: {
 		animation: stack(
@@ -292,13 +284,13 @@ const knapsack = section("knapsack-1d", {
 
 const knapsackDirection = section("knapsack-direction", {
 	transcript: `
-		Why backwards? Flip the loop to run forwards and see what happens.
+		Why backwards? Flip the loop to run forwards.
 
-		Now the small bags get updated first. When the loop reaches a bigger bag, it reads a small bag that already holds this item, and packs it again.
+		Now small bags update first. When the loop reaches a bigger bag, it reads a small bag that already holds this item, and packs it again.
 
 		The answer jumps to \`60\`: 4 copies of the 1 kilo item. Nice haul, but you only own one.
 
-		Going backwards means every read comes from before this item was packed. Forwards is right only when you have unlimited copies of each item.
+		Backwards, every read comes from before this item was packed. Forwards is right only with unlimited copies.
 	`,
 	code: {
 		animation: stack(
@@ -328,15 +320,13 @@ const knapsackDirection = section("knapsack-direction", {
 
 const coinChange = section("coin-change", {
 	transcript: `
-		Your turn at the till. Coins come in \`1\`, \`2\` and \`5\`. What's the fewest coins that make \`11\`?
+		Coins come in \`1\`, \`2\` and \`5\`. What's the fewest coins that make \`11\`?
 
-		Make a table where \`dp[i]\` is the fewest coins for amount \`i\`. Amount \`0\` needs no coins.
+		Make a table where \`dp[i]\` is the fewest coins for amount \`i\`. Amount \`0\` needs none.
 
-		For every amount, try each coin as the last one you hand over. That's 1 coin, plus the best answer for what's left. Keep the smallest.
+		For every amount, try each coin as the last one. That's 1 coin plus the best for what's left. Keep the smallest.
 
-		Every entry starts at \`12\`, a stand-in for impossible, since no answer needs that many.
-
-		\`11\` takes 3 coins: \`5\`, \`5\` and \`1\`.
+		Entries start at \`12\`, a stand-in for impossible. \`11\` takes 3 coins: \`5\`, \`5\` and \`1\`.
 	`,
 	code: {
 		animation: stack(
@@ -350,7 +340,7 @@ const coinChange = section("coin-change", {
 			line("ans", ["IO.println(dp[amount]);", slot.optional("out", output("3"))]),
 		),
 		flow: [
-			on("till").focus("coins"),
+			on("Coins").focus("coins"),
 			on("table").focus("dp"),
 			on("Amount").nth(2).focus("zero"),
 			on("every").focus("i", "c"),
@@ -364,17 +354,17 @@ const coinChange = section("coin-change", {
 
 const approach = section("dp-recipe", {
 	transcript: `
-		Every DP problem so far answered the same 4 questions. Ask them on new problems too.
+		Every DP problem so far answered 4 questions.
 
-		First, what does one entry mean? That's the **state**. Here, it's the fewest coins for amount \`i\`.
+		What does one entry mean? That's the **state**: the fewest coins for amount \`i\`.
 
-		Second, what's the smallest case you just know? Amount \`0\` needs no coins.
+		What's the smallest case? Amount \`0\` needs no coins.
 
-		Third, how does one entry come from earlier ones? That's the **rule**: try each coin, keep the minimum.
+		How does an entry come from earlier ones? That's the **rule**: try each coin, keep the minimum.
 
-		Last, pick an **order** where those earlier entries are always ready: small amounts first.
+		What **order** keeps earlier entries ready? Small amounts first.
 
-		Stuck on the state? Write the slow recursive version first. Its parameters are usually your state.
+		Stuck on the state? Write the slow recursive version. Its parameters are usually your state.
 	`,
 	code: {
 		animation: stack(

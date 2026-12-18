@@ -4,15 +4,12 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 
 const bruteForce = section("pair-brute-force", {
 	transcript: `
-		You have 12 dollars and a sorted list of prices.
-		Can you buy exactly 2 things that cost 12 dollars together?
+		You have 12 dollars and a sorted list of prices. Can 2 of them add up to exactly 12?
 
-		The obvious way is to try **every pair**. Take the first price and test it against each price after it.
-		Then move on to the second price, and so on. \`5 + 7\` works.
+		The obvious way tries **every pair**: the first price against each later one, then the second price, and so on. \`5 + 7\` works.
 
-		6 prices need \`15\` checks. Fine. 1,000 prices need about 500,000.
-		Every new price has to meet every old one, so the work grows much faster than the list.
-		That's what \`O(n²)\` means.
+		6 prices need \`15\` checks. 1,000 prices need about 500,000.
+		Every price meets every other, so the work grows much faster than the list. That's \`O(n²)\`.
 	`,
 	code: {
 		animation: stack(
@@ -36,7 +33,7 @@ const bruteForce = section("pair-brute-force", {
 			on("works").slots({ o1: "shown" }).focus("if", "hit").sound("pop"),
 			on("15").slots({ p: "shown", o2: "shown" }).focus("inc", "p"),
 			on("500,000").focus("fi", "fj").status("for (int i = 0; i < prices.length; i++)", "running").sound("alarm"),
-			on("meet").cursor("j = i + 1"),
+			on("meets").cursor("j = i + 1"),
 			on("O(n²)").focus.all(),
 		],
 	},
@@ -44,15 +41,12 @@ const bruteForce = section("pair-brute-force", {
 
 const twoPointers = section("two-pointers", {
 	transcript: `
-		There's a faster way, and it uses the fact that the list is sorted.
-		Put one finger on the cheapest price and one on the priciest. In code, these fingers are called **pointers**.
+		The list is sorted, so there's a faster way. Put one finger on the cheapest price and one on the priciest. These are **pointers**.
 
-		\`1 + 9\` is \`10\`. Too little, so the left finger moves to a pricier item.
-		\`11\` is still short, so move again. \`13\` is too much, so the right finger moves down.
-		Back to \`11\`, so left moves. Then \`12\`: \`5 + 7\`.
+		\`1 + 9\` is \`10\`, too little, so left moves up. \`11\`: still short, up again.
+		\`13\` is too much, so right moves down. \`11\` again, so left moves. Then \`12\`: \`5 + 7\`.
 
-		Each step rules out one price for good, so you walk the list at most once.
-		Double the list, and the work only doubles. That's \`O(n)\`.
+		Each step rules out one price, so the work grows only as fast as the list: \`O(n)\`.
 	`,
 	code: {
 		animation: stack(
@@ -93,22 +87,20 @@ const twoPointers = section("two-pointers", {
 			on("12").slots({ o4: "hidden", o5: "shown" }).focus("print", "hit").cursor("break"),
 			on("5 + 7").slots({ p: "shown", out: "shown" }).focus("p").sound("success"),
 			on("rules").focus("while").cursor("left < right"),
-			on("Double").focus.all(),
+			on("grows").focus.all(),
 		],
 	},
 })
 
 const readWrite = section("read-write-pointers", {
 	transcript: `
-		Your guest list is sorted, but some names got written down twice.
-		You want to remove the repeats without making a second list.
+		Your sorted guest list has some names written twice. Remove repeats without making a second list.
 
-		Use two pointers that move the same way. \`read\` looks at every name. \`write\` marks the spot where the next **keeper** goes.
+		Two pointers move the same way. \`read\` looks at every name. \`write\` marks where the next **keeper** goes.
 
-		Since the list is sorted, a repeat always matches the last keeper. Ann again? Skip her.
-		Bo is new, so he's copied to the \`write\` spot, and \`write\` steps forward.
+		In a sorted list, a repeat matches the last keeper. Ann again? Skip. Bo is new, so he's copied to \`write\`, and \`write\` steps forward.
 
-		At the end, \`write\` is \`4\`. The first 4 names are clean. The rest is leftover junk you simply ignore.
+		At the end, \`write\` is \`4\`: the first 4 names are clean.
 	`,
 	code: {
 		animation: stack(
@@ -146,13 +138,11 @@ const fixedWindow = section("fixed-window", {
 	transcript: `
 		Your step counter logged 6 days. Which 3 days in a row had the most steps?
 
-		You could add up every group of 3 from scratch. But neighbouring groups share most of their days.
-		So keep one running total, called a **window**, and slide it along.
-		The new day comes in on the right, and the oldest day drops off the left.
+		Neighbouring groups share most days, so don't re-add from scratch.
+		Keep one running total, a **window**, and slide it: the new day comes in, the oldest drops off.
 
-		The first window is \`8\`. Slide: \`+1\`, \`-2\`, giving \`7\`.
-		Then \`+3\`, \`-1\`, giving \`9\`. Then \`+2\`, \`-5\`, giving \`6\`.
-		However wide the window, each slide is just one add and one subtract. The best is \`9\`.
+		The first window is \`8\`. Slide: \`+1\`, \`-2\`, giving \`7\`. Then \`9\`, then \`6\`.
+		Each slide is one add and one subtract, however wide. The best is \`9\`.
 	`,
 	code: {
 		animation: stack(
@@ -193,16 +183,13 @@ const fixedWindow = section("fixed-window", {
 
 const variableWindow = section("variable-window", {
 	transcript: `
-		Now let the window stretch and shrink.
-		Find the longest piece of a word with no repeated letter.
+		Find the longest piece of a word with no repeated letter. This window can stretch and shrink.
 
-		The window grows one letter at a time on the right: \`a\`, then \`ab\`, then \`abc\`.
-		A **set** remembers which letters are inside.
+		It grows on the right: \`a\`, then \`ab\`, then \`abc\`. A **set** remembers the letters inside.
 
-		Then another \`a\` arrives. It's already in the set, so the rule breaks.
-		Shrink from the left until the old \`a\` is gone. Now the window is \`bca\`.
+		Another \`a\` arrives and breaks the rule. Shrink from the left until the old one is gone: \`bca\`.
 
-		Each letter enters once and leaves once, so it's still one walk through the word. The longest piece is \`3\`.
+		Each letter enters once and leaves once, so it's one walk. The longest is \`3\`.
 	`,
 	code: {
 		animation: stack(
@@ -226,8 +213,8 @@ const variableWindow = section("variable-window", {
 			slot.optional("p", line("p", ["IO.println(best);", slot.optional("out", output("3"))])),
 		),
 		flow: [
-			on("stretch").focus("for", "shrink"),
 			on("longest").nth(1).focus("s"),
+			on("stretch").focus("for", "shrink"),
 			on("grows").focus("for").cursor("right++"),
 			on("then").nth(1).slots({ o1: "shown" }).focus("add", "print"),
 			on("then").nth(2).slots({ o1: "hidden", o2: "shown" }),
@@ -236,7 +223,7 @@ const variableWindow = section("variable-window", {
 			on("arrives").slots({ o3: "hidden" }).focus("c", "while"),
 			on("breaks").squiggle("inside.contains(c)", { color: "red" }).sound("derp"),
 			on("Shrink").nth(2).focus("shrink").cursor("left++").sound("whoosh"),
-			on("Now").nth(2).slots({ o4: "shown" }).focus("add", "print"),
+			on("bca").slots({ o4: "shown" }).focus("add", "print"),
 			on("enters").focus("add").cursor("inside.add(c)"),
 			on("leaves").focus("shrink").cursor("inside.remove"),
 			on("longest").nth(2).slots({ p: "shown", out: "shown" }).focus("best", "p").sound("success"),
@@ -246,15 +233,12 @@ const variableWindow = section("variable-window", {
 
 const runningTotals = section("running-totals", {
 	transcript: `
-		A shop records its sales every day. Then the boss keeps asking questions.
-		How much did we sell from Wednesday to Friday? And from Monday to Thursday?
+		A shop records its daily sales, and the boss keeps asking: how much from Wednesday to Friday? Monday to Thursday?
 
-		Adding up the days for every question gets slow when the questions pile up.
-		So do the adding once, up front.
+		Re-adding for every question gets slow. Do the adding once, up front.
 
-		Make a new array where each slot holds the total so far.
-		It starts with \`0\`. Then \`3\`, and \`3 + 1\` gives \`4\`, then \`8\`, and so on, up to \`23\`.
-		These running totals are called a **prefix sum**.
+		Each slot of a new array holds the total so far: \`0\`, then \`3\`, then \`3 + 1\` gives \`4\`, up to \`23\`.
+		These running totals are a **prefix sum**.
 	`,
 	code: {
 		animation: stack(
@@ -283,15 +267,14 @@ const runningTotals = section("running-totals", {
 
 const prefixSums = section("prefix-sums", {
 	transcript: `
-		Now every question is a single **subtraction**.
-		Want days 2 to 4? Take the total up to the end of day 4, and subtract the total from before day 2.
+		Every question is now a single **subtraction**.
+		For days 2 to 4, take the total up to the end of day 4, and subtract the total from before day 2.
 
-		Here that's \`14 - 4\`, which is \`10\`.
-		Check it by hand: \`4 + 1 + 5\` is \`10\`.
+		That's \`14 - 4\`, which is \`10\`. Check by hand: \`4 + 1 + 5\` is \`10\`.
 
-		The \`0\` at the front earns its place. A question that starts at day 0 works the same way, no special case.
+		The \`0\` at the front means a range starting at day 0 needs no special case.
 
-		Building the totals takes one walk. After that, each answer is instant, however long the range.
+		One walk builds the totals. After that, every answer is instant.
 	`,
 	code: {
 		animation: stack(
@@ -315,8 +298,8 @@ const prefixSums = section("prefix-sums", {
 			on("10").nth(1).slots({ o1: "shown" }).sound("pop"),
 			on("hand").focus("a").bright("4, 1, 5"),
 			on("0").nth(1).focus("pre").cursor("// pre[0] = 0"),
-			on("starts").slots({ q0: "shown", o2: "shown" }).focus("q0").cursor("pre[0]", { nth: 2 }),
-			on("Building").focus("for", "build"),
+			on("starting").slots({ q0: "shown", o2: "shown" }).focus("q0").cursor("pre[0]", { nth: 2 }),
+			on("builds").focus("for", "build"),
 			on("instant").focus("q", "q0").sound("success"),
 		],
 	},
@@ -324,15 +307,13 @@ const prefixSums = section("prefix-sums", {
 
 const totalDifference = section("running-total-difference", {
 	transcript: `
-		A harder question. How many stretches of days add up to exactly \`3\`?
-		Some days lost money, so the numbers can be **negative**.
-		That breaks the sliding window, because a bigger window no longer means a bigger total.
+		How many stretches of days add up to exactly \`3\`?
+		Some days lost money, so numbers can be **negative**. That breaks the sliding window: a bigger window no longer means a bigger total.
 
 		Print the running totals: \`[1, 3, 4, 3, 5]\`.
-		Now look closely. The total is \`4\` after day 3, and it was \`1\` after day 1.
-		\`4 - 1\` is \`3\`, so the days in between add up to \`3\`.
+		After day 3 it's \`4\`, and after day 1 it was \`1\`. \`4 - 1\` is \`3\`, so the days between add up to \`3\`.
 
-		Any earlier total that's exactly \`3\` less than now means one match.
+		Any earlier total \`3\` below now is a match.
 	`,
 	code: {
 		animation: stack(
@@ -352,7 +333,7 @@ const totalDifference = section("running-total-difference", {
 			on("breaks").squiggle("-1", { color: "red" }).sound("derp"),
 			on("Print").focus("for", "add", "rec"),
 			on("totals").nth(1).slots({ p: "shown", o1: "shown" }).focus("p"),
-			on("closely").focus("p"),
+			on("After").focus("p"),
 			on("4 - 1").slots({ chk: "shown" }).focus("chk").cursor("gains[1] + gains[2]"),
 			on("between").slots({ o2: "shown" }).sound("success"),
 			on("earlier").focus("p"),
@@ -362,14 +343,12 @@ const totalDifference = section("running-total-difference", {
 
 const subarraySum = section("subarray-sum-k", {
 	transcript: `
-		So as you walk, ask one question: how many earlier totals were exactly \`3\` less than now?
-		A \`HashMap\` answers that instantly. Its keys are totals. Its values count how often each total showed up.
+		As you walk, ask: how many earlier totals were exactly \`3\` less than now?
+		A \`HashMap\` answers instantly. Its keys are totals, and its values count how often each appeared.
 
-		Start the map with \`0\`, seen once. That stands for before any days, so a stretch from the very first day still counts.
+		Start it with \`0\`, seen once. That stands for before any days, so a stretch from day 1 counts.
 
-		Each step looks up \`sum - k\`, where \`k\` is our \`3\`.
-		It adds that to the count, then records the current sum.
-		One walk through the array, and there are \`3\` matches.
+		Each step looks up \`sum - k\`, adds that to the count, and records the sum. One walk: \`3\` matches.
 	`,
 	code: {
 		animation: stack(
@@ -403,15 +382,13 @@ const subarraySum = section("subarray-sum-k", {
 
 const monotonicStack = section("monotonic-stack", {
 	transcript: `
-		Weather time. For each day, what's the next warmer temperature?
-		Checking every later day for every day is the slow pair loop again.
+		For each day, when is the next warmer temperature? Checking every later day is the slow pair loop again.
 
-		Instead, keep a pile of days still waiting for an answer, like a stack of plates.
-		\`20\` waits. \`18\` waits on top. Then \`19\` arrives, warmer than \`18\`,
-		so \`18\` gets its answer and leaves the pile.
-		Then \`25\` shows up and answers \`19\` and \`20\` in one go.
+		Instead, keep a pile of days waiting for an answer.
+		\`20\` waits. \`18\` waits on top. \`19\` is warmer, so \`18\` gets its answer and leaves.
+		Then \`25\` answers \`19\` and \`20\` at once.
 
-		The pile always gets colder toward the top. That's why it's called a **monotonic stack**: it only goes one direction.
+		The pile gets colder toward the top, always in one direction. That's a **monotonic stack**.
 	`,
 	code: {
 		animation: stack(
@@ -432,7 +409,7 @@ const monotonicStack = section("monotonic-stack", {
 			line("close", "}"),
 		),
 		flow: [
-			on("Weather").focus("a"),
+			on("temperature").focus("a"),
 			on("slow").focus("for"),
 			on("waiting").focus("pile").cursor("ArrayDeque"),
 			on("20").nth(1).focus("push").cursor("pile.push(i)"),
@@ -440,7 +417,7 @@ const monotonicStack = section("monotonic-stack", {
 			on("19").nth(1).focus("now", "while").cursor("temps[pile.peek()] < now"),
 			on("answer").nth(2).slots({ o1: "shown" }).focus("pop", "print").sound("pop"),
 			on("leaves").focus("pop").cursor("pile.pop()"),
-			on("shows").focus("now", "while").cursor("now", { nth: 2 }),
+			on("25").focus("now", "while").cursor("now", { nth: 2 }),
 			on("answers").slots({ o1: "hidden", o2: "shown", o3: "shown" }).focus("print").sound("whoosh"),
 			on("colder").focus("while").cursor("< now"),
 			on("monotonic").focus("pile").cursor("pile", { nth: 1 }).sound("success"),

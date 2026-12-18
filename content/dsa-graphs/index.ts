@@ -4,15 +4,13 @@ import { chapter, empty, group, line, on, output, section, slot, stack } from "@
 
 const representation = section("graph-representation", {
 	transcript: `
-		Say you're building a tiny friends app. There are 4 people, numbered \`0\` to \`3\`, and a list of friendships, one pair each.
+		A friends app has 4 people, \`0\` to \`3\`, and a list of friendships. People are **nodes**, links are **edges**, and together they make a **graph**.
 
-		The people are called **nodes**, and the links between them are **edges**. Together they make a **graph**.
+		Finding the friends of \`0\` means checking every single pair, which gets slower as the list grows.
 
-		Who are the friends of person \`0\`? With only pairs, you'd check every single pair. That gets slower as the list grows.
+		Instead, give each person their own list: an **adjacency list**. Friendship goes both ways, so add each pair twice.
 
-		So give each person their own list of friends, called an **adjacency list**. Friendship goes both ways, so each pair gets added twice.
-
-		Print it, and the friends of person \`0\` come straight back: \`[1, 2]\`.
+		Print it, and the friends of \`0\` come straight back: \`[1, 2]\`.
 	`,
 	code: {
 		animation: stack(
@@ -48,15 +46,13 @@ const representation = section("graph-representation", {
 const bfs = section("bfs-shortest-path", {
 	since: { version: 10, feature: "var", note: "List.of: Java 9. var: Java 10" },
 	transcript: `
-		Now you live in town \`0\`, and roads join the towns. What's the fewest stops to reach every other town?
+		You live in town \`0\`. What's the fewest stops to reach each town?
 
-		Explore like a ripple in a pond: first the towns 1 stop away, then 2, then 3.
+		Explore like a ripple: towns 1 stop away, then 2, then 3. A **queue** gives that order: towns join at the back and leave from the front.
 
-		A **queue** gives you that order for free. Towns join at the back and leave from the front, so nearer towns always come out first.
+		\`-1\` means not reached. Each newly reached town gets the distance of the town you came from, plus 1.
 
-		\`-1\` means not reached yet. Each newly reached town gets the distance of the town you came from, plus 1.
-
-		This is **breadth first search**: wide before deep. Town \`4\` is 3 stops away.
+		This is **breadth first search**. Town \`4\` is 3 stops away.
 	`,
 	code: {
 		animation: stack(
@@ -90,13 +86,11 @@ const bfs = section("bfs-shortest-path", {
 const markEarly = section("bfs-mark-early", {
 	since: { version: 10, feature: "var" },
 	transcript: `
-		Here's a sneaky bug to avoid. Watch the order towns leave the queue: \`0 1 2 3 4\`. Each town comes out once.
+		A sneaky bug. Watch the order towns leave the queue: \`0 1 2 3 4\`. Each comes out once, because a town is marked seen when it joins.
 
-		That works because a town is marked as seen the moment it joins the queue.
+		Move the marking to when a town leaves. Town \`3\` is next to both \`1\` and \`2\`, and each adds it before anyone marks it. \`3\` comes out twice.
 
-		Now move the marking to when a town leaves instead. Town \`3\` is next to both \`1\` and \`2\`. Each of them adds it before anyone marks it, so \`3\` sneaks in twice.
-
-		Here that's one wasted trip. On a big grid, it snowballs into thousands. So mark a town when you add it.
+		On a big grid, that snowballs into thousands of wasted trips. Mark a town when you add it.
 	`,
 	code: {
 		animation: stack(
@@ -134,15 +128,13 @@ const markEarly = section("bfs-mark-early", {
 
 const gridGraphs = section("grid-graphs", {
 	transcript: `
-		Lots of puzzles are grids: mazes, maps, game boards. A grid is a graph in disguise. Each cell's **neighbors** are the cells right next to it: up, down, left and right.
+		Mazes and game boards are grids: graphs in disguise. A cell's **neighbors** are up, down, left and right.
 
-		Two little arrays make that easy. The same position in both is one move, so a single loop tries all 4 directions.
+		Two little arrays hold those moves. The same position in both is one move, so one loop tries all 4.
 
 		From the middle, you get \`b h d f\`.
 
-		Now start in the top left corner. The first move goes up, off the board, and Java throws.
-
-		So check you're still on the board first. Now the corner gets just \`d b\`.
+		From the top left corner, the first move goes off the board, and Java throws. Check the bounds first, and the corner gets just \`d b\`.
 	`,
 	code: {
 		animation: stack(
@@ -168,7 +160,7 @@ const gridGraphs = section("grid-graphs", {
 			line("forEnd", "}"),
 		),
 		flow: [
-			on("puzzles").focus("g"),
+			on("Mazes").focus("g"),
 			on("neighbors").focus("g", "dr", "dc"),
 			on("arrays").focus("dr", "dc"),
 			on("position").bright("-1, 1, 0, 0").bright("0, 0, -1, 1"),
@@ -186,13 +178,13 @@ const gridGraphs = section("grid-graphs", {
 
 const dfs = section("dfs-islands", {
 	transcript: `
-		Here's a map seen from above. \`1\` is land and \`0\` is water. How many islands are there?
+		A map seen from above: \`1\` is land and \`0\` is water. How many islands are there?
 
-		Walk over every cell. When you step on land, that's a new island, so add 1 to \`count\`.
+		Walk over every cell. Stepping on land means a new island, so add 1 to \`count\`.
 
-		But an island has many cells, and you don't want to count it again at its next cell. So right away, **sink** the whole island, turning all its land into water. Now each island gets counted exactly once.
+		An island has many cells, though, and you don't want to count it again. So right away, **sink** it: turn all its land into water. Each island is counted exactly once.
 
-		The answer is \`3\`. How \`sink\` works comes next.
+		The answer is \`3\`.
 	`,
 	code: {
 		animation: stack(
@@ -222,15 +214,13 @@ const dfs = section("dfs-islands", {
 
 const sink = section("dfs-sink", {
 	transcript: `
-		So how does \`sink\` work? It's short.
+		How does \`sink\` work? Off the map, or on water? Stop. Otherwise, turn this cell into water.
 
-		If you're off the map, or already on water, stop. Otherwise, turn this cell into water.
-
-		Then call \`sink\` on all 4 neighbors. Each of those does the same thing, so the island disappears cell by cell.
+		Then call \`sink\` on all 4 neighbors. Each does the same, so the island disappears cell by cell.
 
 		Sink the top left island, and row \`0\` becomes \`00001\`.
 
-		This style is called **depth first search**. It charges down one path as far as it can, then backs up and tries the next. Recursion does the backing up for you.
+		This is **depth first search**: go down one path as far as possible, then back up and try the next. Recursion does the backing up.
 	`,
 	code: {
 		animation: stack(
@@ -254,7 +244,7 @@ const sink = section("dfs-sink", {
 			on("top").slots({ call: "shown", print: "shown" }).focus("call", "print"),
 			on("becomes").slots({ out: "shown" }).sound("success"),
 			on("depth").focus("sig", "oob1", "oob2", "mark", "rec", "rec2", "end"),
-			on("backs").nth(1).focus("rec2"),
+			on("back").nth(1).focus("rec2"),
 		],
 	},
 })
@@ -262,13 +252,13 @@ const sink = section("dfs-sink", {
 const trees = section("binary-trees", {
 	since: { version: 16, note: "Records" },
 	transcript: `
-		Some data branches out, like a family tree, or folders inside folders. That shape is called a **tree**.
+		Family trees and folders branch out. That shape is a **tree**.
 
-		In a **binary tree**, each node has at most 2 children: a left one and a right one. A small record says exactly that. A missing child is just \`null\`.
+		In a **binary tree**, each node has at most 2 children, left and right. A small record says exactly that, with \`null\` for a missing child.
 
-		Build one. \`8\` sits at the top, and the top node is called the **root**. Its left child is \`3\`. Its right child is \`10\`, which has \`9\` and \`12\` below it.
+		Build one. The top node, \`8\`, is the **root**. Its left child is \`3\`. Its right child is \`10\`, with \`9\` and \`12\` below.
 
-		Follow the links. Going left from the root gives \`3\`. Right, then left, gives \`9\`.
+		Going left from the root gives \`3\`. Right, then left, gives \`9\`.
 	`,
 	code: {
 		animation: stack(
@@ -287,7 +277,7 @@ const trees = section("binary-trees", {
 			slot.optional("p2", line("p2", ["IO.println(root.right().left().val());", slot.optional("o2", output("9"))])),
 		),
 		flow: [
-			on("branches").focus.all(),
+			on("branch").focus.all(),
 			on("binary").focus("rec"),
 			on("record").cursor("Node left, Node right"),
 			on("null").nth(1).focus("leaf").cursor("null, null"),
@@ -295,7 +285,7 @@ const trees = section("binary-trees", {
 			on("root").nth(1).cursor("new Node(8"),
 			on("3").nth(1).bright("new Node(3)"),
 			on("10").bright("new Node(10"),
-			on("Follow").slots({ p1: "shown" }).focus("p1"),
+			on("Going").slots({ p1: "shown" }).focus("p1"),
 			on("3").nth(2).slots({ o1: "shown" }).sound("pop"),
 			on("9").nth(2).slots({ p2: "shown", o2: "shown" }).focus("p2").sound("success"),
 		],
@@ -304,15 +294,15 @@ const trees = section("binary-trees", {
 
 const height = section("tree-height", {
 	transcript: `
-		How tall is this tree? Count the floors, from the root down to the deepest node.
+		How tall is this tree? Count the floors from the root down to the deepest node.
 
-		The trick with trees is to trust the recursion. An empty tree has height \`0\`. That's the **base case**.
+		Trust the recursion. An empty tree has height \`0\`: the **base case**.
 
-		For a real node, ask both children for their heights, take the taller one, and add 1 for yourself.
+		A real node asks both children for their heights, takes the taller, and adds 1 for itself.
 
-		A lone node says \`1\`. Node \`10\` has a floor of children below it, so it says \`2\`. The root says \`3\`.
+		A lone node says \`1\`. Node \`10\` says \`2\`. The root says \`3\`.
 
-		Most tree problems look like this: ask the children, then combine.
+		Most tree problems work this way: ask the children, then combine.
 	`,
 	code: {
 		animation: stack(
@@ -332,7 +322,7 @@ const height = section("tree-height", {
 			on("empty").focus("base").cursor("return 0"),
 			on("children").nth(1).focus("left", "right"),
 			on("taller").focus("ret").cursor("Math.max"),
-			on("yourself").bright("1 +"),
+			on("itself").bright("1 +"),
 			on("lone").slots({ p1: "shown", o1: "shown" }).focus("p1"),
 			on("2").slots({ p2: "shown", o2: "shown" }).focus("p2"),
 			on("root").nth(2).slots({ p3: "shown", o3: "shown" }).focus("p3").sound("success"),
@@ -345,13 +335,13 @@ const visit = line("visit", "    order.add(n.val());")
 
 const traversals = section("tree-traversals", {
 	transcript: `
-		Say you want every value in the tree, in a list. You visit each node once, but when? Before its children, between them, or after?
+		You want every value in a list. Each node is visited once, but when: before its children, between them, or after?
 
-		Visit first, and you get \`[8, 3, 10, 9, 12]\`. That's called **preorder**.
+		Visit first, and you get \`[8, 3, 10, 9, 12]\`. That's **preorder**.
 
-		Slide the visit between the two calls. Now it's **inorder**: \`[3, 8, 9, 10, 12]\`. Sorted! That's because this tree keeps smaller numbers on the left.
+		Slide the visit between the two calls for **inorder**: \`[3, 8, 9, 10, 12]\`. Sorted, because this tree keeps smaller numbers on the left.
 
-		Slide it to the end for **postorder**. Children report before their parent, just like \`height\` did.
+		Slide it to the end for **postorder**. Children report before their parent, just like \`height\`.
 	`,
 	code: {
 		animation: stack(
@@ -394,13 +384,13 @@ const traversals = section("tree-traversals", {
 const levelOrder = section("level-order", {
 	since: { version: 16, feature: "Records", note: "Records: Java 16. var: Java 10" },
 	transcript: `
-		Now print the tree one floor at a time, like reading a building from the top down.
+		Print the tree one floor at a time, top down.
 
-		Use a queue again, just like the towns. Start with the root inside.
+		Use a queue again, starting with the root.
 
-		The trick is one line: before each pass, read the queue's **size**. Right then, the queue holds exactly one floor. Take out that many nodes, and add their children for the next pass.
+		The trick is one line: before each pass, read the queue's **size**. Right then, it holds exactly one floor. Take out that many nodes, and add their children for the next pass.
 
-		First it prints \`[8]\`. Then \`[3, 10]\`. Then \`[9, 12]\`. This is called **level order**, and it's breadth first search on a tree.
+		It prints \`[8]\`. Then \`[3, 10]\`. Then \`[9, 12]\`. This is **level order**: breadth first search on a tree.
 	`,
 	code: {
 		animation: stack(
@@ -441,11 +431,11 @@ const levelOrder = section("level-order", {
 const topo = section("topological-sort", {
 	since: { version: 10, feature: "var" },
 	transcript: `
-		Getting dressed has rules. Underwear before pants. Pants and socks before shoes. So what order works?
+		Getting dressed has rules. Underwear before pants. Pants and socks before shoes. What order works?
 
-		First, **count** how many jobs each one is still waiting on. Shoes wait on 2 things. Underwear and socks wait on nothing, so they can start right away.
+		**Count** what each job still waits on. Shoes wait on 2 things. Underwear and socks wait on nothing.
 
-		Put those free jobs in a queue. Each time you finish one, the jobs after it have one less thing to wait for. Any job that reaches \`0\` joins the queue.
+		Put those free jobs in a queue. Finishing a job gives the jobs after it one less thing to wait for. Any job that hits \`0\` joins the queue.
 
 		The result is a **topological sort**: \`[underwear, socks, pants, shoes]\`. Fashion, solved.
 	`,
@@ -492,13 +482,13 @@ const topo = section("topological-sort", {
 const dijkstra = section("dijkstra", {
 	since: { version: 10, feature: "var" },
 	transcript: `
-		Now the roads have lengths, and you want the shortest drive from town \`0\`. Counting stops isn't enough, since one long road can lose to two short ones.
+		Now roads have lengths, and you want the shortest drive from town \`0\`. One long road can lose to two short ones.
 
-		The idea: always finish the closest town you haven't finished yet. A \`PriorityQueue\` always hands you its smallest entry, so it fits perfectly.
+		Always finish the closest unfinished town. A \`PriorityQueue\` always hands you its smallest entry.
 
-		When you find a shorter way to a town, add a **fresh entry**. The old one still comes out later, so skip it.
+		Found a shorter way to a town? Add a **fresh entry**, and skip the old one when it comes out.
 
-		Town \`1\` first gets \`4\`, then \`3\` by going through town \`2\`. This is **Dijkstra's algorithm**.
+		Town \`1\` first gets \`4\`, then \`3\` through town \`2\`. This is **Dijkstra's algorithm**.
 	`,
 	code: {
 		animation: stack(
@@ -542,15 +532,13 @@ const dijkstra = section("dijkstra", {
 
 const unionFind = section("union-find", {
 	transcript: `
-		Picture circles of friends. A friend of a friend ends up in the same group. Are person \`0\` and person \`2\` in the same group?
+		Picture circles of friends: a friend of a friend is in your group. Are \`0\` and \`2\` together?
 
-		Give every group a **boss**. At first, everyone is their own boss. \`find\` climbs from person to boss until it reaches the top.
+		Each group has a **boss**, and everyone starts as their own. \`find\` climbs up to the top boss.
 
-		\`union\` merges two groups by putting one top boss under the other. If they already share a top boss, there's nothing to merge, so it returns \`false\`.
+		\`union\` puts one top boss under the other. If they already share one, it returns \`false\`.
 
-		Join \`0\` and \`1\`, then \`1\` and \`2\`. Now \`0\` and \`2\` share a boss: \`true\`. But \`0\` and \`3\` don't.
-
-		This is called **union find**.
+		Join \`0\` and \`1\`, then \`1\` and \`2\`. Now \`0\` and \`2\` share a boss: \`true\`. \`0\` and \`3\` don't. That's **union find**.
 	`,
 	code: {
 		animation: stack(
@@ -579,7 +567,7 @@ const unionFind = section("union-find", {
 			on("circles").focus("boss"),
 			on("own").cursor("own boss"),
 			on("climbs").focus("find", "climb", "top"),
-			on("merges").focus("union", "roots", "hang").cursor("boss[ra] = rb"),
+			on("puts").focus("union", "roots", "hang").cursor("boss[ra] = rb"),
 			on("share").nth(1).focus("same").cursor("return false"),
 			on("Join").slots({ phase: "use" }).focus("joins").sound("whoosh"),
 			on("true").slots({ o1: "shown" }).focus("p1"),

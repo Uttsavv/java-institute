@@ -4,15 +4,12 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 
 const guessing = section("guessing-game", {
 	transcript: `
-		I'm thinking of a number from 1 to 100. What do you guess first?
+		I'm thinking of a number from 1 to 100. Your best first guess is the middle: \`50\`. Too high, so everything above 50 is out. Half gone in one guess.
 
-		The smart guess is the middle: \`50\`. Too high, so every number above 50 is out. Half the numbers, gone in one guess.
+		The middle of what's left is \`25\`. Too low. Next is \`37\`. Got it, in 3 guesses.
 
-		Now guess the middle of what's left: \`25\`. Too low. The next middle is \`37\`. Got it, in 3 guesses.
-
-		Each guess cuts what's left in half, so even 1,000,000 numbers take about 20 guesses. Double the numbers, and you need just one more guess.
-
-		That growth is \`O(log n)\`. The trick itself is called **binary search**.
+		Each guess halves what's left, so 1,000,000 numbers take about 20 guesses.
+		That growth is \`O(log n)\`, and the trick is **binary search**.
 	`,
 	code: {
 		animation: stack(
@@ -41,8 +38,8 @@ const guessing = section("guessing-game", {
 			on("low").focus("lo").cursor("lo = mid + 1").sound("pop"),
 			on("37").slots({ o2: "hidden", o3: "shown" }).focus("print", "hit").cursor("break"),
 			on("Got").sound("success"),
-			on("even").focus("mid"),
-			on("Double").focus.all(),
+			on("halves").focus("mid"),
+			on("growth").focus.all(),
 			on("binary").focus("mid", "lo", "hi"),
 		],
 	},
@@ -52,13 +49,10 @@ const classic = section("classic-binary-search", {
 	transcript: `
 		The same trick finds a value in a sorted array. \`lo\` and \`hi\` mark the part that could still hold it.
 
-		Find \`16\`. The middle is \`12\`, too small, so \`lo\` jumps past it. The next middle is \`23\`, too big, so \`hi\` drops below it.
+		Find \`16\`. The middle is \`12\`, too small, so \`lo\` jumps past it. Next is \`23\`, too big, so \`hi\` drops below it. Then \`16\`: found, at index \`4\`.
 
-		Now the middle is \`16\`. Found, at index \`4\`.
-
-		If \`lo\` and \`hi\` cross, the value isn't there, and you get \`-1\`.
-
-		This only works on **sorted** data. Otherwise, "too small" tells you nothing about which half to throw away.
+		If \`lo\` and \`hi\` cross, it isn't there: \`-1\`.
+		This needs **sorted** data, or "too small" tells you nothing.
 	`,
 	code: {
 		animation: stack(
@@ -94,26 +88,24 @@ const classic = section("classic-binary-search", {
 			on("big").focus("hi").cursor("else"),
 			on("drops").cursor("hi = mid - 1").sound("pop"),
 			on("16").nth(2).focus("hit").cursor("a[mid] == target"),
-			on("Found").slots({ o1: "shown" }).focus("hit", "p1").cursor("return mid").sound("success"),
+			on("found").slots({ o1: "shown" }).focus("hit", "p1").cursor("return mid").sound("success"),
 			on("cross").focus("while").cursor("lo <= hi"),
 			on("-1").slots({ t: "missing", o1: "hidden", o2: "shown" }).focus("none", "p1").cursor("return -1"),
 			on("sorted").nth(2).focus("decl").bright("// sorted"),
-			on("throw").focus("lo", "hi"),
+			on("nothing").focus("lo", "hi"),
 		],
 	},
 })
 
 const lowerBound = section("lower-bound", {
 	transcript: `
-		Sometimes you want to know where a value would go. Say you're adding a score of \`4\` to this sorted list. Where does it slot in, so the list stays sorted?
+		Where would a new score of \`4\` go, so this sorted list stays sorted?
+		At the first spot holding something at least \`4\`. That spot is the **lower bound**.
 
-		It goes at the first spot holding something at least as big as \`4\`. That spot is called the **lower bound**.
+		The loop changes twice. When \`mid\` is big enough, it might be the answer, so keep it: \`hi = mid\`, not \`mid - 1\`.
+		\`hi\` also starts one past the end.
 
-		The loop changes a little. When \`mid\` is big enough, it might be the answer, so keep it: \`hi = mid\`, not \`mid - 1\`.
-
-		And \`hi\` starts one past the end, in case the spot is after everything.
-
-		\`4\` goes in at index \`4\`. \`10\` goes at index \`6\`, the very end.
+		\`4\` goes in at index \`4\`. \`10\` goes at \`6\`, the very end.
 	`,
 	code: {
 		animation: stack(
@@ -146,11 +138,11 @@ const lowerBound = section("lower-bound", {
 
 const countWithBounds = section("pick-your-search", {
 	transcript: `
-		How many people scored exactly \`3\`? The list is sorted, so all the 3s sit together. You only need to know where they start and where they stop.
+		How many people scored exactly \`3\`? The list is sorted, so the 3s sit together. You only need where they start and where they stop.
 
-		They start at the lower bound of \`3\`: index \`2\`. They stop just before the lower bound of \`4\`, which is index \`5\`.
+		They start at the lower bound of \`3\`: index \`2\`. They stop just before the lower bound of \`4\`: index \`5\`.
 
-		Subtract: \`5 - 2\` is \`3\`, so 3 people scored 3. That's two quick searches, with no counting one by one.
+		\`5 - 2\` is \`3\`, so 3 people scored 3. Two quick searches, no counting one by one.
 	`,
 	code: {
 		animation: stack(
@@ -168,7 +160,7 @@ const countWithBounds = section("pick-your-search", {
 			on("2").slots({ p1: "shown", o1: "shown" }).focus("p1"),
 			on("stop").nth(2).focus("stop").cursor("lowerBound(scores, 4)"),
 			on("5").slots({ p2: "shown", o2: "shown" }).focus("p2"),
-			on("Subtract").slots({ p3: "shown" }).focus("p3").cursor("stop - start"),
+			on("5 - 2").slots({ p3: "shown" }).focus("p3").cursor("stop - start"),
 			on("people").nth(2).slots({ o3: "shown" }).sound("success"),
 			on("counting").focus.all(),
 		],
@@ -178,13 +170,12 @@ const countWithBounds = section("pick-your-search", {
 const canFinish = section("can-finish-check", {
 	since: { version: 18, feature: "Math.ceilDiv" },
 	transcript: `
-		Binary search can even find answers that aren't stored anywhere. Here's a puzzle.
+		Binary search can even find answers that aren't stored anywhere.
 
-		A monkey has 8 hours to eat 4 piles of bananas. Each hour it picks one pile and eats up to its speed. What's the slowest speed that still finishes in time?
+		A monkey has 8 hours to eat 4 piles of bananas. Each hour it eats up to its speed from one pile. What's the slowest speed that works?
 
-		First, write a **check**. At speed \`4\`, a pile of \`7\` takes 2 hours, because leftovers still cost a whole hour.
-
-		Add up every pile: \`8\` hours. Just in time. At speed \`3\`, it needs \`10\`. Too slow, and the monkey goes hungry.
+		First, write a **check**. At speed \`4\`, a pile of \`7\` takes 2 hours, because leftovers cost a whole hour.
+		Add every pile: \`8\` hours, just in time. At speed \`3\`, it's \`10\`. Hungry monkey.
 	`,
 	code: {
 		animation: stack(
@@ -215,14 +206,11 @@ const canFinish = section("can-finish-check", {
 
 const onTheAnswer = section("search-the-answer", {
 	transcript: `
-		Here's the key. If a speed works, every faster speed works too. So the speeds go: too slow, too slow, then works, works, works.
+		If a speed works, every faster speed works too: too slow, too slow, works, works, works.
+		You want the first that works. That's a **lower bound** search over speeds.
 
-		You want the first one that works, and that's a **lower bound** search over the speeds.
-
-		Speeds run from \`1\` up to \`11\`, the biggest pile. Going faster than that never helps.
-
-		Try \`6\`. It works, so \`hi\` drops to \`6\`. \`3\` is too slow, so \`lo\` jumps to \`4\`.
-
+		Speeds run from \`1\` to \`11\`, the biggest pile.
+		Try \`6\`: works, so \`hi\` drops to \`6\`. \`3\` is too slow, so \`lo\` jumps to \`4\`.
 		\`5\` works. \`4\` works. \`lo\` meets \`hi\`, and the answer is \`4\`.
 	`,
 	code: {
@@ -247,11 +235,11 @@ const onTheAnswer = section("search-the-answer", {
 			slot.optional("p", line("p", ["IO.println(minSpeed(piles, 8));", slot.optional("out", output("4"))])),
 		),
 		flow: [
-			on("key").focus("yes").cursor("hoursNeeded(piles, mid) <= hours"),
+			on("speed").nth(1).focus("yes").cursor("hoursNeeded(piles, mid) <= hours"),
 			on("faster").nth(1).cursor("hi = mid"),
 			on("first").focus("while", "yes", "no"),
 			on("lower").cursor("lo < hi"),
-			on("Speeds").nth(3).focus("init", "max").cursor("lo = 1"),
+			on("Speeds").nth(2).focus("init", "max").cursor("lo = 1"),
 			on("biggest").cursor("Math.max(hi, p)"),
 			on("6").nth(1).slots({ p: "shown", o1: "shown" }).focus("mid", "print"),
 			on("works").nth(7).focus("yes").cursor("hi = mid").sound("pop"),
@@ -266,13 +254,12 @@ const onTheAnswer = section("search-the-answer", {
 
 const hashLookups = section("hash-lookups", {
 	transcript: `
-		Back to finding two prices that hit your budget. This time the list isn't sorted, so the two pointer trick is off. The slow way checks every pair again.
+		Back to two prices that hit a budget. This time the list isn't sorted, and the slow way checks every pair.
 
-		Here's the better way. Walk the list once, and keep a **HashMap** of the prices you've passed, each with its position. For each new price, ask the map: have I already seen my partner?
+		The better way walks once, with a **HashMap** of the prices you've passed and their positions. Each new price asks: have I seen my partner?
 
-		The budget is \`9\`. \`3\` looks for \`6\`: not yet. \`8\` looks for \`1\`. \`4\` looks for \`5\`.
-
-		Then \`5\` looks for \`4\`, and the map says \`4\` was at index \`2\`. Done, in one walk.
+		With a budget of \`9\`, \`3\` looks for \`6\`: not yet. \`8\` looks for \`1\`. \`4\` looks for \`5\`.
+		Then \`5\` finds \`4\` at index \`2\`. One walk.
 	`,
 	code: {
 		animation: stack(
@@ -312,18 +299,19 @@ const hashLookups = section("hash-lookups", {
 			on("8").cursor("indexOf.put(prices[i], i)"),
 			on("Then").nth(1).focus("get").cursor("budget - prices[i]"),
 			on("index").focus("hit").cursor("j != null"),
-			on("Done").slots({ p: "shown", out: "shown" }).focus("hit", "p").sound("success"),
+			on("walk").nth(2).slots({ p: "shown", out: "shown" }).focus("hit", "p").sound("success"),
 		],
 	},
 })
 
 const seenSet = section("seen-set", {
 	transcript: `
-		You're checking tickets at a door, and you want to catch anyone using the same ticket twice. All you need is a yes or no: have I seen this one before?
+		You're checking tickets at a door. Did anyone use the same ticket twice? You only need yes or no: have I seen this one before?
 
-		A **HashSet** does this, with a handy trick. \`add\` returns \`true\` when the value is new, and \`false\` when it was already there. \`7\` goes in: \`true\`. \`7\` again: \`false\`.
+		A **HashSet** has a handy trick. \`add\` returns \`true\` when the value is new, and \`false\` when it was already there.
+		\`7\`: \`true\`. \`7\` again: \`false\`.
 
-		So one call both checks and remembers. Loop over the tickets, and every \`false\` is a repeat. Here the repeats are \`[1, 4]\`. Busted.
+		One call checks and remembers. Every \`false\` is a repeat: \`[1, 4]\`. Busted.
 	`,
 	code: {
 		animation: stack(
@@ -345,7 +333,7 @@ const seenSet = section("seen-set", {
 			on("false").nth(2).slots({ o2: "shown" }).focus("a2").sound("pop"),
 			on("remembers").focus("add").cursor("!seen.add(t)"),
 			on("repeat").nth(1).bright("repeats.add(t)"),
-			on("Here").slots({ p: "shown", out: "shown" }).focus("for", "add", "p"),
+			on("[1, 4]").slots({ p: "shown", out: "shown" }).focus("for", "add", "p"),
 			on("Busted").sound("success"),
 		],
 	},
@@ -353,13 +341,12 @@ const seenSet = section("seen-set", {
 
 const priorityQueue = section("priority-queue", {
 	transcript: `
-		At a hospital, patients aren't seen in the order they arrive. The most urgent goes first. Java has a queue for that: the **PriorityQueue**.
+		At a hospital, the most urgent patient goes first, not whoever arrived first. Java's **PriorityQueue** works like that.
 
-		Call \`offer\` with \`5\`, then \`1\`, then \`9\`. \`poll\` takes out the smallest first: \`1\`. \`poll\` again: \`5\`. Out of the box, smaller means more urgent.
+		Call \`offer\` with \`5\`, \`1\` and \`9\`. \`poll\` takes out the smallest: \`1\`. \`poll\` again: \`5\`. By default, smaller means more urgent.
+		\`peek\` looks without removing: \`9\`.
 
-		\`peek\` just looks at the front without taking it: \`9\`.
-
-		Inside, it keeps things in a shape called a **heap**. You don't need the details, only this: the smallest is always ready at the front, and adding or removing stays quick, even with millions inside.
+		Inside is a **heap**. All you need to know: the smallest is always ready at the front, and adding or removing stays fast, even with millions.
 	`,
 	code: {
 		animation: stack(
@@ -391,13 +378,12 @@ const priorityQueue = section("priority-queue", {
 
 const topK = section("top-k", {
 	transcript: `
-		Now find the 3 highest scores in a long list. You could sort everything, but you only care about 3.
+		Find the 3 highest scores in a long list. You could sort everything, but you only care about 3.
 
-		Keep a PriorityQueue that never holds more than 3. Call \`offer\` for each score. When a fourth one sneaks in, \`poll\` throws out the smallest. Weak scores get kicked out as soon as better ones show up.
+		Keep a PriorityQueue that holds at most 3. Call \`offer\` for each score. When a fourth sneaks in, \`poll\` kicks out the smallest.
 
-		At the end, the queue holds \`9\`, \`8\` and \`7\`. \`peek\` shows \`7\`, the third highest.
-
-		The queue doesn't print in order, so copy it into a list and sort that, biggest first.
+		It ends with \`9\`, \`8\` and \`7\`, and \`peek\` shows \`7\`.
+		The queue doesn't print in order, so copy it to a list and sort that, biggest first.
 	`,
 	code: {
 		animation: stack(
@@ -416,12 +402,11 @@ const topK = section("top-k", {
 		flow: [
 			on("highest").nth(1).focus("nums", "k"),
 			on("sort").nth(1).focus("nums"),
-			on("never").focus("heap", "poll").cursor("best.size() > k"),
+			on("most").focus("heap", "poll").cursor("best.size() > k"),
 			on("offer").focus("for", "offer").cursor("best.offer(s)"),
 			on("fourth").focus("poll").cursor("best.size() > k"),
 			on("poll").cursor("best.poll()").sound("pop"),
-			on("kicked").focus("for", "offer", "poll"),
-			on("holds").nth(2).focus("heap"),
+			on("ends").focus("heap"),
 			on("peek").slots({ peek: "shown", o1: "shown" }).focus("peek").sound("success"),
 			on("copy").slots({ top: "shown" }).focus("top"),
 			on("biggest")

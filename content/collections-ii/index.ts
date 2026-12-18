@@ -2,102 +2,151 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 
 // Not in the book: added for DSA practice. Lesson text and examples are original.
 
-const family = section("interface-family", {
+const whyCollections = section("why-collections", {
 	transcript: `
-		Every collection has to answer one question: how do you find an item again? Java gives two answers.
+		An array has a **fixed size**. \`new int[3]\` gives exactly 3 slots, numbered \`0\` to \`2\`.
 
-		A **linear container** keeps items in a line, in the order you added them.
-		Roll a die 3 times, add each roll to an ArrayList, and it prints \`[3, 1, 3]\`.
+		Write to \`a[3]\` and Java crashes with \`ArrayIndexOutOfBoundsException\`. That slot doesn't exist.
 
-		In a line, you find things by **position**. \`get(0)\` is the first roll, \`3\`, and \`get(1)\` is the second, \`1\`.
-		Both rolls of \`3\` stay, because each one has its own spot. Stacks and queues are linear too.
-
-		A **lookup container** finds an item by what it is, not where it is. Sets and maps work this way.
-		Add the same rolls to a HashSet, and it prints \`[1, 3]\`. The second \`3\` is ignored, since a \`3\` is already there.
-
-		So you don't ask "what's at position 1?" You ask "is \`3\` in here?", and \`contains(3)\` says \`true\`.
+		A **collection** grows as you add. Put 4 numbers in an ArrayList, and \`size()\` says \`4\`.
+		You never said how big it should be. It just made room.
 	`,
 	code: {
 		animation: stack(
-			line("ldecl", "ArrayList<Integer> rolls = new ArrayList<>();"),
-			line("ladd", "rolls.add(3);  rolls.add(1);  rolls.add(3);"),
-			line("lprint", ["IO.println(rolls);", slot.optional("o1", output("[3, 1, 3]"))]),
-			slot.optional("g0", line("g0", ["IO.println(rolls.get(0));", slot.optional("o2", output("3"))])),
-			slot.optional("g1", line("g1", ["IO.println(rolls.get(1));", slot.optional("o3", output("1"))])),
+			line("arr", "int[] a = new int[3];"),
+			line("bad", ["a[3] = 7;", slot.optional("o1", output("ArrayIndexOutOfBoundsException"))]),
 			slot.optional(
-				"set",
+				"grow",
 				stack(
-					line("sdecl", "HashSet<Integer> faces = new HashSet<>();"),
-					line("sadd", "faces.add(3);  faces.add(1);  faces.add(3);"),
-					line("sprint", ["IO.println(faces);", slot.optional("o4", output("[1, 3]"))]),
+					line("ldecl", "ArrayList<Integer> nums = new ArrayList<>();"),
+					line("ladd", "nums.add(5);  nums.add(8);  nums.add(2);  nums.add(9);"),
+					line("size", ["IO.println(nums.size());", slot.optional("o2", output("4"))]),
+					line("print", ["IO.println(nums);", slot.optional("o3", output("[5, 8, 2, 9]"))]),
 				),
 			),
-			slot.optional("has", line("has", ["IO.println(faces.contains(3));", slot.optional("o5", output("true"))])),
 		),
 		flow: [
-			on("linear").focus("ldecl").cursor("ArrayList"),
-			on("ArrayList").focus("ldecl", "ladd"),
-			on("prints").slots({ o1: "shown" }).focus("ladd", "lprint").sound("pop"),
-			on("position").nth(1).slots({ g0: "shown", g1: "shown" }).focus("g0", "g1"),
-			on("get(0)").slots({ o2: "shown" }).cursor("get(0)").sound("pop"),
-			on("get(1)").slots({ o3: "shown" }).cursor("get(1)").sound("pop"),
-			on("stay").focus("ladd", "lprint").bright("rolls.add(3)", { nth: 2 }),
-			on("lookup").slots({ set: "shown" }).focus("sdecl").cursor("HashSet"),
-			on("HashSet").focus("sdecl", "sadd"),
-			on("prints").nth(2).slots({ o4: "shown" }).focus("sadd", "sprint").sound("pop"),
-			on("ignored").bright("faces.add(3)", { nth: 2 }).sound("pop"),
-			on("contains(3)").slots({ has: "shown", o5: "shown" }).focus("has").cursor("contains").sound("success"),
+			on("fixed").focus("arr").cursor("new int[3]"),
+			on("Write").focus("bad").cursor("a[3]"),
+			on("crashes").slots({ o1: "shown" }).squiggle("a[3] = 7", { color: "red" }).sound("derp"),
+			on("collection").slots({ grow: "shown" }).focus("ldecl").cursor("ArrayList"),
+			on("Put").focus("ladd"),
+			on("size()").nth(2).focus("size").cursor("size"),
+			on("says").slots({ o2: "shown" }).sound("pop"),
+			on("room").slots({ o3: "shown" }).focus("ladd", "print").sound("success"),
 		],
 	},
 })
 
-const whyInterface = section("why-interface-types", {
+const family = section("interface-family", {
 	transcript: `
-		You'll often see the left side written as \`List<Integer>\`, not \`ArrayList<Integer>\`. Why?
+		Collections form one **family**. At the top is \`Collection\`: anything you can add to and loop over.
+		ArrayList and HashSet both qualify.
 
-		**List** says what you can do: keep items in a line, add them, get them by position.
-		ArrayList is how it's done, with an array that grows as you add. In Java, a "what" like List is called an **interface**.
+		Each child makes a promise. A \`List\` keeps order. A \`Set\` has no repeats. A \`Queue\` is first in, first out.
 
-		Your variable only needs the what, so you're free to change the how.
-		Swap \`ArrayList\` for \`LinkedList\`, a single word, and everything below still works. Same output.
+		\`Map\` stands apart, linking keys to values.
+
+		The left side is an **interface**: what you can do. The right side is a class: how it's done.
+	`,
+	code: {
+		animation: stack(
+			line("c", ["Collection<String> c = new ", slot("cimpl", { list: "ArrayList", set: "HashSet" }), "<>();"]),
+			slot.optional(
+				"kids",
+				stack(
+					line("l", "List<String> l = new ArrayList<>();    // in order"),
+					line("s", "Set<String> s = new HashSet<>();       // no repeats"),
+					line("q", "Queue<String> q = new ArrayDeque<>();  // FIFO"),
+				),
+			),
+			slot.optional("map", line("m", "Map<String, Integer> m = new HashMap<>(); // key → value")),
+		),
+		base: { cimpl: "list" },
+		flow: [
+			on("family").focus("c"),
+			on("top").cursor("Collection"),
+			on("ArrayList").bright("ArrayList"),
+			on("HashSet").slots({ cimpl: "set" }).cursor("HashSet").sound("whoosh"),
+			on("child").slots({ kids: "shown" }).focus("l", "s", "q"),
+			on("List").focus("l").bright("in order"),
+			on("Set").focus("s").bright("no repeats"),
+			on("Queue").focus("q").bright("FIFO"),
+			on("Map").slots({ map: "shown" }).focus("m"),
+			on("linking").bright("key → value"),
+			on("left")
+				.focus.all()
+				.bright("List<String>")
+				.bright("Set<String>")
+				.bright("Queue<String>")
+				.bright("Map<String, Integer>"),
+			on("right")
+				.bright("new ArrayList<>()")
+				.bright("new HashSet<>()")
+				.bright("new ArrayDeque<>()")
+				.bright("new HashMap<>()")
+				.sound("success"),
+		],
+	},
+})
+
+const sharedMethods = section("shared-methods", {
+	transcript: `
+		The whole family shares the same everyday methods. Take a \`List\` and add tea, jam, then tea again.
+
+		\`size()\` is \`3\`. \`contains\` finds the jam: \`true\`. \`remove\` takes it out, and \`isEmpty\` says \`false\`.
+		A for-each loop prints \`tea tea\`.
+
+		Swap in a \`Set\`. Same lines, same methods. Only the promise changes: \`size()\` is \`2\`, and the loop prints \`tea\` once.
 	`,
 	code: {
 		animation: stack(
 			line("decl", [
-				slot("left", { concrete: "ArrayList", iface: "List" }),
-				"<Integer> nums = new ",
-				slot("impl", { array: "ArrayList", linked: "LinkedList" }),
+				slot("t", { list: "List", set: "Set" }),
+				"<String> bag = new ",
+				slot("t2", { list: "ArrayList", set: "HashSet" }),
 				"<>();",
 			]),
-			line("add", "nums.add(3);  nums.add(1);"),
-			line("print", ["IO.println(nums);", output("[3, 1]")]),
+			line("add", 'bag.add("tea");  bag.add("jam");  bag.add("tea");'),
+			line("size", ["IO.println(bag.size());", slot.optional("o1", output("3")), slot.optional("o1b", output("2"))]),
+			line("has", ['IO.println(bag.contains("jam"));', slot.optional("o2", output("true"))]),
+			line("rm", 'bag.remove("jam");'),
+			line("emp", ["IO.println(bag.isEmpty());", slot.optional("o3", output("false"))]),
+			line("for", [
+				'for (String x : bag) IO.print(x + " ");',
+				slot.optional("o4", output("tea tea")),
+				slot.optional("o4b", output("tea")),
+			]),
 		),
-		base: { left: "concrete", impl: "array" },
+		base: { t: "list", t2: "list" },
 		flow: [
-			on("left").slots({ left: "iface" }).focus("decl").cursor("List").sound("whoosh"),
-			on("what").nth(1).bright("List"),
-			on("how").nth(1).cursor("ArrayList"),
-			on("interface").bright("List"),
-			on("Swap").slots({ impl: "linked" }).cursor("LinkedList").sound("whoosh"),
-			on("works").focus.all(),
-			on("Same").focus("print").sound("success"),
+			on("family").focus("decl", "add"),
+			on("List").cursor("List"),
+			on("size()").nth(1).focus("size").slots({ o1: "shown" }).sound("pop"),
+			on("contains").focus("has").cursor("contains"),
+			on("true").slots({ o2: "shown" }).sound("pop"),
+			on("remove").focus("rm").cursor("remove"),
+			on("isEmpty").focus("emp").cursor("isEmpty"),
+			on("false").slots({ o3: "shown" }).sound("pop"),
+			on("loop").nth(1).focus("for"),
+			on("prints").nth(1).slots({ o4: "shown" }).sound("pop"),
+			on("Swap").slots({ t: "set", t2: "set", o1: "hidden", o4: "hidden" }).focus("decl").cursor("Set").sound("whoosh"),
+			on("Same").nth(2).focus.all(),
+			on("size()").nth(2).focus("size").slots({ o1b: "shown" }).sound("pop"),
+			on("once").focus("for").slots({ o4b: "shown" }).sound("success"),
 		],
 	},
 })
 
 const howFast = section("how-fast", {
 	transcript: `
-		The two families really differ when you search. Is Mei on the guest list?
+		Is Mei on the guest list? An ArrayList's \`contains\` checks every name in turn.
+		10 guests means up to 10 checks. 10,000 guests, 10,000 checks.
 
-		A linear container only knows positions. So \`contains\` walks the line, checking every name in turn.
-		10 guests can mean 10 checks, and 10,000 guests 10,000 checks. It gets slower as the list grows.
+		We write that as \`O(n)\`: the work grows with \`n\`, the number of items.
+		That's **Big O**: how work grows with data.
 
-		Programmers write that as \`O(n)\`. The \`n\` is how many items you have, and the whole thing means "the work grows along with \`n\`".
-
-		A HashSet is a lookup container, so it files each name by what it is. It jumps straight to the right spot.
-		10 guests or 10,000, it's about a single step. That's \`O(1)\`.
-
-		Each family is fast at its own question: an ArrayList at "what's at position 2?", a set at "is Mei here?"
+		A HashSet jumps straight to the right spot. 10 guests or 10,000, it's about 1 step: \`O(1)\`.
 	`,
 	code: {
 		animation: stack(
@@ -118,26 +167,25 @@ const howFast = section("how-fast", {
 		flow: [
 			on("guest").nth(1).focus("decl", "add"),
 			on("contains").focus("has").cursor("contains"),
-			on("checking").slots({ o1: "shown" }),
-			on("slower").squiggle("contains", { color: "yellow" }).sound("alarm"),
-			on("Programmers").slots({ cost: "n" }).bright("O(n)"),
+			on("checks").nth(1).slots({ o1: "shown" }).sound("pop"),
+			on("guests").nth(2).squiggle("contains", { color: "yellow" }).sound("alarm"),
+			on("write").slots({ cost: "n" }).bright("O(n)"),
+			on("Big").bright("O(n)"),
 			on("HashSet").slots({ t: "set", t2: "set", cost: "one" }).focus("decl", "has").cursor("HashSet").sound("whoosh"),
-			on("step").bright("O(1)").sound("pop"),
-			on("own").focus.all().sound("success"),
+			on("step").bright("O(1)").sound("success"),
 		],
 	},
 })
 
 const arraylistBasics = section("arraylist-basics", {
 	transcript: `
-		Let's build a playlist. \`add\` puts each song on the end: Rain, then Polka, then Sunrise.
-		Adding at the end is \`O(1)\`, so it stays fast even for a huge playlist.
+		Build a playlist. \`add\` puts each song on the end: Rain, Polka, Sunrise. That's \`O(1)\`.
 
-		\`get(1)\` grabs the second song, because counting starts at \`0\`. That's Polka. Hmm.
-		\`set\` swaps it for something better: Disco. The list now reads \`[Rain, Disco, Sunrise]\`.
+		\`get(1)\` grabs the second song, since counting starts at \`0\`: Polka. Hmm.
+		\`set\` swaps it for Disco, giving \`[Rain, Disco, Sunrise]\`.
 
-		\`size\` counts the songs: \`3\`. \`contains\` asks if Sunrise is on there: \`true\`. \`indexOf\` tells you where: index \`2\`.
-		Those last two walk the list from the start, so they're \`O(n)\`.
+		\`size\` counts the songs: \`3\`. \`contains\` asks if Sunrise is there: \`true\`. \`indexOf\` says where: \`2\`.
+		Those last two walk the list, so they're \`O(n)\`.
 	`,
 	code: {
 		animation: stack(
@@ -152,9 +200,9 @@ const arraylistBasics = section("arraylist-basics", {
 			line("idx", ['IO.println(songs.indexOf("Sunrise"));   // O(n)', slot.optional("o5", output("2"))]),
 		),
 		flow: [
-			on("playlist").nth(1).focus("decl"),
+			on("playlist").focus("decl"),
 			on("add").nth(1).focus("add", "add2").cursor("add"),
-			on("Adding").focus("add").bright("O(1)"),
+			on("end").focus("add").bright("O(1)"),
 			on("get").focus("get").cursor("get"),
 			on("Polka").nth(2).slots({ o1: "shown" }).sound("pop"),
 			on("set").focus("set", "print").cursor("songs.set"),
@@ -173,14 +221,13 @@ const arraylistBasics = section("arraylist-basics", {
 const arraylistRemove = section("arraylist-remove", {
 	since: { version: 9, feature: "List.of", note: "List.of, Set.of and Map.of: Java 9" },
 	transcript: `
-		Your list is \`[7, 5, 1, 9]\`, and you want to delete the number \`1\`.
-		Easy: \`remove(1)\`. Except Java reads a plain int as an **index**, so it deletes index \`1\`. That's the \`5\`. Bye, \`5\`.
+		Your list is \`[7, 5, 1, 9]\`, and you want the \`1\` gone.
+		\`remove(1)\` looks right, but a plain int means an **index**. It deletes index \`1\`, the \`5\`. Bye, \`5\`.
 
-		To remove by value, hand it an Integer: \`Integer.valueOf(1)\`. Now the \`1\` is gone, and the \`5\` is safe.
-		Either way it's \`O(n)\`, because everything after the gap shuffles left.
+		To remove by value, pass \`Integer.valueOf(1)\`. Now the \`1\` goes and the \`5\` stays.
+		Either way it's \`O(n)\`: everything after the gap shifts left.
 
-		\`removeIf\` takes a rule, here \`n > 6\`, and drops every match. The \`7\` and the \`9\` leave.
-		\`clear\` empties the rest, and \`isEmpty\` says \`true\`.
+		\`removeIf\` drops every match of a rule, like \`n > 6\`. \`clear\` empties the rest, and \`isEmpty\` says \`true\`.
 	`,
 	code: {
 		animation: stack(
@@ -203,22 +250,20 @@ const arraylistRemove = section("arraylist-remove", {
 		),
 		base: { call: "idx", note: "idx" },
 		flow: [
-			on("delete").nth(1).focus("nums"),
-			on("Easy").focus("rm").cursor("remove"),
+			on("gone").focus("nums"),
+			on("remove(1)").focus("rm").cursor("remove"),
 			on("plain").squiggle("remove(1)", { color: "red" }),
 			on("deletes").slots({ o1: "shown" }).focus("rm", "p1").bright("index 1!"),
 			on("Bye").sound("derp"),
-			on("Integer")
-				.nth(1)
+			on("pass")
 				.slots({ call: "val", note: "val", o1: "hidden" })
 				.focus("rm")
 				.cursor("Integer.valueOf(1)")
 				.sound("whoosh"),
-			on("safe").slots({ o2: "shown" }).focus("rm", "p1").sound("success"),
+			on("stays").slots({ o2: "shown" }).focus("rm", "p1").sound("success"),
 			on("gap").bright("O(n)"),
 			on("removeIf").focus("rif", "p2").cursor("removeIf"),
-			on("rule").bright("n > 6"),
-			on("leave").slots({ o3: "shown" }).sound("pop"),
+			on("rule").bright("n > 6").slots({ o3: "shown" }).sound("pop"),
 			on("clear").focus("clr", "emp").cursor("clear"),
 			on("true").slots({ o4: "shown" }).cursor("isEmpty").sound("success"),
 		],
@@ -231,12 +276,12 @@ const listSorting = section("list-sorting", {
 		In a race, 3 runners finish in \`42\`, \`17\` and \`30\` seconds. \`42\`? Someone stopped for a snack.
 
 		\`Collections.sort\` puts them smallest first: \`[17, 30, 42]\`.
-		**Sorting** costs \`O(n log n)\`. In plain words, a bit more than one look at every item.
+		**Sorting** costs \`O(n log n)\`, a bit more than one look at each item.
 
-		Want the slowest first? Call \`sort\` on the list with \`reverseOrder\`, and it flips.
+		\`sort\` with \`reverseOrder\` flips it, slowest first.
 
-		Since Java 21, lists have \`getFirst\` and \`getLast\`. First is \`42\`, and last is \`17\`, our winner.
-		And \`reversed\` gives you the list back to front, without sorting again.
+		Since Java 21, \`getFirst\` gives \`42\` and \`getLast\` gives \`17\`, the winner.
+		\`reversed\` shows the list back to front, without sorting again.
 	`,
 	code: {
 		animation: stack(
@@ -255,10 +300,10 @@ const listSorting = section("list-sorting", {
 			on("Collections.sort").focus("cs", "p1").cursor("Collections.sort"),
 			on("smallest").slots({ o1: "shown" }).sound("pop"),
 			on("Sorting").nth(1).bright("O(n log n)"),
-			on("slowest").focus("rs", "p2").cursor("reverseOrder"),
+			on("reverseOrder").focus("rs", "p2").cursor("reverseOrder"),
 			on("flips").slots({ o2: "shown" }).sound("pop"),
 			on("getFirst").focus("gf", "gl").cursor("getFirst"),
-			on("First").nth(3).slots({ o3: "shown" }).sound("pop"),
+			on("gives").nth(1).slots({ o3: "shown" }).sound("pop"),
 			on("winner").slots({ o4: "shown" }).cursor("getLast").sound("pop"),
 			on("reversed").focus("rv").cursor("reversed").slots({ o5: "shown" }),
 			on("again").sound("success"),
@@ -266,19 +311,58 @@ const listSorting = section("list-sorting", {
 	},
 })
 
+const arraylistInside = section("arraylist-inside", {
+	transcript: `
+		An ArrayList is a plain **array** plus a \`size\`, the slots in use. This loop acts it out.
+
+		Start with 4 slots. Adding \`1\` to \`4\` fills the next free slot: \`O(1)\`.
+
+		At \`5\` the array is full, so it **copies** everything into one about 1.5 times bigger: \`copied to 6\`.
+		The \`0\` is a spare slot.
+
+		A copy is \`O(n)\`, but it's rare, so \`add\` is \`O(1)\` on average.
+	`,
+	code: {
+		animation: stack(
+			line("data", "int[] data = new int[4];  // the hidden array"),
+			line("size", "int size = 0;             // slots in use"),
+			line("for", "for (int x = 1; x <= 5; x++) {"),
+			line("if", "    if (size == data.length) {"),
+			line("copy", "        data = Arrays.copyOf(data, size + size / 2);"),
+			line("log", ['        IO.println("copied to " + data.length);', slot.optional("o1", output("copied to 6"))]),
+			line("c1", "    }"),
+			line("put", "    data[size++] = x;"),
+			line("c2", "}"),
+			line("print", ["IO.println(Arrays.toString(data));", slot.optional("o2", output("[1, 2, 3, 4, 5, 0]"))]),
+		),
+		flow: [
+			on("plain").focus("data", "size").cursor("new int[4]"),
+			on("size").nth(1).cursor("int size"),
+			on("loop").focus("for", "if", "copy", "log", "c1", "put", "c2"),
+			on("Start").focus("data").bright("new int[4]"),
+			on("fills").focus("for", "put").cursor("data[size++]"),
+			on("full").focus("if").cursor("size == data.length"),
+			on("copies").focus("copy", "log").cursor("Arrays.copyOf"),
+			on("bigger").slots({ o1: "shown" }).bright("size + size / 2").sound("pop"),
+			on("spare").slots({ o2: "shown" }).focus("print").sound("pop"),
+			on("rare").focus("copy").bright("Arrays.copyOf"),
+			on("average").focus("put").sound("success"),
+		],
+	},
+})
+
 const lists = section("list-implementations", {
 	since: { version: 9, feature: "List.of", note: "List.of, Set.of and Map.of: Java 9" },
 	transcript: `
-		Java has a second list, the **LinkedList**. Is it ever the better pick?
+		When is a **LinkedList** better than an ArrayList?
 
-		An ArrayList keeps its items side by side, like houses on a numbered street.
-		Ask for index \`2\` and it walks straight to the door: \`30\`, in \`O(1)\`.
-		But squeezing \`5\` in at the front shoves every item one step right. That's \`O(n)\`.
+		An ArrayList keeps items side by side, like houses on a numbered street.
+		\`get(2)\` goes straight to the door: \`O(1)\`. But adding at the front shifts everyone right: \`O(n)\`.
 
-		A LinkedList is a treasure hunt where each clue points to the next.
-		Reaching index \`2\` means walking from the start: \`O(n)\`. Adding at the front just makes a new first clue: \`O(1)\`.
+		A LinkedList is a chain where each item points to the next.
+		\`get(2)\` walks from the start: \`O(n)\`. Adding at the front is \`O(1)\`.
 
-		Lots of front work? Use an ArrayDeque, coming soon. Everything else? ArrayList.
+		Front-heavy work? Use an ArrayDeque. Otherwise, ArrayList.
 	`,
 	code: {
 		animation: stack(
@@ -300,32 +384,31 @@ const lists = section("list-implementations", {
 			on("LinkedList").nth(1).focus("decl"),
 			on("side").cursor("ArrayList"),
 			on("door").slots({ o1: "shown" }).focus("get").cursor("a.get(2)").bright("O(1)").sound("pop"),
-			on("squeezing").slots({ o2: "shown" }).focus("add", "print").cursor("a.add(0, 5)"),
-			on("shoves").bright("O(n)"),
-			on("treasure")
+			on("adding").nth(1).slots({ o2: "shown" }).focus("add", "print").cursor("a.add(0, 5)"),
+			on("shifts").bright("O(n)"),
+			on("chain")
 				.slots({ impl: "linked", getc: "linked", addc: "linked" })
 				.focus("decl")
 				.cursor("LinkedList")
 				.sound("whoosh"),
-			on("walking").focus("get").bright("O(n)"),
-			on("Adding").focus("add", "print").bright("O(1)"),
+			on("walks").focus("get").bright("O(n)"),
+			on("Adding").nth(2).focus("add", "print").bright("O(1)"),
 			on("ArrayDeque").focus.all(),
-			on("Everything").slots({ impl: "array", getc: "array", addc: "array" }).cursor("ArrayList").sound("success"),
+			on("Otherwise").slots({ impl: "array", getc: "array", addc: "array" }).cursor("ArrayList").sound("success"),
 		],
 	},
 })
 
 const arrayBasics = section("array-basics", {
 	transcript: `
-		Lists grow, plain arrays don't. But arrays are fast, and lots of puzzles hand you one. Say you track 4 nights of sleep.
+		Arrays can't grow, but they're fast, and many puzzles hand you one. Say you track 4 nights of sleep.
 
-		\`new int[4]\` makes 4 slots, and \`length\` says \`4\`.
-		Print it with \`Arrays.toString\`: all zeros. \`0\` hours, 4 nights running? Rough week.
+		\`new int[4]\` makes 4 slots, and \`length\` says \`4\`. \`Arrays.toString\` prints all zeros. Rough week.
 
-		Really, \`0\` means "not logged yet", so \`Arrays.fill\` sets every slot to \`-1\`.
+		\`Arrays.fill\` sets every slot to \`-1\`, meaning "not logged yet".
 		Log \`8\` hours, then \`5\`. Writing by index is \`O(1)\`.
 
-		Finally, \`Arrays.sort\` puts them in order: \`[-1, -1, 5, 8]\`.
+		\`Arrays.sort\` puts them in order: \`[-1, -1, 5, 8]\`.
 	`,
 	code: {
 		animation: stack(
@@ -359,15 +442,12 @@ const arrayBasics = section("array-basics", {
 
 const arrays2d = section("arrays-2d", {
 	transcript: `
-		A tiny cinema has 2 rows of 3 seats. That's a **grid**: an array of arrays.
-		\`new int[2][3]\` starts full of zeros, meaning empty.
+		A tiny cinema has 2 rows of 3 seats. That's a **grid**, an array of arrays, and it starts full of zeros.
 
-		Someone books row \`1\`, seat \`2\`, so write a \`1\` there. \`seats.length\` counts the rows: \`2\`.
-		\`seats[0].length\` counts the seats in a row: \`3\`.
-		To see the whole thing, use \`Arrays.deepToString\`. Plain \`toString\` prints gibberish.
+		Book row \`1\`, seat \`2\` by writing a \`1\` there. \`seats.length\` counts rows: \`2\`.
+		\`seats[0].length\` counts seats in a row: \`3\`. \`Arrays.deepToString\` prints the whole grid.
 
-		Arrays of **pairs** are common too, like meetings with a start and an end time.
-		To sort by start, tell \`sort\` which number to compare: \`comparingInt\` on \`m[0]\`. The meeting at 8 goes first.
+		Arrays of **pairs** are common too, like meetings with a start and an end. \`comparingInt\` on \`m[0]\` sorts them by start.
 	`,
 	code: {
 		animation: stack(
@@ -391,16 +471,15 @@ const arrays2d = section("arrays-2d", {
 			on("cinema").focus("decl"),
 			on("grid").nth(1).cursor("int[][]"),
 			on("zeros").bright("new int[2][3]"),
-			on("books").focus("book").cursor("seats[1][2]"),
+			on("Book").focus("book").cursor("seats[1][2]"),
 			on("counts").nth(1).focus("rows").cursor("seats.length"),
 			on("rows").nth(2).slots({ o1: "shown" }).sound("pop"),
 			on("counts").nth(2).focus("cols").cursor("seats[0].length"),
 			on("3").nth(2).slots({ o2: "shown" }).sound("pop"),
 			on("Arrays.deepToString").focus("deep").cursor("deepToString").slots({ o3: "shown" }).sound("pop"),
-			on("gibberish").sound("derp"),
 			on("pairs").focus("meet"),
 			on("comparingInt").focus("sort1", "sort2").cursor("comparingInt").bright("m[0]"),
-			on("8").slots({ o4: "shown" }).focus("sort1", "sort2", "mp").sound("success"),
+			on("sorts").slots({ o4: "shown" }).focus("sort1", "sort2", "mp").sound("success"),
 		],
 	},
 })
@@ -408,16 +487,15 @@ const arrays2d = section("arrays-2d", {
 const converting = section("converting", {
 	since: { version: 9, feature: "List.of", note: "List.of, Set.of and Map.of: Java 9" },
 	transcript: `
-		Puzzles love to hand you an array when you wanted a list, or the other way round.
+		Puzzles often mix arrays and lists.
 
-		\`Arrays.asList\` wraps an array as a list: \`[fig, kiwi]\`. It's only a thin wrapper, so it can't grow.
-		To add lime, copy it into a new ArrayList first.
+		\`Arrays.asList\` wraps an array as a list: \`[fig, kiwi]\`. It's a thin wrapper, so it can't grow.
+		To add lime, copy it into a new ArrayList.
 
-		Going back, \`toArray\` with an empty String array as a hint gives a real String array. Its length is \`3\`.
+		\`toArray\` goes back, with an empty array as a type hint. Its length is \`3\`.
 
-		Numbers are fussier. \`List.of\`, from Java 9, makes a quick list: \`[3, 1, 2]\`.
-		To get a plain \`int[]\`, stream it and map each item to an int.
-		Each of these **copies**, so it's \`O(n)\`. The exception is \`asList\`, which just wraps.
+		For numbers, \`stream\` and \`mapToInt\` turn a list into an \`int[]\`.
+		Each **copy** is \`O(n)\`. Only \`asList\` is \`O(1)\`, because it just wraps.
 	`,
 	code: {
 		animation: stack(
@@ -441,10 +519,15 @@ const converting = section("converting", {
 			on("toArray").focus("back", "len").cursor("toArray"),
 			on("hint").bright("new String[0]"),
 			on("length").slots({ o2: "shown" }).sound("pop"),
-			on("List.of").focus("nums").cursor("List.of"),
-			on("stream").focus("ints", "p2").cursor("stream()"),
-			on("map").cursor("mapToInt").slots({ o3: "shown" }).sound("pop"),
-			on("copies").focus("more", "back", "ints").bright("O(n)").bright("O(n)", { nth: 2 }).bright("O(n)", { nth: 3 }),
+			on("numbers").focus("nums", "ints", "p2").cursor("List.of"),
+			on("stream").cursor("stream()"),
+			on("mapToInt").cursor("mapToInt").slots({ o3: "shown" }).sound("pop"),
+			on("copy")
+				.nth(2)
+				.focus("more", "back", "ints")
+				.bright("O(n)")
+				.bright("O(n)", { nth: 2 })
+				.bright("O(n)", { nth: 3 }),
 			on("wraps").nth(2).focus("as").bright("O(1)").sound("success"),
 		],
 	},
@@ -452,14 +535,21 @@ const converting = section("converting", {
 
 export default chapter(
 	"collections-ii",
-	"Lists and Arrays",
+	"Collections and Lists",
 	[
-		group("collections-ii-boxes", "Linear and Lookup Containers", [family, whyInterface, howFast]),
-		group("collections-ii-lists", "ArrayList Toolbox", [arraylistBasics, arraylistRemove, listSorting, lists]),
+		group("collections-ii-boxes", "Why Collections", [whyCollections, family, sharedMethods, howFast]),
+		group("collections-ii-lists", "ArrayList Toolbox", [
+			arraylistBasics,
+			arraylistRemove,
+			listSorting,
+			arraylistInside,
+			lists,
+		]),
 		group("collections-ii-arrays", "Array Toolbox", [arrayBasics, arrays2d, converting]),
 	],
 	{
-		description: "The everyday ArrayList and array methods you type all the time, and how fast each one is.",
+		description:
+			"Why collections exist, the Collection family, and the everyday ArrayList and array methods with their costs.",
 		order: 80,
 	},
 )

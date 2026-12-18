@@ -4,15 +4,14 @@ import { chapter, group, line, on, output, section, slot, stack } from "@/lib/co
 
 const fastIo = section("fast-io", {
 	transcript: `
-		Practice sites feed your program huge inputs, sometimes a million numbers, and they time every run.
+		Practice sites feed huge inputs and time every run.
 
-		\`Scanner\` is friendly, but slow. On big inputs, it alone can push you past the time limit.
+		\`Scanner\` is friendly but slow. On big inputs, it alone can blow the time limit.
 
-		The fast way reads a whole line at once with a \`BufferedReader\`.
-		Then a \`StringTokenizer\` chops that line into pieces at each space,
-		and \`Integer.parseInt\` turns each piece into a number.
+		The fast way reads a whole line with a \`BufferedReader\`.
+		A \`StringTokenizer\` chops it at each space, and \`Integer.parseInt\` turns each piece into a number.
 
-		Feed it \`3\`, then \`4 5 6\`, and it prints \`15\`. More typing, much less waiting.
+		Feed it \`3\`, then \`4 5 6\`, and it prints \`15\`. More typing, less waiting.
 	`,
 	code: {
 		animation: stack(
@@ -44,12 +43,12 @@ const fastIo = section("fast-io", {
 
 const fastOutput = section("fast-output", {
 	transcript: `
-		Printing has the same problem. Each print sends its text out right away, and a million tiny trips add up.
+		Printing has the same problem. Each print goes out right away, and a million tiny trips add up.
 
-		A \`PrintWriter\` saves your output in a holding area called a **buffer**, then sends it out in big batches.
+		A \`PrintWriter\` holds output in a **buffer** and sends it in big batches.
 
-		There's one catch. If you stop now, your program prints nothing at all.
-		At the end, call \`flush\`. It pushes out whatever is still waiting, and there's your output.
+		The catch: stop here, and nothing prints.
+		Call \`flush\` at the end to push out what's waiting, and there's your output.
 	`,
 	code: {
 		animation: stack(
@@ -77,13 +76,13 @@ const fastOutput = section("fast-output", {
 
 const overflow = section("integer-overflow", {
 	transcript: `
-		An \`int\` is like an old car's mileage counter. It only has so many digits.
+		An \`int\` is like an old mileage counter: it only has so many digits.
 
 		The biggest \`int\` is just over 2 billion. Add \`1\`, and it **rolls over** to the most negative number. No error, no warning.
 
-		This bites when you multiply. \`50_000\` times \`50_000\` is 2.5 billion. Too big, so you get a weird negative.
-		Storing it in a \`long\` isn't enough, because the multiply already happened as an \`int\`.
-		Make one side a \`long\` first, and the answer comes out right.
+		Multiplying bites too. \`50_000\` times \`50_000\` is 2.5 billion: a weird negative.
+		Storing it in a \`long\` doesn't help, because the multiply already happened as \`int\`.
+		Make one side a \`long\` first.
 	`,
 	code: {
 		animation: stack(
@@ -119,12 +118,11 @@ const overflow = section("integer-overflow", {
 
 const midpoint = section("overflow-midpoint", {
 	transcript: `
-		Binary search keeps finding the middle between two spots, \`lo\` and \`hi\`. The obvious way is to add them and halve.
+		Binary search keeps finding the middle of \`lo\` and \`hi\`. The obvious way adds them and halves.
 
-		But say \`lo\` is 1.5 billion, and \`hi\` is 2 billion.
-		Adding them rolls past the \`int\` limit before you ever halve, and the middle comes out negative.
+		With \`lo\` at 1.5 billion and \`hi\` at 2 billion, the sum passes the \`int\` limit, and the middle comes out negative.
 
-		The safe way: take the **gap** between them, halve that, and add it to \`lo\`. Same middle, and nothing ever gets too big.
+		The safe way: halve the **gap** and add it to \`lo\`. Same middle, and nothing gets too big.
 	`,
 	code: {
 		animation: stack(
@@ -140,7 +138,7 @@ const midpoint = section("overflow-midpoint", {
 			on("middle").nth(1).focus("mid"),
 			on("obvious").cursor("(lo + hi) / 2"),
 			on("billion").nth(1).focus("lohi"),
-			on("Adding").focus("mid").squiggle("lo + hi", { color: "red" }),
+			on("sum").focus("mid").squiggle("lo + hi", { color: "red" }),
 			on("negative").slots({ o1: "shown" }).focus("mid", "pm").sound("derp"),
 			on("gap").slots({ m: "good", o1: "hidden" }).cursor("(hi - lo) / 2"),
 			on("Same").slots({ o2: "shown" }).sound("whoosh"),
@@ -150,13 +148,12 @@ const midpoint = section("overflow-midpoint", {
 
 const boxedEquality = section("boxed-equality", {
 	transcript: `
-		Lists and maps can't hold a plain \`int\`. They hold an \`Integer\`, which is an \`int\` packed inside a little **box**.
+		Lists and maps can't hold a plain \`int\`. They hold an \`Integer\`: an \`int\` packed in a **box**.
 
-		\`==\` on two boxes asks whether they're the same box. It doesn't check the number inside.
+		\`==\` on two boxes asks if they're the same box, not the same number.
 
-		Java keeps ready-made boxes for small numbers, up to \`127\`, and hands out the same one each time.
-		So small numbers seem fine.
-		\`1000\` gets a fresh box every time, so \`==\` says \`false\`.
+		Java reuses ready-made boxes for numbers up to \`127\`, so small numbers seem fine.
+		\`1000\` gets a fresh box each time, so \`==\` says \`false\`.
 
 		Compare boxes with \`equals\`.
 	`,
@@ -190,13 +187,12 @@ const boxedEquality = section("boxed-equality", {
 
 const mapNull = section("map-get-null", {
 	transcript: `
-		Say you're counting letters with a map, and you ask for a letter you've never seen.
-		The map gives back \`null\`, which means nothing there.
+		You're counting letters with a map, and you ask for one you've never seen.
+		The map returns \`null\`: nothing there.
 
-		Now try to store that \`null\` in a plain \`int\`. There's no number to unpack, so Java throws a \`NullPointerException\`.
+		Store that \`null\` in a plain \`int\`, and there's no number to unpack. Java throws a \`NullPointerException\`.
 
-		\`getOrDefault\` takes a **backup value**. If the key is missing, you get the backup instead of a crash.
-		Here that's \`0\`.
+		\`getOrDefault\` takes a **backup value**. A missing key gives the backup instead of a crash: \`0\`.
 	`,
 	code: {
 		animation: stack(
@@ -223,17 +219,14 @@ const mapNull = section("map-get-null", {
 
 const modulo = section("modulo", {
 	transcript: `
-		Picture 5 seats around a round table, numbered \`0\` to \`4\`.
-		You're on seat \`1\`, and you step back 3. You should land on seat \`3\`.
+		Picture 5 seats round a table, \`0\` to \`4\`. From seat \`1\`, step back 3 to land on seat \`3\`.
 
-		\`%\` gives you the **remainder**, but Java keeps the minus sign. So you get \`-2\`.
-		That's not a seat. That's the floor.
+		\`%\` gives the **remainder**, but keeps the minus sign: \`-2\`. Not a seat. That's the floor.
 
-		\`Math.floorMod\` always lands on a real seat. \`-2\` becomes \`3\`.
+		\`Math.floorMod\` always lands on a real seat: \`-2\` becomes \`3\`.
 
-		Remainders have a second job. Counting puzzles often have giant answers, so they ask for the answer modulo \`1_000_000_007\`.
-		Take the remainder after every multiply, and the number stays small.
-		50 factorial has 65 digits. Now it fits in 9.
+		Counting puzzles with giant answers ask for them modulo \`1_000_000_007\`.
+		Take the remainder after every multiply: 50 factorial has 65 digits, but this fits in 9.
 	`,
 	code: {
 		animation: stack(
@@ -247,14 +240,14 @@ const modulo = section("modulo", {
 			slot.optional("big", line("pw", ["IO.println(ways);", slot.optional("o3", output("318608048"))])),
 		),
 		flow: [
-			on("round").focus("seats"),
+			on("table").focus("seats"),
 			on("back").focus("back").cursor("at - 3"),
 			on("%").cursor("%"),
 			on("-2").nth(1).slots({ o1: "shown" }).focus("back", "p").sound("derp"),
 			on("floor").squiggle("(at - 3) % seats", { color: "red" }),
 			on("always").slots({ m: "fm", o1: "hidden" }).cursor("Math.floorMod"),
 			on("becomes").slots({ o2: "shown" }).sound("whoosh"),
-			on("second").slots({ big: "shown" }).focus("mod", "ways", "for", "mul", "pw"),
+			on("Counting").slots({ big: "shown" }).focus("mod", "ways", "for", "mul", "pw"),
 			on("modulo").focus("mod").cursor("1_000_000_007"),
 			on("every").focus("for", "mul").cursor("% MOD"),
 			on("factorial").focus("for", "mul", "pw"),
@@ -265,12 +258,12 @@ const modulo = section("modulo", {
 
 const recursionDepth = section("recursion-depth", {
 	transcript: `
-		Every time a method calls itself, Java sets aside a little memory for that call, called a **stack frame**.
-		The frames pile up on the call stack, and that pile has a size limit.
+		Each time a method calls itself, Java reserves a little memory for the call: a **stack frame**.
+		Frames pile up, and the pile has a size limit.
 
-		5,000 calls deep is fine. 1,000,000 deep, and you get a \`StackOverflowError\`. The pile hit the ceiling.
+		5,000 calls deep is fine. 1,000,000 deep throws a \`StackOverflowError\`.
 
-		The fix is to keep your own to-do pile in an \`ArrayDeque\`, used as a stack, and loop instead of calling yourself.
+		The fix: keep your own to-do pile in an \`ArrayDeque\`, and loop instead of calling yourself.
 		That pile can grow as big as you need.
 	`,
 	code: {
@@ -311,13 +304,13 @@ const recursionDepth = section("recursion-depth", {
 
 const binary = section("binary-numbers", {
 	transcript: `
-		Computers store every number as **bits**, which are just ones and zeros.
-		Each place is worth double the one to its right. So \`1\`, then \`2\`, then \`4\`, then \`8\`.
+		Computers store numbers as **bits**: ones and zeros.
+		Each place is worth double the one to its right: \`1\`, then \`2\`, then \`4\`, then \`8\`.
 
-		\`Integer.toBinaryString\` shows you the bits. \`6\` is \`110\`: a 4 plus a 2.
+		\`Integer.toBinaryString\` shows the bits. \`6\` is \`110\`: a 4 plus a 2.
 		\`3\` is \`11\`: a 2 plus a 1.
 
-		Why care? Some puzzles get much easier when you can test and combine single bits. That's the next few sections.
+		Some puzzles get much easier when you can test and combine single bits.
 	`,
 	code: {
 		animation: stack(
@@ -329,7 +322,7 @@ const binary = section("binary-numbers", {
 			slot.optional("b3", line("b3", ["IO.println(Integer.toBinaryString(3));", slot.optional("o3", output("11"))])),
 		),
 		flow: [
-			on("So").slots({ b1: "shown", o1: "shown" }).focus("b1"),
+			on("worth").slots({ b1: "shown", o1: "shown" }).focus("b1"),
 			on("then").nth(1).slots({ b2: "shown", o2: "shown" }).focus("b2"),
 			on("then").nth(2).slots({ b4: "shown", o4: "shown" }).focus("b4"),
 			on("then").nth(3).slots({ b8: "shown", o8: "shown" }).focus("b8").sound("pop"),
@@ -343,14 +336,14 @@ const binary = section("binary-numbers", {
 
 const bitOps = section("bit-operators", {
 	transcript: `
-		Now let's combine two numbers, bit by bit. We'll use \`6\` and \`3\` again.
+		To combine two numbers bit by bit, take \`6\` and \`3\` again.
 
 		\`&\` keeps a bit only when it's on in **both** numbers.
 		\`6\` and \`3\` share just the 2s place, so you get \`2\`.
 
 		\`|\` keeps a bit that's on in either one, giving \`7\`.
 
-		\`^\` keeps bits that are on in exactly one of them. The shared bit drops out, leaving \`5\`.
+		\`^\` keeps bits that are on in exactly one. The shared bit drops out, leaving \`5\`.
 	`,
 	code: {
 		animation: stack(
@@ -428,13 +421,13 @@ const shiftsMasks = section("shifts-and-masks", {
 
 const subsets = section("bitmask-subsets", {
 	transcript: `
-		Say you're packing a lunchbox from an apple, a bun and a cookie, and you want to try every possible combination.
+		Packing a lunchbox from an apple, a bun and a cookie? Try every combination.
 
-		Give each food a bit. Bit 0 is the apple, bit 1 is the bun, bit 2 is the cookie.
-		Now every number from \`0\` to \`7\` is one combination. \`5\` is \`101\`, so apple and cookie.
+		Give each food a bit: bit 0 is the apple, bit 1 the bun, bit 2 the cookie.
+		Every number from \`0\` to \`7\` is one combination. \`5\` is \`101\`: apple and cookie.
 
-		Count through them all, check each bit, and you've listed every **subset**, meaning every possible pick.
-		That's 8 lunches. Each extra food doubles the count, so keep the list short.
+		Count through them, check each bit, and you've listed every **subset**: 8 lunches.
+		Each extra food doubles the count.
 	`,
 	code: {
 		animation: stack(
