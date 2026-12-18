@@ -65,18 +65,21 @@ const charNumbers = section("chars-are-numbers", {
 	`,
 	code: {
 		animation: stack(
-			line("n", ["int code = 'a';", slot.optional("o1", output("97"))]),
+			line("n", "int code = 'a';"),
+			slot.optional("p", line("p", ["IO.println(code);", slot.optional("o1", output("97"))])),
 			slot.optional("blank", line("blank", "")),
 			slot.optional("c", line("c", "char letter = 'g';")),
 			slot.optional(
 				"check",
-				line("check", ["boolean isLower = letter >= 'a' && letter <= 'z';", slot.optional("o2", output("true"))]),
+				line("check", ["IO.println(letter >= 'a' && letter <= 'z');", slot.optional("o2", output("true"))]),
 			),
 		),
 		flow: [
 			on("number").nth(1).focus("n"),
-			on("int").slots({ o1: "shown" }).cursor("int"),
-			on("order").slots({ blank: "shown", c: "shown", check: "shown" }).focus("check"),
+			on("Assign").cursor("int"),
+			on("see").slots({ p: "shown", o1: "shown" }).focus("p"),
+			on("order").slots({ blank: "shown", c: "shown" }).focus("c"),
+			on("compare").slots({ check: "shown" }).focus("check"),
 			on("lowercase").slots({ o2: "shown" }).sound("success"),
 		],
 	},

@@ -77,7 +77,7 @@ const methods = section("methods", {
 	code: {
 		animation: stack(
 			line("call", "double root = Math.sqrt(2.0);"),
-			slot.optional("blank", line("blank", "")),
+			line("blank", ""),
 			slot.optional("sig", line("sig", "double sqrt(double x) {   // something like this")),
 			slot.optional("g", line("g", "    double guess = x / 2;")),
 			slot.optional("for", line("for", "    for (int i = 0; i < 20; i++) {")),
@@ -89,18 +89,10 @@ const methods = section("methods", {
 		flow: [
 			on("simplest").focus("call"),
 			on("root").nth(1).cursor("Math.sqrt"),
-			on("clever")
-				.slots({
-					blank: "shown",
-					sig: "shown",
-					g: "shown",
-					for: "shown",
-					body: "shown",
-					fc: "shown",
-					ret: "shown",
-					close: "shown",
-				})
-				.focus("g", "for", "body", "fc"),
+			on("works").slots({ sig: "shown", close: "shown" }).focus("sig", "close"),
+			on("might").slots({ g: "shown", ret: "shown" }).focus("g", "ret"),
+			on("loop").slots({ for: "shown", fc: "shown" }).focus("for", "fc"),
+			on("one").nth(1).slots({ body: "shown" }).focus("for", "body", "fc"),
 			on("goes").focus("sig"),
 			on("comes").focus("ret"),
 			on("notice").focus("call"),
@@ -156,7 +148,7 @@ const abstraction = section("abstraction-and-coupling", {
 	code: {
 		animation: stack(
 			line("c1", "int count = cart.items.length;  // coupled to the details"),
-			slot.optional("c2", line("c2", "int count = cart.itemCount();   // goes through the interface")),
+			slot.optional("c2", line("c2", "int count = cart.itemCount();  // through the interface")),
 		),
 		flow: [
 			on("abstraction").nth(1).slots({ c2: "shown" }).focus("c2"),

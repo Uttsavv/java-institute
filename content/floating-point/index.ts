@@ -146,7 +146,7 @@ const conversions = section("conversions", {
 			on("cast").nth(1).slots({ narrow: "shown" }).focus("narrow").cursor("(int)"),
 			on("chopped").slots({ o2: "shown" }).sound("pop"),
 			on("trap").slots({ trap: "shown" }).focus("trap"),
-			on("double").nth(3).slots({ o3: "shown" }).sound("derp"),
+			on("integer").slots({ o3: "shown" }).sound("derp"),
 			on("Cast").nth(2).slots({ cast: "shown", o3: "hidden", o4: "shown" }).cursor("(double)").sound("success"),
 		],
 	},

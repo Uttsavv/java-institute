@@ -114,14 +114,9 @@ const factories = section("factories", {
 			line("f", "    final double celsius;"),
 			line("ctor", "    Temperature(double celsius) { this.celsius = celsius; }"),
 			slot.optional("clash", line("clash", "    Temperature(double fahrenheit) { ... }  // error")),
-			slot.optional(
-				"fac",
-				stack(
-					line("fsig", "    static Temperature fromFahrenheit(double f) {"),
-					line("fbody", "        return new Temperature((f - 32) * 5 / 9);"),
-					line("fend", "    }"),
-				),
-			),
+			slot.optional("fsig", line("fsig", "    static Temperature fromFahrenheit(double f) {")),
+			slot.optional("fbody", line("fbody", "        return new Temperature((f - 32) * 5 / 9);")),
+			slot.optional("fend", line("fend", "    }")),
 			line("end", "}"),
 			line("blank", ""),
 			line("h2", "// Main.java"),
@@ -137,9 +132,10 @@ const factories = section("factories", {
 				.sound("error"),
 			on("names")
 				.nth(1)
-				.slots({ clash: "hidden", fac: "shown" })
-				.focus("fsig", "fbody", "fend")
+				.slots({ clash: "hidden", fsig: "shown", fend: "shown" })
+				.focus("fsig", "fend")
 				.cursor("fromFahrenheit"),
+			on("converts").slots({ fbody: "shown" }).focus("fbody"),
 			on("real").bright("new Temperature"),
 			on("Reading").slots({ use: "shown" }).focus("use").cursor("Temperature.fromFahrenheit"),
 		],

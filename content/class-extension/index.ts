@@ -26,7 +26,8 @@ const extendAClass = section("extend-a-class", {
 			line("g1", ["class Guitar", slot.optional("ext", " extends Instrument"), " {"]),
 			line("g2", "    int strings;"),
 			line("g3", "    Guitar(int strings) {"),
-			slot.optional("chk", line("chk", "        if (strings < 1) throw new IllegalArgumentException();")),
+			slot.optional("chk", line("chk", "        if (strings < 1)")),
+			slot.optional("chk", line("thr", "            throw new IllegalArgumentException();")),
 			slot.optional("sup", line("sup", '        super("guitar");')),
 			line("g4", "        this.strings = strings;"),
 			line("g5", "    }"),
@@ -40,8 +41,8 @@ const extendAClass = section("extend-a-class", {
 			on("calling").slots({ sup: "shown" }).focus("sup").cursor("super"),
 			on("passes").bright('"guitar"'),
 			on("insisted").focus("g3", "sup"),
-			on("checking").slots({ chk: "shown" }).focus("chk", "sup").cursor("if (strings < 1)"),
-			on("touch").focus("chk"),
+			on("checking").slots({ chk: "shown" }).focus("chk", "thr", "sup").cursor("if (strings < 1)"),
+			on("touch").focus("chk", "thr"),
 		],
 	},
 })
@@ -80,10 +81,8 @@ const inheritance = section("inheritance-and-override", {
 		flow: [
 			on("inherits").focus("i1", "i2", "i3"),
 			on("play").nth(1).slots({ o1: "shown" }).focus("call"),
-			on("override")
-				.nth(1)
-				.slots({ ov1: "shown", ov2: "shown", ov3: "shown", o1: "hidden", o2: "shown" })
-				.focus("ov1", "ov2", "ov3"),
+			on("override").nth(1).slots({ ov1: "shown", ov3: "shown" }).focus("ov1", "ov3").cursor("@Override"),
+			on("change").slots({ ov2: "shown", o1: "hidden", o2: "shown" }).focus("ov1", "ov2", "ov3"),
 			on("original").slots({ sup: "shown" }).focus("sup").cursor("super.play"),
 			on("flourish").slots({ o2: "hidden", o3: "shown" }).focus("call").sound("success"),
 		],
@@ -228,19 +227,19 @@ const encapsulation = section("breaking-encapsulation", {
 			line("l3", "        IO.println(song); super.add(song);"),
 			line("l5", "    }"),
 			line("l6", "}"),
-			line("call", [
-				'new LoudPlaylist().addAll(List.of("Hey", "Yo"));',
-				slot.optional("o1", output("Hey, Yo")),
-				slot.optional("o2", output("(nothing)")),
-			]),
+			line("call", 'new LoudPlaylist().addAll(List.of("Hey", "Yo"));'),
+			slot.optional(
+				"outL",
+				line("out", [slot.optional("o1", output("Hey, Yo")), slot.optional("o2", output("(nothing)"))]),
+			),
 		),
 		flow: [
 			on("subtle").focus("p1", "p2", "p3", "p4", "p5", "p6", "p7"),
 			on("calls").focus("p4", "p5").cursor("add(s)"),
 			on("overrides").focus("l1", "l2", "l3", "l5", "l6"),
-			on("print").nth(1).slots({ o1: "shown" }).focus("call"),
+			on("print").nth(1).slots({ outL: "shown", o1: "shown" }).focus("call", "out"),
 			on("tweaks").slots({ loop: "direct", o1: "hidden" }).focus("p5").cursor("songs.add(s)"),
-			on("silently").slots({ o2: "shown" }).focus("call").sound("doom"),
+			on("silently").slots({ o2: "shown" }).focus("call", "out").sound("doom"),
 			on("encapsulation").focus.all(),
 		],
 	},
@@ -265,7 +264,7 @@ const finalClasses = section("final-classes", {
 			slot.optional("en", line("en", "enum Light { RED, GREEN }")),
 		),
 		flow: [
-			on("final").nth(1).slots({ fin: "shown" }).cursor("final"),
+			on("Mark").slots({ fin: "shown" }).cursor("final"),
 			on("nobody").slots({ sub: "shown" }).squiggle("extends Ticket", { color: "red" }).sound("error"),
 			on("relief").slots({ sub: "hidden" }).focus("t1"),
 			on("Records").slots({ rec: "shown", en: "shown" }).focus("rec", "en"),

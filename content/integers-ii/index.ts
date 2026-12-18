@@ -16,24 +16,27 @@ const fromString = section("integer-from-string", {
 	code: {
 		animation: stack(
 			line("text", 'String text = "banana";'),
-			slot("shape", {
-				plain: line("parse", "int count = Integer.parseInt(text);"),
-				safe: stack(
-					line("decl", "int count;"),
-					line("try", "try {"),
-					line("parse", "    count = Integer.parseInt(text);"),
-					line("catch", "} catch (NumberFormatException e) {"),
-					line("fallback", "    count = 1;"),
-					line("end", "}"),
-				),
-			}),
+			slot.optional("decl", line("decl", "int count;")),
+			slot.optional("try", line("try", "try {")),
+			line("parse", [
+				slot("indent", { flat: "int count = ", nested: "    int count = ", inner: "    count = " }),
+				"Integer.parseInt(text);",
+			]),
+			slot.optional("catch", line("catch", "} catch (NumberFormatException e) {")),
+			slot.optional("fallback", line("fallback", "    count = 1;")),
+			slot.optional("end", line("end", "}")),
 			slot.optional("print", line("print", ["IO.println(count);", slot.optional("out", output("1"))])),
 		),
 		flow: [
 			on("static").cursor("Integer.parseInt"),
 			on("throws").squiggle("Integer.parseInt(text)").sound("error"),
-			on("catch").nth(1).slots({ shape: "safe" }).focus("catch").cursor("NumberFormatException"),
-			on("Declare").focus("decl"),
+			on("catch")
+				.nth(1)
+				.slots({ try: "shown", catch: "shown", indent: "nested" })
+				.focus("catch")
+				.cursor("NumberFormatException"),
+			on("fall").slots({ fallback: "shown", end: "shown" }).focus("fallback"),
+			on("Declare").slots({ decl: "shown", indent: "inner" }).focus("decl"),
 			on("both").focus("parse", "fallback"),
 			on("banana").slots({ print: "shown", out: "shown" }).focus("print").sound("pop"),
 		],

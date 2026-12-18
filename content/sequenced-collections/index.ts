@@ -17,7 +17,7 @@ const firstAndLast = section("first-and-last", {
 	`,
 	code: {
 		animation: stack(
-			line("decl", 'List<String> queue = new ArrayList<>(List.of("Ana", "Ben", "Cy"));'),
+			line("decl", 'var queue = new ArrayList<>(List.of("Ana", "Ben", "Cy"));'),
 			line("a", [
 				"IO.println(queue.get",
 				slot("m", { old: "(0)", new: "First()" }),
@@ -36,8 +36,8 @@ const firstAndLast = section("first-and-last", {
 			on("minus").focus("b").bright("queue.size() - 1"),
 			on("wrong").sound("derp"),
 			on("sequenced").slots({ m: "new" }).focus.all().sound("whoosh"),
-			on("getFirst").slots({ o1: "shown" }).cursor("getFirst"),
-			on("getLast").slots({ o2: "shown" }).cursor("getLast"),
+			on("getFirst").slots({ o1: "shown" }).focus("a"),
+			on("getLast").slots({ o2: "shown" }).focus("b"),
 		],
 	},
 })
@@ -56,7 +56,7 @@ const endsAndReversed = section("ends-and-reversed", {
 	`,
 	code: {
 		animation: stack(
-			line("decl", 'List<String> queue = new ArrayList<>(List.of("Ana", "Ben", "Cy"));'),
+			line("decl", 'var queue = new ArrayList<>(List.of("Ana", "Ben", "Cy"));'),
 			line("add", 'queue.addFirst("Zoe");'),
 			line("rem", "queue.removeLast();"),
 			line("p1", ["IO.println(queue);", slot.optional("o1", output("[Zoe, Ana, Ben]"))]),
@@ -64,10 +64,8 @@ const endsAndReversed = section("ends-and-reversed", {
 				"rev",
 				line("p2", ["IO.println(queue.reversed());", slot.optional("o2", output("[Ben, Ana, Zoe]"))]),
 			),
-			slot.optional(
-				"bad",
-				line("bad", ['List.of("x").addFirst("y");', slot.optional("o3", output("UnsupportedOperationException"))]),
-			),
+			slot.optional("bad", line("bad", 'List.of("x").addFirst("y");')),
+			slot.optional("o3", line("o3", "// throws UnsupportedOperationException")),
 		),
 		flow: [
 			on("addFirst").nth(1).focus("add").cursor("addFirst"),
@@ -178,8 +176,8 @@ const moreGatherers = section("more-gatherers", {
 			on("overlapping").slots({ o1: "shown" }).focus("t"),
 			on("neighbors").focus("decl"),
 			on("scan").nth(1).slots({ g: "scan", o1: "hidden" }).cursor("scan"),
-			on("zero").bright("() -> 0"),
-			on("adding").bright("Integer::sum"),
+			on("starting").nth(1).bright("() -> 0"),
+			on("combine").bright("Integer::sum"),
 			on("total").slots({ o2: "shown" }).focus("t").sound("success"),
 		],
 	},

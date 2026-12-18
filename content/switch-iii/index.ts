@@ -117,7 +117,7 @@ const returnDefault = section("return-and-default", {
 			on("Stacking").focus("r", "y"),
 			on("share").bright("return true"),
 			on("default").nth(1).slots({ d: "shown", df: "shown" }).focus("d", "df"),
-			on("matches").cursor("default"),
+			on("runs").cursor("default"),
 		],
 	},
 })

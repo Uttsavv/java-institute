@@ -126,8 +126,8 @@ const voidMethods = section("void-and-bare-return", {
 			on("main").bright("void"),
 			on("Printing").focus("print"),
 			on("nothing").nth(2).focus("sig"),
-			on("early").slots({ guard: "shown", ret: "shown", endif: "shown" }).focus("ret"),
-			on("value").nth(1).cursor("return;"),
+			on("early").slots({ guard: "shown", ret: "shown" }).focus("ret"),
+			on("value").nth(1).slots({ endif: "shown" }).cursor("return;"),
 			on("stops").focus("guard", "ret"),
 		],
 	},
@@ -162,9 +162,8 @@ const conversion = section("return-conversion", {
 			on("double").nth(1).cursor("double"),
 			on("int").nth(1).focus("a1", "a2"),
 			on("becomes").slots({ o1: "shown" }).sound("pop"),
-			on("lose")
-				.slots({ b: "shown", b1: "shown", b2: "shown", b3: "shown", err: "shown" })
-				.focus("b", "b1", "b2", "b3"),
+			on("other").slots({ b: "shown", b1: "shown" }).focus("b", "b1"),
+			on("won't").slots({ b2: "shown", b3: "shown", err: "shown" }).focus("b2").sound("error"),
 			on("cast").slots({ cast: "shown", err: "hidden" }).bright("(int)").sound("success"),
 		],
 	},
@@ -192,7 +191,6 @@ const unreachable = section("unreachable-statements", {
 		flow: [
 			on("directly").focus("ret", "b"),
 			on("unreachable").nth(1).slots({ err: "shown" }).squiggle('IO.println("B")', { color: "red" }).sound("error"),
-			on("fool").focus("ret"),
 			on("Wrap").slots({ tricked: "shown", err: "hidden" }).focus("if", "ret", "endif"),
 			on("accepts").sound("derp"),
 			on("never").nth(2).focus("b"),

@@ -67,7 +67,7 @@ const exportsSection = section("exports", {
 			on("bread").focus("e1", "e2"),
 			on("recipes").slots({ r: "shown" }).focus("r"),
 			on("invisible").slots({ pub: "shown" }).focus("pub"),
-			on("public").cursor("public"),
+			on("even").cursor("public"),
 			on("Inside").nth(2).slots({ inside: "shown" }).focus("inside"),
 			on("secret").sound("success"),
 		],
@@ -124,7 +124,7 @@ const moduleImports = section("module-imports", {
 	code: {
 		animation: stack(
 			slot.optional("imp", line("imp", "import module java.base;")),
-			slot.optional("imp", line("same", "// same as java.util.*, java.io.*, and more")),
+			slot.optional("same", line("same", "// same as java.util.*, java.io.*, and more")),
 			line("main", "void main() {"),
 			line("l1", "    var pets = new ArrayList<String>();"),
 			line("l2", '    pets.add("Rex");'),
@@ -133,10 +133,10 @@ const moduleImports = section("module-imports", {
 		),
 		flow: [
 			on("further").slots({ imp: "shown" }).cursor("import module"),
-			on("every").nth(1).focus("same"),
+			on("every").nth(1).slots({ same: "shown" }).focus("same"),
 			on("big").bright("java.base"),
 			on("automatically").focus("imp"),
-			on("secret").slots({ imp: "hidden" }).focus("main", "l1", "l2", "l3", "cl"),
+			on("secret").slots({ imp: "hidden", same: "hidden" }).focus("main", "l1", "l2", "l3", "cl"),
 			on("ArrayList").cursor("ArrayList").slots({ out: "shown" }).sound("success"),
 		],
 	},

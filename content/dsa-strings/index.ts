@@ -17,38 +17,30 @@ const stringBasics = section("string-basics", {
 	code: {
 		animation: stack(
 			line("s", 'String s = "pancake";'),
-			slot.optional("len", line("len", ["IO.println(s.length());         // O(1)", slot.optional("r1", output("7"))])),
-			slot.optional("c", line("c", ["IO.println(s.charAt(3));        // O(1)", slot.optional("r2", output("c"))])),
-			slot.optional(
-				"sub",
-				line("sub", ["IO.println(s.substring(0, 3));  // O(n)", slot.optional("r3", output("pan"))]),
-			),
-			slot.optional(
-				"tail",
-				line("tail", ["IO.println(s.substring(3));     // O(n)", slot.optional("r4", output("cake"))]),
-			),
-			slot.optional("idx", line("idx", ['IO.println(s.indexOf("cake"));  // O(n)', slot.optional("r5", output("3"))])),
-			slot.optional(
-				"con",
-				line("con", ['IO.println(s.contains("pan")); // O(n)', slot.optional("r6", output("true"))]),
-			),
+			slot.optional("h1", line("h1", "// O(1)")),
+			slot.optional("len", line("len", ["IO.println(s.length());", slot.optional("r1", output("7"))])),
+			slot.optional("c", line("c", ["IO.println(s.charAt(3));", slot.optional("r2", output("c"))])),
+			slot.optional("h2", line("h2", "// O(n)")),
+			slot.optional("sub", line("sub", ["IO.println(s.substring(0, 3));", slot.optional("r3", output("pan"))])),
+			slot.optional("tail", line("tail", ["IO.println(s.substring(3));", slot.optional("r4", output("cake"))])),
+			slot.optional("idx", line("idx", ['IO.println(s.indexOf("cake"));', slot.optional("r5", output("3"))])),
+			slot.optional("con", line("con", ['IO.println(s.contains("pan"));', slot.optional("r6", output("true"))])),
 		),
 		flow: [
 			on("pancake").focus("s"),
-			on("length").slots({ len: "shown" }).focus("len").cursor("length"),
-			on("7").slots({ r1: "shown" }).sound("pop"),
-			on("charAt").slots({ c: "shown" }).focus("c").cursor("charAt"),
+			on("length").slots({ len: "shown", r1: "shown" }).focus("len").cursor("length").sound("pop"),
+			on("grabs").slots({ c: "shown" }).focus("c").cursor("charAt"),
 			on("3").nth(1).slots({ r2: "shown" }).sound("pop"),
 			on("substring").slots({ sub: "shown" }).focus("sub").cursor("substring"),
-			on("pan").nth(2).slots({ r3: "shown" }).bright("0, 3").sound("pop"),
+			on("0").nth(2).bright("0, 3"),
+			on("pan").nth(2).slots({ r3: "shown" }).sound("pop"),
 			on("With").slots({ tail: "shown" }).focus("tail"),
 			on("cake").nth(1).slots({ r4: "shown" }).sound("pop"),
 			on("indexOf").slots({ idx: "shown" }).focus("idx").cursor("indexOf"),
-			on("3").nth(3).slots({ r5: "shown" }),
-			on("contains").slots({ con: "shown" }).focus("con").cursor("contains"),
-			on("true").slots({ r6: "shown" }).sound("pop"),
-			on("first").focus("len", "c").bright("O(1)"),
-			on("others").focus("sub", "tail", "idx", "con").bright("O(n)"),
+			on("starts").slots({ r5: "shown" }).sound("pop"),
+			on("contains").slots({ con: "shown", r6: "shown" }).focus("con").cursor("contains").sound("pop"),
+			on("first").slots({ h1: "shown" }).focus("h1", "len", "c"),
+			on("others").slots({ h2: "shown" }).focus("h2", "sub", "tail", "idx", "con"),
 			on("Breakfast").focus.all().sound("success"),
 		],
 	},
@@ -70,32 +62,25 @@ const stringChanges = section("string-changes", {
 	code: {
 		animation: stack(
 			line("raw", 'String raw = "  Ana Smith  ";'),
-			slot.optional("st", line("st", "String name = raw.strip();          // O(n)")),
-			slot.optional("st", line("pn", ["IO.println(name);", slot.optional("r1", output("Ana Smith"))])),
-			slot.optional(
-				"lo",
-				line("lo", ["IO.println(name.toLowerCase());     // O(n)", slot.optional("r2", output("ana smith"))]),
-			),
-			slot.optional(
-				"rep",
-				line("rep", ['IO.println(name.replace(" ", "_")); // O(n)', slot.optional("r3", output("Ana_Smith"))]),
-			),
+			slot.optional("st", line("st", "String s = raw.strip();")),
+			slot.optional("st", line("pn", ["IO.println(s);", slot.optional("r1", output("Ana Smith"))])),
+			slot.optional("lo", line("lo", ["IO.println(s.toLowerCase());", slot.optional("r2", output("ana smith"))])),
+			slot.optional("rep", line("rep", ['IO.println(s.replace(" ", "_"));', slot.optional("r3", output("Ana_Smith"))])),
 			slot.optional("len", line("len", ["IO.println(raw.length());", slot.optional("r4", output("13"))])),
-			slot.optional(
-				"rp",
-				line("rp", ['IO.println("ha".repeat(3));         // O(n)', slot.optional("r5", output("hahaha"))]),
-			),
+			slot.optional("rp", line("rp", ['IO.println("ha".repeat(3));', slot.optional("r5", output("hahaha"))])),
+			slot.optional("cx", line("cx", "// each of these calls: O(n)")),
 		),
 		flow: [
 			on("spaces").focus("raw"),
 			on("strip").slots({ st: "shown", r1: "shown" }).focus("st", "pn").cursor("strip"),
 			on("toLowerCase").slots({ lo: "shown", r2: "shown" }).focus("lo").cursor("toLowerCase"),
-			on("replace").slots({ rep: "shown", r3: "shown" }).focus("rep").cursor("replace"),
+			on("replace").slots({ rep: "shown" }).focus("rep").cursor("replace"),
+			on("underscore").slots({ r3: "shown" }).sound("pop"),
 			on("original").focus("raw"),
 			on("13").slots({ len: "shown", r4: "shown" }).focus("raw", "len").sound("pop"),
-			on("11").slots({ rp: "shown" }).focus("rp").cursor("repeat"),
+			on("repeat").slots({ rp: "shown" }).focus("rp").cursor("repeat"),
 			on("hahaha").slots({ r5: "shown" }).sound("pop"),
-			on("walks").focus.all().bright("O(n)"),
+			on("walks").slots({ cx: "shown" }).focus("st", "lo", "rep", "rp", "cx"),
 		],
 	},
 })
@@ -113,16 +98,12 @@ const split = section("split-and-join", {
 	code: {
 		animation: stack(
 			line("line", 'String line = "eggs,milk,jam";'),
-			slot.optional("split", line("split", 'String[] items = line.split(",");         // O(n)')),
+			slot.optional("split", line("split", 'String[] items = line.split(",");')),
 			slot.optional("len", line("len", ["IO.println(items.length);", slot.optional("o1", output("3"))])),
 			slot.optional("one", line("one", ["IO.println(items[1]);", slot.optional("o2", output("milk"))])),
-			slot.optional(
-				"join",
-				line("join", [
-					'IO.println(String.join(" and ", items));  // O(n)',
-					slot.optional("o3", output("eggs and milk and jam")),
-				]),
-			),
+			slot.optional("join", line("join", 'String j = String.join(" and ", items);')),
+			slot.optional("pj", line("pj", ["IO.println(j);", slot.optional("o3", output("eggs and milk and jam"))])),
+			slot.optional("cx", line("cx", "// split and join: O(n)")),
 		),
 		flow: [
 			on("commas").focus("line").bright(","),
@@ -131,8 +112,8 @@ const split = section("split-and-join", {
 			on("milk").nth(1).slots({ one: "shown", o2: "shown" }).focus("one"),
 			on("opposite").slots({ join: "shown" }).focus("join").cursor("String.join"),
 			on("between").bright('" and "'),
-			on("eggs").slots({ o3: "shown" }).sound("pop"),
-			on("walk").focus("split", "join").bright("O(n)"),
+			on("eggs").slots({ pj: "shown", o3: "shown" }).focus("join", "pj").sound("pop"),
+			on("walk").slots({ cx: "shown" }).focus("split", "join", "cx"),
 		],
 	},
 })
@@ -185,9 +166,12 @@ const builder = section("string-builder", {
 	code: {
 		animation: stack(
 			line("decl", slot("d", { slow: 'String s = "";', fast: "StringBuilder sb = new StringBuilder();" })),
-			line("loop", [
-				"for (int i = 0; i < 5; i++) ",
-				slot("body", { slow: "s += i;        // O(n)", fast: "sb.append(i);  // O(1)" }),
+			line("loop", "for (int i = 0; i < 5; i++)"),
+			line("body", [
+				"    ",
+				slot("b", { slow: "s += i;      ", fast: "sb.append(i);" }),
+				" // ",
+				slot("bc", { slow: "O(n)", fast: "O(1)" }),
 			]),
 			line("p", [
 				"IO.println(",
@@ -198,16 +182,12 @@ const builder = section("string-builder", {
 		),
 		flow: [
 			on("build").nth(1).slots({ o1: "shown" }).focus.all(),
-			on("innocent").focus("loop").cursor("s += i"),
+			on("innocent").focus("loop", "body").cursor("s += i"),
 			on("copies").squiggle("s += i", { color: "red" }),
 			on("crawl").bright("O(n)").sound("derp"),
-			on("StringBuilder")
-				.slots({ d: "fast", body: "fast", pv: "fast" })
-				.focus("decl")
-				.cursor("StringBuilder")
-				.sound("whoosh"),
-			on("append").focus("loop").cursor("sb.append"),
-			on("toString").focus("p").cursor("toString"),
+			on("StringBuilder").slots({ d: "fast" }).focus("decl").cursor("StringBuilder").sound("whoosh"),
+			on("append").slots({ b: "fast", bc: "fast" }).focus("loop", "body").cursor("sb.append"),
+			on("toString").slots({ pv: "fast" }).focus("p").cursor("toString"),
 		],
 	},
 })
@@ -226,24 +206,25 @@ const builderEdits = section("builder-edits", {
 	`,
 	code: {
 		animation: stack(
-			line("decl", 'StringBuilder sb = new StringBuilder("stresed");'),
-			slot.optional("ins", line("ins", "sb.insert(4, 's');                 // O(n)")),
-			slot.optional("ins", line("pi", ["IO.println(sb);", slot.optional("r1", output("stressed"))])),
-			slot.optional("rev", line("rev", "sb.reverse();                      // O(n)")),
-			slot.optional("rev", line("pr", ["IO.println(sb);", slot.optional("r2", output("desserts"))])),
-			slot.optional("del", line("del", "sb.deleteCharAt(sb.length() - 1);  // O(n)")),
-			slot.optional("del", line("pd", ["IO.println(sb);", slot.optional("r3", output("dessert"))])),
+			line("decl", "StringBuilder sb ="),
+			line("decl2", '    new StringBuilder("stresed");'),
+			slot.optional("ins", line("ins", "sb.insert(4, 's');                // O(n)")),
+			slot.optional("pi", line("pi", ["IO.println(sb);", slot.optional("r1", output("stressed"))])),
+			slot.optional("rev", line("rev", "sb.reverse();                     // O(n)")),
+			slot.optional("pr", line("pr", ["IO.println(sb);", slot.optional("r2", output("desserts"))])),
+			slot.optional("del", line("del", "sb.deleteCharAt(sb.length() - 1); // O(n)")),
+			slot.optional("pd", line("pd", ["IO.println(sb);", slot.optional("r3", output("dessert"))])),
 		),
 		flow: [
-			on("StringBuilder").focus("decl").cursor("StringBuilder"),
+			on("StringBuilder").focus("decl", "decl2").cursor("StringBuilder"),
 			on("missing").bright('"stresed"').sound("derp"),
 			on("insert").slots({ ins: "shown" }).focus("ins").cursor("insert"),
-			on("fixed").slots({ r1: "shown" }).focus("ins", "pi").sound("success"),
+			on("fixed").slots({ pi: "shown", r1: "shown" }).focus("ins", "pi").sound("success"),
 			on("reverse").slots({ rev: "shown" }).focus("rev").cursor("reverse"),
-			on("desserts").slots({ r2: "shown" }).focus("rev", "pr").sound("pop"),
+			on("desserts").slots({ pr: "shown", r2: "shown" }).focus("rev", "pr").sound("pop"),
 			on("deleteCharAt").slots({ del: "shown" }).focus("del").cursor("deleteCharAt"),
-			on("dessert").nth(2).slots({ r3: "shown" }).focus("del", "pd").sound("pop"),
-			on("shift").focus.all().bright("O(n)"),
+			on("dessert").nth(2).slots({ pd: "shown", r3: "shown" }).focus("del", "pd").sound("pop"),
+			on("shift").focus("ins", "rev", "del").bright("O(n)"),
 		],
 	},
 })
@@ -261,26 +242,20 @@ const charArrays = section("char-arrays", {
 	`,
 	code: {
 		animation: stack(
-			line("a", 'char[] a = "listen".toCharArray();   // O(n)'),
-			line("b", 'char[] b = "silent".toCharArray();   // O(n)'),
-			slot.optional("sort", line("sa", "Arrays.sort(a);                      // O(n log n)")),
-			slot.optional("sort", line("sb", "Arrays.sort(b);                      // O(n log n)")),
-			slot.optional(
-				"ps",
-				line("ps", ["IO.println(new String(a));           // O(n)", slot.optional("r1", output("eilnst"))]),
-			),
-			slot.optional(
-				"eq",
-				line("eq", ["IO.println(Arrays.equals(a, b));     // O(n)", slot.optional("r2", output("true"))]),
-			),
+			line("a", 'char[] a = "listen".toCharArray(); // O(n)'),
+			line("b", 'char[] b = "silent".toCharArray(); // O(n)'),
+			slot.optional("sort", line("sa", "Arrays.sort(a); // O(n log n)")),
+			slot.optional("sort", line("sb", "Arrays.sort(b); // O(n log n)")),
+			slot.optional("ps", line("ps", ["IO.println(new String(a));", slot.optional("r1", output("eilnst"))])),
+			slot.optional("eq", line("eq", ["IO.println(Arrays.equals(a, b));", slot.optional("r2", output("true"))])),
 		),
 		flow: [
 			on("listen").focus("a", "b"),
 			on("toCharArray").focus("a", "b").cursor("toCharArray"),
-			on("alphabetical").slots({ sort: "shown" }).focus("sa", "sb").cursor("Arrays.sort"),
+			on("Arrays.sort").slots({ sort: "shown" }).focus("sa", "sb").cursor("Arrays.sort"),
 			on("costs").bright("O(n log n)"),
-			on("turns").slots({ ps: "shown" }).focus("ps").cursor("new String"),
-			on("text").slots({ r1: "shown" }).sound("pop"),
+			on("new String").slots({ ps: "shown" }).focus("ps").cursor("new String"),
+			on("eilnst").slots({ r1: "shown" }).sound("pop"),
 			on("match").slots({ eq: "shown" }).focus("eq").cursor("Arrays.equals"),
 			on("true").slots({ r2: "shown" }).sound("success"),
 		],
@@ -302,41 +277,27 @@ const characterHelpers = section("character-helpers", {
 	code: {
 		animation: stack(
 			line("c", "char c = '7';"),
-			slot.optional(
-				"dg",
-				line("dg", ["IO.println(Character.isDigit(c));           // O(1)", slot.optional("r1", output("true"))]),
-			),
-			slot.optional(
-				"lt",
-				line("lt", ["IO.println(Character.isLetter(c));          // O(1)", slot.optional("r2", output("false"))]),
-			),
-			slot.optional(
-				"ld",
-				line("ld", ["IO.println(Character.isLetterOrDigit('!')); // O(1)", slot.optional("r3", output("false"))]),
-			),
-			slot.optional(
-				"up",
-				line("up", ["IO.println(Character.toUpperCase('q'));     // O(1)", slot.optional("r4", output("Q"))]),
-			),
-			slot.optional(
-				"mi",
-				line("mi", ["IO.println(c - '0');                        // O(1)", slot.optional("r5", output("7"))]),
-			),
+			slot.optional("dg", line("dg", ["IO.println(Character.isDigit(c));", slot.optional("r1", output("true"))])),
+			slot.optional("lt", line("lt", ["IO.println(Character.isLetter(c));", slot.optional("r2", output("false"))])),
+			slot.optional("ld", line("ld", "boolean ok = Character.isLetterOrDigit('!');")),
+			slot.optional("pl", line("pl", ["IO.println(ok);", slot.optional("r3", output("false"))])),
+			slot.optional("up", line("up", "char big = Character.toUpperCase('q');")),
+			slot.optional("pu", line("pu", ["IO.println(big);", slot.optional("r4", output("Q"))])),
+			slot.optional("mi", line("mi", ["IO.println(c - '0');", slot.optional("r5", output("7"))])),
+			slot.optional("cx", line("cx", "// all of these: O(1)")),
 		),
 		flow: [
 			on("password").focus("c"),
-			on("class").slots({ dg: "shown" }).focus("dg").cursor("Character"),
 			on("7").nth(1).focus("c").bright("'7'"),
-			on("isDigit").focus("dg").cursor("isDigit"),
-			on("true").slots({ r1: "shown" }).sound("pop"),
+			on("isDigit").slots({ dg: "shown", r1: "shown" }).focus("dg").cursor("isDigit").sound("pop"),
 			on("isLetter").slots({ lt: "shown", r2: "shown" }).focus("lt").cursor("isLetter"),
 			on("isLetterOrDigit").slots({ ld: "shown" }).focus("ld").cursor("isLetterOrDigit"),
-			on("neither").slots({ r3: "shown" }).sound("pop"),
+			on("neither").slots({ pl: "shown", r3: "shown" }).focus("ld", "pl").sound("pop"),
 			on("toUpperCase").slots({ up: "shown" }).focus("up").cursor("toUpperCase"),
-			on("capital").slots({ r4: "shown" }).sound("pop"),
-			on("secretly").slots({ mi: "shown" }).focus("mi").cursor("c - '0'"),
+			on("capital").slots({ pu: "shown", r4: "shown" }).focus("up", "pu").sound("pop"),
+			on("c - '0'").slots({ mi: "shown" }).focus("mi").cursor("c - '0'"),
 			on("real").slots({ r5: "shown" }).sound("success"),
-			on("these").focus.all().bright("O(1)"),
+			on("these").slots({ cx: "shown" }).focus.all(),
 		],
 	},
 })
@@ -354,21 +315,22 @@ const letterIndex = section("letter-index", {
 	code: {
 		animation: stack(
 			line("count", "int[] count = new int[26];"),
-			slot.optional("loop", line("loop", 'for (char c : "banana".toCharArray())   // O(n)')),
-			slot.optional("loop", line("inc", "    count[c - 'a']++;                    // O(1)")),
-			slot.optional(
-				"p",
-				line("p", ['IO.println(count[0] + " " + count[1] + " " + count[13]);', slot.optional("o1", output("3 1 2"))]),
-			),
+			slot.optional("cx", line("cx", "// one pass: O(n)")),
+			slot.optional("loop", line("loop", 'for (char c : "banana".toCharArray())')),
+			slot.optional("loop", line("inc", "    count[c - 'a']++;")),
+			slot.optional("pa", line("pa", ["IO.println(count[0]);", slot.optional("oa", output("3"))])),
+			slot.optional("pb", line("pb", ["IO.println(count[1]);", slot.optional("ob", output("1"))])),
+			slot.optional("pn", line("pn", ["IO.println(count[13]);", slot.optional("o13", output("2"))])),
 		),
 		flow: [
 			on("banana").nth(1).focus("count"),
 			on("26").bright("26"),
-			on("Just").slots({ loop: "shown" }).focus("loop", "inc").cursor("c - 'a'"),
+			on("c - 'a'").slots({ loop: "shown" }).focus("loop", "inc").cursor("c - 'a'"),
 			on("Add").focus("inc").cursor("++"),
-			on("pass").focus("loop").bright("O(n)"),
-			on("Banana").nth(2).slots({ p: "shown" }).focus("p"),
-			on("3").slots({ o1: "shown" }).sound("pop"),
+			on("pass").slots({ cx: "shown" }).focus("cx", "loop"),
+			on("Banana").nth(2).slots({ pa: "shown", oa: "shown" }).focus("pa").sound("pop"),
+			on("1").nth(3).slots({ pb: "shown", ob: "shown" }).focus("pb"),
+			on("2").slots({ pn: "shown", o13: "shown" }).focus("pn"),
 		],
 	},
 })
@@ -386,28 +348,19 @@ const numberHelpers = section("number-helpers", {
 	`,
 	code: {
 		animation: stack(
-			line("parse", 'int score = Integer.parseInt("42");    // O(1)'),
+			line("parse", 'int score = Integer.parseInt("42");'),
 			slot.optional("p1", line("p1", ["IO.println(score + 8);", slot.optional("r1", output("50"))])),
-			slot.optional("vo", line("vo", "String text = String.valueOf(score);   // O(1)")),
+			slot.optional("vo", line("vo", "String text = String.valueOf(score);")),
 			slot.optional("p2", line("p2", ["IO.println(text + 8);", slot.optional("r2", output("428"))])),
-			slot.optional(
-				"mx",
-				line("mx", ["IO.println(Math.max(3, 9));            // O(1)", slot.optional("r3", output("9"))]),
-			),
-			slot.optional(
-				"mn",
-				line("mn", ["IO.println(Math.min(3, 9));            // O(1)", slot.optional("r4", output("3"))]),
-			),
-			slot.optional(
-				"ab",
-				line("ab", ["IO.println(Math.abs(-5));              // O(1)", slot.optional("r5", output("5"))]),
-			),
+			slot.optional("mx", line("mx", ["IO.println(Math.max(3, 9));", slot.optional("r3", output("9"))])),
+			slot.optional("mn", line("mn", ["IO.println(Math.min(3, 9));", slot.optional("r4", output("3"))])),
+			slot.optional("ab", line("ab", ["IO.println(Math.abs(-5));", slot.optional("r5", output("5"))])),
 			slot.optional("best", line("best", "int best = Integer.MAX_VALUE;")),
 			slot.optional("pm", line("pm", ["IO.println(Math.min(best, 12));", slot.optional("r6", output("12"))])),
 		),
 		flow: [
 			on("score").focus("parse").bright('"42"'),
-			on("turns").cursor("Integer.parseInt"),
+			on("Integer.parseInt").cursor("Integer.parseInt"),
 			on("50").slots({ p1: "shown", r1: "shown" }).focus("p1").sound("pop"),
 			on("goes").slots({ vo: "shown" }).focus("vo").cursor("String.valueOf"),
 			on("glues").slots({ p2: "shown" }).focus("vo", "p2"),
@@ -437,30 +390,35 @@ const comparators = section("comparators", {
 	code: {
 		animation: stack(
 			line("rec", "record Task(String name, int cost) {}"),
-			line("list", 'var tasks = new ArrayList<>(List.of(new Task("wash", 3),'),
-			line("list2", '    new Task("cook", 5), new Task("shop", 1)));'),
-			slot.optional(
-				"sort",
-				line("sort", ["tasks.sort(Comparator.comparingInt(Task::cost)", slot.optional("rev", ".reversed()"), ");"]),
-			),
+			line("list", "var tasks = new ArrayList<>(List.of("),
+			line("t1", '    new Task("wash", 3),'),
+			line("t2", '    new Task("cook", 5),'),
+			line("t3", '    new Task("shop", 1)));'),
+			slot.optional("sort", line("sort", "tasks.sort(Comparator.comparingInt(")),
+			slot.optional("sort", line("sort2", ["    Task::cost)", slot.optional("rev", ".reversed()"), ");"])),
+			slot.optional("p", line("loop", "for (Task t : tasks)")),
 			slot.optional(
 				"p",
-				line("p", [
-					"IO.println(tasks.stream().map(Task::name).toList());",
-					slot.optional("o1", output("[shop, wash, cook]")),
-					slot.optional("o2", output("[cook, wash, shop]")),
+				line("pr", [
+					'    IO.print(t.name() + " ");',
+					slot.optional("o1", output("shop wash cook")),
+					slot.optional("o2", output("cook wash shop")),
 				]),
 			),
 		),
 		flow: [
 			on("knows").focus("rec"),
-			on("chores").focus("list", "list2"),
+			on("chores").focus("list", "t1", "t2", "t3"),
 			on("guess").sound("derp"),
-			on("rule").nth(1).slots({ sort: "shown" }).focus("sort"),
-			on("builds").cursor("Comparator.comparingInt"),
+			on("rule").nth(1).slots({ sort: "shown" }).focus("sort", "sort2"),
+			on("Comparator.comparingInt").cursor("Comparator.comparingInt"),
 			on("cost").nth(1).cursor("Task::cost"),
-			on("cheapest").slots({ p: "shown", o1: "shown" }).focus("sort", "p").sound("pop"),
-			on("reversed").slots({ rev: "shown", o1: "hidden", o2: "shown" }).cursor(".reversed()").sound("whoosh"),
+			on("cheapest").slots({ p: "shown", o1: "shown" }).focus("loop", "pr").sound("pop"),
+			on("reversed")
+				.slots({ rev: "shown", o1: "hidden", o2: "shown" })
+				.focus("sort", "sort2", "loop", "pr")
+				.cursor(".reversed()")
+				.sound("whoosh"),
 		],
 	},
 })
@@ -477,23 +435,26 @@ const ties = section("comparator-ties", {
 	`,
 	code: {
 		animation: stack(
-			line("list", 'var tasks = new ArrayList<>(List.of(new Task("wash", 3),'),
-			line("list2", '    new Task("cook", 5), new Task("dust", 3)));'),
-			line("sort", ["tasks.sort(Comparator.comparingInt(Task::cost)", slot("e1", { done: ");", more: "" })]),
+			line("list", "var tasks = new ArrayList<>(List.of("),
+			line("t1", '    new Task("wash", 3),'),
+			line("t2", '    new Task("cook", 5),'),
+			line("t3", '    new Task("dust", 3)));'),
+			line("sort", "tasks.sort(Comparator.comparingInt("),
+			line("sort2", ["    Task::cost)", slot("e1", { done: ");", more: "" })]),
 			slot.optional("tieBy", line("then", "    .thenComparing(Task::name));")),
-			line("p", [
-				"IO.println(tasks.stream().map(Task::name).toList());",
-				slot.optional("o1", output("[wash, dust, cook]")),
-				slot.optional("o2", output("[dust, wash, cook]")),
+			line("loop", "for (Task t : tasks)"),
+			line("pr", [
+				'    IO.print(t.name() + " ");',
+				slot.optional("o1", output("wash dust cook")),
+				slot.optional("o2", output("dust wash cook")),
 			]),
 		),
 		flow: [
-			on("both").focus("list", "list2").bright("3", { nth: 1 }),
-			on("order").slots({ o1: "shown" }).focus("sort", "p"),
+			on("both").focus("t1", "t3").bright("3", { nth: 1 }).bright("3", { nth: 2 }),
+			on("order").slots({ o1: "shown" }).focus("sort", "sort2", "loop", "pr"),
 			on("tiebreaker").sound("pop"),
-			on("thenComparing").slots({ e1: "more", tieBy: "shown" }).focus("sort", "then").cursor("thenComparing"),
-			on("name").nth(1).cursor("Task::name", { nth: 1 }),
-			on("dust").nth(3).slots({ o1: "hidden", o2: "shown" }).focus("sort", "then", "p").sound("whoosh"),
+			on("thenComparing").slots({ e1: "more", tieBy: "shown" }).focus("sort", "sort2", "then").cursor("thenComparing"),
+			on("dust").nth(3).slots({ o1: "hidden", o2: "shown" }).focus("then", "loop", "pr").sound("whoosh"),
 		],
 	},
 })
@@ -511,28 +472,33 @@ const safeCompare = section("safe-compare", {
 	`,
 	code: {
 		animation: stack(
-			line("decl", "int[][] meet = { { 9, 10 }, { 7, 8 }, { 8, 9 } };"),
-			line("sort", [
-				"Arrays.sort(meet, (a, b) -> ",
+			line("decl", "int[][] meet = {{9, 10}, {7, 8}, {8, 9}};"),
+			line("sort", "Arrays.sort(meet,"),
+			line("sort2", [
+				"    (a, b) -> ",
 				slot("cmp", { minus: "a[0] - b[0]", safe: "Integer.compare(a[0], b[0])" }),
 				");",
 			]),
-			line("p", ['for (int[] m : meet) IO.print(m[0] + " ");', slot.optional("o1", output("7 8 9"))]),
-			slot.optional(
-				"ov",
-				line("ov", ["IO.println(-2_000_000_000 - 2_000_000_000);", slot.optional("o2", output("294967296"))]),
-			),
+			line("loop", "for (int[] m : meet)"),
+			line("p", ['    IO.print(m[0] + " ");', slot.optional("o1", output("7 8 9"))]),
+			slot.optional("big", line("big", "int big = 2_000_000_000;")),
+			slot.optional("ov", line("ov", ["IO.println(-big - big);", slot.optional("o2", output("294967296"))])),
 		),
 		flow: [
 			on("meetings").nth(1).focus("decl"),
-			on("lambda").focus("sort").cursor("(a, b) ->"),
+			on("lambda").focus("sort", "sort2").cursor("(a, b) ->"),
 			on("Negative").bright("a[0] - b[0]"),
 			on("subtract").cursor("a[0] - b[0]"),
-			on("works").slots({ o1: "shown" }).focus("sort", "p").sound("pop"),
-			on("huge").slots({ ov: "shown" }).focus("ov"),
+			on("works").slots({ o1: "shown" }).focus("sort", "sort2", "loop", "p").sound("pop"),
+			on("huge").slots({ big: "shown" }).focus("big"),
+			on("subtraction").slots({ ov: "shown" }).focus("big", "ov"),
 			on("wrap").slots({ o2: "shown" }).sound("derp"),
-			on("quietly").squiggle("a[0] - b[0]", { color: "red" }).focus("sort"),
-			on("safely").slots({ cmp: "safe" }).focus("sort", "p").cursor("Integer.compare").sound("whoosh"),
+			on("quietly").squiggle("a[0] - b[0]", { color: "red" }).focus("sort", "sort2"),
+			on("Integer.compare")
+				.slots({ cmp: "safe" })
+				.focus("sort", "sort2", "loop", "p")
+				.cursor("Integer.compare")
+				.sound("whoosh"),
 		],
 	},
 })

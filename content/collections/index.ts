@@ -17,7 +17,10 @@ const list = section("list", {
 	`,
 	code: {
 		animation: stack(
-			line("iface", "interface List<E> { int size(); E get(int i); boolean add(E e); ... }"),
+			line("iface", "interface List<E> {"),
+			line("lm", "    int size(); E get(int i); boolean add(E e);"),
+			line("lmore", "    // ..."),
+			line("lend", "}"),
 			slot.optional("decl", line("decl", "List<String> groceries = new ArrayList<>();")),
 			slot.optional("add", line("add", 'groceries.add("eggs");  groceries.add("eggs");')),
 			slot.optional(
@@ -28,10 +31,11 @@ const list = section("list", {
 		),
 		flow: [
 			on("Framework").focus.all(),
-			on("duplicates").slots({ decl: "shown", add: "shown" }).focus("add"),
-			on("interface").nth(1).focus("iface").cursor("interface"),
+			on("interface").nth(1).focus("iface", "lm", "lmore", "lend").cursor("interface"),
+			on("methods").focus("lm"),
 			on("implements").slots({ decl: "shown" }).focus("decl").cursor("ArrayList"),
 			on("type").nth(2).bright("List<String>"),
+			on("Everything").slots({ add: "shown" }).focus("add"),
 			on("loops").slots({ for: "shown", o: "shown" }).focus("for"),
 			on("sequenced").slots({ first: "shown", o2: "shown" }).focus("first").cursor("getFirst"),
 		],
@@ -48,7 +52,10 @@ const map = section("map", {
 	`,
 	code: {
 		animation: stack(
-			line("iface", "interface Map<K, V> { V get(Object key); V put(K key, V value); ... }"),
+			line("iface", "interface Map<K, V> {"),
+			line("mm", "    V get(Object key); V put(K key, V value);"),
+			line("mmore", "    // ..."),
+			line("mend", "}"),
 			slot.optional("decl", line("decl", "Map<String, Integer> petAges = new HashMap<>();")),
 			slot.optional("put", line("put", 'petAges.put("Biscuit", 4);  petAges.put("Mochi", 2);')),
 			slot.optional("p", line("p", ["IO.println(petAges);", slot.optional("o", output("{Biscuit=4, Mochi=2}"))])),
@@ -58,7 +65,8 @@ const map = section("map", {
 			on("put").nth(1).cursor("put"),
 			on("reach").slots({ decl: "shown" }).focus("decl").cursor("HashMap"),
 			on("type").bright("Map<String, Integer>"),
-			on("useful").slots({ put: "shown", p: "shown", o: "shown" }).focus("put", "p"),
+			on("useful").slots({ put: "shown" }).focus("put"),
+			on("Printing").slots({ p: "shown", o: "shown" }).focus("p"),
 		],
 	},
 })
@@ -140,7 +148,7 @@ const factories = section("factories", {
 				"bad",
 				line("bad", ['colors.add("blue");', slot.optional("o", output("UnsupportedOperationException"))]),
 			),
-			slot.optional("copy", line("copy", 'List<String> paints = new ArrayList<>(List.of("red", "green"));')),
+			slot.optional("copy", line("copy", "List<String> paints = new ArrayList<>(colors);")),
 			slot.optional("ok", line("ok", 'paints.add("blue");  // fine')),
 			slot.optional("freeze", line("freeze", "List<String> frozen = List.copyOf(paints);")),
 		),

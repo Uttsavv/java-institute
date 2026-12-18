@@ -42,24 +42,20 @@ const escapes = section("string-escapes", {
 	`,
 	code: {
 		animation: stack(
-			line("q", ['String title = "The \\"Great\\" Gatsby";', slot.optional("o1", output('The "Great" Gatsby'))]),
+			line("q", ['String t = "The \\"Great\\" Gatsby";', slot.optional("o1", output('The "Great" Gatsby'))]),
 			slot.optional("nl", line("nl", 'String twoLines = "first\\nsecond";')),
-			slot.optional(
-				"block",
-				stack(
-					line("b1", 'String poem = """'),
-					line("b2", "    Roses are red,"),
-					line("b3", '    "Java" is great.'),
-					line("b4", '    """;'),
-				),
-			),
+			slot.optional("b1", line("b1", 'String poem = """')),
+			slot.optional("b2", line("b2", "    Roses are red,")),
+			slot.optional("b3", line("b3", '    "Java" is great.')),
+			slot.optional("b4", line("b4", '    """;')),
 		),
 		flow: [
 			on("early").focus("q").squiggle('\\"Great\\"'),
 			on("backslash").nth(1).slots({ o1: "shown" }).bright('\\"', { nth: 1 }),
 			on("line").nth(1).slots({ nl: "shown" }).focus("nl").cursor("\\n", { substring: true }),
-			on("block").slots({ block: "shown" }).focus("b1", "b2", "b3", "b4"),
+			on("block").slots({ b1: "shown", b4: "shown" }).focus("b1", "b4"),
 			on("three").cursor('"""'),
+			on("Inside").nth(2).slots({ b2: "shown", b3: "shown" }).focus("b2", "b3"),
 			on("freely").bright('"Java"'),
 		],
 	},
@@ -77,10 +73,7 @@ const concatenation = section("concatenation", {
 		animation: stack(
 			line("a", ['String greeting = "Hello, " + "Ada";', slot.optional("o1", output("Hello, Ada"))]),
 			slot.optional("b", line("b", "int age = 36;")),
-			slot.optional(
-				"c",
-				line("c", ['IO.println("Ada is " + age + " years old");', slot.optional("o2", output("Ada is 36 years old"))]),
-			),
+			slot.optional("c", line("c", ['IO.println("Ada is " + age);', slot.optional("o2", output("Ada is 36"))])),
 		),
 		flow: [
 			on("plus").cursor("+"),

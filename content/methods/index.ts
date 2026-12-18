@@ -23,21 +23,17 @@ const whyMethods = section("why-methods", {
 			line("b3", '    IO.println("+--------+");'),
 			slot("shape", {
 				repeated: empty,
-				extracted: stack(
-					line("close", "}"),
-					line("blank", ""),
-					line("main", "void main() {"),
-					line("call1", "    banner();"),
-				),
+				extracted: stack(line("close", "}"), line("blank", ""), line("main", "void main() {")),
 			}),
+			slot("calls", { copied: empty, called: line("call1", "    banner();") }),
 			line("more0", "    // ... lots more code ..."),
-			slot("shape", {
-				repeated: stack(
+			slot("calls", {
+				copied: stack(
 					line("c1", '    IO.println("+--------+");'),
 					line("c2", '    IO.println("| SCORES |");'),
 					line("c3", '    IO.println("+--------+");'),
 				),
-				extracted: line("call2", "    banner();"),
+				called: line("call2", "    banner();"),
 			}),
 			line("end", "}"),
 		),
@@ -45,7 +41,8 @@ const whyMethods = section("why-methods", {
 			on("main").focus("top"),
 			on("banner").nth(1).focus("b1", "b2", "b3", "c1", "c2", "c3"),
 			on("fix").focus("c1", "c2", "c3").sound("derp"),
-			on("method").nth(1).slots({ shape: "extracted" }).cursor("banner"),
+			on("method").nth(1).slots({ shape: "extracted" }).focus("top", "close").cursor("banner"),
+			on("run").slots({ calls: "called" }).focus("call1", "call2"),
 			on("reusable").focus("call1", "call2").sound("success"),
 			on("functions").focus.all(),
 		],

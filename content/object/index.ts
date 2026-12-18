@@ -16,14 +16,13 @@ const subtypes = section("everything-is-an-object", {
 			line("a", 'Object thing = "lantern";'),
 			slot.optional("b", line("b", "thing = 42;")),
 			slot.optional("c", line("c", "thing = new Ticket(4, 12);")),
-			slot.optional("p", line("p", ["IO.println(thing);", slot.optional("out", output("Ticket@1b6d3586"))])),
 		),
 		flow: [
 			on("Object").nth(1).cursor("Object"),
 			on("subtype").focus("a"),
 			on("anything").focus("a").bright('"lantern"'),
 			on("number").slots({ b: "shown" }).focus("b"),
-			on("own").slots({ c: "shown", p: "shown", out: "shown" }).focus("c"),
+			on("own").slots({ c: "shown" }).focus("c"),
 		],
 	},
 })
@@ -61,7 +60,7 @@ const instanceOf = section("instanceof", {
 			on("instanceof").nth(1).focus("if").cursor("instanceof"),
 			on("check").bright("String").slots({ o1: "shown" }),
 			on("name").slots({ name: "shown" }).cursor("s", { nth: 1 }),
-			on("again").slots({ call: "len", o1: "hidden", o2: "shown" }).focus("body").cursor("s.length()"),
+			on("Now").slots({ call: "len", o1: "hidden", o2: "shown" }).focus("body").cursor("s.length()"),
 		],
 	},
 })
@@ -80,7 +79,10 @@ const toStringSection = section("override-tostring", {
 		animation: stack(
 			line("cls", "class Ticket {"),
 			line("f", "    int row, seat;"),
-			line("ctor", "    Ticket(int row, int seat) { this.row = row; this.seat = seat; }"),
+			line("ctor", "    Ticket(int row, int seat) {"),
+			line("ctor1", "        this.row = row;"),
+			line("ctor2", "        this.seat = seat;"),
+			line("ctorEnd", "    }"),
 			slot.optional("ts", line("ts", "    public String toString() {")),
 			slot.optional("ret", line("ret", ['        return "Ticket[row=" + row + ", seat=" + seat + "]";'])),
 			slot.optional("tsend", line("tsend", "    }")),
@@ -94,10 +96,11 @@ const toStringSection = section("override-tostring", {
 		flow: [
 			on("Printing").focus("p"),
 			on("jumble").slots({ o1: "shown" }).sound("derp"),
-			on("override").slots({ ts: "shown", tsend: "shown", ret: "shown" }).focus("ts"),
+			on("override").slots({ ts: "shown", tsend: "shown" }).focus("ts", "tsend"),
 			on("public").cursor("public"),
 			on("nothing").cursor("()", { nth: 1 }),
-			on("field").slots({ o1: "hidden", o2: "shown" }).focus("ret", "p").sound("success"),
+			on("include").slots({ ret: "shown" }).focus("ret"),
+			on("debugging").slots({ o1: "hidden", o2: "shown" }).focus("ret", "p").sound("success"),
 		],
 	},
 })
@@ -118,14 +121,15 @@ const overrideAnnotation = section("override-annotation", {
 			line("ts", ["public String toString(", slot("param", { ok: "", bad: "int width" }), ") {"]),
 			line("ret", '    return "Ticket[row=" + row + ", seat=" + seat + "]";'),
 			line("end", "}"),
-			slot.optional("err", line("err", "// method does not override or implement a method from a supertype")),
+			slot.optional("err", line("err", "// error: method does not override or")),
+			slot.optional("err", line("err2", "//   implement a method from a supertype")),
 		),
 		flow: [
 			on("above").nth(1).slots({ ann: "shown" }).cursor("@Override"),
 			on("note").nth(1).focus("ann"),
 			on("mistake").slots({ param: "bad" }).squiggle("int width"),
 			on("accept").focus("ts"),
-			on("error").slots({ err: "shown" }).focus("err").sound("error"),
+			on("error").slots({ err: "shown" }).focus("err", "err2").sound("error"),
 		],
 	},
 })
@@ -193,11 +197,8 @@ const overrideEquals = section("override-equals-and-hashcode", {
 			on("instanceof").focus("if").cursor("instanceof"),
 			on("false").focus("false"),
 			on("compare").focus("cmp"),
-			on("hash")
-				.nth(1)
-				.slots({ ann2: "shown", hc: "shown", hret: "shown", hend: "shown" })
-				.focus("ann2", "hc", "hret", "hend"),
-			on("easy").cursor("Objects.hash"),
+			on("override").nth(3).slots({ ann2: "shown", hc: "shown" }).focus("ann2", "hc"),
+			on("easy").slots({ hret: "shown", hend: "shown" }).focus("hret").cursor("Objects.hash"),
 		],
 	},
 })

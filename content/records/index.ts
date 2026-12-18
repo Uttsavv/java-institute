@@ -103,19 +103,15 @@ const multiple = section("return-multiple-values", {
 			line("ret", '    return new Deal("Skyway", 89);'),
 			line("close", "}"),
 			slot.optional("use", line("use", "var deal = cheapest();")),
-			slot.optional(
-				"print",
-				line("print", [
-					'IO.println(deal.airline() + " $" + deal.price());',
-					slot.optional("out", output("Skyway $89")),
-				]),
-			),
+			slot.optional("print", line("print", ["IO.println(deal.airline());", output("Skyway")])),
+			slot.optional("print", line("print2", ["IO.println(deal.price());", output("89")])),
 		),
 		flow: [
 			on("more").focus("sig"),
 			on("bundles").focus("rec").cursor("Deal", { nth: 1 }),
 			on("both").focus("ret").bright('new Deal("Skyway", 89)'),
-			on("caller").slots({ use: "shown", print: "shown", out: "shown" }).focus("use", "print"),
+			on("caller").slots({ use: "shown" }).focus("use"),
+			on("each").slots({ print: "shown" }).focus("print", "print2"),
 			on("shorthand").focus("rec"),
 		],
 	},

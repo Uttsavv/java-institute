@@ -20,8 +20,9 @@ const initializers = section("array-initializers", {
 		flow: [
 			on("array").nth(1).focus("decl"),
 			on("brackets").cursor("int[]"),
-			on("initializer").bright("{ 90, 72, 85, 64 }"),
-			on("length").nth(1).slots({ len: "shown", out: "shown" }).cursor("length"),
+			on("Curly").bright("{ 90, 72, 85, 64 }"),
+			on("knows").slots({ len: "shown" }).focus("len").cursor("length"),
+			on("Ask").slots({ out: "shown" }),
 		],
 	},
 })
@@ -126,13 +127,15 @@ const withNew = section("new-arrays", {
 				"p",
 				line("p", ["IO.println(Arrays.toString(slots));", slot.optional("out", output("[0, 0, 0, 0, 0]"))]),
 			),
-			slot.optional("empty", line("empty", ["int[] none = {};", slot.optional("o2", output("length 0"))])),
+			slot.optional("empty", line("empty", "int[] none = {};")),
+			slot.optional("len", line("len", ["IO.println(none.length);", slot.optional("o2", output("0"))])),
 		),
 		flow: [
 			on("new").nth(1).cursor("new"),
 			on("five").bright("5"),
 			on("default").slots({ p: "shown", out: "shown" }).focus("p"),
-			on("empty").slots({ empty: "shown", o2: "shown" }).focus("empty"),
+			on("empty").slots({ empty: "shown" }).focus("empty"),
+			on("length").slots({ len: "shown", o2: "shown" }).focus("len"),
 		],
 	},
 })

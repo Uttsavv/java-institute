@@ -25,7 +25,7 @@ const typeVariables = section("type-variables", {
 			on("hold").focus("cls"),
 			on("brackets").slots({ tv: "shown" }).cursor("<T>"),
 			on("field").slots({ field: "shown" }).focus("field"),
-			on("parameter").slots({ put: "shown" }).focus("put").cursor("T item"),
+			on("parameter").slots({ put: "shown" }).focus("put").bright("T item"),
 			on("return").slots({ take: "shown" }).focus("take"),
 			on("picks").focus.all(),
 		],
@@ -129,7 +129,7 @@ const rawTypes = section("raw-types", {
 		),
 		flow: [
 			on("raw").nth(1).cursor("Jar", { nth: 1 }).squiggle("Jar", { nth: 2 }),
-			on("Object").slots({ d: "shown" }).focus("d").cursor("Object"),
+			on("every").slots({ d: "shown" }).focus("d").cursor("Object"),
 			on("Anything").slots({ b: "shown", c: "shown" }).focus("b", "c"),
 			on("history").focus.all(),
 			on("always").focus("a"),

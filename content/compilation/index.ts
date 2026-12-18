@@ -55,8 +55,7 @@ const classFiles = section("class-files", {
 		flow: [
 			on("Virtual").nth(1).focus("jvm").bright("Java Virtual Machine"),
 			on("care").focus("j"),
-			on("Kotlin").slots({ k: "shown" }).focus("k"),
-			on("Clojure").slots({ cl: "shown" }).focus("cl"),
+			on("Kotlin").slots({ k: "shown", cl: "shown" }).focus("k", "cl"),
 			on("fast").focus.all().sound("success"),
 		],
 	},

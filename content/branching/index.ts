@@ -107,29 +107,19 @@ const scope = section("scoped-variables", {
 	code: {
 		animation: stack(
 			line("age", "int age = 20;"),
-			slot("shape", {
-				inside: stack(
-					line("if", "if (age >= 18) {"),
-					line("decl", '    String message = "adult";'),
-					line("close", "}"),
-					line("use", "IO.println(message);"),
-				),
-				outside: stack(
-					line("pre", "String message;"),
-					line("if", "if (age >= 18) {"),
-					line("decl", '    message = "adult";'),
-					line("else", "} else {"),
-					line("decl2", '    message = "minor";'),
-					line("close", "}"),
-					line("use", ["IO.println(message);", slot.optional("out", output("adult"))]),
-				),
-			}),
+			slot.optional("pre", line("pre", "String message;")),
+			line("if", "if (age >= 18) {"),
+			line("decl", ["    ", slot("type", { yes: "String ", no: "" }), 'message = "adult";']),
+			slot.optional("els", line("else", "} else {")),
+			slot.optional("els", line("decl2", '    message = "minor";')),
+			line("close", "}"),
+			line("use", ["IO.println(message);", slot.optional("out", output("adult"))]),
 		),
 		flow: [
 			on("scope").focus("if", "decl", "close"),
 			on("used").focus("use").squiggle("message", { nth: 2, color: "red" }).sound("error"),
-			on("before").slots({ shape: "outside" }).focus("pre"),
-			on("branch").focus("decl", "decl2"),
+			on("before").slots({ pre: "shown", type: "no" }).focus("pre"),
+			on("each").slots({ els: "shown" }).focus("decl", "decl2"),
 			on("compiles").slots({ out: "shown" }).focus("use").sound("success"),
 		],
 	},
@@ -151,7 +141,7 @@ const ternary = section("conditional-operator", {
 		flow: [
 			on("shortcut").focus("pick"),
 			on("question").cursor("?"),
-			on("true").bright('"adult"'),
+			on("use").bright('"adult"'),
 			on("colon").cursor(":"),
 			on("false").bright('"minor"'),
 			on("picks").slots({ out: "shown" }).sound("success"),

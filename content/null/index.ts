@@ -22,8 +22,7 @@ const nullIntro = section("what-is-null", {
 		),
 		flow: [
 			on("null").nth(1).bright("null", { nth: 1 }),
-			on("strings").focus("s"),
-			on("arrays").focus("a"),
+			on("strings").focus("s", "a"),
 			on("Print").slots({ p: "shown", o1: "shown" }).focus("p"),
 			on("exception").slots({ bad: "shown" }).focus("bad"),
 			on("primitive").cursor("int", { nth: 2 }),
@@ -106,13 +105,14 @@ const npe = section("null-pointer-exception", {
 		animation: stack(
 			line("decl", "String word = null;"),
 			line("len", "IO.println(word.length());"),
-			slot.optional("e1", line("e1", '// Exception in thread "main" java.lang.NullPointerException:')),
+			slot.optional("e1", line("e1", '// Exception in thread "main"')),
+			slot.optional("e1", line("e1b", "//   java.lang.NullPointerException:")),
 			slot.optional("e2", line("e2", '//   Cannot invoke "String.length()" because "word" is null')),
 		),
 		flow: [
-			on("length").nth(1).cursor("length()"),
+			on("Asking").focus("len").cursor("length()", { persist: true }),
 			on("crashes").focus("len").sound("doom"),
-			on("NullPointerException").slots({ e1: "shown" }).focus("e1"),
+			on("NullPointerException").slots({ e1: "shown" }).focus("e1", "e1b").cursor.clear(),
 			on("message").slots({ e2: "shown" }).focus("e2"),
 			on("tried").bright('"String.length()"'),
 			on("which").bright('"word"'),

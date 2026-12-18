@@ -1,0 +1,1040 @@
+{
+	"id": "growable-concept",
+	"text": "An array has a fixed size. Make one with room for three items, and it holds three items forever. But often you don't know up front how many things you'll need to store. What you want is something that works like an array, with fast reads and writes by index, but that can grow. Here's the trick. Keep a real array inside a class, as a private field. When someone wants to add an item and there's no room, make a new, bigger array, copy every old item across, and put the new one at the end.",
+	"code": "int[] readings = new int[3];  // always 3",
+	"contentHash": "9e30b77e8a5a0b37",
+	"wordTimings": [
+		{
+			"word": "An",
+			"start": 0,
+			"end": 0.158
+		},
+		{
+			"word": "array",
+			"start": 0.158,
+			"end": 0.452
+		},
+		{
+			"word": "has",
+			"start": 0.452,
+			"end": 0.7
+		},
+		{
+			"word": "a",
+			"start": 0.7,
+			"end": 0.904
+		},
+		{
+			"word": "fixed",
+			"start": 0.904,
+			"end": 1.242
+		},
+		{
+			"word": "size.",
+			"start": 1.242,
+			"end": 1.536
+		},
+		{
+			"word": "Make",
+			"start": 1.856,
+			"end": 2.135
+		},
+		{
+			"word": "one",
+			"start": 2.135,
+			"end": 2.371
+		},
+		{
+			"word": "with",
+			"start": 2.371,
+			"end": 2.564
+		},
+		{
+			"word": "room",
+			"start": 2.564,
+			"end": 2.843
+		},
+		{
+			"word": "for",
+			"start": 2.843,
+			"end": 3.079
+		},
+		{
+			"word": "three",
+			"start": 3.079,
+			"end": 3.358
+		},
+		{
+			"word": "items,",
+			"start": 3.358,
+			"end": 3.723
+		},
+		{
+			"word": "and",
+			"start": 3.894,
+			"end": 4.087
+		},
+		{
+			"word": "it",
+			"start": 4.087,
+			"end": 4.238
+		},
+		{
+			"word": "holds",
+			"start": 4.238,
+			"end": 4.602
+		},
+		{
+			"word": "three",
+			"start": 4.602,
+			"end": 4.881
+		},
+		{
+			"word": "items",
+			"start": 4.881,
+			"end": 5.246
+		},
+		{
+			"word": "forever.",
+			"start": 5.246,
+			"end": 5.611
+		},
+		{
+			"word": "But",
+			"start": 6.261,
+			"end": 6.483,
+			"paragraphBreak": true
+		},
+		{
+			"word": "often",
+			"start": 6.483,
+			"end": 6.745
+		},
+		{
+			"word": "you",
+			"start": 6.745,
+			"end": 6.927
+		},
+		{
+			"word": "don't",
+			"start": 6.927,
+			"end": 7.23
+		},
+		{
+			"word": "know",
+			"start": 7.23,
+			"end": 7.452
+		},
+		{
+			"word": "up",
+			"start": 7.452,
+			"end": 7.634
+		},
+		{
+			"word": "front",
+			"start": 7.634,
+			"end": 7.936
+		},
+		{
+			"word": "how",
+			"start": 7.936,
+			"end": 8.159
+		},
+		{
+			"word": "many",
+			"start": 8.159,
+			"end": 8.421
+		},
+		{
+			"word": "things",
+			"start": 8.421,
+			"end": 8.684
+		},
+		{
+			"word": "you'll",
+			"start": 8.684,
+			"end": 8.906
+		},
+		{
+			"word": "need",
+			"start": 8.906,
+			"end": 9.168
+		},
+		{
+			"word": "to",
+			"start": 9.168,
+			"end": 9.35
+		},
+		{
+			"word": "store.",
+			"start": 9.35,
+			"end": 9.653
+		},
+		{
+			"word": "What",
+			"start": 9.973,
+			"end": 10.226
+		},
+		{
+			"word": "you",
+			"start": 10.226,
+			"end": 10.433
+		},
+		{
+			"word": "want",
+			"start": 10.433,
+			"end": 10.732
+		},
+		{
+			"word": "is",
+			"start": 10.732,
+			"end": 10.893
+		},
+		{
+			"word": "something",
+			"start": 10.893,
+			"end": 11.284
+		},
+		{
+			"word": "that",
+			"start": 11.284,
+			"end": 11.537
+		},
+		{
+			"word": "works",
+			"start": 11.537,
+			"end": 11.883
+		},
+		{
+			"word": "like",
+			"start": 11.883,
+			"end": 12.182
+		},
+		{
+			"word": "an",
+			"start": 12.182,
+			"end": 12.343
+		},
+		{
+			"word": "array,",
+			"start": 12.343,
+			"end": 12.642
+		},
+		{
+			"word": "with",
+			"start": 12.826,
+			"end": 13.033
+		},
+		{
+			"word": "fast",
+			"start": 13.033,
+			"end": 13.332
+		},
+		{
+			"word": "reads",
+			"start": 13.332,
+			"end": 13.677
+		},
+		{
+			"word": "and",
+			"start": 13.677,
+			"end": 13.885
+		},
+		{
+			"word": "writes",
+			"start": 13.885,
+			"end": 14.23
+		},
+		{
+			"word": "by",
+			"start": 14.23,
+			"end": 14.483
+		},
+		{
+			"word": "index,",
+			"start": 14.483,
+			"end": 14.874
+		},
+		{
+			"word": "but",
+			"start": 15.058,
+			"end": 15.311
+		},
+		{
+			"word": "that",
+			"start": 15.311,
+			"end": 15.564
+		},
+		{
+			"word": "can",
+			"start": 15.564,
+			"end": 15.818
+		},
+		{
+			"word": "grow.",
+			"start": 15.818,
+			"end": 16.117,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "Here's",
+			"start": 16.767,
+			"end": 17.162,
+			"paragraphBreak": true
+		},
+		{
+			"word": "the",
+			"start": 17.162,
+			"end": 17.374
+		},
+		{
+			"word": "trick.",
+			"start": 17.374,
+			"end": 17.769
+		},
+		{
+			"word": "Keep",
+			"start": 18.089,
+			"end": 18.365
+		},
+		{
+			"word": "a",
+			"start": 18.365,
+			"end": 18.555
+		},
+		{
+			"word": "real",
+			"start": 18.555,
+			"end": 18.873
+		},
+		{
+			"word": "array",
+			"start": 18.873,
+			"end": 19.149
+		},
+		{
+			"word": "inside",
+			"start": 19.149,
+			"end": 19.509
+		},
+		{
+			"word": "a",
+			"start": 19.509,
+			"end": 19.7
+		},
+		{
+			"word": "class,",
+			"start": 19.7,
+			"end": 19.975
+		},
+		{
+			"word": "as",
+			"start": 20.145,
+			"end": 20.293
+		},
+		{
+			"word": "a",
+			"start": 20.293,
+			"end": 20.484
+		},
+		{
+			"word": "private",
+			"start": 20.484,
+			"end": 20.886
+		},
+		{
+			"word": "field.",
+			"start": 20.886,
+			"end": 21.204
+		},
+		{
+			"word": "When",
+			"start": 21.524,
+			"end": 21.768
+		},
+		{
+			"word": "someone",
+			"start": 21.768,
+			"end": 22.146
+		},
+		{
+			"word": "wants",
+			"start": 22.146,
+			"end": 22.479
+		},
+		{
+			"word": "to",
+			"start": 22.479,
+			"end": 22.679
+		},
+		{
+			"word": "add",
+			"start": 22.679,
+			"end": 22.879
+		},
+		{
+			"word": "an",
+			"start": 22.879,
+			"end": 23.034
+		},
+		{
+			"word": "item",
+			"start": 23.034,
+			"end": 23.367
+		},
+		{
+			"word": "and",
+			"start": 23.367,
+			"end": 23.567
+		},
+		{
+			"word": "there's",
+			"start": 23.567,
+			"end": 23.856
+		},
+		{
+			"word": "no",
+			"start": 23.856,
+			"end": 24.1
+		},
+		{
+			"word": "room,",
+			"start": 24.1,
+			"end": 24.388
+		},
+		{
+			"word": "make",
+			"start": 24.566,
+			"end": 24.855
+		},
+		{
+			"word": "a",
+			"start": 24.855,
+			"end": 25.055
+		},
+		{
+			"word": "new,",
+			"start": 25.055,
+			"end": 25.299
+		},
+		{
+			"word": "bigger",
+			"start": 25.477,
+			"end": 25.765
+		},
+		{
+			"word": "array,",
+			"start": 25.765,
+			"end": 26.054
+		},
+		{
+			"word": "copy",
+			"start": 26.232,
+			"end": 26.565
+		},
+		{
+			"word": "every",
+			"start": 26.565,
+			"end": 26.853
+		},
+		{
+			"word": "old",
+			"start": 26.853,
+			"end": 27.142
+		},
+		{
+			"word": "item",
+			"start": 27.142,
+			"end": 27.475
+		},
+		{
+			"word": "across,",
+			"start": 27.475,
+			"end": 27.853
+		},
+		{
+			"word": "and",
+			"start": 28.03,
+			"end": 28.23
+		},
+		{
+			"word": "put",
+			"start": 28.23,
+			"end": 28.474
+		},
+		{
+			"word": "the",
+			"start": 28.474,
+			"end": 28.63
+		},
+		{
+			"word": "new",
+			"start": 28.63,
+			"end": 28.874
+		},
+		{
+			"word": "one",
+			"start": 28.874,
+			"end": 29.118
+		},
+		{
+			"word": "at",
+			"start": 29.118,
+			"end": 29.274
+		},
+		{
+			"word": "the",
+			"start": 29.274,
+			"end": 29.429
+		},
+		{
+			"word": "end.",
+			"start": 29.429,
+			"end": 29.673
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"fixed": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": "[]",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "readings",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "3",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": "];",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "  ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "//",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#989FB1"
+								},
+								{
+									"text": " always 3",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#939DBB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 30,
+							"end": 41
+						}
+					]
+				},
+				"cls": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "class",
+									"type": "default",
+									"color": "#F97583|#D73A49|#9D7CD8|#7847BD|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "GrowableInts",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#C0CAF5|#3760BF|#FFCB8B|#111111"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"field": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "private",
+									"type": "default",
+									"color": "#F97583|#D73A49|#9D7CD8|#7847BD|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": "[]",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "data",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": "];",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"add": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "//",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#989FB1"
+								},
+								{
+									"text": " add: make a bigger array, copy, append",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#939DBB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"fixed"
+				],
+				"state": {
+					"fixed": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"fixed"
+				],
+				"state": {
+					"fixed": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 0,
+					"charOffset": 25,
+					"textLength": 1,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"fixed"
+				],
+				"state": {
+					"fixed": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 0,
+						"start": 30,
+						"end": 41
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"fixed"
+				],
+				"state": {
+					"fixed": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"fixed",
+					"cls",
+					"close"
+				],
+				"state": {
+					"fixed": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 1,
+					"charOffset": 6,
+					"textLength": 12,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"fixed",
+					"cls",
+					"field",
+					"close"
+				],
+				"state": {
+					"fixed": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"field": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"fixed",
+					"cls",
+					"field",
+					"add",
+					"close"
+				],
+				"state": {
+					"fixed": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"cls": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"field": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"add": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "fixed",
+			"at": "fixed"
+		},
+		{
+			"name": "forever",
+			"at": "forever"
+		},
+		{
+			"name": "grow",
+			"at": "grow",
+			"nth": 1
+		},
+		{
+			"name": "inside",
+			"at": "inside"
+		},
+		{
+			"name": "field",
+			"at": "field"
+		},
+		{
+			"name": "bigger",
+			"at": "bigger"
+		}
+	],
+	"stepTimes": [
+		0,
+		0.754,
+		5.096,
+		15.668,
+		18.999000000000002,
+		20.736,
+		25.327
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 97
+	},
+	"groupId": "growable-idea",
+	"groupTitle": "The Idea",
+	"isFirstInGroup": true,
+	"audioFile": "growable-concept.02a49351.webm"
+}

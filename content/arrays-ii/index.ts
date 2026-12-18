@@ -43,11 +43,11 @@ const defaults = section("array-default-values", {
 	`,
 	code: {
 		animation: stack(
-			line("i", ["int[] a = new int[3];", slot.optional("o1", output("0"))]),
-			line("d", ["double[] b = new double[3];", slot.optional("o2", output("0.0"))]),
-			line("z", ["boolean[] c = new boolean[3];", slot.optional("o3", output("false"))]),
-			line("s", ["String[] d = new String[3];", slot.optional("o4", output("null"))]),
-			line("w", ["Integer[] e = new Integer[3];", slot.optional("o5", output("null"))]),
+			line("i", ["int[] a = new int[3];", slot.optional("o1", "  // all 0")]),
+			line("d", ["double[] b = new double[3];", slot.optional("o2", "  // all 0.0")]),
+			line("z", ["boolean[] c = new boolean[3];", slot.optional("o3", "  // all false")]),
+			line("s", ["String[] d = new String[3];", slot.optional("o4", "  // all null")]),
+			line("w", ["Integer[] e = new Integer[3];", slot.optional("o5", "  // all null")]),
 		),
 		flow: [
 			on("default").focus("i", "d", "z", "s", "w"),
@@ -84,7 +84,7 @@ const populating = section("populating-arrays", {
 		flow: [
 			on("defaults").focus("decl"),
 			on("loop").nth(1).slots({ for: "shown", end: "shown" }).focus("for", "end"),
-			on("length").cursor("tens.length"),
+			on("from").cursor("i < tens.length"),
 			on("assign").slots({ set: "shown" }).focus("set"),
 			on("times").bright("i * 10"),
 			on("holds").slots({ p: "shown", out: "shown" }).focus("p").sound("success"),

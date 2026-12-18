@@ -19,7 +19,6 @@ const growable = section("growable-list", {
 			line("imp", "import java.util.ArrayList;"),
 			line("arr", ["String[] fixed = new String[3];", slot.optional("note", "  // stuck at 3")]),
 			slot.optional("list", line("list", "ArrayList<String> songs = new ArrayList<>();")),
-			slot.optional("p", line("p", ["IO.println(songs);", slot.optional("o", output("[]"))])),
 		),
 		flow: [
 			on("limitation").focus("arr"),
@@ -28,7 +27,7 @@ const growable = section("growable-list", {
 			on("package").focus("imp"),
 			on("holds").nth(1).cursor("<String>"),
 			on("diamond").cursor("<>"),
-			on("attention").slots({ p: "shown", o: "shown" }).focus.all(),
+			on("attention").focus.all(),
 		],
 	},
 })
@@ -52,11 +51,11 @@ const addSize = section("add-and-size", {
 		),
 		flow: [
 			on("call").nth(1).focus("a1").cursor("add", { nth: 1 }),
-			on("end").focus("a2").slots({ o1: "shown" }),
-			on("room").focus("p"),
+			on("end").focus("a2"),
+			on("room").slots({ o1: "shown" }).focus("p"),
 			on("inside").slots({ s2: "shown" }).focus("s2").cursor("size"),
 			on("parentheses").bright("size()", { nth: 1 }),
-			on("zero").slots({ s0: "shown", o0: "shown" }).focus("s0"),
+			on("Before").slots({ s0: "shown", o0: "shown" }).focus("s0"),
 			on("After").slots({ o2: "shown" }).focus("s2"),
 		],
 	},
@@ -86,8 +85,9 @@ const getSet = section("get-and-set", {
 		flow: [
 			on("indexes").focus("list"),
 			on("methods").slots({ get: "shown" }).focus("get"),
-			on("spot").slots({ o1: "shown" }).cursor("get(0)"),
-			on("replaces").slots({ set: "shown", p: "shown", o2: "shown" }).focus("set", "p"),
+			on("get").nth(1).slots({ o1: "shown" }).cursor("get(0)"),
+			on("set").slots({ set: "shown" }).focus("set").cursor("set"),
+			on("there").slots({ p: "shown", o2: "shown" }).focus("p"),
 			on("doesn't").slots({ bad: "shown" }).focus("bad"),
 			on("five").slots({ o3: "shown" }).sound("doom"),
 		],
@@ -107,10 +107,7 @@ const looping = section("loop-over-items", {
 		animation: stack(
 			line("for", "for (int i = 0; i < songs.size(); i++) {"),
 			line("get", "    String song = songs.get(i);"),
-			line("print", [
-				'    IO.println("Now playing: " + song);',
-				slot.optional("o", output("Now playing: Blue Moon ...")),
-			]),
+			line("print", ['    IO.println("Playing " + song);', slot.optional("o", output("Playing Blue Moon ..."))]),
 			line("close", "}"),
 		),
 		flow: [

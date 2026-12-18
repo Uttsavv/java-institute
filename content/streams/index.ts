@@ -19,8 +19,9 @@ const whyStreams = section("why-streams", {
 		animation: stack(
 			line("rec", "record Dish(String name, int calories) {}"),
 			line("list", "List<Dish> menu = List.of(/* ... */);"),
-			slot("how", {
-				loop: stack(
+			slot.optional(
+				"loop",
+				stack(
 					line("s", "Set<String> light = new HashSet<>();"),
 					line("f", "for (var dish : menu) {"),
 					line("i", "    if (dish.calories() < 500) {"),
@@ -28,24 +29,23 @@ const whyStreams = section("why-streams", {
 					line("ci", "    }"),
 					line("cf", "}"),
 				),
-				stream: stack(
-					line("ss", "Set<String> light = menu.stream()"),
-					line("sf", "    .filter(dish -> dish.calories() < 500)"),
-					line("sm", "    .map(Dish::name)"),
-					line("sc", "    .collect(Collectors.toSet());"),
-				),
-			}),
+			),
+			slot.optional("ss", line("ss", "Set<String> light = menu.stream()")),
+			slot.optional("sf", line("sf", "    .filter(dish -> dish.calories() < 500)")),
+			slot.optional("sm", line("sm", "    .map(Dish::name)")),
+			slot.optional("sc", line("sc", "    .collect(Collectors.toSet());")),
 		),
+		base: { loop: "shown" },
 		flow: [
 			on("loop").focus("s", "f", "i", "a", "ci", "cf"),
 			on("each").nth(1).focus("f"),
 			on("under").focus("i"),
 			on("add").focus("a"),
-			on("pipeline").slots({ how: "stream" }).focus("ss", "sf", "sm", "sc"),
-			on("Start").focus("ss").cursor("stream()"),
-			on("filter").focus("sf"),
-			on("map").focus("sm"),
-			on("collect").nth(2).focus("sc"),
+			on("pipeline").slots({ loop: "hidden", ss: "shown" }).focus("ss"),
+			on("Start").cursor("stream()"),
+			on("filter").slots({ sf: "shown" }).focus("sf"),
+			on("map").slots({ sm: "shown" }).focus("sm"),
+			on("collect").nth(2).slots({ sc: "shown" }).focus("sc"),
 			on("fewer").focus.all().sound("success"),
 		],
 	},
@@ -153,7 +153,7 @@ const terminal = section("terminal-operations", {
 	`,
 	code: {
 		animation: stack(
-			line("src", 'Stream<String> cities = List.of("Seoul", "Lima", "Oslo").stream()'),
+			line("src", 'var cities = List.of("Seoul", "Lima", "Oslo").stream()'),
 			line("f", '    .filter(city -> !city.startsWith("S"));'),
 			slot.optional("fe", line("fe", ["cities.forEach(IO::println);", slot.optional("o", output("Lima  Oslo"))])),
 			slot.optional(
@@ -226,24 +226,25 @@ const purpose = section("purpose-of-streams", {
 	code: {
 		animation: stack(
 			line("src", "List<Double> prices = List.of(1.5, 2.5);"),
-			slot("how", {
-				loop: stack(
+			slot.optional(
+				"loop",
+				stack(
 					line("l1", "List<Double> raised = new ArrayList<>();"),
 					line("l2", "for (double p : prices) {"),
 					line("l3", "    raised.add(p + 1);"),
 					line("l4", "}"),
 				),
-				stream: stack(
-					line("s1", "List<Double> raised = prices.stream()"),
-					line("s2", "    .map(p -> p + 1)"),
-					line("s3", "    .toList();"),
-				),
-			}),
+			),
+			slot.optional("s1", line("s1", "List<Double> raised = prices.stream()")),
+			slot.optional("s2", line("s2", "    .map(p -> p + 1)")),
+			slot.optional("s3", line("s3", "    .toList();")),
 		),
+		base: { loop: "shown" },
 		flow: [
 			on("separate").focus("src"),
 			on("spells").focus("l1", "l2", "l3", "l4"),
-			on("states").slots({ how: "stream" }).focus("s1", "s2", "s3"),
+			on("states").slots({ loop: "hidden", s1: "shown", s2: "shown" }).focus("s1", "s2"),
+			on("want").nth(2).slots({ s3: "shown" }).focus("s3"),
 			on("declarative").bright("p -> p + 1"),
 			on("Neither").focus.all(),
 			on("clever").sound("success"),

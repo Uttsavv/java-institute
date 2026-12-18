@@ -144,7 +144,8 @@ const keys = section("appropriate-keys", {
 	`,
 	code: {
 		animation: stack(
-			line("note", "// Spot has fields x and y, with equals and hashCode based on them"),
+			line("note", "// Spot has fields x and y,"),
+			line("note2", "// with equals and hashCode based on them"),
 			line("p", "var spot = new Spot(4, 5);"),
 			line("put", 'map.put(spot, "treasure");'),
 			slot.optional("mut", line("mut", "spot.x = 99;")),
@@ -152,7 +153,7 @@ const keys = section("appropriate-keys", {
 		),
 		flow: [
 			on("files").focus("put"),
-			on("fields").nth(1).focus("note"),
+			on("fields").nth(1).focus("note", "note2"),
 			on("breaks").slots({ mut: "shown" }).focus("mut"),
 			on("wrong").slots({ get: "shown" }).focus("get"),
 			on("quietly").slots({ o: "shown" }).sound("sad"),

@@ -44,9 +44,9 @@ const arithmetic = section("arithmetic", {
 			slot.optional("prod", line("prod", ["IO.println(a * b);", slot.optional("o3", output("30"))])),
 		),
 		flow: [
-			on("Plus").slots({ sum: "shown" }).cursor("+"),
-			on("minus").nth(1).slots({ diff: "shown" }).cursor("-"),
-			on("star").slots({ prod: "shown" }).cursor("*"),
+			on("Plus").slots({ sum: "shown" }).bright("+"),
+			on("minus").nth(1).slots({ diff: "shown" }).bright("-"),
+			on("star").slots({ prod: "shown" }).bright("*"),
 			on("thirteen").slots({ o1: "shown" }).focus("sum"),
 			on("seven").slots({ o2: "shown" }).focus("diff"),
 			on("thirty").slots({ o3: "shown" }).focus("prod").sound("success"),

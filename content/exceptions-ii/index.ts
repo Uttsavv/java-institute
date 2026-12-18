@@ -19,10 +19,8 @@ const checked = section("checked-exceptions", {
 		animation: stack(
 			line("sig", "int splitBill(int total, int people) {"),
 			line("if", "    if (people == 0) {"),
-			line("throw", [
-				'        throw new Exception("Nobody to split with");',
-				slot.optional("err", output("error: unreported exception")),
-			]),
+			line("throw", '        throw new Exception("Nobody to split with");'),
+			slot.optional("err", line("err", ["        ", output("error: unreported exception")])),
 			line("endif", "    }"),
 			line("ret", "    return total / people;"),
 			line("close", "}"),
@@ -56,8 +54,8 @@ const unchecked = section("unchecked-exceptions", {
 				"        throw new ",
 				slot("exc", { checked: "Exception", unchecked: "RuntimeException" }),
 				'("Nobody to split with");',
-				slot.optional("err", output("error: unreported exception")),
 			]),
+			slot.optional("err", line("err", ["        ", output("error: unreported exception")])),
 			line("endif", "    }"),
 			line("ret", "    return total / people;"),
 			line("close", "}"),
@@ -66,7 +64,7 @@ const unchecked = section("unchecked-exceptions", {
 		flow: [
 			on("Swap").slots({ exc: "unchecked" }).cursor("RuntimeException"),
 			on("disappears").slots({ err: "hidden" }).sound("success"),
-			on("specific").cursor("throw new"),
+			on("reach").cursor("RuntimeException"),
 			on("accident").bright("RuntimeException"),
 			on("itself").cursor("RuntimeException"),
 		],
@@ -86,11 +84,11 @@ const throwsClause = section("throws", {
 	`,
 	code: {
 		animation: stack(
-			line("sig", [
-				"int splitBill(int total, int people)",
-				slot.optional("throws", [" throws ", slot("exc", { checked: "Exception", unchecked: "RuntimeException" })]),
-				" {",
-			]),
+			line("sig", ["int splitBill(int total, int people)", slot("open", { plain: " {", wrapped: "" })]),
+			slot.optional(
+				"throws",
+				line("thr", ["        throws ", slot("exc", { checked: "Exception", unchecked: "RuntimeException" }), " {"]),
+			),
 			line("if", "    if (people == 0) {"),
 			line("throw", [
 				"        throw new ",
@@ -106,7 +104,7 @@ const throwsClause = section("throws", {
 		),
 		flow: [
 			on("admit").focus("sig"),
-			on("throws").nth(1).slots({ throws: "shown" }).cursor("throws"),
+			on("throws").nth(1).slots({ throws: "shown", open: "wrapped" }).cursor("throws", { nth: 1 }),
 			on("compiles").sound("success"),
 			on("whoever").focus("party", "call", "pclose"),
 			on("fails").slots({ err: "shown" }).squiggle("splitBill(60, 0)").sound("error"),

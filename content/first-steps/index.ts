@@ -70,8 +70,8 @@ const printAndPrintln = section("print-and-println", {
 			on("sibling").slots({ first: "print" }).cursor("print"),
 			on("stays").focus("one"),
 			on("three").slots({ two: "shown", three: "shown" }).focus("one", "two", "three"),
-			on("Hello").cursor('"Hello, "'),
-			on("World").nth(1).cursor('"World"'),
+			on("Hello").bright('"Hello, "'),
+			on("World").nth(1).bright('"World"'),
 			on("exclamation").cursor('"!"'),
 			on("last").focus("three").cursor("println"),
 			on("result").slots({ blank: "shown", out: "shown" }).focus.all().sound("success"),
@@ -95,15 +95,12 @@ const comments = section("comments", {
 	code: {
 		animation: stack(
 			line("main", "void main() {"),
+			slot.optional("m1", line("m1", "    /*")),
 			slot.optional(
-				"multi",
-				stack(
-					line("m1", "    /*"),
-					line("m2", "        A note that is long enough"),
-					line("m3", "        to need more than one line."),
-					line("m4", "    */"),
-				),
+				"mid",
+				stack(line("m2", "        A note that is long enough"), line("m3", "        to need more than one line.")),
 			),
+			slot.optional("m4", line("m4", "    */")),
 			slot.optional("note", line("note", "    // Greet the world")),
 			line("hello", '    IO.println("Hello, World!");'),
 			slot.optional(
@@ -119,9 +116,9 @@ const comments = section("comments", {
 			on("front").slots({ bye: "shown" }).focus("bye"),
 			on("commenting").slots({ byeComment: "on" }).cursor("//", { nth: 2 }),
 			on("skips").focus("bye").squiggle('IO.println("Goodbye!");'),
-			on("longer").slots({ multi: "shown" }).focus("m1", "m2", "m3", "m4"),
-			on("star").nth(1).cursor("/*"),
-			on("ends").cursor("*/"),
+			on("star").nth(2).slots({ m1: "shown" }).cursor("/*"),
+			on("ends").slots({ m4: "shown" }).cursor("*/"),
+			on("between").slots({ mid: "shown" }).focus("m2", "m3"),
 		],
 	},
 })
@@ -178,8 +175,8 @@ const formatting = section("formatting", {
 	code: {
 		animation: stack(
 			slot("shape", {
-				messy: stack(line("m1", "void main()"), line("m2", "{"), line("m3", 'IO.println("Hello, World!");}')),
-				tidy: stack(line("t1", "void main() {"), line("t2", '    IO.println("Hello, World!");'), line("t3", "}")),
+				messy: stack(line("sig", "void main()"), line("open", "{"), line("body", 'IO.println("Hello, World!");}')),
+				tidy: stack(line("sig", "void main() {"), line("body", '    IO.println("Hello, World!");'), line("close", "}")),
 			}),
 		),
 		base: { shape: "tidy" },
@@ -187,8 +184,8 @@ const formatting = section("formatting", {
 			on("messy").slots({ shape: "messy" }).sound("derp"),
 			on("runs").status("IO.println", "success"),
 			on("hard").nth(1).squiggle('IO.println("Hello, World!");}', { color: "red" }),
-			on("indent").slots({ shape: "tidy" }).focus("t2").sound("success"),
-			on("closing").focus("t3").cursor("}"),
+			on("indent").slots({ shape: "tidy" }).focus("body").sound("success"),
+			on("closing").focus("close").cursor("}"),
 		],
 	},
 })

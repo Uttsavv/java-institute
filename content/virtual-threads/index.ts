@@ -1,4 +1,4 @@
-import { chapter, empty, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
 
 // Not in the book: added for JDK 25/27. Modern Java by Ethan McCue (https://javabook.mccue.dev, Apache-2.0)
 // ends with Streams; this chapter introduces threads and virtual threads (final since JDK 21).
@@ -99,9 +99,7 @@ const virtualThreads = section("virtual-threads", {
 			line("for", "    for (int i = 0; i < 1_000_000; i++) {"),
 			line("start", [
 				"        Thread.",
-				slot("k", { plat: "ofPlatform().", virt: "ofVirtual().", short: empty }),
-				"start",
-				slot("k", { plat: empty, virt: empty, short: "VirtualThread" }),
+				slot("k", { plat: "ofPlatform().start", virt: "ofVirtual().start", short: "startVirtualThread" }),
 				"(() -> waitASecond());",
 			]),
 			line("forc", "    }"),
@@ -134,7 +132,8 @@ const executor = section("virtual-thread-executor", {
 	`,
 	code: {
 		animation: stack(
-			line("try", "try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {"),
+			line("try", "try (var executor ="),
+			line("try2", "        Executors.newVirtualThreadPerTaskExecutor()) {"),
 			line("for", "    for (int i = 0; i < 10_000; i++) {"),
 			line("sub", "        executor.submit(() -> waitASecond());"),
 			line("forc", "    }"),
@@ -143,10 +142,10 @@ const executor = section("virtual-thread-executor", {
 		),
 		flow: [
 			on("hand").focus("for", "sub", "forc"),
-			on("executor").nth(1).focus("try"),
+			on("executor").nth(1).focus("try", "try2"),
 			on("newVirtualThreadPerTaskExecutor").cursor("newVirtualThreadPerTaskExecutor"),
 			on("submit").focus("sub").cursor("submit"),
-			on("resources").focus("try").bright("try ("),
+			on("resources").focus("try", "try2").bright("try ("),
 			on("parentheses").bright("var executor"),
 			on("closed").focus("end"),
 			on("finish").focus("end", "done"),

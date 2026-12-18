@@ -52,13 +52,16 @@ const parsing = section("reading-numbers", {
 			line("main", "void main() {"),
 			line("ask", ['    String ageText = IO.readln("How old are you? ");', slot.optional("typed", output("42"))]),
 			slot.optional("parse", line("parse", "    int age = Integer.parseInt(ageText);")),
-			slot.optional("dbl", line("dbl", '    double height = Double.parseDouble(IO.readln("Height in meters? "));')),
+			slot.optional(
+				"dbl",
+				stack(
+					line("dbl", "    double height = Double.parseDouble("),
+					line("dbl2", '        IO.readln("Height in meters? "));'),
+				),
+			),
 			slot.optional(
 				"math",
-				line("math", [
-					'    IO.println("Next year you will be " + (age + 1));',
-					slot.optional("out", output("Next year you will be 43")),
-				]),
+				line("math", ['    IO.println("Next year: " + (age + 1));', slot.optional("out", output("Next year: 43"))]),
 			),
 			line("close", "}"),
 		),
@@ -66,7 +69,7 @@ const parsing = section("reading-numbers", {
 			on("String").nth(1).slots({ typed: "shown" }).cursor("String"),
 			on("forty").squiggle("ageText"),
 			on("Integer.parseInt").slots({ parse: "shown" }).focus("parse").cursor("parseInt"),
-			on("Double.parseDouble").slots({ dbl: "shown" }).focus("dbl").cursor("parseDouble"),
+			on("Double.parseDouble").slots({ dbl: "shown" }).focus("dbl", "dbl2").cursor("parseDouble"),
 			on("math").slots({ math: "shown", out: "shown" }).focus("math").sound("success"),
 			on("potato").focus("parse").squiggle("Integer.parseInt(ageText)", { color: "red" }).sound("doom"),
 		],

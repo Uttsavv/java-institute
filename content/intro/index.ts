@@ -127,12 +127,7 @@ const aboutTheBook = section("about-the-book", {
 			line("print", '    IO.println("Hello, World!");'),
 			line("close", "}"),
 		),
-		flow: [
-			on("first").focus("main", "print", "close"),
-			on("three")
-				.at("IO.println", (t) => t.bright().cursor())
-				.sound("pop"),
-		],
+		flow: [on("three").focus("main", "print", "close").sound("pop")],
 	},
 })
 

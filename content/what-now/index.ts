@@ -56,10 +56,7 @@ const farewell = section("thank-you", {
 			slot.optional("langs", line("langs", "// Next languages: JavaScript, C#, Kotlin")),
 			slot.optional("extra", line("extra", "// Extras: patterns, sequenced collections, virtual threads")),
 			line("main", "void main() {"),
-			line("p", [
-				'    IO.println("Thanks for learning Java!");',
-				slot.optional("o", output("Thanks for learning Java!")),
-			]),
+			line("p", ['    IO.println("Thank you!");', slot.optional("o", output("Thank you!"))]),
 			line("c", "}"),
 		),
 		flow: [
@@ -69,8 +66,7 @@ const farewell = section("thank-you", {
 			on("Kotlin").cursor("Kotlin"),
 			on("Modern").focus("main", "p", "c"),
 			on("extra").slots({ extra: "shown" }).focus("extra"),
-			on("previews").focus("main", "p", "c"),
-			on("Thanks").slots({ o: "shown" }).sound("success"),
+			on("Thanks").slots({ o: "shown" }).focus("p").sound("success"),
 		],
 	},
 })

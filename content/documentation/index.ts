@@ -69,7 +69,7 @@ const format = section("markdown-format", {
 		flow: [
 			on("Markdown").nth(1).focus("a", "b"),
 			on("Plain").focus("a"),
-			on("heading").slots({ hd: "shown" }).focus("hd").cursor("# Storage"),
+			on("hash").slots({ hd: "shown" }).focus("hd").cursor("# Storage"),
 			on("Hyphens").slots({ l: "shown" }).focus("l1", "l2"),
 			on("backticks").bright("`3`"),
 			on("empty").focus("b").cursor("///", { nth: 2 }),

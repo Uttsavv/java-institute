@@ -19,7 +19,7 @@ const booleans = section("true-and-false", {
 		),
 		flow: [
 			on("boolean").nth(1).cursor("boolean"),
-			on("true").nth(1).bright("true"),
+			on("values").bright("true"),
 			on("false").nth(1).slots({ b: "shown" }).bright("false"),
 			on("raining").focus("a"),
 			on("locked").focus("b"),
@@ -50,7 +50,7 @@ const not = section("not", {
 			on("cookies").nth(1).focus("a").bright("true"),
 			on("stuck").slots({ rf: "shown" }).focus("b"),
 			on("no").slots({ cookies: "no", rf: "hidden", rt: "shown" }).sound("pop"),
-			on("Flip").focus.all(),
+			on("Flip").nth(2).focus.all(),
 		],
 	},
 })

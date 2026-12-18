@@ -66,7 +66,6 @@ const lambdaExpressions = section("lambda-expressions", {
 			on("whole").focus("iface"),
 			on("lambda").nth(1).focus("l1", "l2", "l3"),
 			on("parentheses").cursor("() ->"),
-			on("arrow").nth(1).cursor("->"),
 			on("block").nth(1).focus("l2"),
 			on("drop").slots({ body: "short" }).focus("l1"),
 			on("call").slots({ call: "shown" }).focus("call"),
@@ -135,7 +134,9 @@ const methodReferences = section("method-references", {
 	code: {
 		animation: stack(
 			line("iface", "interface Shout { String apply(String s); }"),
-			line("cls", 'class Text { static String loud(String s) { return s + "!"; } }'),
+			line("cls", "class Text {"),
+			line("loud", '    static String loud(String s) { return s + "!"; }'),
+			line("clsEnd", "}"),
 			line("a", [
 				"Shout a = ",
 				slot.optional("lam", "s -> "),
@@ -151,7 +152,7 @@ const methodReferences = section("method-references", {
 		),
 		base: { lam: "shown" },
 		flow: [
-			on("lives").focus("cls").cursor("loud"),
+			on("lives").focus("loud").cursor("loud"),
 			on("wrapping").focus("a"),
 			on("reference").nth(1).slots({ lam: "hidden", sep: "ref" }).cursor("::"),
 			on("class").nth(1).bright("Text::loud"),
@@ -247,7 +248,9 @@ const checkedExceptions = section("checked-exceptions", {
 				wrap: stack(
 					line("l1", "Loader l = () -> {"),
 					line("t", '    try { return Files.readString(Path.of("a.txt")); }'),
-					line("cat", "    catch (IOException e) { throw new UncheckedIOException(e); }"),
+					slot.optional("cat", line("cat", "    catch (IOException e) {")),
+					slot.optional("rt", line("rt", "        throw new UncheckedIOException(e);")),
+					slot.optional("cat", line("cend", "    }")),
 					line("e", "};"),
 				),
 			}),
@@ -258,8 +261,9 @@ const checkedExceptions = section("checked-exceptions", {
 			on("declare").cursor("load()"),
 			on("compile").sound("error"),
 			on("own").slots({ thr: "shown" }).bright("throws IOException"),
-			on("catch").nth(2).slots({ thr: "hidden", body: "wrap" }).focus("t", "cat"),
-			on("rethrow").cursor("UncheckedIOException").sound("success"),
+			on("catch").nth(2).slots({ thr: "hidden", body: "wrap" }).focus("t"),
+			on("inside").slots({ cat: "shown" }).focus("cat"),
+			on("rethrow").slots({ rt: "shown" }).focus("rt").cursor("UncheckedIOException").sound("success"),
 		],
 	},
 })

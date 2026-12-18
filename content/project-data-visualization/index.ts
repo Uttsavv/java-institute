@@ -57,7 +57,7 @@ const goal = section("data-viz-goal", {
 			slot.optional("next", line("next", "// Next: other charts, CSV input, a --chart flag")),
 		),
 		flow: [
-			on("reads").focus("read"),
+			on("program").nth(1).focus("read"),
 			on("counts").focus("counts", "loop"),
 			on("image").nth(1).focus("write"),
 			on("header").focus("header").bright("P3"),

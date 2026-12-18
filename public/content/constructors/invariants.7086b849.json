@@ -1,0 +1,1580 @@
+{
+	"id": "invariants",
+	"text": "Constructors can throw exceptions too, and that turns out to be surprisingly useful. This constructor refuses any battery level below zero or above one hundred. Try it, and the program crashes before the object ever exists. So every robot that does exist has a sensible battery. Because the field is final, it stays sensible forever. A rule like that, true for every single instance, is called an invariant.",
+	"code": "class Robot {\n    final int battery;\n    Robot(int battery) {\n        if (battery < 0 || battery > 100) {\n            throw new RuntimeException(\"Bad battery\");\n        }\n        this.battery = battery;\n    }\n}\n\nRobot r = new Robot(150);",
+	"contentHash": "ff808a5887648962",
+	"wordTimings": [
+		{
+			"word": "Constructors",
+			"start": 0,
+			"end": 0.638
+		},
+		{
+			"word": "can",
+			"start": 0.638,
+			"end": 0.898
+		},
+		{
+			"word": "throw",
+			"start": 0.898,
+			"end": 1.205
+		},
+		{
+			"word": "exceptions",
+			"start": 1.205,
+			"end": 1.748
+		},
+		{
+			"word": "too,",
+			"start": 1.748,
+			"end": 2.008
+		},
+		{
+			"word": "and",
+			"start": 2.197,
+			"end": 2.41
+		},
+		{
+			"word": "that",
+			"start": 2.41,
+			"end": 2.669
+		},
+		{
+			"word": "turns",
+			"start": 2.669,
+			"end": 3.024
+		},
+		{
+			"word": "out",
+			"start": 3.024,
+			"end": 3.284
+		},
+		{
+			"word": "to",
+			"start": 3.284,
+			"end": 3.496
+		},
+		{
+			"word": "be",
+			"start": 3.496,
+			"end": 3.756
+		},
+		{
+			"word": "surprisingly",
+			"start": 3.756,
+			"end": 4.394
+		},
+		{
+			"word": "useful.",
+			"start": 4.394,
+			"end": 4.843
+		},
+		{
+			"word": "This",
+			"start": 5.493,
+			"end": 5.784,
+			"paragraphBreak": true
+		},
+		{
+			"word": "constructor",
+			"start": 5.784,
+			"end": 6.446
+		},
+		{
+			"word": "refuses",
+			"start": 6.446,
+			"end": 7.056
+		},
+		{
+			"word": "any",
+			"start": 7.056,
+			"end": 7.347
+		},
+		{
+			"word": "battery",
+			"start": 7.347,
+			"end": 7.798
+		},
+		{
+			"word": "level",
+			"start": 7.798,
+			"end": 8.195
+		},
+		{
+			"word": "below",
+			"start": 8.195,
+			"end": 8.593
+		},
+		{
+			"word": "zero",
+			"start": 8.593,
+			"end": 9.043
+		},
+		{
+			"word": "or",
+			"start": 9.043,
+			"end": 9.281
+		},
+		{
+			"word": "above",
+			"start": 9.281,
+			"end": 9.626
+		},
+		{
+			"word": "one",
+			"start": 9.626,
+			"end": 9.917
+		},
+		{
+			"word": "hundred.",
+			"start": 9.917,
+			"end": 10.421
+		},
+		{
+			"word": "Try",
+			"start": 10.741,
+			"end": 11.046
+		},
+		{
+			"word": "it,",
+			"start": 11.046,
+			"end": 11.211
+		},
+		{
+			"word": "and",
+			"start": 11.399,
+			"end": 11.61
+		},
+		{
+			"word": "the",
+			"start": 11.61,
+			"end": 11.775
+		},
+		{
+			"word": "program",
+			"start": 11.775,
+			"end": 12.269
+		},
+		{
+			"word": "crashes",
+			"start": 12.269,
+			"end": 12.668
+		},
+		{
+			"word": "before",
+			"start": 12.668,
+			"end": 13.068
+		},
+		{
+			"word": "the",
+			"start": 13.068,
+			"end": 13.232
+		},
+		{
+			"word": "object",
+			"start": 13.232,
+			"end": 13.726
+		},
+		{
+			"word": "ever",
+			"start": 13.726,
+			"end": 13.985
+		},
+		{
+			"word": "exists.",
+			"start": 13.985,
+			"end": 14.431
+		},
+		{
+			"word": "So",
+			"start": 15.081,
+			"end": 15.344,
+			"paragraphBreak": true
+		},
+		{
+			"word": "every",
+			"start": 15.344,
+			"end": 15.656
+		},
+		{
+			"word": "robot",
+			"start": 15.656,
+			"end": 16.11
+		},
+		{
+			"word": "that",
+			"start": 16.11,
+			"end": 16.373
+		},
+		{
+			"word": "does",
+			"start": 16.373,
+			"end": 16.636
+		},
+		{
+			"word": "exist",
+			"start": 16.636,
+			"end": 17.043
+		},
+		{
+			"word": "has",
+			"start": 17.043,
+			"end": 17.306
+		},
+		{
+			"word": "a",
+			"start": 17.306,
+			"end": 17.522
+		},
+		{
+			"word": "sensible",
+			"start": 17.522,
+			"end": 18.024
+		},
+		{
+			"word": "battery.",
+			"start": 18.024,
+			"end": 18.431
+		},
+		{
+			"word": "Because",
+			"start": 18.751,
+			"end": 19.105
+		},
+		{
+			"word": "the",
+			"start": 19.105,
+			"end": 19.271
+		},
+		{
+			"word": "field",
+			"start": 19.271,
+			"end": 19.626
+		},
+		{
+			"word": "is",
+			"start": 19.626,
+			"end": 19.791
+		},
+		{
+			"word": "final,",
+			"start": 19.791,
+			"end": 20.193
+		},
+		{
+			"word": "it",
+			"start": 20.382,
+			"end": 20.548
+		},
+		{
+			"word": "stays",
+			"start": 20.548,
+			"end": 20.903
+		},
+		{
+			"word": "sensible",
+			"start": 20.903,
+			"end": 21.399
+		},
+		{
+			"word": "forever.",
+			"start": 21.399,
+			"end": 21.801
+		},
+		{
+			"word": "A",
+			"start": 22.451,
+			"end": 22.657,
+			"paragraphBreak": true
+		},
+		{
+			"word": "rule",
+			"start": 22.657,
+			"end": 22.953
+		},
+		{
+			"word": "like",
+			"start": 22.953,
+			"end": 23.25
+		},
+		{
+			"word": "that,",
+			"start": 23.25,
+			"end": 23.501
+		},
+		{
+			"word": "true",
+			"start": 23.683,
+			"end": 23.98
+		},
+		{
+			"word": "for",
+			"start": 23.98,
+			"end": 24.231
+		},
+		{
+			"word": "every",
+			"start": 24.231,
+			"end": 24.528
+		},
+		{
+			"word": "single",
+			"start": 24.528,
+			"end": 24.916
+		},
+		{
+			"word": "instance,",
+			"start": 24.916,
+			"end": 25.349
+		},
+		{
+			"word": "is",
+			"start": 25.532,
+			"end": 25.691
+		},
+		{
+			"word": "called",
+			"start": 25.691,
+			"end": 26.034
+		},
+		{
+			"word": "an",
+			"start": 26.034,
+			"end": 26.193
+		},
+		{
+			"word": "invariant.",
+			"start": 26.193,
+			"end": 26.718,
+			"style": {
+				"bold": true
+			}
+		}
+	],
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"class": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "class",
+									"type": "default",
+									"color": "#F97583|#D73A49|#9D7CD8|#7847BD|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "Robot",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#C0CAF5|#3760BF|#FFCB8B|#111111"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"battery": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "final",
+									"type": "default",
+									"color": "#F97583|#D73A49|#9D7CD8|#7847BD|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "battery",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"ctor": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "Robot",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "int",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " battery",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"if": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "if",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "battery ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "||",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " battery ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ">",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "100",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "{",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 12,
+							"end": 40
+						}
+					]
+				},
+				"throw": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "            ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "throw",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "RuntimeException",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": "Bad battery",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#9ECE6A|#587539|#ECC48D|#C96765"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"endif": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        }",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"set": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "        ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "this",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#F7768E|#F52A65|#7FDBCA|#0C969B"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "battery",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#FAF39F|#111111"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " battery",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"ctorEnd": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "    }",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"close": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "}",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"blank": {
+					"parts": {
+						"blank-empty": {
+							"tokens": [],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"blank-empty"
+					]
+				},
+				"bad": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "Robot",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "r",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "Robot",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "150",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						},
+						"out:shown/0": {
+							"tokens": [
+								{
+									"text": "RuntimeException",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": ":",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "Bad",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " battery",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": true,
+							"crossfade": false,
+							"inline": "output"
+						}
+					},
+					"partOrder": [
+						"p0",
+						"out:shown/0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"class",
+					"battery",
+					"ctor",
+					"if",
+					"throw",
+					"endif",
+					"set",
+					"ctorEnd",
+					"close",
+					"blank",
+					"bad"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"battery": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"ctor": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"throw": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"ctorEnd": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"blank": {
+						"parts": {
+							"blank-empty": true
+						},
+						"entering": true
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"class",
+					"battery",
+					"ctor",
+					"if",
+					"throw",
+					"endif",
+					"set",
+					"ctorEnd",
+					"close",
+					"blank",
+					"bad"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"battery": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ctor": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"throw": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ctorEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"blank": {
+						"parts": {
+							"blank-empty": true
+						},
+						"dimmed": true
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 4,
+					"charOffset": 12,
+					"textLength": 5,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"class",
+					"battery",
+					"ctor",
+					"if",
+					"throw",
+					"endif",
+					"set",
+					"ctorEnd",
+					"close",
+					"blank",
+					"bad"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"battery": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ctor": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"throw": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ctorEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"blank": {
+						"parts": {
+							"blank-empty": true
+						},
+						"dimmed": true
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": false
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 3,
+						"start": 12,
+						"end": 40
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"class",
+					"battery",
+					"ctor",
+					"if",
+					"throw",
+					"endif",
+					"set",
+					"ctorEnd",
+					"close",
+					"blank",
+					"bad"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"battery": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ctor": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"throw": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ctorEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"blank": {
+						"parts": {
+							"blank-empty": true
+						},
+						"dimmed": true
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "doom"
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"class",
+					"battery",
+					"ctor",
+					"if",
+					"throw",
+					"endif",
+					"set",
+					"ctorEnd",
+					"close",
+					"blank",
+					"bad"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"battery": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"ctor": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"throw": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ctorEnd": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"blank": {
+						"parts": {
+							"blank-empty": true
+						},
+						"dimmed": true
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": true
+						},
+						"dimmed": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"class",
+					"battery",
+					"ctor",
+					"if",
+					"throw",
+					"endif",
+					"set",
+					"ctorEnd",
+					"close",
+					"blank",
+					"bad"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"battery": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ctor": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"throw": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ctorEnd": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"blank": {
+						"parts": {
+							"blank-empty": true
+						}
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"cursor": {
+					"lineIndex": 1,
+					"charOffset": 4,
+					"textLength": 5,
+					"type": "hand"
+				},
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"class",
+					"battery",
+					"ctor",
+					"if",
+					"throw",
+					"endif",
+					"set",
+					"ctorEnd",
+					"close",
+					"blank",
+					"bad"
+				],
+				"state": {
+					"class": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"battery": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ctor": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"if": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"throw": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"endif": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"set": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"ctorEnd": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"close": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"blank": {
+						"parts": {
+							"blank-empty": true
+						}
+					},
+					"bad": {
+						"parts": {
+							"p0": true,
+							"out:shown/0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "success"
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "throw",
+			"at": "throw"
+		},
+		{
+			"name": "refuses",
+			"at": "refuses"
+		},
+		{
+			"name": "crashes",
+			"at": "crashes"
+		},
+		{
+			"name": "sensible",
+			"at": "sensible",
+			"nth": 1
+		},
+		{
+			"name": "final",
+			"at": "final"
+		},
+		{
+			"name": "invariant",
+			"at": "invariant"
+		}
+	],
+	"stepTimes": [
+		0,
+		0.748,
+		6.295999999999999,
+		12.119,
+		17.372,
+		19.641000000000002,
+		26.043000000000003
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 68
+	},
+	"groupId": "ctor-rules",
+	"groupTitle": "Rules and Shortcuts",
+	"isFirstInGroup": false,
+	"audioFile": "invariants.83143a93.webm"
+}

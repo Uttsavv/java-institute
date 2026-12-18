@@ -50,7 +50,7 @@ const arrays = section("arrays-and-var", {
 	code: {
 		animation: stack(
 			line("for", "for (int i = 0; i < planets.length; i++) {"),
-			line("print", ['    IO.println((i + 1) + ". " + planets[i]);', slot.optional("o", output("1. Mercury ..."))]),
+			line("print", ['    IO.println((i + 1) + ". " + planets[i]);', slot.optional("o", output("1. Mercury…"))]),
 			line("set", "    planets[i] = planets[i].toUpperCase();"),
 			line("close", "}"),
 			slot.optional("var", line("var", "for (var planet : planets) { IO.println(planet); }")),
@@ -92,9 +92,9 @@ const iterators = section("iterable-and-iterator", {
 			on("moves").cursor("next", { nth: 1 }),
 			on("shot").focus("it"),
 			on("fresh").focus("ib").cursor("iterator()"),
-			on("disguise")
-				.slots({ blank: "shown", get: "shown", while: "shown", next: "shown", close: "shown" })
-				.focus("get", "while", "next", "close"),
+			on("over").slots({ blank: "shown", get: "shown" }).focus("get"),
+			on("really").slots({ while: "shown", close: "shown" }).focus("while", "close"),
+			on("while").slots({ next: "shown" }).focus("get", "while", "next", "close"),
 		],
 	},
 })
@@ -109,7 +109,8 @@ const listsAndStrings = section("arraylist-and-strings", {
 	`,
 	code: {
 		animation: stack(
-			line("list", "ArrayList<String> chores = new ArrayList<>(); // dishes, laundry"),
+			line("note", "// chores holds dishes, laundry"),
+			line("list", "ArrayList<String> chores = new ArrayList<>();"),
 			line("for", ["for (String chore : chores) {", slot.optional("o", output("dishes laundry"))]),
 			line("print", "    IO.println(chore);"),
 			line("close", "}"),

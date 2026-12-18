@@ -257,3 +257,26 @@ export function expandFrame(frameState: FrameState, template: Template): Frame {
 	const { lineOrder: _lineOrder, state: _state, ...annotations } = frameState
 	return { ...annotations, lines }
 }
+
+/** Extra character widths an inline output pill takes beyond its text (arrow, padding, gap) */
+const OUTPUT_PILL_CHROME = 8
+
+/**
+ * Widest line of the whole slideshow, in monospace characters, across every frame.
+ * Narrow screens size the code to this so no frame runs off the edge or changes size mid-section.
+ */
+export function widestLineChars(slideshow: CodeSlideshow): number {
+	let widest = 0
+	for (const frameState of slideshow.frames) {
+		for (const line of expandFrame(frameState, slideshow.template).lines) {
+			let width = 0
+			for (const part of line.parts) {
+				if (!part.isVisible) continue
+				width += tokensText(part.tokens).length
+				if (part.inline === "output") width += OUTPUT_PILL_CHROME
+			}
+			widest = Math.max(widest, width)
+		}
+	}
+	return widest
+}
