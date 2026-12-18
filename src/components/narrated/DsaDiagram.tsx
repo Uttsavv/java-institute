@@ -27,6 +27,12 @@ export interface ArrayRow {
 	readonly ghosts?: number
 	/** Arrows between cells (linked list) */
 	readonly links?: boolean
+	/** Cells crossed out (kept on screen with a red strike, so the history stays visible) */
+	readonly crossed?: readonly number[]
+	/** Earlier pointer positions, drawn faint: pointer name -> indices */
+	readonly trail?: Readonly<Record<string, readonly number[]>>
+	/** Small text under a cell (what the number means) */
+	readonly under?: Readonly<Record<string, string>>
 	/** Small caption on the right */
 	readonly note?: string
 }
@@ -59,7 +65,49 @@ export interface GridRow {
 	readonly note?: string
 }
 
-export type DiagramRow = ArrayRow | StackRow | MapRow | GridRow
+/** Running-state box: named values, with the previous value struck through */
+export interface VarsRow {
+	readonly kind: "vars"
+	readonly label?: string
+	readonly vars: Readonly<Record<string, string | number>>
+	/** Previous values to show struck through next to the new one */
+	readonly prev?: Readonly<Record<string, string | number>>
+	readonly tones?: Readonly<Record<string, Tone>>
+	readonly note?: string
+}
+
+/** A pipeline of stages joined by arrows (e.g. key → hashCode → % 16 → bucket) */
+export interface FlowRow {
+	readonly kind: "flow"
+	readonly label?: string
+	readonly steps: readonly string[]
+	/** Index of the lit stage; stages before it show as done */
+	readonly active?: number
+	readonly note?: string
+}
+
+/** A small family tree: one root and its children, with an optional separate node beside it */
+export interface FamilyRow {
+	readonly kind: "family"
+	readonly root: string
+	readonly children: readonly string[]
+	/** A node drawn apart from the tree (e.g. Map next to Collection) */
+	readonly apart?: string
+	/** Names to light up */
+	readonly lit?: readonly string[]
+	readonly note?: string
+}
+
+/** Right vs wrong, side by side */
+export interface CompareRow {
+	readonly kind: "compare"
+	readonly good: string
+	readonly bad: string
+	readonly goodNote?: string
+	readonly badNote?: string
+}
+
+export type DiagramRow = ArrayRow | StackRow | MapRow | GridRow | VarsRow | FlowRow | FamilyRow | CompareRow
 
 export type DiagramState = Record<string, DiagramRow | null | readonly string[] | undefined> & {
 	readonly order?: readonly string[]
@@ -98,8 +146,20 @@ const plain = { bg: "var(--color-surface)", border: "var(--color-line-strong)", 
 const CELL = "2.3em"
 const spring = { type: "spring" as const, visualDuration: 0.35, bounce: 0.15 }
 
-function Cell({ value, tone, dashed, k }: { value: string; tone?: Tone | undefined; dashed?: boolean; k: string }) {
-	const s = tone ? toneStyle[tone] : plain
+function Cell({
+	value,
+	tone,
+	dashed,
+	crossed,
+	k,
+}: {
+	value: string
+	tone?: Tone | undefined
+	dashed?: boolean
+	crossed?: boolean
+	k: string
+}) {
+	const s = crossed ? toneStyle.dim : tone ? toneStyle[tone] : plain
 	return (
 		<motion.div
 			layout
@@ -117,9 +177,47 @@ function Cell({ value, tone, dashed, k }: { value: string; tone?: Tone | undefin
 				color: s.fg,
 				fontSize: value.length > 3 ? "0.75em" : "1em",
 				whiteSpace: "nowrap",
+				position: "relative",
 			}}
 		>
 			{value}
+			<AnimatePresence>
+				{crossed && (
+					<motion.svg
+						key="x"
+						initial={{ pathLength: 0, opacity: 0 }}
+						animate={{ opacity: 1 }}
+						exit={{ opacity: 0 }}
+						viewBox="0 0 10 10"
+						preserveAspectRatio="none"
+						className="absolute inset-0 pointer-events-none"
+						style={{ width: "100%", height: "100%" }}
+					>
+						<motion.line
+							x1="1.5"
+							y1="1.5"
+							x2="8.5"
+							y2="8.5"
+							stroke="var(--color-danger)"
+							strokeWidth="0.8"
+							initial={{ pathLength: 0 }}
+							animate={{ pathLength: 1 }}
+							transition={{ duration: 0.25 }}
+						/>
+						<motion.line
+							x1="8.5"
+							y1="1.5"
+							x2="1.5"
+							y2="8.5"
+							stroke="var(--color-danger)"
+							strokeWidth="0.8"
+							initial={{ pathLength: 0 }}
+							animate={{ pathLength: 1 }}
+							transition={{ duration: 0.25, delay: 0.15 }}
+						/>
+					</motion.svg>
+				)}
+			</AnimatePresence>
 		</motion.div>
 	)
 }
@@ -187,7 +285,13 @@ function ArrayView({ row }: { row: ArrayRow }) {
 							const isGhost = i >= n
 							return (
 								<div key={`c${i}`} className="relative flex items-center">
-									<Cell k={`c${i}`} value={isGhost ? "" : show(row.cells[i])} tone={row.tones?.[i]} dashed={isGhost} />
+									<Cell
+										k={`c${i}`}
+										value={isGhost ? "" : show(row.cells[i])}
+										tone={row.tones?.[i]}
+										dashed={isGhost}
+										crossed={row.crossed?.includes(i) ?? false}
+									/>
 									{row.links && i < total - 1 && (
 										<span
 											className="absolute text-fg-subtle"
@@ -212,8 +316,37 @@ function ArrayView({ row }: { row: ArrayRow }) {
 						))}
 					</div>
 				)}
-				{ptrs.length > 0 && (
+				{row.under && (
+					<div className="flex" style={{ gap }}>
+						{Array.from({ length: total }, (_, i) => (
+							<div key={`u${i}`} className="text-center" style={{ width: CELL, lineHeight: 1.1 }}>
+								<span style={{ fontSize: "0.6em", color: "var(--color-fg-muted)", whiteSpace: "nowrap" }}>
+									{row.under?.[i] ?? ""}
+								</span>
+							</div>
+						))}
+					</div>
+				)}
+				{(ptrs.length > 0 || row.trail) && (
 					<div className="relative" style={{ height: "1.6em" }}>
+						{Object.entries(row.trail ?? {}).flatMap(([name, spots]) =>
+							spots.map((idx) => (
+								<div
+									key={`t-${name}-${idx}`}
+									className="absolute flex flex-col items-center"
+									style={{
+										width: CELL,
+										top: 0,
+										left: `calc(${idx} * (${CELL} + ${gap}))`,
+										color: "var(--color-fg-faint)",
+										opacity: 0.55,
+										lineHeight: 1.1,
+									}}
+								>
+									<span style={{ fontSize: "0.75em", textDecoration: "line-through" }}>{name}</span>
+								</div>
+							)),
+						)}
 						{ptrs.map(([name, idx]) => (
 							<motion.div
 								key={name}
@@ -370,6 +503,162 @@ function GridView({ row }: { row: GridRow }) {
 	)
 }
 
+function VarsView({ row }: { row: VarsRow }) {
+	return (
+		<div className="flex items-center gap-3">
+			<Label text={row.label} />
+			<div
+				className="flex items-center"
+				style={{ gap: "0.9em", padding: "0.3em 0.7em", border: "1.5px dashed var(--color-line-strong)" }}
+			>
+				{Object.entries(row.vars).map(([name, value]) => {
+					const tone = row.tones?.[name]
+					const prev = row.prev?.[name]
+					return (
+						<div key={name} className="flex items-baseline" style={{ gap: "0.35em", whiteSpace: "nowrap" }}>
+							<span className="text-fg-subtle" style={{ fontSize: "0.8em" }}>
+								{name}
+							</span>
+							{prev !== undefined && (
+								<span style={{ fontSize: "0.75em", color: "var(--color-danger)", textDecoration: "line-through" }}>
+									{prev}
+								</span>
+							)}
+							<motion.span
+								key={String(value)}
+								initial={{ opacity: 0, y: -4 }}
+								animate={{ opacity: 1, y: 0 }}
+								transition={spring}
+								style={{ color: tone ? toneStyle[tone].border : "var(--color-fg)", fontWeight: 600 }}
+							>
+								{value}
+							</motion.span>
+						</div>
+					)
+				})}
+			</div>
+			<Note text={row.note} />
+		</div>
+	)
+}
+
+function FlowView({ row }: { row: FlowRow }) {
+	const active = row.active ?? -1
+	return (
+		<div className="flex items-center gap-3">
+			<Label text={row.label} />
+			<div className="flex items-center" style={{ gap: "0.35em", flexWrap: "nowrap" }}>
+				{row.steps.map((step, i) => {
+					const tone: Tone | undefined = i === active ? "on" : i < active ? "good" : undefined
+					const s = tone ? toneStyle[tone] : plain
+					return (
+						<div key={i} className="flex items-center" style={{ gap: "0.35em" }}>
+							{i > 0 && (
+								<span className="text-fg-subtle" style={{ fontSize: "0.8em" }}>
+									→
+								</span>
+							)}
+							<motion.div
+								animate={{
+									backgroundColor: s.bg,
+									borderColor: s.border,
+									opacity: i > active && active >= 0 ? 0.55 : 1,
+								}}
+								transition={spring}
+								style={{
+									padding: "0.15em 0.45em",
+									borderWidth: 1.5,
+									color: s.fg,
+									fontSize: "0.85em",
+									whiteSpace: "nowrap",
+								}}
+							>
+								{step}
+							</motion.div>
+						</div>
+					)
+				})}
+			</div>
+			<Note text={row.note} />
+		</div>
+	)
+}
+
+function FamilyNode({ name, lit }: { name: string; lit: boolean }) {
+	const s = lit ? toneStyle.on : plain
+	return (
+		<motion.div
+			animate={{ backgroundColor: s.bg, borderColor: s.border }}
+			transition={spring}
+			style={{ padding: "0.15em 0.5em", borderWidth: 1.5, color: s.fg, fontSize: "0.85em", whiteSpace: "nowrap" }}
+		>
+			{name}
+		</motion.div>
+	)
+}
+
+function FamilyView({ row }: { row: FamilyRow }) {
+	const lit = new Set(row.lit ?? [])
+	return (
+		<div className="flex items-start gap-6">
+			<div className="flex flex-col items-center" style={{ gap: "0.35em" }}>
+				<FamilyNode name={row.root} lit={lit.has(row.root)} />
+				<div style={{ width: 1.5, height: "0.6em", background: "var(--color-line-strong)" }} />
+				<div
+					className="flex"
+					style={{ gap: "0.5em", borderTop: "1.5px solid var(--color-line-strong)", paddingTop: "0.35em" }}
+				>
+					{row.children.map((c) => (
+						<FamilyNode key={c} name={c} lit={lit.has(c)} />
+					))}
+				</div>
+			</div>
+			{row.apart && (
+				<div className="flex flex-col items-center" style={{ gap: "0.35em" }}>
+					<FamilyNode name={row.apart} lit={lit.has(row.apart)} />
+					<span className="text-fg-faint" style={{ fontSize: "0.65em" }}>
+						separate
+					</span>
+				</div>
+			)}
+			<Note text={row.note} />
+		</div>
+	)
+}
+
+function CompareView({ row }: { row: CompareRow }) {
+	const side = (text: string, ok: boolean, note?: string) => (
+		<div className="flex flex-col items-center" style={{ gap: "0.25em" }}>
+			<div
+				style={{
+					padding: "0.2em 0.6em",
+					borderWidth: 1.5,
+					borderColor: ok ? toneStyle.good.border : toneStyle.bad.border,
+					background: ok ? toneStyle.good.bg : toneStyle.bad.bg,
+					whiteSpace: "nowrap",
+					fontSize: "0.85em",
+				}}
+			>
+				<span style={{ color: ok ? toneStyle.good.border : toneStyle.bad.border, marginRight: "0.4em" }}>
+					{ok ? "✓" : "✗"}
+				</span>
+				{text}
+			</div>
+			{note && (
+				<span className="text-fg-muted" style={{ fontSize: "0.7em" }}>
+					{note}
+				</span>
+			)}
+		</div>
+	)
+	return (
+		<div className="flex items-start" style={{ gap: "1.2em" }}>
+			{side(row.bad, false, row.badNote)}
+			{side(row.good, true, row.goodNote)}
+		</div>
+	)
+}
+
 function isRow(v: unknown): v is DiagramRow {
 	return typeof v === "object" && v !== null && "kind" in v
 }
@@ -400,6 +689,10 @@ export function DsaDiagram({ state }: StepDrivenComponentProps<DiagramState>) {
 						{row.kind === "stack" && <StackView row={row} />}
 						{row.kind === "map" && <MapView row={row} />}
 						{row.kind === "grid" && <GridView row={row} />}
+						{row.kind === "vars" && <VarsView row={row} />}
+						{row.kind === "flow" && <FlowView row={row} />}
+						{row.kind === "family" && <FamilyView row={row} />}
+						{row.kind === "compare" && <CompareView row={row} />}
 					</motion.div>
 				))}
 			</AnimatePresence>
