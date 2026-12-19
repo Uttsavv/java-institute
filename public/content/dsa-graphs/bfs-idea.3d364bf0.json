@@ -1,0 +1,1822 @@
+{
+	"id": "bfs-idea",
+	"text": "With the visited mark, we can't walk in circles anymore. But following only the first neighbour would still skip node 2. So we need a plan for which node to visit next. A natural plan is closest first. We visit the start, then every node 1 edge away, then every node 2 edges away. It moves outward like a ripple when a stone drops into water. On our graph, that means 0 first, then its friends 1 and 2, and then 3, who is a friend of a friend. Visiting in this order is called breadth first search, or BFS for short.",
+	"code": "",
+	"contentHash": "fdf78fbc9e6d86be",
+	"wordTimings": [
+		{
+			"word": "With",
+			"start": 0,
+			"end": 0.189
+		},
+		{
+			"word": "the",
+			"start": 0.189,
+			"end": 0.337
+		},
+		{
+			"word": "visited",
+			"start": 0.337,
+			"end": 0.736
+		},
+		{
+			"word": "mark,",
+			"start": 0.736,
+			"end": 1.052
+		},
+		{
+			"word": "we",
+			"start": 1.22,
+			"end": 1.409
+		},
+		{
+			"word": "can't",
+			"start": 1.409,
+			"end": 1.683
+		},
+		{
+			"word": "walk",
+			"start": 1.683,
+			"end": 1.956
+		},
+		{
+			"word": "in",
+			"start": 1.956,
+			"end": 2.145
+		},
+		{
+			"word": "circles",
+			"start": 2.145,
+			"end": 2.545
+		},
+		{
+			"word": "anymore.",
+			"start": 2.545,
+			"end": 2.987
+		},
+		{
+			"word": "But",
+			"start": 3.307,
+			"end": 3.538
+		},
+		{
+			"word": "following",
+			"start": 3.538,
+			"end": 3.98
+		},
+		{
+			"word": "only",
+			"start": 3.98,
+			"end": 4.296
+		},
+		{
+			"word": "the",
+			"start": 4.296,
+			"end": 4.443
+		},
+		{
+			"word": "first",
+			"start": 4.443,
+			"end": 4.758
+		},
+		{
+			"word": "neighbour",
+			"start": 4.758,
+			"end": 5.074
+		},
+		{
+			"word": "would",
+			"start": 5.074,
+			"end": 5.305
+		},
+		{
+			"word": "still",
+			"start": 5.305,
+			"end": 5.579
+		},
+		{
+			"word": "skip",
+			"start": 5.579,
+			"end": 5.852
+		},
+		{
+			"word": "node",
+			"start": 5.852,
+			"end": 6.126
+		},
+		{
+			"word": "2.",
+			"start": 6.126,
+			"end": 6.357
+		},
+		{
+			"word": "So",
+			"start": 6.677,
+			"end": 6.892
+		},
+		{
+			"word": "we",
+			"start": 6.892,
+			"end": 7.068
+		},
+		{
+			"word": "need",
+			"start": 7.068,
+			"end": 7.322
+		},
+		{
+			"word": "a",
+			"start": 7.322,
+			"end": 7.498
+		},
+		{
+			"word": "plan",
+			"start": 7.498,
+			"end": 7.752
+		},
+		{
+			"word": "for",
+			"start": 7.752,
+			"end": 7.967
+		},
+		{
+			"word": "which",
+			"start": 7.967,
+			"end": 8.221
+		},
+		{
+			"word": "node",
+			"start": 8.221,
+			"end": 8.475
+		},
+		{
+			"word": "to",
+			"start": 8.475,
+			"end": 8.651
+		},
+		{
+			"word": "visit",
+			"start": 8.651,
+			"end": 8.944
+		},
+		{
+			"word": "next.",
+			"start": 8.944,
+			"end": 9.237
+		},
+		{
+			"word": "A",
+			"start": 9.887,
+			"end": 10.099,
+			"paragraphBreak": true
+		},
+		{
+			"word": "natural",
+			"start": 10.099,
+			"end": 10.594
+		},
+		{
+			"word": "plan",
+			"start": 10.594,
+			"end": 10.901
+		},
+		{
+			"word": "is",
+			"start": 10.901,
+			"end": 11.066
+		},
+		{
+			"word": "closest",
+			"start": 11.066,
+			"end": 11.561
+		},
+		{
+			"word": "first.",
+			"start": 11.561,
+			"end": 11.914
+		},
+		{
+			"word": "We",
+			"start": 12.234,
+			"end": 12.443
+		},
+		{
+			"word": "visit",
+			"start": 12.443,
+			"end": 12.792
+		},
+		{
+			"word": "the",
+			"start": 12.792,
+			"end": 12.955
+		},
+		{
+			"word": "start,",
+			"start": 12.955,
+			"end": 13.35
+		},
+		{
+			"word": "then",
+			"start": 13.536,
+			"end": 13.791
+		},
+		{
+			"word": "every",
+			"start": 13.791,
+			"end": 14.094
+		},
+		{
+			"word": "node",
+			"start": 14.094,
+			"end": 14.396
+		},
+		{
+			"word": "1",
+			"start": 14.396,
+			"end": 14.652
+		},
+		{
+			"word": "edge",
+			"start": 14.652,
+			"end": 14.907
+		},
+		{
+			"word": "away,",
+			"start": 14.907,
+			"end": 15.209
+		},
+		{
+			"word": "then",
+			"start": 15.395,
+			"end": 15.651
+		},
+		{
+			"word": "every",
+			"start": 15.651,
+			"end": 15.953
+		},
+		{
+			"word": "node",
+			"start": 15.953,
+			"end": 16.255
+		},
+		{
+			"word": "2",
+			"start": 16.255,
+			"end": 16.511
+		},
+		{
+			"word": "edges",
+			"start": 16.511,
+			"end": 16.86
+		},
+		{
+			"word": "away.",
+			"start": 16.86,
+			"end": 17.162
+		},
+		{
+			"word": "It",
+			"start": 17.482,
+			"end": 17.636
+		},
+		{
+			"word": "moves",
+			"start": 17.636,
+			"end": 17.966
+		},
+		{
+			"word": "outward",
+			"start": 17.966,
+			"end": 18.341
+		},
+		{
+			"word": "like",
+			"start": 18.341,
+			"end": 18.627
+		},
+		{
+			"word": "a",
+			"start": 18.627,
+			"end": 18.825
+		},
+		{
+			"word": "ripple",
+			"start": 18.825,
+			"end": 19.155
+		},
+		{
+			"word": "when",
+			"start": 19.155,
+			"end": 19.397
+		},
+		{
+			"word": "a",
+			"start": 19.397,
+			"end": 19.596
+		},
+		{
+			"word": "stone",
+			"start": 19.596,
+			"end": 19.926
+		},
+		{
+			"word": "drops",
+			"start": 19.926,
+			"end": 20.3
+		},
+		{
+			"word": "into",
+			"start": 20.3,
+			"end": 20.586
+		},
+		{
+			"word": "water.",
+			"start": 20.586,
+			"end": 20.917
+		},
+		{
+			"word": "On",
+			"start": 21.567,
+			"end": 21.75,
+			"paragraphBreak": true
+		},
+		{
+			"word": "our",
+			"start": 21.75,
+			"end": 21.975
+		},
+		{
+			"word": "graph,",
+			"start": 21.975,
+			"end": 22.24
+		},
+		{
+			"word": "that",
+			"start": 22.403,
+			"end": 22.627
+		},
+		{
+			"word": "means",
+			"start": 22.627,
+			"end": 22.933
+		},
+		{
+			"word": "0",
+			"start": 22.933,
+			"end": 23.28
+		},
+		{
+			"word": "first,",
+			"start": 23.28,
+			"end": 23.586
+		},
+		{
+			"word": "then",
+			"start": 23.749,
+			"end": 23.974
+		},
+		{
+			"word": "its",
+			"start": 23.974,
+			"end": 24.157
+		},
+		{
+			"word": "friends",
+			"start": 24.157,
+			"end": 24.504
+		},
+		{
+			"word": "1",
+			"start": 24.504,
+			"end": 24.729
+		},
+		{
+			"word": "and",
+			"start": 24.729,
+			"end": 24.912
+		},
+		{
+			"word": "2,",
+			"start": 24.912,
+			"end": 25.137
+		},
+		{
+			"word": "and",
+			"start": 25.3,
+			"end": 25.483
+		},
+		{
+			"word": "then",
+			"start": 25.483,
+			"end": 25.708
+		},
+		{
+			"word": "3,",
+			"start": 25.708,
+			"end": 25.973
+		},
+		{
+			"word": "who",
+			"start": 26.136,
+			"end": 26.361
+		},
+		{
+			"word": "is",
+			"start": 26.361,
+			"end": 26.503
+		},
+		{
+			"word": "a",
+			"start": 26.503,
+			"end": 26.687
+		},
+		{
+			"word": "friend",
+			"start": 26.687,
+			"end": 26.993
+		},
+		{
+			"word": "of",
+			"start": 26.993,
+			"end": 27.136
+		},
+		{
+			"word": "a",
+			"start": 27.136,
+			"end": 27.319
+		},
+		{
+			"word": "friend.",
+			"start": 27.319,
+			"end": 27.625
+		},
+		{
+			"word": "Visiting",
+			"start": 27.945,
+			"end": 28.403
+		},
+		{
+			"word": "in",
+			"start": 28.403,
+			"end": 28.619
+		},
+		{
+			"word": "this",
+			"start": 28.619,
+			"end": 28.884
+		},
+		{
+			"word": "order",
+			"start": 28.884,
+			"end": 29.245
+		},
+		{
+			"word": "is",
+			"start": 29.245,
+			"end": 29.414
+		},
+		{
+			"word": "called",
+			"start": 29.414,
+			"end": 29.775
+		},
+		{
+			"word": "breadth",
+			"start": 29.775,
+			"end": 30.136,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "first",
+			"start": 30.136,
+			"end": 30.497,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "search,",
+			"start": 30.497,
+			"end": 30.858,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "or",
+			"start": 31.051,
+			"end": 31.267
+		},
+		{
+			"word": "BFS",
+			"start": 31.267,
+			"end": 31.821,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "for",
+			"start": 31.821,
+			"end": 32.086
+		},
+		{
+			"word": "short.",
+			"start": 32.086,
+			"end": 32.447
+		}
+	],
+	"componentFlow": {
+		"name": "DsaDiagram",
+		"steps": [
+			{
+				"name": "start",
+				"at": "start"
+			},
+			{
+				"name": "circles",
+				"at": "circles"
+			},
+			{
+				"name": "neighbour",
+				"at": "neighbour"
+			},
+			{
+				"name": "skip",
+				"at": "skip"
+			},
+			{
+				"name": "plan",
+				"at": "plan"
+			},
+			{
+				"name": "closest",
+				"at": "closest"
+			},
+			{
+				"name": "visit",
+				"at": "visit",
+				"nth": 3
+			},
+			{
+				"name": "away",
+				"at": "away"
+			},
+			{
+				"name": "away",
+				"at": "away",
+				"nth": 2
+			},
+			{
+				"name": "ripple",
+				"at": "ripple"
+			},
+			{
+				"name": "0",
+				"at": "0"
+			},
+			{
+				"name": "2",
+				"at": "2",
+				"nth": 3
+			},
+			{
+				"name": "3",
+				"at": "3"
+			},
+			{
+				"name": "friend",
+				"at": "friend",
+				"nth": 3
+			},
+			{
+				"name": "breadth",
+				"at": "breadth"
+			},
+			{
+				"name": "BFS",
+				"at": "BFS"
+			}
+		],
+		"snapshots": [
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"dot": 1,
+						"tones": {
+							"0": "good",
+							"1": "good"
+						},
+						"badges": {
+							"0": "✓",
+							"1": "✓"
+						},
+						"badgeTones": {
+							"0": "good",
+							"1": "good"
+						}
+					},
+					"c": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"dot": 1,
+						"tones": {
+							"0": "good",
+							"1": "good"
+						},
+						"badges": {
+							"0": "✓",
+							"1": "✓"
+						},
+						"badgeTones": {
+							"0": "good",
+							"1": "good"
+						},
+						"note": "no circles"
+					},
+					"c": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"dot": 3,
+						"tones": {
+							"0": "good",
+							"1": "good",
+							"3": "good"
+						},
+						"edgeTones": {
+							"1-3": "on"
+						},
+						"badges": {
+							"0": "✓",
+							"1": "✓",
+							"3": "✓"
+						},
+						"badgeTones": {
+							"0": "good",
+							"1": "good",
+							"3": "good"
+						}
+					},
+					"c": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"dot": 3,
+						"tones": {
+							"0": "good",
+							"1": "good",
+							"2": "dim",
+							"3": "good"
+						},
+						"badges": {
+							"0": "✓",
+							"1": "✓",
+							"3": "✓"
+						},
+						"badgeTones": {
+							"0": "good",
+							"1": "good",
+							"3": "good"
+						},
+						"tags": {
+							"2": "skipped"
+						}
+					},
+					"c": null
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						]
+					},
+					"c": {
+						"kind": "array",
+						"cells": [],
+						"label": "visit next",
+						"indices": false,
+						"ghosts": 4
+					}
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"tags": {
+							"0": "start"
+						}
+					},
+					"c": {
+						"kind": "array",
+						"cells": [],
+						"label": "visit next",
+						"indices": false,
+						"ghosts": 4
+					}
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"tones": {
+							"0": "pick"
+						},
+						"badges": {
+							"0": 0
+						},
+						"tags": {
+							"0": "start"
+						}
+					},
+					"c": {
+						"kind": "array",
+						"cells": [],
+						"label": "visit next",
+						"indices": false,
+						"ghosts": 4
+					}
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1
+						},
+						"tags": {
+							"2": "1 edge away"
+						}
+					},
+					"c": {
+						"kind": "array",
+						"cells": [],
+						"label": "visit next",
+						"indices": false,
+						"ghosts": 4
+					}
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": 2
+						},
+						"tags": {
+							"3": "2 edges away"
+						}
+					},
+					"c": {
+						"kind": "array",
+						"cells": [],
+						"label": "visit next",
+						"indices": false,
+						"ghosts": 4
+					}
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": 2
+						},
+						"note": "a ripple"
+					},
+					"c": {
+						"kind": "array",
+						"cells": [],
+						"label": "visit next",
+						"indices": false,
+						"ghosts": 4
+					}
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": 2
+						},
+						"note": "a ripple"
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							0
+						],
+						"label": "visit next",
+						"indices": false,
+						"ghosts": 3,
+						"tones": {
+							"0": "pick"
+						}
+					}
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": 2
+						},
+						"note": "a ripple"
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							0,
+							1,
+							2
+						],
+						"label": "visit next",
+						"indices": false,
+						"ghosts": 1,
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on"
+						}
+					}
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": 2
+						},
+						"note": "a ripple"
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							0,
+							1,
+							2,
+							3
+						],
+						"label": "visit next",
+						"indices": false,
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						}
+					}
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": 2
+						},
+						"tags": {
+							"3": "friend of a friend"
+						}
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							0,
+							1,
+							2,
+							3
+						],
+						"label": "visit next",
+						"indices": false,
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						}
+					}
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": 2
+						},
+						"note": "breadth first search"
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							0,
+							1,
+							2,
+							3
+						],
+						"label": "visit next",
+						"indices": false,
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						}
+					}
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": 2
+						},
+						"note": "BFS"
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							0,
+							1,
+							2,
+							3
+						],
+						"label": "visit next",
+						"indices": false,
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						}
+					}
+				}
+			}
+		]
+	},
+	"componentStepTimes": [
+		0,
+		1.995,
+		4.608,
+		5.428999999999999,
+		7.348,
+		10.916,
+		12.293,
+		14.757,
+		16.71,
+		18.675,
+		22.783,
+		24.762,
+		25.558,
+		27.169,
+		29.625,
+		31.117
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 102
+	},
+	"groupId": "dsa-graph-search",
+	"groupTitle": "Breadth First Search",
+	"isFirstInGroup": false,
+	"audioFile": "bfs-idea.e4d5f457.webm"
+}

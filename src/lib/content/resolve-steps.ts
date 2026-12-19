@@ -73,8 +73,9 @@ function findWordTime(
 export function resolveStepTimes(steps: readonly StepRef[], wordTimings: readonly WordTiming[]): number[] {
 	const times: number[] = []
 
-	for (const step of steps) {
-		if (step.at === "start") {
+	for (const [i, step] of steps.entries()) {
+		// Only the first step is the "start" marker; a later step on the word "start" is a real trigger
+		if (i === 0 && step.at === "start") {
 			times.push(0)
 			continue
 		}

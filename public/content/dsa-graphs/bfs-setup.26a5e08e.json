@@ -1,0 +1,1707 @@
+{
+	"id": "bfs-setup",
+	"text": "Now we translate those moves into Java, starting with the 2 things we tracked by hand. The marks go in boolean[] visited = new boolean[4]. A new boolean array starts with every entry false, so nobody is marked yet. The queue is an ArrayDeque<Integer>, which is Java's everyday queue. Its offer method adds an item at the back. Then we set up the start the way we did on paper. visited[0] = true marks node 0, and queue.offer(0) puts it in the queue.",
+	"code": "",
+	"contentHash": "67fb63b6228e363e",
+	"wordTimings": [
+		{
+			"word": "Now",
+			"start": 0,
+			"end": 0.252
+		},
+		{
+			"word": "we",
+			"start": 0.252,
+			"end": 0.458
+		},
+		{
+			"word": "translate",
+			"start": 0.458,
+			"end": 0.985
+		},
+		{
+			"word": "those",
+			"start": 0.985,
+			"end": 1.282
+		},
+		{
+			"word": "moves",
+			"start": 1.282,
+			"end": 1.626
+		},
+		{
+			"word": "into",
+			"start": 1.626,
+			"end": 1.924
+		},
+		{
+			"word": "Java,",
+			"start": 1.924,
+			"end": 2.313
+		},
+		{
+			"word": "starting",
+			"start": 2.496,
+			"end": 2.977
+		},
+		{
+			"word": "with",
+			"start": 2.977,
+			"end": 3.183
+		},
+		{
+			"word": "the",
+			"start": 3.183,
+			"end": 3.343
+		},
+		{
+			"word": "2",
+			"start": 3.343,
+			"end": 3.595
+		},
+		{
+			"word": "things",
+			"start": 3.595,
+			"end": 3.893
+		},
+		{
+			"word": "we",
+			"start": 3.893,
+			"end": 4.099
+		},
+		{
+			"word": "tracked",
+			"start": 4.099,
+			"end": 4.442
+		},
+		{
+			"word": "by",
+			"start": 4.442,
+			"end": 4.694
+		},
+		{
+			"word": "hand.",
+			"start": 4.694,
+			"end": 4.992
+		},
+		{
+			"word": "The",
+			"start": 5.642,
+			"end": 5.823,
+			"paragraphBreak": true
+		},
+		{
+			"word": "marks",
+			"start": 5.823,
+			"end": 6.264
+		},
+		{
+			"word": "go",
+			"start": 6.264,
+			"end": 6.549
+		},
+		{
+			"word": "in",
+			"start": 6.549,
+			"end": 6.782
+		},
+		{
+			"word": "boolean[] visited = new boolean[4].",
+			"start": 6.782,
+			"end": 9.607,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "A",
+			"start": 9.607,
+			"end": 9.841
+		},
+		{
+			"word": "new",
+			"start": 9.841,
+			"end": 10.126
+		},
+		{
+			"word": "boolean",
+			"start": 10.126,
+			"end": 10.618,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "array",
+			"start": 10.618,
+			"end": 10.955
+		},
+		{
+			"word": "starts",
+			"start": 10.955,
+			"end": 11.448
+		},
+		{
+			"word": "with",
+			"start": 11.448,
+			"end": 11.681
+		},
+		{
+			"word": "every",
+			"start": 11.681,
+			"end": 12.018
+		},
+		{
+			"word": "entry",
+			"start": 12.018,
+			"end": 12.407
+		},
+		{
+			"word": "false,",
+			"start": 12.407,
+			"end": 12.743,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "so",
+			"start": 12.951,
+			"end": 13.236
+		},
+		{
+			"word": "nobody",
+			"start": 13.236,
+			"end": 13.78
+		},
+		{
+			"word": "is",
+			"start": 13.78,
+			"end": 13.962
+		},
+		{
+			"word": "marked",
+			"start": 13.962,
+			"end": 14.402
+		},
+		{
+			"word": "yet.",
+			"start": 14.402,
+			"end": 14.687
+		},
+		{
+			"word": "The",
+			"start": 15.337,
+			"end": 15.519,
+			"paragraphBreak": true
+		},
+		{
+			"word": "queue",
+			"start": 15.519,
+			"end": 15.857
+		},
+		{
+			"word": "is",
+			"start": 15.857,
+			"end": 16.039
+		},
+		{
+			"word": "an",
+			"start": 16.039,
+			"end": 16.221
+		},
+		{
+			"word": "ArrayDeque<Integer>,",
+			"start": 16.221,
+			"end": 17.286,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "which",
+			"start": 17.494,
+			"end": 17.832
+		},
+		{
+			"word": "is",
+			"start": 17.832,
+			"end": 18.014
+		},
+		{
+			"word": "Java's",
+			"start": 18.014,
+			"end": 18.507
+		},
+		{
+			"word": "everyday",
+			"start": 18.507,
+			"end": 19.053
+		},
+		{
+			"word": "queue.",
+			"start": 19.053,
+			"end": 19.391
+		},
+		{
+			"word": "Its",
+			"start": 19.711,
+			"end": 19.944
+		},
+		{
+			"word": "offer",
+			"start": 19.944,
+			"end": 20.229,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "method",
+			"start": 20.229,
+			"end": 20.618
+		},
+		{
+			"word": "adds",
+			"start": 20.618,
+			"end": 20.903
+		},
+		{
+			"word": "an",
+			"start": 20.903,
+			"end": 21.084
+		},
+		{
+			"word": "item",
+			"start": 21.084,
+			"end": 21.473
+		},
+		{
+			"word": "at",
+			"start": 21.473,
+			"end": 21.655
+		},
+		{
+			"word": "the",
+			"start": 21.655,
+			"end": 21.836
+		},
+		{
+			"word": "back.",
+			"start": 21.836,
+			"end": 22.121
+		},
+		{
+			"word": "Then",
+			"start": 22.771,
+			"end": 22.991,
+			"paragraphBreak": true
+		},
+		{
+			"word": "we",
+			"start": 22.991,
+			"end": 23.171
+		},
+		{
+			"word": "set",
+			"start": 23.171,
+			"end": 23.391
+		},
+		{
+			"word": "up",
+			"start": 23.391,
+			"end": 23.57
+		},
+		{
+			"word": "the",
+			"start": 23.57,
+			"end": 23.71
+		},
+		{
+			"word": "start",
+			"start": 23.71,
+			"end": 24.05
+		},
+		{
+			"word": "the",
+			"start": 24.05,
+			"end": 24.19
+		},
+		{
+			"word": "way",
+			"start": 24.19,
+			"end": 24.41
+		},
+		{
+			"word": "we",
+			"start": 24.41,
+			"end": 24.589
+		},
+		{
+			"word": "did",
+			"start": 24.589,
+			"end": 24.809
+		},
+		{
+			"word": "on",
+			"start": 24.809,
+			"end": 24.989
+		},
+		{
+			"word": "paper.",
+			"start": 24.989,
+			"end": 25.289
+		},
+		{
+			"word": "visited[0] = true",
+			"start": 25.609,
+			"end": 27.178,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "marks",
+			"start": 27.178,
+			"end": 27.601
+		},
+		{
+			"word": "node",
+			"start": 27.601,
+			"end": 27.925
+		},
+		{
+			"word": "0,",
+			"start": 27.925,
+			"end": 28.348
+		},
+		{
+			"word": "and",
+			"start": 28.547,
+			"end": 28.772
+		},
+		{
+			"word": "queue.offer(0)",
+			"start": 28.772,
+			"end": 29.892,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "puts",
+			"start": 29.892,
+			"end": 30.216
+		},
+		{
+			"word": "it",
+			"start": 30.216,
+			"end": 30.39
+		},
+		{
+			"word": "in",
+			"start": 30.39,
+			"end": 30.615
+		},
+		{
+			"word": "the",
+			"start": 30.615,
+			"end": 30.789
+		},
+		{
+			"word": "queue.",
+			"start": 30.789,
+			"end": 31.113
+		}
+	],
+	"componentFlow": {
+		"name": "DsaDiagram",
+		"steps": [
+			{
+				"name": "start",
+				"at": "start"
+			},
+			{
+				"name": "tracked",
+				"at": "tracked"
+			},
+			{
+				"name": "boolean[]",
+				"at": "boolean[]"
+			},
+			{
+				"name": "false",
+				"at": "false"
+			},
+			{
+				"name": "ArrayDeque<Integer>",
+				"at": "ArrayDeque<Integer>"
+			},
+			{
+				"name": "offer",
+				"at": "offer"
+			},
+			{
+				"name": "back",
+				"at": "back"
+			},
+			{
+				"name": "way",
+				"at": "way"
+			},
+			{
+				"name": "visited[0]",
+				"at": "visited[0]"
+			},
+			{
+				"name": "queue.offer(0)",
+				"at": "queue.offer(0)"
+			}
+		],
+		"snapshots": [
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.04,
+								0
+							],
+							[
+								0,
+								2.2399999999999998
+							],
+							[
+								6.08,
+								2.2399999999999998
+							],
+							[
+								0,
+								4.960000000000001
+							]
+						]
+					},
+					"b": null,
+					"c": null,
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.04,
+								0
+							],
+							[
+								0,
+								2.2399999999999998
+							],
+							[
+								6.08,
+								2.2399999999999998
+							],
+							[
+								0,
+								4.960000000000001
+							]
+						],
+						"badges": {
+							"0": "",
+							"1": "",
+							"2": "",
+							"3": ""
+						},
+						"note": "marks, queue"
+					},
+					"b": null,
+					"c": null,
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.04,
+								0
+							],
+							[
+								0,
+								2.2399999999999998
+							],
+							[
+								6.08,
+								2.2399999999999998
+							],
+							[
+								0,
+								4.960000000000001
+							]
+						]
+					},
+					"b": null,
+					"c": null,
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.04,
+								0
+							],
+							[
+								0,
+								2.2399999999999998
+							],
+							[
+								6.08,
+								2.2399999999999998
+							],
+							[
+								0,
+								4.960000000000001
+							]
+						]
+					},
+					"b": null,
+					"c": {
+						"kind": "array",
+						"cells": [
+							"false",
+							"false",
+							"false",
+							"false"
+						],
+						"label": "visited"
+					},
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.04,
+								0
+							],
+							[
+								0,
+								2.2399999999999998
+							],
+							[
+								6.08,
+								2.2399999999999998
+							],
+							[
+								0,
+								4.960000000000001
+							]
+						]
+					},
+					"b": {
+						"kind": "array",
+						"cells": [],
+						"label": "queue",
+						"indices": false,
+						"ghosts": 1,
+						"under": {}
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							"false",
+							"false",
+							"false",
+							"false"
+						],
+						"label": "visited"
+					},
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.04,
+								0
+							],
+							[
+								0,
+								2.2399999999999998
+							],
+							[
+								6.08,
+								2.2399999999999998
+							],
+							[
+								0,
+								4.960000000000001
+							]
+						]
+					},
+					"b": {
+						"kind": "array",
+						"cells": [],
+						"label": "queue",
+						"indices": false,
+						"ghosts": 1,
+						"under": {},
+						"note": "offer"
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							"false",
+							"false",
+							"false",
+							"false"
+						],
+						"label": "visited"
+					},
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.04,
+								0
+							],
+							[
+								0,
+								2.2399999999999998
+							],
+							[
+								6.08,
+								2.2399999999999998
+							],
+							[
+								0,
+								4.960000000000001
+							]
+						]
+					},
+					"b": {
+						"kind": "array",
+						"cells": [],
+						"label": "queue",
+						"indices": false,
+						"ghosts": 1,
+						"under": {},
+						"note": "offer → back"
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							"false",
+							"false",
+							"false",
+							"false"
+						],
+						"label": "visited"
+					},
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.04,
+								0
+							],
+							[
+								0,
+								2.2399999999999998
+							],
+							[
+								6.08,
+								2.2399999999999998
+							],
+							[
+								0,
+								4.960000000000001
+							]
+						],
+						"tags": {
+							"0": "start"
+						}
+					},
+					"b": {
+						"kind": "array",
+						"cells": [],
+						"label": "queue",
+						"indices": false,
+						"ghosts": 1,
+						"under": {},
+						"note": "offer → back"
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							"false",
+							"false",
+							"false",
+							"false"
+						],
+						"label": "visited"
+					},
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.04,
+								0
+							],
+							[
+								0,
+								2.2399999999999998
+							],
+							[
+								6.08,
+								2.2399999999999998
+							],
+							[
+								0,
+								4.960000000000001
+							]
+						],
+						"badges": {
+							"0": "✓"
+						},
+						"badgeTones": {
+							"0": "good"
+						}
+					},
+					"b": {
+						"kind": "array",
+						"cells": [],
+						"label": "queue",
+						"indices": false,
+						"ghosts": 1,
+						"under": {},
+						"note": "offer → back"
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							"true",
+							"false",
+							"false",
+							"false"
+						],
+						"label": "visited",
+						"tones": {
+							"0": "good"
+						}
+					},
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.04,
+								0
+							],
+							[
+								0,
+								2.2399999999999998
+							],
+							[
+								6.08,
+								2.2399999999999998
+							],
+							[
+								0,
+								4.960000000000001
+							]
+						],
+						"badges": {
+							"0": "✓"
+						},
+						"badgeTones": {
+							"0": "good"
+						}
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							0
+						],
+						"label": "queue",
+						"indices": false,
+						"ghosts": 0,
+						"under": {
+							"0": "front"
+						},
+						"tones": {
+							"0": "good"
+						}
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							"true",
+							"false",
+							"false",
+							"false"
+						],
+						"label": "visited"
+					},
+					"beside": [
+						"b"
+					]
+				}
+			}
+		]
+	},
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"vis": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "boolean",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": "[]",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "visited",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "boolean",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "4",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": "];",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 20,
+							"end": 34
+						}
+					]
+				},
+				"queue": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "var",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "queue",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "ArrayDeque",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "Integer",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": ">();",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					],
+					"brightBoundaries": [
+						{
+							"start": 16,
+							"end": 35
+						}
+					]
+				},
+				"start": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "visited",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "[",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": "]",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "true",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#82AAFF|#4876D6"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"offer0": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "queue",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "offer",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "0",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [],
+				"state": {},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"vis"
+				],
+				"state": {
+					"vis": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"vis"
+				],
+				"state": {
+					"vis": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 0,
+						"start": 20,
+						"end": 34
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"vis",
+					"queue"
+				],
+				"state": {
+					"vis": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"queue": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"vis",
+					"queue"
+				],
+				"state": {
+					"vis": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"queue": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [
+					{
+						"lineIndex": 1,
+						"start": 16,
+						"end": 35
+					}
+				],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"vis",
+					"queue",
+					"start"
+				],
+				"state": {
+					"vis": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"queue": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"start": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 6,
+				"lineOrder": [
+					"vis",
+					"queue",
+					"start",
+					"offer0"
+				],
+				"state": {
+					"vis": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"queue": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"start": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"offer0": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "boolean[]",
+			"at": "boolean[]"
+		},
+		{
+			"name": "false",
+			"at": "false"
+		},
+		{
+			"name": "ArrayDeque<Integer>",
+			"at": "ArrayDeque<Integer>"
+		},
+		{
+			"name": "offer",
+			"at": "offer"
+		},
+		{
+			"name": "visited[0]",
+			"at": "visited[0]"
+		},
+		{
+			"name": "queue.offer(0)",
+			"at": "queue.offer(0)"
+		}
+	],
+	"stepTimes": [
+		0,
+		6.632,
+		12.257,
+		16.071,
+		19.794,
+		25.459000000000003,
+		28.622
+	],
+	"componentStepTimes": [
+		0,
+		3.9490000000000003,
+		6.632,
+		12.257,
+		16.071,
+		19.794,
+		21.686,
+		24.040000000000003,
+		25.459000000000003,
+		28.622
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 77
+	},
+	"groupId": "dsa-graph-search",
+	"groupTitle": "Breadth First Search",
+	"isFirstInGroup": false,
+	"audioFile": "bfs-setup.1c98577a.webm",
+	"since": {
+		"version": 10,
+		"feature": "var"
+	}
+}

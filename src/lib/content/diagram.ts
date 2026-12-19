@@ -9,13 +9,20 @@
  * pointer spots) and `under: { 2: "eat" }` (small text under a cell).
  *
  * Tones: "on" (looking at it), "good" (kept / answer), "bad" (error / removed), "warn", "pick", "dim".
+ *
+ * Graphs: `graph([0, 1, 2], [[0, 1], [1, 2]], { tones: { 0: "on" }, badges: { 1: "✓" } })`. Nodes and
+ * edges stay put between steps; tones, tags, badges and hidden edges change smoothly. Put a row next
+ * to the one before it with `beside: ["b"]` in the diagram state.
  */
 import type {
 	ArrayRow,
 	CompareRow,
 	FamilyRow,
 	FlowRow,
+	GraphNode,
+	GraphRow,
 	GridRow,
+	ListsRow,
 	MapRow,
 	StackRow,
 	VarsRow,
@@ -82,6 +89,29 @@ export const compare = (
 	kind: "compare",
 	bad,
 	good,
+	...opts,
+})
+
+/**
+ * Nodes and edges. Nodes are given as text (a name or number) or `{ text, caption, at }`, and are
+ * referred to by their index; edges are index pairs, and options key edges as "a-b".
+ * Without `layout` or `at`, up to 8 nodes are spread on a circle.
+ */
+export const graph = (
+	nodes: readonly (string | number | GraphNode)[],
+	edges: GraphRow["edges"],
+	opts: Omit<GraphRow, "kind" | "nodes" | "edges"> = {},
+): GraphRow => ({
+	kind: "graph",
+	nodes: nodes.map((n) => (typeof n === "object" ? n : { text: n })),
+	edges,
+	...opts,
+})
+
+/** An adjacency list: row i holds the neighbours of node i, drawn `0 → 1 2` */
+export const adjList = (rows: ListsRow["rows"], opts: Omit<ListsRow, "kind" | "rows"> = {}): ListsRow => ({
+	kind: "lists",
+	rows,
 	...opts,
 })
 

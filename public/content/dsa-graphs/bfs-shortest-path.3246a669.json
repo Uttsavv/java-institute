@@ -1,0 +1,2119 @@
+{
+	"id": "bfs-shortest-path",
+	"text": "Our BFS is correct now, so we can take the extra friendship between 2 and 3 back out. And BFS gives us more than a visiting order. Our app wants to suggest new friends to person 0, and the best suggestions are people close to 0 who aren't friends yet. So for each person, we want the fewest edges it takes to reach them from 0. That number is their distance. BFS already works outward by distance. Node 0 is at distance 0. Its friends, 1 and 2, are at distance 1. Node 3 was added to the queue by node 1, so it sits one step further out, at distance 2. BFS reaches closer nodes before farther ones. So the first time it reaches a node, it has found the shortest way there.",
+	"code": "",
+	"contentHash": "297a0d44c8089088",
+	"wordTimings": [
+		{
+			"word": "Our",
+			"start": 0,
+			"end": 0.249
+		},
+		{
+			"word": "BFS",
+			"start": 0.249,
+			"end": 0.771
+		},
+		{
+			"word": "is",
+			"start": 0.771,
+			"end": 0.929
+		},
+		{
+			"word": "correct",
+			"start": 0.929,
+			"end": 1.315
+		},
+		{
+			"word": "now,",
+			"start": 1.315,
+			"end": 1.564
+		},
+		{
+			"word": "so",
+			"start": 1.745,
+			"end": 1.995
+		},
+		{
+			"word": "we",
+			"start": 1.995,
+			"end": 2.199
+		},
+		{
+			"word": "can",
+			"start": 2.199,
+			"end": 2.448
+		},
+		{
+			"word": "take",
+			"start": 2.448,
+			"end": 2.743
+		},
+		{
+			"word": "the",
+			"start": 2.743,
+			"end": 2.901
+		},
+		{
+			"word": "extra",
+			"start": 2.901,
+			"end": 3.287
+		},
+		{
+			"word": "friendship",
+			"start": 3.287,
+			"end": 3.763
+		},
+		{
+			"word": "between",
+			"start": 3.763,
+			"end": 4.193
+		},
+		{
+			"word": "2",
+			"start": 4.193,
+			"end": 4.443
+		},
+		{
+			"word": "and",
+			"start": 4.443,
+			"end": 4.647
+		},
+		{
+			"word": "3",
+			"start": 4.647,
+			"end": 4.941
+		},
+		{
+			"word": "back",
+			"start": 4.941,
+			"end": 5.191
+		},
+		{
+			"word": "out.",
+			"start": 5.191,
+			"end": 5.44
+		},
+		{
+			"word": "And",
+			"start": 5.76,
+			"end": 5.975
+		},
+		{
+			"word": "BFS",
+			"start": 5.975,
+			"end": 6.523
+		},
+		{
+			"word": "gives",
+			"start": 6.523,
+			"end": 6.833
+		},
+		{
+			"word": "us",
+			"start": 6.833,
+			"end": 7.048
+		},
+		{
+			"word": "more",
+			"start": 7.048,
+			"end": 7.357
+		},
+		{
+			"word": "than",
+			"start": 7.357,
+			"end": 7.572
+		},
+		{
+			"word": "a",
+			"start": 7.572,
+			"end": 7.787
+		},
+		{
+			"word": "visiting",
+			"start": 7.787,
+			"end": 8.24
+		},
+		{
+			"word": "order.",
+			"start": 8.24,
+			"end": 8.597
+		},
+		{
+			"word": "Our",
+			"start": 9.247,
+			"end": 9.496,
+			"paragraphBreak": true
+		},
+		{
+			"word": "app",
+			"start": 9.496,
+			"end": 9.699
+		},
+		{
+			"word": "wants",
+			"start": 9.699,
+			"end": 10.038
+		},
+		{
+			"word": "to",
+			"start": 10.038,
+			"end": 10.242
+		},
+		{
+			"word": "suggest",
+			"start": 10.242,
+			"end": 10.671
+		},
+		{
+			"word": "new",
+			"start": 10.671,
+			"end": 10.92
+		},
+		{
+			"word": "friends",
+			"start": 10.92,
+			"end": 11.304
+		},
+		{
+			"word": "to",
+			"start": 11.304,
+			"end": 11.508
+		},
+		{
+			"word": "person",
+			"start": 11.508,
+			"end": 11.892
+		},
+		{
+			"word": "0,",
+			"start": 11.892,
+			"end": 12.276
+		},
+		{
+			"word": "and",
+			"start": 12.457,
+			"end": 12.661
+		},
+		{
+			"word": "the",
+			"start": 12.661,
+			"end": 12.819
+		},
+		{
+			"word": "best",
+			"start": 12.819,
+			"end": 13.113
+		},
+		{
+			"word": "suggestions",
+			"start": 13.113,
+			"end": 13.723
+		},
+		{
+			"word": "are",
+			"start": 13.723,
+			"end": 13.926
+		},
+		{
+			"word": "people",
+			"start": 13.926,
+			"end": 14.311
+		},
+		{
+			"word": "close",
+			"start": 14.311,
+			"end": 14.65
+		},
+		{
+			"word": "to",
+			"start": 14.65,
+			"end": 14.853
+		},
+		{
+			"word": "0",
+			"start": 14.853,
+			"end": 15.237
+		},
+		{
+			"word": "who",
+			"start": 15.237,
+			"end": 15.486
+		},
+		{
+			"word": "aren't",
+			"start": 15.486,
+			"end": 15.825
+		},
+		{
+			"word": "friends",
+			"start": 15.825,
+			"end": 16.209
+		},
+		{
+			"word": "yet.",
+			"start": 16.209,
+			"end": 16.458
+		},
+		{
+			"word": "So",
+			"start": 16.778,
+			"end": 17.019
+		},
+		{
+			"word": "for",
+			"start": 17.019,
+			"end": 17.261
+		},
+		{
+			"word": "each",
+			"start": 17.261,
+			"end": 17.546
+		},
+		{
+			"word": "person,",
+			"start": 17.546,
+			"end": 17.919
+		},
+		{
+			"word": "we",
+			"start": 18.095,
+			"end": 18.292
+		},
+		{
+			"word": "want",
+			"start": 18.292,
+			"end": 18.578
+		},
+		{
+			"word": "the",
+			"start": 18.578,
+			"end": 18.731
+		},
+		{
+			"word": "fewest",
+			"start": 18.731,
+			"end": 19.148
+		},
+		{
+			"word": "edges",
+			"start": 19.148,
+			"end": 19.478
+		},
+		{
+			"word": "it",
+			"start": 19.478,
+			"end": 19.631
+		},
+		{
+			"word": "takes",
+			"start": 19.631,
+			"end": 19.961
+		},
+		{
+			"word": "to",
+			"start": 19.961,
+			"end": 20.158
+		},
+		{
+			"word": "reach",
+			"start": 20.158,
+			"end": 20.487
+		},
+		{
+			"word": "them",
+			"start": 20.487,
+			"end": 20.729
+		},
+		{
+			"word": "from",
+			"start": 20.729,
+			"end": 20.97
+		},
+		{
+			"word": "0.",
+			"start": 20.97,
+			"end": 21.343
+		},
+		{
+			"word": "That",
+			"start": 21.663,
+			"end": 21.956
+		},
+		{
+			"word": "number",
+			"start": 21.956,
+			"end": 22.354
+		},
+		{
+			"word": "is",
+			"start": 22.354,
+			"end": 22.54
+		},
+		{
+			"word": "their",
+			"start": 22.54,
+			"end": 22.78
+		},
+		{
+			"word": "distance.",
+			"start": 22.78,
+			"end": 23.285,
+			"style": {
+				"bold": true
+			}
+		},
+		{
+			"word": "BFS",
+			"start": 23.935,
+			"end": 24.529,
+			"paragraphBreak": true
+		},
+		{
+			"word": "already",
+			"start": 24.529,
+			"end": 25.02
+		},
+		{
+			"word": "works",
+			"start": 25.02,
+			"end": 25.408
+		},
+		{
+			"word": "outward",
+			"start": 25.408,
+			"end": 25.847
+		},
+		{
+			"word": "by",
+			"start": 25.847,
+			"end": 26.132
+		},
+		{
+			"word": "distance.",
+			"start": 26.132,
+			"end": 26.623
+		},
+		{
+			"word": "Node",
+			"start": 26.943,
+			"end": 27.262
+		},
+		{
+			"word": "0",
+			"start": 27.262,
+			"end": 27.679
+		},
+		{
+			"word": "is",
+			"start": 27.679,
+			"end": 27.85
+		},
+		{
+			"word": "at",
+			"start": 27.85,
+			"end": 28.022
+		},
+		{
+			"word": "distance",
+			"start": 28.022,
+			"end": 28.488
+		},
+		{
+			"word": "0.",
+			"start": 28.488,
+			"end": 28.905
+		},
+		{
+			"word": "Its",
+			"start": 29.225,
+			"end": 29.416
+		},
+		{
+			"word": "friends,",
+			"start": 29.416,
+			"end": 29.775
+		},
+		{
+			"word": "1",
+			"start": 29.945,
+			"end": 30.177
+		},
+		{
+			"word": "and",
+			"start": 30.177,
+			"end": 30.368
+		},
+		{
+			"word": "2,",
+			"start": 30.368,
+			"end": 30.6
+		},
+		{
+			"word": "are",
+			"start": 30.77,
+			"end": 30.96
+		},
+		{
+			"word": "at",
+			"start": 30.96,
+			"end": 31.108
+		},
+		{
+			"word": "distance",
+			"start": 31.108,
+			"end": 31.51
+		},
+		{
+			"word": "1.",
+			"start": 31.51,
+			"end": 31.743
+		},
+		{
+			"word": "Node",
+			"start": 32.063,
+			"end": 32.352
+		},
+		{
+			"word": "3",
+			"start": 32.352,
+			"end": 32.642
+		},
+		{
+			"word": "was",
+			"start": 32.642,
+			"end": 32.843
+		},
+		{
+			"word": "added",
+			"start": 32.843,
+			"end": 33.132
+		},
+		{
+			"word": "to",
+			"start": 33.132,
+			"end": 33.333
+		},
+		{
+			"word": "the",
+			"start": 33.333,
+			"end": 33.489
+		},
+		{
+			"word": "queue",
+			"start": 33.489,
+			"end": 33.779
+		},
+		{
+			"word": "by",
+			"start": 33.779,
+			"end": 34.024
+		},
+		{
+			"word": "node",
+			"start": 34.024,
+			"end": 34.314
+		},
+		{
+			"word": "1,",
+			"start": 34.314,
+			"end": 34.559
+		},
+		{
+			"word": "so",
+			"start": 34.737,
+			"end": 34.982
+		},
+		{
+			"word": "it",
+			"start": 34.982,
+			"end": 35.138
+		},
+		{
+			"word": "sits",
+			"start": 35.138,
+			"end": 35.428
+		},
+		{
+			"word": "one",
+			"start": 35.428,
+			"end": 35.673
+		},
+		{
+			"word": "step",
+			"start": 35.673,
+			"end": 35.963
+		},
+		{
+			"word": "further",
+			"start": 35.963,
+			"end": 36.297
+		},
+		{
+			"word": "out,",
+			"start": 36.297,
+			"end": 36.542
+		},
+		{
+			"word": "at",
+			"start": 36.721,
+			"end": 36.877
+		},
+		{
+			"word": "distance",
+			"start": 36.877,
+			"end": 37.3
+		},
+		{
+			"word": "2.",
+			"start": 37.3,
+			"end": 37.545
+		},
+		{
+			"word": "BFS",
+			"start": 38.195,
+			"end": 38.779,
+			"paragraphBreak": true
+		},
+		{
+			"word": "reaches",
+			"start": 38.779,
+			"end": 39.262
+		},
+		{
+			"word": "closer",
+			"start": 39.262,
+			"end": 39.693
+		},
+		{
+			"word": "nodes",
+			"start": 39.693,
+			"end": 40.074
+		},
+		{
+			"word": "before",
+			"start": 40.074,
+			"end": 40.506
+		},
+		{
+			"word": "farther",
+			"start": 40.506,
+			"end": 40.937
+		},
+		{
+			"word": "ones.",
+			"start": 40.937,
+			"end": 41.267
+		},
+		{
+			"word": "So",
+			"start": 41.587,
+			"end": 41.812
+		},
+		{
+			"word": "the",
+			"start": 41.812,
+			"end": 41.955
+		},
+		{
+			"word": "first",
+			"start": 41.955,
+			"end": 42.261
+		},
+		{
+			"word": "time",
+			"start": 42.261,
+			"end": 42.526
+		},
+		{
+			"word": "it",
+			"start": 42.526,
+			"end": 42.669
+		},
+		{
+			"word": "reaches",
+			"start": 42.669,
+			"end": 43.057
+		},
+		{
+			"word": "a",
+			"start": 43.057,
+			"end": 43.241
+		},
+		{
+			"word": "node,",
+			"start": 43.241,
+			"end": 43.506
+		},
+		{
+			"word": "it",
+			"start": 43.669,
+			"end": 43.812
+		},
+		{
+			"word": "has",
+			"start": 43.812,
+			"end": 44.037
+		},
+		{
+			"word": "found",
+			"start": 44.037,
+			"end": 44.343
+		},
+		{
+			"word": "the",
+			"start": 44.343,
+			"end": 44.486
+		},
+		{
+			"word": "shortest",
+			"start": 44.486,
+			"end": 44.914
+		},
+		{
+			"word": "way",
+			"start": 44.914,
+			"end": 45.139
+		},
+		{
+			"word": "there.",
+			"start": 45.139,
+			"end": 45.363
+		}
+	],
+	"componentFlow": {
+		"name": "DsaDiagram",
+		"steps": [
+			{
+				"name": "start",
+				"at": "start"
+			},
+			{
+				"name": "between",
+				"at": "between"
+			},
+			{
+				"name": "more",
+				"at": "more"
+			},
+			{
+				"name": "suggest",
+				"at": "suggest"
+			},
+			{
+				"name": "close",
+				"at": "close"
+			},
+			{
+				"name": "aren't",
+				"at": "aren't"
+			},
+			{
+				"name": "fewest",
+				"at": "fewest"
+			},
+			{
+				"name": "reach",
+				"at": "reach"
+			},
+			{
+				"name": "distance",
+				"at": "distance"
+			},
+			{
+				"name": "distance",
+				"at": "distance",
+				"nth": 3
+			},
+			{
+				"name": "distance",
+				"at": "distance",
+				"nth": 4
+			},
+			{
+				"name": "queue",
+				"at": "queue"
+			},
+			{
+				"name": "distance",
+				"at": "distance",
+				"nth": 5
+			},
+			{
+				"name": "farther",
+				"at": "farther"
+			},
+			{
+				"name": "reaches",
+				"at": "reaches",
+				"nth": 2
+			},
+			{
+				"name": "shortest",
+				"at": "shortest"
+			}
+		],
+		"snapshots": [
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						]
+					},
+					"b": null,
+					"c": null,
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						]
+					},
+					"b": null,
+					"c": null,
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"note": "more than an order"
+					},
+					"b": null,
+					"c": null,
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"0": "on"
+						},
+						"tags": {
+							"0": "suggest friends"
+						}
+					},
+					"b": null,
+					"c": null,
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"0": "on"
+						},
+						"tags": {
+							"1": "friend",
+							"2": "friend"
+						}
+					},
+					"b": null,
+					"c": null,
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"0": "on",
+							"1": "dim",
+							"2": "dim"
+						},
+						"outlined": [
+							3
+						],
+						"tags": {
+							"3": "not yet a friend"
+						}
+					},
+					"b": null,
+					"c": null,
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"0": "on"
+						},
+						"badges": {
+							"1": "?",
+							"2": "?",
+							"3": "?"
+						}
+					},
+					"b": null,
+					"c": null,
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"0": "on"
+						},
+						"badges": {
+							"1": "?",
+							"2": "?",
+							"3": "?"
+						},
+						"tags": {
+							"3": "how far?"
+						}
+					},
+					"b": null,
+					"c": null,
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"0": "on"
+						},
+						"badges": {
+							"1": "?",
+							"2": "?",
+							"3": "?"
+						},
+						"tags": {
+							"3": "how far?"
+						}
+					},
+					"b": null,
+					"c": {
+						"kind": "array",
+						"cells": [
+							null,
+							null,
+							null,
+							null
+						],
+						"label": "distance"
+					},
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"0": "pick"
+						},
+						"badges": {
+							"0": 0,
+							"1": "?",
+							"2": "?",
+							"3": "?"
+						}
+					},
+					"b": null,
+					"c": {
+						"kind": "array",
+						"cells": [
+							0,
+							null,
+							null,
+							null
+						],
+						"label": "distance",
+						"tones": {
+							"0": "pick"
+						}
+					},
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": "?"
+						}
+					},
+					"b": null,
+					"c": {
+						"kind": "array",
+						"cells": [
+							0,
+							1,
+							1,
+							null
+						],
+						"label": "distance",
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on"
+						}
+					},
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": "?"
+						},
+						"edgeTones": {
+							"1-3": "on"
+						},
+						"edgeTags": {
+							"1-3": "1 + 1"
+						}
+					},
+					"b": null,
+					"c": {
+						"kind": "array",
+						"cells": [
+							0,
+							1,
+							1,
+							null
+						],
+						"label": "distance",
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on"
+						}
+					},
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": 2
+						}
+					},
+					"b": null,
+					"c": {
+						"kind": "array",
+						"cells": [
+							0,
+							1,
+							1,
+							2
+						],
+						"label": "distance",
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						}
+					},
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": 2
+						}
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							1,
+							2,
+							3
+						],
+						"label": "queue",
+						"indices": false,
+						"ghosts": 0,
+						"under": {
+							"0": "front"
+						},
+						"tones": {
+							"0": "on",
+							"1": "on",
+							"2": "warn"
+						}
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							0,
+							1,
+							1,
+							2
+						],
+						"label": "distance",
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"note": "near first"
+					},
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"3": "warn"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": 2
+						}
+					},
+					"b": {
+						"kind": "array",
+						"cells": [
+							1,
+							2,
+							3
+						],
+						"label": "queue",
+						"indices": false,
+						"ghosts": 0,
+						"under": {
+							"0": "front"
+						},
+						"tones": {
+							"0": "on",
+							"1": "on",
+							"2": "warn"
+						}
+					},
+					"c": {
+						"kind": "array",
+						"cells": [
+							0,
+							1,
+							1,
+							2
+						],
+						"label": "distance",
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"note": "near first"
+					},
+					"beside": [
+						"b"
+					]
+				}
+			},
+			{
+				"state": {
+					"a": {
+						"kind": "graph",
+						"nodes": [
+							{
+								"text": 0
+							},
+							{
+								"text": 1
+							},
+							{
+								"text": 2
+							},
+							{
+								"text": 3
+							}
+						],
+						"edges": [
+							[
+								0,
+								1
+							],
+							[
+								0,
+								2
+							],
+							[
+								1,
+								3
+							],
+							[
+								2,
+								3
+							]
+						],
+						"layout": [
+							[
+								3.8,
+								0
+							],
+							[
+								0,
+								2.8
+							],
+							[
+								7.6,
+								2.8
+							],
+							[
+								0,
+								6.2
+							]
+						],
+						"hidden": [
+							"2-3"
+						],
+						"tones": {
+							"0": "good",
+							"1": "good",
+							"3": "good"
+						},
+						"edgeTones": {
+							"0-1": "good",
+							"1-3": "good"
+						},
+						"badges": {
+							"0": 0,
+							"1": 1,
+							"2": 1,
+							"3": 2
+						},
+						"tags": {
+							"3": "2 edges, shortest"
+						}
+					},
+					"b": null,
+					"c": {
+						"kind": "array",
+						"cells": [
+							0,
+							1,
+							1,
+							2
+						],
+						"label": "distance",
+						"tones": {
+							"0": "pick",
+							"1": "on",
+							"2": "on",
+							"3": "warn"
+						},
+						"note": "near first"
+					},
+					"beside": [
+						"b"
+					]
+				}
+			}
+		]
+	},
+	"componentStepTimes": [
+		0,
+		3.613,
+		6.898,
+		10.092,
+		14.161,
+		15.336,
+		18.581000000000003,
+		20.008000000000003,
+		22.630000000000003,
+		27.872,
+		30.958000000000002,
+		33.339,
+		36.727000000000004,
+		40.356,
+		42.519,
+		44.336
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 134
+	},
+	"groupId": "dsa-graph-distance",
+	"groupTitle": "Marks and Distances",
+	"isFirstInGroup": false,
+	"audioFile": "bfs-shortest-path.539a4946.webm"
+}

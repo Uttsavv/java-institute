@@ -44,4 +44,12 @@ describe("findStepWordIndex & resolveStepTimes", () => {
 			),
 		).toEqual([0, 0.85])
 	})
+
+	it('treats a later step on the word "start" as a word trigger, not the start marker', () => {
+		const timings = [
+			new WordTiming({ word: "We", start: 0, end: 0.5 }),
+			new WordTiming({ word: "start", start: 2, end: 2.5 }),
+		]
+		expect(resolveStepTimes([new StepRef({ at: "start" }), new StepRef({ at: "start" })], timings)).toEqual([0, 1.85])
+	})
 })

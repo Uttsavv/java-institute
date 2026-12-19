@@ -1,0 +1,1762 @@
+{
+	"id": "arraylist-growth",
+	"text": "Now the sign-ups arrive. Ana, Bo, Mei and Dev take the 4 slots, so size and capacity are both 4. Then Cy signs up, and there's no free slot. Here's how an ArrayList gets out of that. It makes a new inner array about 1.5 times bigger, which gives 6 slots. It copies the 4 names across, and then it adds Cy. Copying every name is O(n) work, but it happens rarely. Nearly every add drops into a slot that's already free, so we call add O(1) on average.",
+	"code": "List<String> signups = new ArrayList<>(4);",
+	"contentHash": "7b06dee94e6618ea",
+	"wordTimings": [
+		{
+			"word": "Now",
+			"start": 0,
+			"end": 0.3
+		},
+		{
+			"word": "the",
+			"start": 0.3,
+			"end": 0.491
+		},
+		{
+			"word": "sign-ups",
+			"start": 0.491,
+			"end": 1.063
+		},
+		{
+			"word": "arrive.",
+			"start": 1.063,
+			"end": 1.472
+		},
+		{
+			"word": "Ana,",
+			"start": 1.792,
+			"end": 2.092
+		},
+		{
+			"word": "Bo,",
+			"start": 2.277,
+			"end": 2.531
+		},
+		{
+			"word": "Mei",
+			"start": 2.716,
+			"end": 2.97
+		},
+		{
+			"word": "and",
+			"start": 2.97,
+			"end": 3.178
+		},
+		{
+			"word": "Dev",
+			"start": 3.178,
+			"end": 3.432
+		},
+		{
+			"word": "take",
+			"start": 3.432,
+			"end": 3.732
+		},
+		{
+			"word": "the",
+			"start": 3.732,
+			"end": 3.894
+		},
+		{
+			"word": "4",
+			"start": 3.894,
+			"end": 4.194
+		},
+		{
+			"word": "slots,",
+			"start": 4.194,
+			"end": 4.586
+		},
+		{
+			"word": "so",
+			"start": 4.771,
+			"end": 5.025
+		},
+		{
+			"word": "size",
+			"start": 5.025,
+			"end": 5.326
+		},
+		{
+			"word": "and",
+			"start": 5.326,
+			"end": 5.533
+		},
+		{
+			"word": "capacity",
+			"start": 5.533,
+			"end": 6.018
+		},
+		{
+			"word": "are",
+			"start": 6.018,
+			"end": 6.226
+		},
+		{
+			"word": "both",
+			"start": 6.226,
+			"end": 6.526
+		},
+		{
+			"word": "4.",
+			"start": 6.526,
+			"end": 6.827
+		},
+		{
+			"word": "Then",
+			"start": 7.147,
+			"end": 7.4
+		},
+		{
+			"word": "Cy",
+			"start": 7.4,
+			"end": 7.653
+		},
+		{
+			"word": "signs",
+			"start": 7.653,
+			"end": 7.998
+		},
+		{
+			"word": "up,",
+			"start": 7.998,
+			"end": 8.205
+		},
+		{
+			"word": "and",
+			"start": 8.389,
+			"end": 8.596
+		},
+		{
+			"word": "there's",
+			"start": 8.596,
+			"end": 8.895
+		},
+		{
+			"word": "no",
+			"start": 8.895,
+			"end": 9.148
+		},
+		{
+			"word": "free",
+			"start": 9.148,
+			"end": 9.447
+		},
+		{
+			"word": "slot.",
+			"start": 9.447,
+			"end": 9.792
+		},
+		{
+			"word": "Here's",
+			"start": 10.442,
+			"end": 10.728,
+			"paragraphBreak": true
+		},
+		{
+			"word": "how",
+			"start": 10.728,
+			"end": 10.97
+		},
+		{
+			"word": "an",
+			"start": 10.97,
+			"end": 11.124
+		},
+		{
+			"word": "ArrayList",
+			"start": 11.124,
+			"end": 11.63
+		},
+		{
+			"word": "gets",
+			"start": 11.63,
+			"end": 11.916
+		},
+		{
+			"word": "out",
+			"start": 11.916,
+			"end": 12.158
+		},
+		{
+			"word": "of",
+			"start": 12.158,
+			"end": 12.312
+		},
+		{
+			"word": "that.",
+			"start": 12.312,
+			"end": 12.554
+		},
+		{
+			"word": "It",
+			"start": 12.874,
+			"end": 13.044
+		},
+		{
+			"word": "makes",
+			"start": 13.044,
+			"end": 13.409
+		},
+		{
+			"word": "a",
+			"start": 13.409,
+			"end": 13.627
+		},
+		{
+			"word": "new",
+			"start": 13.627,
+			"end": 13.895
+		},
+		{
+			"word": "inner",
+			"start": 13.895,
+			"end": 14.162
+		},
+		{
+			"word": "array",
+			"start": 14.162,
+			"end": 14.478
+		},
+		{
+			"word": "about",
+			"start": 14.478,
+			"end": 14.842
+		},
+		{
+			"word": "1.5",
+			"start": 14.842,
+			"end": 15.353
+		},
+		{
+			"word": "times",
+			"start": 15.353,
+			"end": 15.717
+		},
+		{
+			"word": "bigger,",
+			"start": 15.717,
+			"end": 16.033
+		},
+		{
+			"word": "which",
+			"start": 16.228,
+			"end": 16.544
+		},
+		{
+			"word": "gives",
+			"start": 16.544,
+			"end": 16.86
+		},
+		{
+			"word": "6",
+			"start": 16.86,
+			"end": 17.176
+		},
+		{
+			"word": "slots.",
+			"start": 17.176,
+			"end": 17.589
+		},
+		{
+			"word": "It",
+			"start": 17.909,
+			"end": 18.065
+		},
+		{
+			"word": "copies",
+			"start": 18.065,
+			"end": 18.444
+		},
+		{
+			"word": "the",
+			"start": 18.444,
+			"end": 18.6
+		},
+		{
+			"word": "4",
+			"start": 18.6,
+			"end": 18.89
+		},
+		{
+			"word": "names",
+			"start": 18.89,
+			"end": 19.224
+		},
+		{
+			"word": "across,",
+			"start": 19.224,
+			"end": 19.603
+		},
+		{
+			"word": "and",
+			"start": 19.782,
+			"end": 19.982
+		},
+		{
+			"word": "then",
+			"start": 19.982,
+			"end": 20.227
+		},
+		{
+			"word": "it",
+			"start": 20.227,
+			"end": 20.383
+		},
+		{
+			"word": "adds",
+			"start": 20.383,
+			"end": 20.629
+		},
+		{
+			"word": "Cy.",
+			"start": 20.629,
+			"end": 20.874
+		},
+		{
+			"word": "Copying",
+			"start": 21.524,
+			"end": 22.001,
+			"paragraphBreak": true
+		},
+		{
+			"word": "every",
+			"start": 22.001,
+			"end": 22.327
+		},
+		{
+			"word": "name",
+			"start": 22.327,
+			"end": 22.653
+		},
+		{
+			"word": "is",
+			"start": 22.653,
+			"end": 22.829
+		},
+		{
+			"word": "O(n)",
+			"start": 22.829,
+			"end": 23.305,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "work,",
+			"start": 23.305,
+			"end": 23.631
+		},
+		{
+			"word": "but",
+			"start": 23.832,
+			"end": 24.108
+		},
+		{
+			"word": "it",
+			"start": 24.108,
+			"end": 24.284
+		},
+		{
+			"word": "happens",
+			"start": 24.284,
+			"end": 24.71
+		},
+		{
+			"word": "rarely.",
+			"start": 24.71,
+			"end": 25.087
+		},
+		{
+			"word": "Nearly",
+			"start": 25.407,
+			"end": 25.757
+		},
+		{
+			"word": "every",
+			"start": 25.757,
+			"end": 26.06
+		},
+		{
+			"word": "add",
+			"start": 26.06,
+			"end": 26.271,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "drops",
+			"start": 26.271,
+			"end": 26.667
+		},
+		{
+			"word": "into",
+			"start": 26.667,
+			"end": 26.971
+		},
+		{
+			"word": "a",
+			"start": 26.971,
+			"end": 27.181
+		},
+		{
+			"word": "slot",
+			"start": 27.181,
+			"end": 27.531
+		},
+		{
+			"word": "that's",
+			"start": 27.531,
+			"end": 27.835
+		},
+		{
+			"word": "already",
+			"start": 27.835,
+			"end": 28.278
+		},
+		{
+			"word": "free,",
+			"start": 28.278,
+			"end": 28.582
+		},
+		{
+			"word": "so",
+			"start": 28.769,
+			"end": 29.026
+		},
+		{
+			"word": "we",
+			"start": 29.026,
+			"end": 29.236
+		},
+		{
+			"word": "call",
+			"start": 29.236,
+			"end": 29.539
+		},
+		{
+			"word": "add",
+			"start": 29.539,
+			"end": 29.749,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "O(1)",
+			"start": 29.749,
+			"end": 30.24,
+			"style": {
+				"code": true
+			}
+		},
+		{
+			"word": "on",
+			"start": 30.24,
+			"end": 30.45
+		},
+		{
+			"word": "average.",
+			"start": 30.45,
+			"end": 30.847
+		}
+	],
+	"componentFlow": {
+		"name": "DsaDiagram",
+		"steps": [
+			{
+				"name": "start",
+				"at": "start"
+			},
+			{
+				"name": "arrive",
+				"at": "arrive"
+			},
+			{
+				"name": "Bo",
+				"at": "Bo"
+			},
+			{
+				"name": "Dev",
+				"at": "Dev"
+			},
+			{
+				"name": "both",
+				"at": "both"
+			},
+			{
+				"name": "Cy",
+				"at": "Cy"
+			},
+			{
+				"name": "slot",
+				"at": "slot",
+				"nth": 2
+			},
+			{
+				"name": "new",
+				"at": "new"
+			},
+			{
+				"name": "1.5",
+				"at": "1.5"
+			},
+			{
+				"name": "copies",
+				"at": "copies"
+			},
+			{
+				"name": "Cy",
+				"at": "Cy",
+				"nth": 2
+			},
+			{
+				"name": "O(n)",
+				"at": "O(n)"
+			},
+			{
+				"name": "rarely",
+				"at": "rarely"
+			},
+			{
+				"name": "drops",
+				"at": "drops"
+			},
+			{
+				"name": "free",
+				"at": "free",
+				"nth": 2
+			},
+			{
+				"name": "O(1)",
+				"at": "O(1)"
+			}
+		],
+		"snapshots": [
+			{
+				"state": {
+					"b": {
+						"kind": "array",
+						"cells": [
+							null,
+							null,
+							null,
+							null
+						],
+						"label": "inside"
+					},
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 0,
+							"capacity": 4
+						}
+					},
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"b": {
+						"kind": "array",
+						"cells": [
+							null,
+							null,
+							null,
+							null
+						],
+						"label": "inside",
+						"note": "arriving"
+					},
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 0,
+							"capacity": 4
+						}
+					},
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							null,
+							null
+						],
+						"label": "inside"
+					},
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 2,
+							"capacity": 4
+						}
+					},
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev"
+						],
+						"label": "inside"
+					},
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 4,
+							"capacity": 4
+						}
+					},
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev"
+						],
+						"label": "inside"
+					},
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 4,
+							"capacity": 4
+						},
+						"tones": {
+							"size": "warn",
+							"capacity": "warn"
+						},
+						"note": "full"
+					},
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev"
+						],
+						"label": "inside",
+						"ghosts": 1,
+						"tones": {
+							"4": "bad"
+						},
+						"under": {
+							"4": "Cy"
+						}
+					},
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 4,
+							"capacity": 4
+						},
+						"tones": {
+							"size": "warn",
+							"capacity": "warn"
+						},
+						"note": "full"
+					},
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev"
+						],
+						"label": "inside",
+						"ghosts": 1,
+						"tones": {
+							"0": "warn",
+							"1": "warn",
+							"2": "warn",
+							"3": "warn",
+							"4": "bad"
+						},
+						"under": {
+							"4": "Cy"
+						},
+						"note": "no free slot"
+					},
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 4,
+							"capacity": 4
+						},
+						"tones": {
+							"size": "warn",
+							"capacity": "warn"
+						},
+						"note": "full"
+					},
+					"e": null
+				}
+			},
+			{
+				"state": {
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev"
+						],
+						"label": "inside",
+						"ghosts": 1,
+						"tones": {
+							"0": "warn",
+							"1": "warn",
+							"2": "warn",
+							"3": "warn",
+							"4": "bad"
+						},
+						"under": {
+							"4": "Cy"
+						},
+						"note": "no free slot"
+					},
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 4,
+							"capacity": 4
+						},
+						"tones": {
+							"size": "warn",
+							"capacity": "warn"
+						},
+						"note": "full"
+					},
+					"e": {
+						"kind": "array",
+						"cells": [
+							null,
+							null,
+							null,
+							null,
+							null,
+							null
+						],
+						"label": "   new"
+					}
+				}
+			},
+			{
+				"state": {
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev"
+						],
+						"label": "inside",
+						"ghosts": 1,
+						"tones": {
+							"0": "warn",
+							"1": "warn",
+							"2": "warn",
+							"3": "warn",
+							"4": "bad"
+						},
+						"under": {
+							"4": "Cy"
+						},
+						"note": "no free slot"
+					},
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 4,
+							"capacity": 4
+						},
+						"tones": {
+							"size": "warn",
+							"capacity": "warn"
+						},
+						"note": "full"
+					},
+					"e": {
+						"kind": "array",
+						"cells": [
+							null,
+							null,
+							null,
+							null,
+							null,
+							null
+						],
+						"label": "   new",
+						"note": "4 × 1.5 = 6"
+					}
+				}
+			},
+			{
+				"state": {
+					"b": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev"
+						],
+						"label": "inside",
+						"tones": {
+							"0": "dim",
+							"1": "dim",
+							"2": "dim",
+							"3": "dim"
+						}
+					},
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 4,
+							"capacity": 4
+						},
+						"tones": {
+							"size": "warn",
+							"capacity": "warn"
+						},
+						"note": "full"
+					},
+					"e": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev",
+							null,
+							null
+						],
+						"label": "   new",
+						"tones": {
+							"0": "good",
+							"1": "good",
+							"2": "good",
+							"3": "good"
+						}
+					}
+				}
+			},
+			{
+				"state": {
+					"b": null,
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 5,
+							"capacity": 6
+						},
+						"prev": {
+							"size": 4,
+							"capacity": 4
+						}
+					},
+					"e": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev",
+							"Cy",
+							null
+						],
+						"label": "   new",
+						"tones": {
+							"4": "good"
+						}
+					}
+				}
+			},
+			{
+				"state": {
+					"b": null,
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 5,
+							"capacity": 6
+						},
+						"prev": {
+							"size": 4,
+							"capacity": 4
+						}
+					},
+					"e": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev",
+							"Cy",
+							null
+						],
+						"label": "   new",
+						"tones": {
+							"4": "good"
+						},
+						"note": "copy: O(n)"
+					}
+				}
+			},
+			{
+				"state": {
+					"b": null,
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 5,
+							"capacity": 6
+						},
+						"prev": {
+							"size": 4,
+							"capacity": 4
+						}
+					},
+					"e": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev",
+							"Cy",
+							null
+						],
+						"label": "   new",
+						"tones": {
+							"4": "good"
+						},
+						"note": "only when full"
+					}
+				}
+			},
+			{
+				"state": {
+					"b": null,
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 5,
+							"capacity": 6
+						},
+						"prev": {
+							"size": 4,
+							"capacity": 4
+						}
+					},
+					"e": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev",
+							"Cy",
+							null
+						],
+						"label": "   new",
+						"tones": {
+							"4": "good"
+						},
+						"note": "most adds: a free slot"
+					}
+				}
+			},
+			{
+				"state": {
+					"b": null,
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 5,
+							"capacity": 6
+						},
+						"prev": {
+							"size": 4,
+							"capacity": 4
+						}
+					},
+					"e": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev",
+							"Cy",
+							null
+						],
+						"label": "   new",
+						"tones": {
+							"4": "good",
+							"5": "on"
+						},
+						"under": {
+							"5": "free"
+						}
+					}
+				}
+			},
+			{
+				"state": {
+					"b": null,
+					"d": {
+						"kind": "vars",
+						"vars": {
+							"size": 5,
+							"capacity": 6
+						},
+						"note": "add: O(1) average"
+					},
+					"e": {
+						"kind": "array",
+						"cells": [
+							"Ana",
+							"Bo",
+							"Mei",
+							"Dev",
+							"Cy",
+							null
+						],
+						"label": "   new",
+						"tones": {
+							"4": "good",
+							"5": "on"
+						},
+						"under": {
+							"5": "free"
+						}
+					}
+				}
+			}
+		]
+	},
+	"slideshowData": {
+		"template": {
+			"lines": {
+				"decl": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "List",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": "<",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "String",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": ">",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "signups",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ECE6A|#587539|#D6DEEB|#403F53"
+								},
+								{
+									"text": "=",
+									"type": "default",
+									"color": "#F97583|#D73A49|#89DDFF|#006A83|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "new",
+									"type": "default",
+									"color": "#F97583|#D73A49|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": " ",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#A9B1D6|#6172B0|#D6DEEB|#403F53"
+								},
+								{
+									"text": "ArrayList",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#BB9AF7|#9854F1|#C792EA|#994CC3"
+								},
+								{
+									"text": "<>(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "4",
+									"type": "default",
+									"color": "#79B8FF|#005CC5|#FF9E64|#B15C00|#F78C6C|#AA0982"
+								},
+								{
+									"text": ");",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"a1": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "signups",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "add",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": "Ana",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#9ECE6A|#587539|#ECC48D|#C96765"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"a2": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "signups",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "add",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": "Bo",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#9ECE6A|#587539|#ECC48D|#C96765"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"a3": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "signups",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "add",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": "Mei",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#9ECE6A|#587539|#ECC48D|#C96765"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"a4": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "signups",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "add",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": "Dev",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#9ECE6A|#587539|#ECC48D|#C96765"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"a5": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "signups",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#C0CAF5|#3760BF|#C5E478|#4876D6"
+								},
+								{
+									"text": ".",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								},
+								{
+									"text": "add",
+									"type": "default",
+									"color": "#B392F0|#6F42C1|#7AA2F7|#2E7DE9|#82AAFF|#4876D6"
+								},
+								{
+									"text": "(",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": "Cy",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#9ECE6A|#587539|#ECC48D|#C96765"
+								},
+								{
+									"text": "\"",
+									"type": "default",
+									"color": "#9ECBFF|#032F62|#89DDFF|#006A83|#D9F5DD|#111111"
+								},
+								{
+									"text": ")",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#9ABDF5|#2E5857|#D9F5DD|#111111"
+								},
+								{
+									"text": ";",
+									"type": "default",
+									"color": "#E1E4E8|#24292E|#89DDFF|#006A83|#D6DEEB|#403F53"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				},
+				"added": {
+					"parts": {
+						"p0": {
+							"tokens": [
+								{
+									"text": "//",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#989FB1"
+								},
+								{
+									"text": " Ana, Bo, Mei and Dev added",
+									"type": "default",
+									"color": "#6A737D|#6A737D|#51597D|#848CB5|#637777|#939DBB"
+								}
+							],
+							"animateEntry": false,
+							"crossfade": false
+						}
+					},
+					"partOrder": [
+						"p0"
+					]
+				}
+			}
+		},
+		"frames": [
+			{
+				"id": 0,
+				"lineOrder": [
+					"decl"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 1,
+				"lineOrder": [
+					"decl",
+					"a1",
+					"a2"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"a1": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"a2": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 2,
+				"lineOrder": [
+					"decl",
+					"a1",
+					"a2",
+					"a3",
+					"a4"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"a1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"a2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"a3": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					},
+					"a4": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 3,
+				"lineOrder": [
+					"decl",
+					"a1",
+					"a2",
+					"a3",
+					"a4",
+					"a5"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"a1": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"a2": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"a3": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"a4": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"a5": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 4,
+				"lineOrder": [
+					"decl",
+					"added",
+					"a5"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"added": {
+						"parts": {
+							"p0": true
+						},
+						"entering": true,
+						"dimmed": true
+					},
+					"a5": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": []
+			},
+			{
+				"id": 5,
+				"lineOrder": [
+					"decl",
+					"added",
+					"a5"
+				],
+				"state": {
+					"decl": {
+						"parts": {
+							"p0": true
+						},
+						"dimmed": true
+					},
+					"added": {
+						"parts": {
+							"p0": true
+						}
+					},
+					"a5": {
+						"parts": {
+							"p0": true
+						}
+					}
+				},
+				"marks": [],
+				"glows": [],
+				"squiggles": [],
+				"brightRanges": [],
+				"bursts": [],
+				"sound": "success"
+			}
+		]
+	},
+	"steps": [
+		{
+			"name": "start",
+			"at": "start"
+		},
+		{
+			"name": "Bo",
+			"at": "Bo"
+		},
+		{
+			"name": "Dev",
+			"at": "Dev"
+		},
+		{
+			"name": "Cy",
+			"at": "Cy"
+		},
+		{
+			"name": "new",
+			"at": "new"
+		},
+		{
+			"name": "O(1)",
+			"at": "O(1)"
+		}
+	],
+	"stepTimes": [
+		0,
+		2.1270000000000002,
+		3.028,
+		7.25,
+		13.477,
+		29.599
+	],
+	"componentStepTimes": [
+		0,
+		0.9129999999999999,
+		2.1270000000000002,
+		3.028,
+		6.076,
+		7.25,
+		9.296999999999999,
+		13.477,
+		14.692,
+		17.915000000000003,
+		20.479000000000003,
+		22.679000000000002,
+		24.560000000000002,
+		26.121000000000002,
+		28.128,
+		29.599
+	],
+	"_debug": {
+		"timingsStatus": "matched",
+		"dslWordCount": 89
+	},
+	"groupId": "lists-arraylist",
+	"groupTitle": "ArrayList Up Close",
+	"isFirstInGroup": false,
+	"audioFile": "arraylist-growth.1a06f9e4.webm"
+}

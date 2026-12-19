@@ -7,6 +7,7 @@
  * `src/lib/content/diagram.ts`.
  */
 import { AnimatePresence, motion } from "motion/react"
+import { createContext, useContext, useEffect, useRef } from "react"
 import type { StepDrivenComponentProps } from "./componentRegistry"
 
 export type Tone = "on" | "good" | "bad" | "dim" | "warn" | "pick"
@@ -25,8 +26,8 @@ export interface ArrayRow {
 	readonly span?: readonly [number, number]
 	/** Dashed slots drawn past the end (for out-of-bounds or spare capacity) */
 	readonly ghosts?: number
-	/** Arrows between cells (linked list) */
-	readonly links?: boolean
+	/** Arrows between cells (linked list); "both" draws two-way links */
+	readonly links?: boolean | "both"
 	/** Cells crossed out (kept on screen with a red strike, so the history stays visible) */
 	readonly crossed?: readonly number[]
 	/** Earlier pointer positions, drawn faint: pointer name -> indices */
@@ -62,6 +63,12 @@ export interface GridRow {
 	/** Tone per "r,c" */
 	readonly tones?: Readonly<Record<string, Tone>>
 	readonly indices?: boolean
+	/** Number of columns to number across the top (default: the first row's length) */
+	readonly cols?: number
+	/** Light up row and column numbers */
+	readonly heads?: { readonly rows?: readonly number[]; readonly cols?: readonly number[] }
+	/** Smaller cells (for a 4 by 4 matrix beside a graph) */
+	readonly compact?: boolean
 	readonly note?: string
 }
 
@@ -107,10 +114,92 @@ export interface CompareRow {
 	readonly badNote?: string
 }
 
-export type DiagramRow = ArrayRow | StackRow | MapRow | GridRow | VarsRow | FlowRow | FamilyRow | CompareRow
+/** One node of a graph row: its text, an optional small caption, and an optional fixed spot (in em) */
+export interface GraphNode {
+	readonly text: string | number
+	readonly caption?: string
+	readonly at?: readonly [number, number]
+}
+
+/**
+ * Nodes joined by edges (circles and lines). Nodes are referred to by their index in `nodes`;
+ * edges by "a-b" (either order for undirected graphs).
+ */
+export interface GraphRow {
+	readonly kind: "graph"
+	readonly label?: string
+	readonly nodes: readonly GraphNode[]
+	readonly edges: readonly (readonly [number, number])[]
+	/** Spots for the nodes, in em (overrides each node's `at`; missing ones get an automatic layout) */
+	readonly layout?: readonly (readonly [number, number])[]
+	/** Arrowheads on edges, pointing from the first node to the second */
+	readonly directed?: boolean
+	/** Tone per node index */
+	readonly tones?: Readonly<Record<string, Tone>>
+	/** Tone per edge ("a-b") */
+	readonly edgeTones?: Readonly<Record<string, Tone>>
+	/** Small text beside an edge's middle ("a-b" → text) */
+	readonly edgeTags?: Readonly<Record<string, string>>
+	/** Edges drawn dashed */
+	readonly dashed?: readonly string[]
+	/** Edges not drawn yet (they draw in when they leave this list) */
+	readonly hidden?: readonly string[]
+	/** Nodes not drawn yet */
+	readonly hiddenNodes?: readonly number[]
+	/** Nodes with a dashed outline (e.g. "not yet", "reachable") */
+	readonly outlined?: readonly number[]
+	/** Draw node text only, without circles (names before they become nodes) */
+	readonly bare?: boolean
+	/** Small badge at a node's top right (a tick, a distance, a "?") */
+	readonly badges?: Readonly<Record<string, string | number>>
+	readonly badgeTones?: Readonly<Record<string, Tone>>
+	/** Small text to the right of a node ("start", "skip") */
+	readonly tags?: Readonly<Record<string, string>>
+	/** A walker dot sitting on this node (moves smoothly between nodes) */
+	readonly dot?: number
+	/** Room around the nodes in em: [top, right, bottom, left]. Right leaves space for tags. */
+	readonly pad?: readonly [number, number, number, number]
+	/** Draw the whole picture this many times larger (for a graph alone on the stage) */
+	readonly scale?: number
+	readonly note?: string
+}
+
+/** Each node's neighbours in a row: an adjacency list drawn as `0 → 1 2` */
+export interface ListsRow {
+	readonly kind: "lists"
+	readonly label?: string
+	readonly rows: readonly (readonly (string | number)[])[]
+	/** Head text per row (default: the row index) */
+	readonly heads?: readonly (string | number)[]
+	/** Tone per row (the head cell) */
+	readonly tones?: Readonly<Record<string, Tone>>
+	/** Tone per entry, keyed "row,i" */
+	readonly cellTones?: Readonly<Record<string, Tone>>
+	/** Entries crossed out, keyed "row,i" */
+	readonly crossed?: readonly string[]
+	/** A dashed empty slot at the end of every row (room to grow) */
+	readonly track?: boolean
+	/** Draw the arrow from the head even when the row is empty */
+	readonly arrows?: boolean
+	readonly note?: string
+}
+
+export type DiagramRow =
+	| ArrayRow
+	| StackRow
+	| MapRow
+	| GridRow
+	| VarsRow
+	| FlowRow
+	| FamilyRow
+	| CompareRow
+	| GraphRow
+	| ListsRow
 
 export type DiagramState = Record<string, DiagramRow | null | readonly string[] | undefined> & {
 	readonly order?: readonly string[]
+	/** Rows drawn to the right of the row before them, instead of below it */
+	readonly beside?: readonly string[]
 }
 
 const toneStyle: Record<Tone, { bg: string; border: string; fg: string }> = {
@@ -143,15 +232,22 @@ const toneStyle: Record<Tone, { bg: string; border: string; fg: string }> = {
 }
 const plain = { bg: "var(--color-surface)", border: "var(--color-line-strong)", fg: "var(--color-fg)" }
 
-const CELL = "2.3em"
-/** Word cells get a smaller font, and the whole row widens to fit its longest value. */
+const CELL_EM = 2.3
+const CELL = `${CELL_EM}em`
+/** Advance of one character of the (monospace) diagram font, letter spacing included, in em of its own size */
+const CH = 0.64
+/** Word cells get a smaller font */
 const cellFont = (len: number) => (len > 3 ? 0.8 : 1)
-function rowCellWidth(values: readonly string[]): string {
-	const longest = Math.max(0, ...values.map((v) => v.length))
-	if (longest <= 3) return CELL
-	return `${Math.max(2.3, longest * 0.62 * cellFont(longest) + 0.8).toFixed(2)}em`
-}
+/** Font size of the small captions under array cells */
+const UNDER_FONT = 0.6
+/** Width in em of a cell holding `text` at `font`, with room on both sides */
+const textCellWidth = (text: string, font: number) =>
+	text.length <= 3 ? CELL_EM : Math.max(CELL_EM, text.length * CH * font + 0.75)
+const longestWord = (text: string) => Math.max(0, ...text.split(/\s+/).map((w) => w.length))
+const em = (n: number) => `${n.toFixed(3)}em`
 const spring = { type: "spring" as const, visualDuration: 0.35, bounce: 0.15 }
+/** Lets a row's side note wrap beside the row, or drop under it when there is no room (no clipping on phones) */
+const wrapRow = { flexWrap: "wrap", rowGap: "0.3em" } as const
 
 function Cell({
 	value,
@@ -161,6 +257,7 @@ function Cell({
 	k,
 	width = CELL,
 	font,
+	delay,
 }: {
 	value: string
 	tone?: Tone | undefined
@@ -169,6 +266,8 @@ function Cell({
 	k: string
 	width?: string
 	font?: number | undefined
+	/** Set when several cells change in one step: they then change one after another */
+	delay?: number | undefined
 }) {
 	const s = crossed ? toneStyle.dim : tone ? toneStyle[tone] : plain
 	return (
@@ -178,20 +277,28 @@ function Cell({
 			initial={{ opacity: 0, scale: 0.6 }}
 			animate={{ opacity: 1, scale: 1, backgroundColor: dashed ? "transparent" : s.bg, borderColor: s.border }}
 			exit={{ opacity: 0, scale: 0.6 }}
-			transition={spring}
+			transition={delay ? { ...spring, delay } : spring}
 			className="flex items-center justify-center tabular-nums"
 			style={{
 				width,
 				height: CELL,
+				flexShrink: 0,
 				borderWidth: 1.5,
 				borderStyle: dashed ? "dashed" : "solid",
 				color: s.fg,
-				fontSize: `${font ?? cellFont(value.length)}em`,
 				whiteSpace: "nowrap",
 				position: "relative",
 			}}
 		>
-			{value}
+			<motion.span
+				key={value}
+				initial={delay === undefined ? false : { opacity: 0 }}
+				animate={{ opacity: 1 }}
+				transition={{ duration: 0.2, delay: delay ?? 0 }}
+				style={{ fontSize: `${font ?? cellFont(value.length)}em` }}
+			>
+				{value}
+			</motion.span>
 			<AnimatePresence>
 				{crossed && (
 					<motion.svg
@@ -236,13 +343,28 @@ function Cell({
 function Label({ text }: { text?: string | undefined }) {
 	if (!text) return null
 	return (
-		<div className="text-fg-subtle" style={{ fontSize: "0.8em", minWidth: "3.5em", textAlign: "right" }}>
+		<div
+			className="text-fg-subtle"
+			style={{ fontSize: "0.8em", minWidth: "3.5em", flexShrink: 0, textAlign: "right", whiteSpace: "pre-line" }}
+		>
 			{text}
 		</div>
 	)
 }
 
+/** True inside a row drawn beside another one: its note wraps in a narrower column */
+const NarrowNote = createContext(false)
+
+/**
+ * A row's side caption. It takes what is left of the line, wrapping onto more lines when that is
+ * narrow; when even its longest word doesn't fit, it drops under the row (the row wraps). Plain CSS
+ * flex wrapping, so nothing is measured or animated for it.
+ */
 function Note({ text }: { text?: string | undefined }) {
+	const narrow = useContext(NarrowNote)
+	const len = text?.length ?? 0
+	const min = Math.max(longestWord(text ?? ""), Math.min(len, 10)) * CH
+	const max = Math.max(min, narrow ? Math.min(len, 10) * CH + 0.3 : len * CH + 0.3)
 	return (
 		<AnimatePresence mode="popLayout">
 			{text && (
@@ -252,7 +374,14 @@ function Note({ text }: { text?: string | undefined }) {
 					animate={{ opacity: 1, x: 0 }}
 					exit={{ opacity: 0 }}
 					className="text-fg-muted"
-					style={{ fontSize: "0.8em", whiteSpace: "nowrap" }}
+					style={{
+						fontSize: "0.8em",
+						flex: "1 1 0%",
+						minWidth: em(min),
+						maxWidth: em(max),
+						lineHeight: 1.25,
+						textWrap: "balance",
+					}}
 				>
 					{text}
 				</motion.div>
@@ -269,13 +398,50 @@ function ArrayView({ row }: { row: ArrayRow }) {
 	const total = n + ghosts
 	const indices = row.indices ?? true
 	const ptrs = Object.entries(row.ptr ?? {})
-	const gap = row.links ? "1.1em" : "0.25em"
-	const CW = rowCellWidth(row.cells.map(show))
-	const rowFont = cellFont(Math.max(0, ...row.cells.map((c) => show(c).length)))
+	const gapEm = row.links ? 1.1 : 0.25
+	const gap = em(gapEm)
+	const values = row.cells.map(show)
+	// When several cells change in one step (a copy, a fill, a sort), they change left to right
+	const prev = useRef(values)
+	useEffect(() => {
+		prev.current = values
+	})
+	const changed = values.flatMap((v, i) => (prev.current[i] !== v ? [i] : []))
+	const delayOf = (i: number) => {
+		if (changed.length < 2) return undefined
+		const rank = changed.indexOf(i)
+		return rank < 0 ? undefined : rank * 0.12
+	}
+	const rowFont = cellFont(Math.max(0, ...values.map((v) => v.length)))
+	// Each column fits its own value and the longest word of its caption (captions wrap at spaces)
+	const widths = Array.from({ length: total }, (_, i) => {
+		const cell = i < n ? textCellWidth(values[i] ?? "", rowFont) : CELL_EM
+		const under = row.under?.[i]
+		return under ? Math.max(cell, longestWord(under) * CH * UNDER_FONT + 0.2) : cell
+	})
+	const offsets = widths.map((_, i) => widths.slice(0, i).reduce((a, w) => a + w + gapEm, 0))
+	const left = (i: number) => em(offsets[i] ?? 0)
+	const width = (i: number) => em(widths[i] ?? CELL_EM)
+	const arrow =
+		row.links === "both" ? (
+			// A link each way: forward on top, back underneath
+			<svg viewBox="0 0 10 8" style={{ width: "0.85em", height: "0.7em" }} aria-hidden="true">
+				<path
+					d="M0.5 2.5H9M6.8 0.6L9.2 2.5L6.8 4.4M9.5 5.5H1M3.2 3.6L0.8 5.5L3.2 7.4"
+					fill="none"
+					stroke="currentColor"
+					strokeWidth="0.9"
+					strokeLinecap="round"
+					strokeLinejoin="round"
+				/>
+			</svg>
+		) : (
+			<span style={{ fontSize: "0.8em" }}>→</span>
+		)
 	return (
-		<div className="flex items-center gap-3">
+		<div className="flex items-center gap-3" style={wrapRow}>
 			<Label text={row.label} />
-			<div className="relative flex flex-col" style={{ gap: "0.25em" }}>
+			<div className="relative flex flex-col" style={{ gap: "0.25em", flexShrink: 0 }}>
 				{row.span && (
 					<motion.div
 						layout
@@ -284,8 +450,8 @@ function ArrayView({ row }: { row: ArrayRow }) {
 						style={{
 							top: "-0.45em",
 							height: "0.3em",
-							left: `calc(${row.span[0]} * (${CW} + ${gap}))`,
-							width: `calc(${row.span[1] - row.span[0] + 1} * (${CW} + ${gap}) - ${gap})`,
+							left: left(row.span[0]),
+							width: em((offsets[row.span[1]] ?? 0) + (widths[row.span[1]] ?? 0) - (offsets[row.span[0]] ?? 0)),
 							borderTop: "2px solid var(--color-warning)",
 							borderLeft: "2px solid var(--color-warning)",
 							borderRight: "2px solid var(--color-warning)",
@@ -300,19 +466,20 @@ function ArrayView({ row }: { row: ArrayRow }) {
 								<div key={`c${i}`} className="relative flex items-center">
 									<Cell
 										k={`c${i}`}
-										value={isGhost ? "" : show(row.cells[i])}
+										value={isGhost ? "" : (values[i] ?? "")}
 										tone={row.tones?.[i]}
 										dashed={isGhost}
 										crossed={row.crossed?.includes(i) ?? false}
-										width={CW}
+										width={width(i)}
 										font={rowFont}
+										delay={isGhost ? undefined : delayOf(i)}
 									/>
 									{row.links && i < total - 1 && (
 										<span
-											className="absolute text-fg-subtle"
-											style={{ right: `calc(-1 * ${gap})`, width: gap, textAlign: "center", fontSize: "0.8em" }}
+											className="absolute flex justify-center text-fg-subtle"
+											style={{ right: `calc(-1 * ${gap})`, width: gap }}
 										>
-											→
+											{arrow}
 										</span>
 									)}
 								</div>
@@ -323,7 +490,7 @@ function ArrayView({ row }: { row: ArrayRow }) {
 				{indices && (
 					<div className="flex" style={{ gap }}>
 						{Array.from({ length: total }, (_, i) => (
-							<div key={`i${i}`} className="text-center tabular-nums" style={{ width: CW, lineHeight: 1 }}>
+							<div key={`i${i}`} className="text-center tabular-nums" style={{ width: width(i), lineHeight: 1 }}>
 								<span style={{ fontSize: "0.7em", color: i >= n ? "var(--color-danger)" : "var(--color-fg-faint)" }}>
 									{i}
 								</span>
@@ -334,8 +501,8 @@ function ArrayView({ row }: { row: ArrayRow }) {
 				{row.under && (
 					<div className="flex" style={{ gap }}>
 						{Array.from({ length: total }, (_, i) => (
-							<div key={`u${i}`} className="text-center" style={{ width: CW, lineHeight: 1.1 }}>
-								<span style={{ fontSize: "0.6em", color: "var(--color-fg-muted)", whiteSpace: "nowrap" }}>
+							<div key={`u${i}`} className="text-center" style={{ width: width(i), lineHeight: 0.75 }}>
+								<span style={{ fontSize: `${UNDER_FONT}em`, color: "var(--color-fg-muted)" }}>
 									{row.under?.[i] ?? ""}
 								</span>
 							</div>
@@ -350,9 +517,9 @@ function ArrayView({ row }: { row: ArrayRow }) {
 									key={`t-${name}-${idx}`}
 									className="absolute flex flex-col items-center"
 									style={{
-										width: CW,
+										width: width(idx),
 										top: 0,
-										left: `calc(${idx} * (${CW} + ${gap}))`,
+										left: left(idx),
 										color: "var(--color-fg-faint)",
 										opacity: 0.55,
 										lineHeight: 1.1,
@@ -365,12 +532,11 @@ function ArrayView({ row }: { row: ArrayRow }) {
 						{ptrs.map(([name, idx]) => (
 							<motion.div
 								key={name}
-								layout
 								initial={{ opacity: 0 }}
-								animate={{ opacity: 1, left: `calc(${idx} * (${CW} + ${gap}))` }}
+								animate={{ opacity: 1, left: left(idx) }}
 								transition={spring}
 								className="absolute flex flex-col items-center"
-								style={{ width: CW, top: 0, color: "var(--color-info)", lineHeight: 1.1 }}
+								style={{ width: width(idx), top: 0, color: "var(--color-info)", lineHeight: 1.1 }}
 							>
 								<span style={{ fontSize: "0.75em" }}>↑</span>
 								<span style={{ fontSize: "0.75em", whiteSpace: "nowrap" }}>{name}</span>
@@ -387,7 +553,7 @@ function ArrayView({ row }: { row: ArrayRow }) {
 function StackView({ row }: { row: StackRow }) {
 	const top = row.cells.length - 1
 	return (
-		<div className="flex items-end gap-3">
+		<div className="flex items-end gap-3" style={wrapRow}>
 			<Label text={row.label} />
 			<div
 				className="flex flex-col-reverse items-center"
@@ -432,7 +598,7 @@ function StackView({ row }: { row: StackRow }) {
 
 function MapView({ row }: { row: MapRow }) {
 	return (
-		<div className="flex items-center gap-3">
+		<div className="flex items-center gap-3" style={wrapRow}>
 			<Label text={row.label} />
 			<div className="flex flex-col" style={{ gap: "0.2em" }}>
 				<AnimatePresence mode="popLayout">
@@ -453,7 +619,15 @@ function MapView({ row }: { row: MapRow }) {
 								<motion.div
 									animate={{ backgroundColor: s.bg, borderColor: s.border }}
 									className="flex items-center justify-center"
-									style={{ minWidth: "3.5em", padding: "0 0.4em", height: "1.7em", borderWidth: 1.5, color: s.fg }}
+									style={{
+										minWidth: "3.5em",
+										padding: "0 0.4em",
+										height: "1.7em",
+										borderWidth: 1.5,
+										color: s.fg,
+										whiteSpace: "nowrap",
+										flexShrink: 0,
+									}}
 								>
 									{k}
 								</motion.div>
@@ -467,6 +641,8 @@ function MapView({ row }: { row: MapRow }) {
 										minWidth: "2.5em",
 										padding: "0 0.4em",
 										height: "1.7em",
+										whiteSpace: "nowrap",
+										flexShrink: 0,
 										borderWidth: 1.5,
 										borderColor: "var(--color-line)",
 										color: "var(--color-fg-muted)",
@@ -484,31 +660,69 @@ function MapView({ row }: { row: MapRow }) {
 	)
 }
 
+/** A grid cell that only changes colour (no layout animation, so a 4 by 4 grid stays cheap) */
+function GridCell({ value, tone, size }: { value: string; tone?: Tone | undefined; size: string }) {
+	const s = tone ? toneStyle[tone] : plain
+	return (
+		<div
+			className="flex items-center justify-center tabular-nums"
+			style={{
+				width: size,
+				height: size,
+				borderWidth: 1.5,
+				borderStyle: "solid",
+				backgroundColor: s.bg,
+				borderColor: s.border,
+				color: s.fg,
+				fontSize: `${cellFont(value.length)}em`,
+				transition: "background-color 0.3s, border-color 0.3s, color 0.3s",
+			}}
+		>
+			<motion.span key={value} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
+				{value}
+			</motion.span>
+		</div>
+	)
+}
+
 function GridView({ row }: { row: GridRow }) {
 	const indices = row.indices ?? true
-	const cols = row.cells[0]?.length ?? 0
+	const cols = row.cols ?? row.cells[0]?.length ?? 0
+	const size = row.compact ? "1.75em" : CELL
+	const gap = row.compact ? "0.2em" : "0.25em"
+	const litRows = new Set(row.heads?.rows ?? [])
+	const litCols = new Set(row.heads?.cols ?? [])
+	const head = (lit: boolean) => ({
+		color: lit ? "var(--color-info)" : "var(--color-fg-faint)",
+		fontWeight: lit ? 700 : 400,
+		transition: "color 0.3s",
+	})
 	return (
-		<div className="flex items-center gap-3">
+		<div className="flex items-center gap-3" style={wrapRow}>
 			<Label text={row.label} />
-			<div className="flex flex-col" style={{ gap: "0.25em" }}>
+			<div className="flex flex-col" style={{ gap }}>
 				{indices && (
-					<div className="flex" style={{ gap: "0.25em", marginLeft: "1.45em" }}>
+					<div className="flex" style={{ gap, marginLeft: "1.45em" }}>
 						{Array.from({ length: cols }, (_, c) => (
-							<div key={c} className="text-center text-fg-faint tabular-nums" style={{ width: CELL, lineHeight: 1 }}>
+							<div
+								key={c}
+								className="text-center tabular-nums"
+								style={{ width: size, lineHeight: 1, ...head(litCols.has(c)) }}
+							>
 								<span style={{ fontSize: "0.7em" }}>{c}</span>
 							</div>
 						))}
 					</div>
 				)}
 				{row.cells.map((r, ri) => (
-					<div key={ri} className="flex items-center" style={{ gap: "0.25em" }}>
+					<div key={ri} className="flex items-center" style={{ gap, minHeight: size }}>
 						{indices && (
-							<div className="text-fg-faint tabular-nums" style={{ width: "1.2em" }}>
+							<div className="tabular-nums" style={{ width: "1.2em", ...head(litRows.has(ri)) }}>
 								<span style={{ fontSize: "0.7em" }}>{ri}</span>
 							</div>
 						)}
 						{r.map((v, ci) => (
-							<Cell key={ci} k={`${ri},${ci}`} value={show(v)} tone={row.tones?.[`${ri},${ci}`]} />
+							<GridCell key={ci} value={show(v)} tone={row.tones?.[`${ri},${ci}`]} size={size} />
 						))}
 					</div>
 				))}
@@ -520,7 +734,7 @@ function GridView({ row }: { row: GridRow }) {
 
 function VarsView({ row }: { row: VarsRow }) {
 	return (
-		<div className="flex items-center gap-3">
+		<div className="flex items-center gap-3" style={wrapRow}>
 			<Label text={row.label} />
 			<div
 				className="flex items-center"
@@ -560,7 +774,7 @@ function VarsView({ row }: { row: VarsRow }) {
 function FlowView({ row }: { row: FlowRow }) {
 	const active = row.active ?? -1
 	return (
-		<div className="flex items-center gap-3">
+		<div className="flex items-center gap-3" style={wrapRow}>
 			<Label text={row.label} />
 			<div className="flex items-center" style={{ gap: "0.35em", flexWrap: "nowrap" }}>
 				{row.steps.map((step, i) => {
@@ -615,7 +829,7 @@ function FamilyNode({ name, lit }: { name: string; lit: boolean }) {
 function FamilyView({ row }: { row: FamilyRow }) {
 	const lit = new Set(row.lit ?? [])
 	return (
-		<div className="flex items-start gap-6">
+		<div className="flex items-start gap-6" style={wrapRow}>
 			<div className="flex flex-col items-center" style={{ gap: "0.35em" }}>
 				<FamilyNode name={row.root} lit={lit.has(row.root)} />
 				<div style={{ width: 1.5, height: "0.6em", background: "var(--color-line-strong)" }} />
@@ -674,6 +888,373 @@ function CompareView({ row }: { row: CompareRow }) {
 	)
 }
 
+const R = 0.95
+type Pt = readonly [number, number]
+
+/** Spots on a circle (top first) for nodes without a fixed spot; 2 nodes sit side by side */
+function autoLayout(n: number): Pt[] {
+	if (n <= 1) return [[0, 0]]
+	if (n === 2)
+		return [
+			[0, 0],
+			[3.2, 0],
+		]
+	const rad = 1.6 / Math.sin(Math.PI / n)
+	return Array.from({ length: n }, (_, i) => {
+		const a = -Math.PI / 2 + (2 * Math.PI * i) / n
+		return [rad + rad * Math.cos(a), rad + rad * Math.sin(a)] as const
+	})
+}
+
+const strokeOf = (tone: Tone | undefined) => (tone ? toneStyle[tone].border : "var(--color-line-strong)")
+const halo = {
+	paintOrder: "stroke",
+	stroke: "var(--color-canvas)",
+	strokeWidth: 0.32,
+	strokeLinejoin: "round",
+} as const
+const fade = { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.25 } }
+
+function GraphView({ row }: { row: GraphRow }) {
+	const auto = autoLayout(row.nodes.length)
+	const pos = row.nodes.map((n, i) => row.layout?.[i] ?? n.at ?? auto[i] ?? ([0, 0] as const))
+	const [padT, padR, padB, padL] = row.pad ?? [0.55, 3.6, 0.35, 0.6]
+	const xs = pos.map((p) => p[0])
+	const ys = pos.map((p) => p[1])
+	const minX = Math.min(...xs) - R - padL
+	const minY = Math.min(...ys) - R - padT
+	const W = Math.max(...xs) + R + padR - minX
+	const H = Math.max(...ys) + R + padB - minY
+	const edgeKey = (a: number, b: number) => `${a}-${b}`
+	const lookup = <T,>(m: Readonly<Record<string, T>> | undefined, a: number, b: number) =>
+		m?.[edgeKey(a, b)] ?? (row.directed ? undefined : m?.[edgeKey(b, a)])
+	const inList = (l: readonly string[] | undefined, a: number, b: number) =>
+		!!l && (l.includes(edgeKey(a, b)) || (!row.directed && l.includes(edgeKey(b, a))))
+	const hiddenNodes = new Set(row.hiddenNodes ?? [])
+	const outlined = new Set(row.outlined ?? [])
+	const dotAt = row.dot !== undefined ? pos[row.dot] : undefined
+	const scale = row.scale ?? 1
+	return (
+		<div className="flex items-center gap-3" style={wrapRow}>
+			<Label text={row.label} />
+			<svg
+				viewBox={`${minX} ${minY} ${W} ${H}`}
+				// 1 unit = 1em; inherited px lengths (letter spacing) would be scaled up, so reset them
+				style={{
+					width: em(W * scale),
+					height: em(H * scale),
+					overflow: "visible",
+					flexShrink: 0,
+					letterSpacing: "normal",
+					transition: "width 0.4s, height 0.4s",
+				}}
+				role="img"
+				aria-label={row.label ?? "graph"}
+			>
+				{row.edges.map(([a, b]) => {
+					const p = pos[a]
+					const q = pos[b]
+					if (!p || !q) return null
+					const dx = q[0] - p[0]
+					const dy = q[1] - p[1]
+					const len = Math.hypot(dx, dy) || 1
+					const ux = dx / len
+					const uy = dy / len
+					const head = row.directed ? 0.42 : 0
+					const x1 = p[0] + ux * R
+					const y1 = p[1] + uy * R
+					const tipX = q[0] - ux * (R + 0.04)
+					const tipY = q[1] - uy * (R + 0.04)
+					const x2 = tipX - ux * head * 0.8
+					const y2 = tipY - uy * head * 0.8
+					const tone = lookup(row.edgeTones, a, b)
+					const hidden = inList(row.hidden, a, b)
+					const dashed = inList(row.dashed, a, b)
+					const color = strokeOf(tone)
+					const nx = -uy
+					const ny = ux
+					return (
+						<g key={edgeKey(a, b)}>
+							<line
+								x1={x1}
+								y1={y1}
+								x2={x2}
+								y2={y2}
+								pathLength={dashed ? undefined : 1}
+								strokeLinecap="round"
+								style={{
+									stroke: color,
+									strokeWidth: tone && tone !== "dim" ? 0.15 : 0.11,
+									strokeDasharray: dashed ? "0.22 0.17" : "1 1",
+									strokeDashoffset: hidden ? 1 : 0,
+									opacity: hidden ? 0 : 1,
+									transition: "stroke-dashoffset 0.55s ease-out, opacity 0.2s, stroke 0.3s, stroke-width 0.3s",
+								}}
+							/>
+							{row.directed && (
+								<polygon
+									points={`${tipX},${tipY} ${tipX - ux * head + nx * 0.2},${tipY - uy * head + ny * 0.2} ${tipX - ux * head - nx * 0.2},${tipY - uy * head - ny * 0.2}`}
+									style={{
+										fill: color,
+										opacity: hidden ? 0 : 1,
+										transition: hidden ? "opacity 0.15s" : "opacity 0.2s 0.4s, fill 0.3s",
+									}}
+								/>
+							)}
+						</g>
+					)
+				})}
+				<AnimatePresence>
+					{row.edges.map(([a, b]) => {
+						const text = lookup(row.edgeTags, a, b)
+						const p = pos[a]
+						const q = pos[b]
+						if (!text || !p || !q) return null
+						// Beside the edge's middle (clear of the line), on its upper or right side; on the line while it is hidden or dashed
+						const len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1
+						let nx = -(q[1] - p[1]) / len
+						let ny = (q[0] - p[0]) / len
+						if (ny > 0.01 || (Math.abs(ny) <= 0.01 && nx < 0)) {
+							nx = -nx
+							ny = -ny
+						}
+						const off =
+							inList(row.hidden, a, b) || inList(row.dashed, a, b)
+								? 0
+								: (Math.abs(nx) * text.length * 0.6 * 0.68 + Math.abs(ny) * 0.68) / 2 + 0.12
+						const mx = (p[0] + q[0]) / 2 + nx * off
+						const my = (p[1] + q[1]) / 2 + ny * off
+						return (
+							<motion.text
+								key={`t${edgeKey(a, b)}:${text}`}
+								{...fade}
+								x={mx}
+								y={my}
+								textAnchor="middle"
+								dominantBaseline="central"
+								fontSize={0.68}
+								style={{ fill: "var(--color-fg-muted)", ...halo, strokeWidth: 0.45 }}
+							>
+								{text}
+							</motion.text>
+						)
+					})}
+				</AnimatePresence>
+				{row.nodes.map((n, i) => {
+					const p = pos[i] ?? ([0, 0] as const)
+					const tone = row.tones?.[i]
+					const s = tone ? toneStyle[tone] : plain
+					const text = String(n.text)
+					return (
+						<g
+							key={`n${i}`}
+							transform={`translate(${p[0]} ${p[1]})`}
+							style={{ opacity: hiddenNodes.has(i) ? 0 : 1, transition: "opacity 0.3s" }}
+						>
+							<circle
+								r={R}
+								style={{
+									fill: row.bare ? "transparent" : s.bg,
+									stroke: row.bare ? "transparent" : s.border,
+									strokeWidth: 0.11,
+									strokeDasharray: outlined.has(i) ? "0.2 0.14" : "none",
+									transition: "fill 0.3s, stroke 0.3s",
+								}}
+							/>
+							<motion.text
+								key={text}
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{ duration: 0.3 }}
+								textAnchor="middle"
+								dominantBaseline="central"
+								fontSize={text.length > 2 ? (row.bare ? 0.9 : 0.68) : 0.92}
+								style={{ fill: s.fg, transition: "fill 0.3s" }}
+							>
+								{text}
+							</motion.text>
+						</g>
+					)
+				})}
+				<AnimatePresence>
+					{row.nodes.map((n, i) => {
+						const p = pos[i]
+						if (!n.caption || !p) return null
+						return (
+							<motion.text
+								key={`c${i}:${n.caption}`}
+								{...fade}
+								x={p[0] - R - 0.18}
+								y={p[1]}
+								textAnchor="end"
+								dominantBaseline="central"
+								fontSize={0.62}
+								style={{ fill: "var(--color-fg-subtle)" }}
+							>
+								{n.caption}
+							</motion.text>
+						)
+					})}
+					{Object.entries(row.tags ?? {}).map(([i, text]) => {
+						const p = pos[Number(i)]
+						if (!p) return null
+						return (
+							<motion.text
+								key={`g${i}:${text}`}
+								{...fade}
+								x={p[0] + R + 0.32}
+								y={p[1]}
+								dominantBaseline="central"
+								fontSize={0.7}
+								style={{ fill: "var(--color-fg-muted)", ...halo }}
+							>
+								{text}
+							</motion.text>
+						)
+					})}
+					{Object.entries(row.badges ?? {}).map(([i, value]) => {
+						const p = pos[Number(i)]
+						if (!p) return null
+						const tone = row.badgeTones?.[i]
+						const text = String(value)
+						return (
+							<motion.g key={`b${i}:${text}`} {...fade} transform={`translate(${p[0] + R * 0.8} ${p[1] - R * 0.8})`}>
+								<circle r={0.42} style={{ fill: "var(--color-canvas)" }} />
+								<circle
+									r={0.42}
+									style={{
+										fill: tone ? toneStyle[tone].bg : "var(--color-surface)",
+										stroke: strokeOf(tone),
+										strokeWidth: 0.08,
+									}}
+								/>
+								<text
+									textAnchor="middle"
+									dominantBaseline="central"
+									fontSize={0.54}
+									style={{ fill: tone ? toneStyle[tone].border : "var(--color-fg)", fontWeight: 700 }}
+								>
+									{text}
+								</text>
+							</motion.g>
+						)
+					})}
+				</AnimatePresence>
+				{dotAt && (
+					// The walker: a ring centred on its node (it keeps the node's number readable)
+					<circle
+						r={R + 0.2}
+						style={{
+							fill: "none",
+							stroke: "var(--color-info)",
+							strokeWidth: 0.16,
+							transform: `translate(${dotAt[0]}px, ${dotAt[1]}px)`,
+							transition: "transform 0.45s ease-in-out",
+						}}
+					/>
+				)}
+			</svg>
+			<Note text={row.note} />
+		</div>
+	)
+}
+
+function ListsView({ row }: { row: ListsRow }) {
+	const size = "1.65em"
+	const crossed = new Set(row.crossed ?? [])
+	const box = (s: { bg: string; border: string; fg: string }, dashed = false) =>
+		({
+			minWidth: size,
+			height: size,
+			padding: "0 0.3em",
+			borderWidth: 1.5,
+			borderStyle: dashed ? "dashed" : "solid",
+			backgroundColor: dashed ? "transparent" : s.bg,
+			borderColor: s.border,
+			color: s.fg,
+			transition: "background-color 0.3s, border-color 0.3s, color 0.3s",
+		}) as const
+	return (
+		<div className="flex items-center gap-3" style={wrapRow}>
+			<Label text={row.label} />
+			<div className="flex flex-col" style={{ gap: "0.2em" }}>
+				{row.rows.map((cells, r) => {
+					const tone = row.tones?.[r]
+					const headStyle = tone ? toneStyle[tone] : { ...plain, fg: "var(--color-fg-subtle)" }
+					return (
+						<div key={r} className="flex items-center" style={{ gap: "0.25em" }}>
+							<div className="flex items-center justify-center tabular-nums" style={box(headStyle)}>
+								{row.heads?.[r] ?? r}
+							</div>
+							<span
+								className="text-fg-subtle"
+								style={{
+									fontSize: "0.8em",
+									width: "1.1em",
+									textAlign: "center",
+									opacity: cells.length > 0 || row.arrows || row.track ? 1 : 0,
+									transition: "opacity 0.3s",
+								}}
+							>
+								→
+							</span>
+							{cells.map((v, i) => {
+								const k = `${r},${i}`
+								const isCrossed = crossed.has(k)
+								const t = row.cellTones?.[k]
+								const s = isCrossed ? toneStyle.dim : t ? toneStyle[t] : plain
+								return (
+									<motion.div
+										key={`${i}:${v}`}
+										initial={{ opacity: 0, x: -6 }}
+										animate={{ opacity: 1, x: 0 }}
+										transition={{ duration: 0.25 }}
+										className="flex items-center justify-center tabular-nums"
+										style={{
+											...box(s),
+											textDecoration: isCrossed ? "line-through" : "none",
+											textDecorationColor: "var(--color-danger)",
+										}}
+									>
+										{v}
+									</motion.div>
+								)
+							})}
+							{row.track && <div style={box(toneStyle.dim, true)} />}
+						</div>
+					)
+				})}
+			</div>
+			<Note text={row.note} />
+		</div>
+	)
+}
+
+function RowView({ row }: { row: DiagramRow }) {
+	switch (row.kind) {
+		case "array":
+			return <ArrayView row={row} />
+		case "stack":
+			return <StackView row={row} />
+		case "map":
+			return <MapView row={row} />
+		case "grid":
+			return <GridView row={row} />
+		case "vars":
+			return <VarsView row={row} />
+		case "flow":
+			return <FlowView row={row} />
+		case "family":
+			return <FamilyView row={row} />
+		case "compare":
+			return <CompareView row={row} />
+		case "graph":
+			return <GraphView row={row} />
+		case "lists":
+			return <ListsView row={row} />
+	}
+}
+
 function isRow(v: unknown): v is DiagramRow {
 	return typeof v === "object" && v !== null && "kind" in v
 }
@@ -682,32 +1263,49 @@ export function DsaDiagram({ state }: StepDrivenComponentProps<DiagramState>) {
 	const keys = state.order
 		? [...state.order]
 		: Object.keys(state)
-				.filter((k) => k !== "order")
+				.filter((k) => k !== "order" && k !== "beside")
 				.sort()
 	const rows = keys.map((k) => [k, state[k]] as const).filter((e): e is [string, DiagramRow] => isRow(e[1]))
+	// Group rows into lines: a row listed in `beside` joins the line of the row before it
+	const beside = new Set(state.beside ?? [])
+	const lines: [string, DiagramRow][][] = []
+	for (const entry of rows) {
+		const last = lines[lines.length - 1]
+		if (last && beside.has(entry[0])) last.push(entry)
+		else lines.push([entry])
+	}
 	return (
 		<div
 			className="flex flex-col items-start justify-center select-none"
 			style={{ gap: "0.9em", paddingTop: "0.6em", minHeight: rows.length ? undefined : 0 }}
 		>
 			<AnimatePresence mode="popLayout">
-				{rows.map(([k, row]) => (
+				{lines.map((line) => (
 					<motion.div
-						key={k}
-						layout
+						key={line[0][0]}
+						layout="position"
 						initial={{ opacity: 0, y: 6 }}
 						animate={{ opacity: 1, y: 0 }}
 						exit={{ opacity: 0 }}
 						transition={spring}
+						className="flex items-center"
+						style={{ gap: "1.1em" }}
 					>
-						{row.kind === "array" && <ArrayView row={row} />}
-						{row.kind === "stack" && <StackView row={row} />}
-						{row.kind === "map" && <MapView row={row} />}
-						{row.kind === "grid" && <GridView row={row} />}
-						{row.kind === "vars" && <VarsView row={row} />}
-						{row.kind === "flow" && <FlowView row={row} />}
-						{row.kind === "family" && <FamilyView row={row} />}
-						{row.kind === "compare" && <CompareView row={row} />}
+						<AnimatePresence mode="popLayout" initial={false}>
+							{line.map(([k, row], i) => (
+								<motion.div
+									key={k}
+									initial={{ opacity: 0 }}
+									animate={{ opacity: 1 }}
+									exit={{ opacity: 0 }}
+									transition={{ duration: 0.3 }}
+								>
+									<NarrowNote.Provider value={i > 0}>
+										<RowView row={row} />
+									</NarrowNote.Provider>
+								</motion.div>
+							))}
+						</AnimatePresence>
 					</motion.div>
 				))}
 			</AnimatePresence>
