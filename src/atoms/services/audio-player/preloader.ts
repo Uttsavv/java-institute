@@ -74,6 +74,49 @@ export const BLOB_AUDIO: boolean =
 
 const MAX_BLOB_URLS = 10
 
+type PackIndex = Record<string, readonly [pack: string, start: number, end: number]>
+
+let packIndex: Promise<PackIndex> | undefined
+const packs = new Map<string, Promise<Blob>>()
+const MAX_PACKS = 3
+
+const fetchOk = async (url: string): Promise<Response> => {
+	const response = await fetch(url)
+	if (!response.ok) throw new Error(`${response.status} ${response.statusText}`)
+	return response
+}
+
+/**
+ * The artifact build packs each chapter's narration into one file (scripts/pack-artifact-audio.ts)
+ * listed in content/audio-packs.json. A section's audio is sliced out of its chapter's pack; files
+ * missing from the index (or builds without one) are fetched directly.
+ */
+const fetchNarrationBlob = async (url: string): Promise<Blob> => {
+	packIndex ??= fetch("./content/audio-packs.json")
+		.then((response) => (response.ok ? (response.json() as Promise<PackIndex>) : {}))
+		.catch(() => ({}))
+	const index = await packIndex
+	const base = new URL("./", window.location.href).href
+	const path = new URL(url, window.location.href).href.replace(base, "").split("?")[0] ?? ""
+	const entry = index[path]
+	if (!entry) return (await fetchOk(url)).blob()
+	const [pack, start, end] = entry
+	let blob = packs.get(pack)
+	if (blob) {
+		packs.delete(pack)
+	} else {
+		blob = fetchOk(`./${pack}`).then((response) => response.blob())
+		blob.catch(() => packs.delete(pack))
+	}
+	packs.set(pack, blob)
+	while (packs.size > MAX_PACKS) {
+		const oldest = packs.keys().next().value
+		if (oldest === undefined) break
+		packs.delete(oldest)
+	}
+	return (await blob).slice(start, end, "audio/webm")
+}
+
 /**
  * Small LRU of fetched narration blobs, keyed by audio URL. Failed fetches are not cached, and evicted
  * object URLs are revoked. A blob URL is only evicted after ten newer sections were requested, so the
@@ -85,11 +128,7 @@ export class BlobUrlCache {
 
 	constructor(
 		private readonly maxEntries = MAX_BLOB_URLS,
-		private readonly fetchBlob: (url: string) => Promise<Blob> = async (url) => {
-			const response = await fetch(url)
-			if (!response.ok) throw new Error(`${response.status} ${response.statusText}`)
-			return response.blob()
-		},
+		private readonly fetchBlob: (url: string) => Promise<Blob> = fetchNarrationBlob,
 	) {}
 
 	get(url: string): Promise<string> {

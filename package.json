@@ -19,7 +19,7 @@
     "narrate:kokoro": "bun scripts/kokoro/narrate.ts",
     "setup:kokoro": "scripts/kokoro/setup.sh",
     "build:spa": "bun narrate build --published && vite build --config vite.spa.config.ts && bun scripts/bundle-spa-content.ts",
-    "build:artifact": "VITE_BLOB_AUDIO=1 bun run build:spa"
+    "build:artifact": "VITE_BLOB_AUDIO=1 bun run build:spa && bun scripts/pack-artifact-audio.ts"
   },
   "dependencies": {
     "@effect/atom-react": "4.1.7",
