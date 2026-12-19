@@ -1,6 +1,6 @@
 /**
  * Artifact build only: concatenates each chapter's narration .webm files into one
- * content/<chapter>/audio.<hash>.pack and writes content/audio-packs.json (file → pack byte range),
+ * content/<chapter>/audio-pack.<hash>.webm and writes content/audio-packs.json (file → pack byte range),
  * so the published artifact stays under the host's file-count limit.
  * src/atoms/services/audio-player/preloader.ts slices the files back out as blobs.
  */
@@ -35,7 +35,7 @@ for (const chapter of readdirSync(content).sort()) {
 	for (const group of groups) {
 		const parts = group.map((name) => readFileSync(join(dir, name)))
 		const all = Buffer.concat(parts)
-		const pack = `audio.${createHash("sha256").update(all).digest("hex").slice(0, 8)}.pack`
+		const pack = `audio-pack.${createHash("sha256").update(all).digest("hex").slice(0, 8)}.webm`
 		let offset = 0
 		group.forEach((name, i) => {
 			const size = parts[i]?.byteLength ?? 0
