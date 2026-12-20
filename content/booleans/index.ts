@@ -1,4 +1,24 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, flow, group, kv, line, on, output, section, slot, stack, vars } from "@/lib/content"
+
+type Tone = "on" | "good" | "bad" | "dim" | "warn" | "pick"
+
+const TF = [
+	["true", "true"],
+	["true", "false"],
+	["false", "true"],
+	["false", "false"],
+]
+/** A truth table as four rows like `true && false → false`; results show "?" until revealed. Tones by case 0-3 */
+const table = (op: string, results: string[] | null, tones: Record<number, Tone> = {}, note?: string) => {
+	const keys = TF.map(([a, b]) => `${a} ${op} ${b}`)
+	return kv(
+		keys.map((k, i) => [k, results ? (results[i] ?? "?") : "?"] as const),
+		{
+			tones: Object.fromEntries(Object.entries(tones).map(([i, t]) => [keys[Number(i)], t])),
+			...(note ? { note } : {}),
+		},
+	)
+}
 
 // Follows "Booleans" in Modern Java by Ethan McCue (https://javabook.mccue.dev/boolean, Apache-2.0).
 // Lesson text and examples are original.
@@ -26,6 +46,35 @@ const booleans = section("true-and-false", {
 			on("win").slots({ c: "shown" }).focus("c"),
 		],
 	},
+	component: diagram({ order: ["v", "k"], v: arr(["true", "false"], { label: "boolean", indices: false }) }, [
+		on("values").state({ v: arr(["true", "false"], { label: "boolean", indices: false, note: "only two" }) }),
+		on("false")
+			.nth(1)
+			.state({ v: arr(["true", "false"], { label: "boolean", indices: false, tones: { 0: "on", 1: "on" } }) }),
+		on("yes").state({
+			v: arr(["true", "false"], { label: "boolean", indices: false, under: { 0: "yes", 1: "no" } }),
+		}),
+		on("raining").state({ k: kv([["raining?", "true"]], { tones: { "raining?": "on" } }) }),
+		on("locked").state({
+			k: kv(
+				[
+					["raining?", "true"],
+					["locked?", "false"],
+				],
+				{ tones: { "locked?": "on" } },
+			),
+		}),
+		on("win").state({
+			k: kv(
+				[
+					["raining?", "true"],
+					["locked?", "false"],
+					["won?", "false"],
+				],
+				{ tones: { "won?": "on" } },
+			),
+		}),
+	]),
 })
 
 const not = section("not", {
@@ -39,21 +88,42 @@ const not = section("not", {
 	code: {
 		animation: stack(
 			line("a", ["boolean cookiesInHouse = ", slot("cookies", { yes: "true", no: "false" }), ";"]),
-			line("b", [
-				"boolean stuckToDiet = !cookiesInHouse;",
-				slot.optional("rf", output("false")),
-				slot.optional("rt", output("true")),
-			]),
+			line("b", "boolean stuckToDiet = !cookiesInHouse;"),
 		),
 		flow: [
 			on("exclamation").cursor("!"),
 			on("cookies").nth(1).focus("a").bright("true"),
-			on("stuck").slots({ rf: "shown" }).focus("b"),
-			on("no").slots({ cookies: "no", rf: "hidden", rt: "shown" }).sound("pop"),
+			on("stuck").focus("b"),
+			on("no").slots({ cookies: "no" }).sound("pop"),
 			on("Flip").nth(2).focus.all(),
 		],
 	},
+	component: diagram({ order: ["f", "v"], f: flow(["true", "!", "false"]) }, [
+		on("exclamation").state({ f: flow(["true", "!", "false"], { active: 1 }) }),
+		on("false").state({ f: flow(["true", "!", "false"], { active: 2 }) }),
+		on("false")
+			.nth(2)
+			.state({ f: flow(["false", "!", "true"], { active: 0 }) }),
+		on("true")
+			.nth(2)
+			.state({ f: flow(["false", "!", "true"], { active: 2 }) }),
+		on("cookies")
+			.nth(1)
+			.state({ f: flow(["true", "!", "false"]), v: vars({ cookies: "true" }) }),
+		on("stuck").state({ f: flow(["true", "!", "false"], { active: 2 }), v: vars({ cookies: "true", diet: "false" }) }),
+		on("no").state({
+			f: flow(["false", "!", "true"], { active: 2 }),
+			v: vars({ cookies: "false", diet: "true" }, { prev: { cookies: "true", diet: "false" } }),
+		}),
+		on("Flip")
+			.nth(2)
+			.state({
+				v: vars({ cookies: "false", diet: "true" }, { tones: { cookies: "on", diet: "on" }, note: "always opposite" }),
+			}),
+	]),
 })
+
+const ANDS = ["true", "false", "false", "false"]
 
 const and = section("and", {
 	transcript: `
@@ -67,20 +137,23 @@ const and = section("and", {
 		animation: stack(
 			line("a", ["boolean sunny = ", slot("sunny", { t: "true", f: "false" }), ";"]),
 			line("b", "boolean poolOpen = true;"),
-			line("c", [
-				"boolean goSwimming = sunny && poolOpen;",
-				slot.optional("rt", output("true")),
-				slot.optional("rf", output("false")),
-			]),
+			line("c", "boolean goSwimming = sunny && poolOpen;"),
 		),
 		flow: [
 			on("ampersands").cursor("&&"),
-			on("both").slots({ rt: "shown" }).focus("c"),
+			on("both").focus("c"),
 			on("swim").focus.all(),
-			on("either").slots({ sunny: "f", rt: "hidden", rf: "shown" }).bright("false").sound("sad"),
+			on("either").slots({ sunny: "f" }).bright("false").sound("sad"),
 		],
 	},
+	component: diagram({ t: table("&&", null) }, [
+		on("both").state({ t: table("&&", ANDS, { 0: "good" }) }),
+		on("swim").state({ t: table("&&", ANDS, { 0: "good" }, "swim!") }),
+		on("either").state({ t: table("&&", ANDS, { 1: "bad", 2: "bad", 3: "bad" }, "any false → false") }),
+	]),
 })
+
+const ORS = ["true", "true", "true", "false"]
 
 const or = section("or", {
 	transcript: `
@@ -93,18 +166,26 @@ const or = section("or", {
 	`,
 	code: {
 		animation: stack(
-			line("a", ["boolean dogFriendly = ", slot("dog", { f: "false", t: "true" }), ";"]),
-			line("b", "boolean ownerFriendly = true;"),
-			line("c", ["boolean petTheDog = dogFriendly || ownerFriendly;", slot.optional("rt", output("true"))]),
+			line("a", ["boolean dogNice = ", slot("dog", { f: "false", t: "true" }), ";"]),
+			line("b", "boolean ownerNice = true;"),
+			line("c", "boolean pet = dogNice || ownerNice;"),
 		),
 		flow: [
 			on("bars").cursor("||"),
-			on("least").slots({ rt: "shown" }).focus("c"),
+			on("least").focus("c"),
 			on("owner").bright("true", { nth: 1 }),
 			on("both").slots({ dog: "t" }).bright("true").sound("success"),
 		],
 	},
+	component: diagram({ t: table("||", null) }, [
+		on("least").state({ t: table("||", ORS, { 0: "good", 1: "good", 2: "good" }) }),
+		on("owner").state({ t: table("||", ORS, { 2: "on" }, "pet the dog") }),
+		on("both").state({ t: table("||", ORS, { 0: "on" }, "both is fine") }),
+		on("means").state({ t: table("||", ORS, { 0: "good", 1: "good", 2: "good", 3: "bad" }) }),
+	]),
 })
+
+const expr = (cells: string[], opts: Parameters<typeof arr>[1] = {}) => arr(cells, { indices: false, ...opts })
 
 const precedence = section("operator-precedence", {
 	transcript: `
@@ -139,6 +220,32 @@ const precedence = section("operator-precedence", {
 			on("Parentheses").slots({ expr: "parens" }).bright("(!b || c)"),
 		],
 	},
+	component: diagram({ order: ["o", "r"], r: expr(["a", "&&", "!b", "||", "c"]) }, [
+		on("order")
+			.nth(1)
+			.state({ o: flow(["!", "&&", "||"], { label: "order" }) }),
+		on("Not")
+			.nth(1)
+			.state({ o: flow(["!", "&&", "||"], { label: "order", active: 0 }) }),
+		on("and")
+			.nth(1)
+			.state({ o: flow(["!", "&&", "||"], { label: "order", active: 1 }) }),
+		on("or")
+			.nth(1)
+			.state({ o: flow(["!", "&&", "||"], { label: "order", active: 2 }) }),
+		on("not")
+			.nth(2)
+			.state({ r: expr(["a", "&&", "!b", "||", "c"], { tones: { 2: "on" } }) }),
+		on("becomes").state({ r: expr(["a", "&&", "true", "||", "c"], { tones: { 2: "good" } }) }),
+		on("true")
+			.nth(3)
+			.state({ r: expr(["true", "||", "c"], { tones: { 0: "good" } }) }),
+		on("c").state({ r: expr(["true"], { tones: { 0: "good" } }) }),
+		on("Parentheses").state({
+			o: null,
+			r: expr(["a", "&&", "(!b || c)"], { tones: { 2: "on" }, note: "( ) goes first" }),
+		}),
+	]),
 })
 
 export default chapter(

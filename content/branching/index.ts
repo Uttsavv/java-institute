@@ -1,7 +1,67 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { chapter, diagram, flow, graph, group, kv, line, on, output, section, slot, stack, vars } from "@/lib/content"
 
 // Follows "Branching Paths" in Modern Java by Ethan McCue (https://javabook.mccue.dev/branching_paths, Apache-2.0).
 // Lesson text and examples are original.
+
+type GraphOpts = NonNullable<Parameters<typeof graph>[2]>
+type KvOpts = NonNullable<Parameters<typeof kv>[1]>
+
+/** if: check → block → next, with a "false" edge that skips the block */
+const fork = (o: GraphOpts = {}) =>
+	graph(
+		["if", "{ }", "next"],
+		[
+			[0, 1],
+			[1, 2],
+			[0, 2],
+		],
+		{
+			layout: [
+				[0, 0],
+				[3, 2.5],
+				[0, 5],
+			],
+			directed: true,
+			tags: { 0: "age ≥ 18?" },
+			scale: 1.4,
+			...o,
+		},
+	)
+
+/** if / else: check → one of two blocks → next */
+const fork2 = (o: GraphOpts = {}) =>
+	graph(
+		["if", "{ }", "else", "next"],
+		[
+			[0, 1],
+			[0, 2],
+			[1, 3],
+			[2, 3],
+		],
+		{
+			layout: [
+				[1.8, 0],
+				[0, 2.8],
+				[3.6, 2.8],
+				[1.8, 5.6],
+			],
+			directed: true,
+			pad: [0.4, 1.2, 0.3, 0.6],
+			scale: 1.3,
+			...o,
+		},
+	)
+
+const grades = (o: KvOpts = {}) =>
+	kv(
+		[
+			["score ≥ 90", "A"],
+			["score ≥ 80", "B"],
+			["score ≥ 70", "C"],
+			["else", "Keep practicing"],
+		],
+		o,
+	)
 
 const ifStatement = section("if", {
 	transcript: `
@@ -18,7 +78,7 @@ const ifStatement = section("if", {
 		animation: stack(
 			line("age", ["int age = ", slot("age", { adult: "20", teen: "15" }), ";"]),
 			line("if", "if (age >= 18) {"),
-			line("body", ['    IO.println("You can vote!");', slot.optional("out", output("You can vote!"))]),
+			line("body", ['    IO.println("Vote!");', slot.optional("out", output("Vote!"))]),
 			line("close", "}"),
 		),
 		flow: [
@@ -28,9 +88,70 @@ const ifStatement = section("if", {
 			on("braces").focus("body"),
 			on("twenty").slots({ out: "shown" }).focus.all().sound("success"),
 			on("fifteen").slots({ age: "teen", out: "hidden" }).bright("15"),
-			on("skipped").focus("body").squiggle('IO.println("You can vote!");'),
+			on("skipped").focus("body").squiggle('IO.println("Vote!");'),
 		],
 	},
+	component: diagram({ a: flow(["line 1", "line 2", "line 3"]), f: null, b: null }, [
+		on("bottom").state({
+			a: flow(["line 1", "line 2", "line 3"], {
+				active: 2,
+				note: "every time",
+			}),
+		}),
+		on("Real").state({ a: null, f: fork({ tags: {} }), b: vars({ age: 20 }) }),
+		on("block").state({ f: fork({ tags: {}, tones: { 1: "on" } }) }),
+		on("true").state({
+			f: fork({
+				tones: { 0: "on" },
+				edgeTones: { "0-1": "good" },
+			}),
+		}),
+		on("age").state({ f: fork({ dot: 0 }), b: vars({ age: 20 }) }),
+		on("eighteen").state({
+			f: fork({
+				dot: 0,
+				tones: { 0: "good" },
+				edgeTones: { "0-1": "good" },
+			}),
+		}),
+		on("message").state({
+			f: fork({
+				dot: 1,
+				tones: { 0: "good", 1: "good" },
+				edgeTones: { "0-1": "good" },
+			}),
+		}),
+		on("Change").state({
+			f: fork({ dot: 0 }),
+			b: vars({ age: 15 }, { prev: { age: 20 } }),
+		}),
+		on("false").state({
+			f: fork({
+				dot: 0,
+				tones: { 0: "bad" },
+				edgeTones: { "0-2": "on" },
+				edgeTags: { "0-2": "false" },
+			}),
+		}),
+		on("block")
+			.nth(2)
+			.state({
+				f: fork({
+					dot: 0,
+					tones: { 0: "bad", 1: "dim" },
+					edgeTones: { "0-1": "dim", "0-2": "on" },
+					edgeTags: { "0-2": "false" },
+				}),
+			}),
+		on("nothing").state({
+			f: fork({
+				dot: 2,
+				tones: { 0: "bad", 1: "dim", 2: "on" },
+				edgeTones: { "0-1": "dim", "0-2": "good" },
+				edgeTags: { "0-2": "false" },
+			}),
+		}),
+	]),
 })
 
 const elseBranch = section("else", {
@@ -46,7 +167,7 @@ const elseBranch = section("else", {
 		animation: stack(
 			line("age", "int age = 15;"),
 			line("if", "if (age >= 18) {"),
-			line("yes", '    IO.println("You can vote!");'),
+			line("yes", '    IO.println("Vote!");'),
 			line("mid", ["}", slot.optional("else", " else {")]),
 			slot.optional("else", line("no", ['    IO.println("Not yet!");', slot.optional("out", output("Not yet!"))])),
 			slot.optional("else", line("close", "}")),
@@ -59,6 +180,53 @@ const elseBranch = section("else", {
 			on("friendly").slots({ out: "shown" }).focus("no").sound("success"),
 		],
 	},
+	component: diagram({ f: fork2({ hiddenNodes: [2], hidden: ["0-2", "2-3"] }), b: null }, [
+		on("one").state({
+			f: fork2({
+				hiddenNodes: [2],
+				hidden: ["0-2", "2-3"],
+				tones: { 1: "on" },
+			}),
+		}),
+		on("other").state({ f: fork2({ tones: { 2: "on" } }) }),
+		on("true").state({
+			f: fork2({
+				tones: { 1: "good" },
+				edgeTones: { "0-1": "good" },
+				edgeTags: { "0-1": "true" },
+			}),
+		}),
+		on("else")
+			.nth(2)
+			.state({
+				f: fork2({
+					tones: { 2: "on" },
+					edgeTones: { "0-2": "on" },
+					edgeTags: { "0-2": "false" },
+				}),
+			}),
+		on("runs")
+			.nth(2)
+			.state({
+				f: fork2({
+					tones: { 2: "good" },
+					edgeTones: { "0-2": "good" },
+					edgeTags: { "0-2": "false" },
+				}),
+			}),
+		on("two").state({
+			f: fork2({ tones: { 1: "pick", 2: "pick" }, note: "exactly one runs" }),
+		}),
+		on("fifteen").state({ f: fork2({ dot: 0 }), b: vars({ age: 15 }) }),
+		on("instead").state({
+			f: fork2({
+				dot: 2,
+				tones: { 0: "bad", 1: "dim", 2: "good" },
+				edgeTones: { "0-1": "dim", "0-2": "good" },
+				edgeTags: { "0-2": "false" },
+			}),
+		}),
+	]),
 })
 
 const elseIf = section("else-if", {
@@ -93,6 +261,46 @@ const elseIf = section("else-if", {
 			on("catches").focus("d", "pd"),
 		],
 	},
+	component: diagram({ a: grades(), b: vars({ score: 85 }) }, [
+		on("checks").state({ a: grades({ tones: { "score ≥ 90": "on" } }) }),
+		on("condition").state({
+			a: grades({ tones: { "score ≥ 90": "dim", "score ≥ 80": "on" } }),
+		}),
+		on("bottom").state({
+			a: grades({
+				tones: { "score ≥ 90": "dim", "score ≥ 80": "dim", "score ≥ 70": "on" },
+			}),
+		}),
+		on("first").state({
+			a: grades({ tones: { "score ≥ 80": "good" }, note: "first true wins" }),
+		}),
+		on("skipped").state({
+			a: grades({
+				tones: { "score ≥ 80": "good", "score ≥ 70": "dim", else: "dim" },
+				note: "rest skipped",
+			}),
+		}),
+		on("score").state({ a: grades(), b: vars({ score: 85 }) }),
+		on("first")
+			.nth(2)
+			.state({ a: grades({ tones: { "score ≥ 90": "bad" } }) }),
+		on("second").state({
+			a: grades({ tones: { "score ≥ 90": "bad", "score ≥ 80": "good" } }),
+		}),
+		on("final").state({
+			a: grades({
+				tones: {
+					"score ≥ 90": "bad",
+					"score ≥ 80": "good",
+					"score ≥ 70": "dim",
+					else: "dim",
+				},
+			}),
+		}),
+		on("didn't").state({
+			a: grades({ tones: { else: "warn" }, note: "if nothing matched" }),
+		}),
+	]),
 })
 
 const scope = section("scoped-variables", {
@@ -123,6 +331,32 @@ const scope = section("scoped-variables", {
 			on("compiles").slots({ out: "shown" }).focus("use").sound("success"),
 		],
 	},
+	component: diagram({ a: vars({ age: 20 }, { label: "outside" }), b: null }, [
+		on("variable").state({
+			b: vars({ message: '"adult"' }, { label: "{ inside }" }),
+		}),
+		on("exists").state({
+			b: vars({ message: '"adult"' }, { label: "{ inside }", note: "lives here" }),
+		}),
+		on("message").state({
+			b: vars({ message: '"adult"' }, { label: "{ inside }", tones: { message: "on" } }),
+		}),
+		on("closing").state({
+			a: vars({ age: 20, message: "✗" }, { label: "outside", tones: { message: "bad" }, note: "gone" }),
+			b: null,
+		}),
+		on("declare")
+			.after("afterwards")
+			.state({
+				a: vars({ age: 20, message: "?" }, { label: "outside", tones: { message: "warn" } }),
+			}),
+		on("assign").state({
+			a: vars({ age: 20, message: '"adult"' }, { label: "outside", tones: { message: "on" } }),
+		}),
+		on("path").state({
+			a: vars({ age: 20, message: '"adult"' }, { label: "outside", tones: { message: "good" }, note: "every path ✓" }),
+		}),
+	]),
 })
 
 const ternary = section("conditional-operator", {
@@ -136,17 +370,72 @@ const ternary = section("conditional-operator", {
 	code: {
 		animation: stack(
 			line("age", "int age = 20;"),
-			line("pick", ['String label = age >= 18 ? "adult" : "minor";', slot.optional("out", output("adult"))]),
+			line("pick", "String label ="),
+			line("pick2", '    age >= 18 ? "adult" : "minor";'),
 		),
 		flow: [
-			on("shortcut").focus("pick"),
+			on("shortcut").focus("pick", "pick2"),
 			on("question").cursor("?"),
 			on("use").bright('"adult"'),
 			on("colon").cursor(":"),
 			on("false").bright('"minor"'),
-			on("picks").slots({ out: "shown" }).sound("success"),
+			on("picks").focus.all().sound("success"),
 		],
 	},
+	component: diagram(
+		{
+			a: kv(
+				[
+					["true", "…"],
+					["false", "…"],
+				],
+				{ label: "age ≥ 18 ?" },
+			),
+			c: null,
+		},
+		[
+			on("value")
+				.nth(2)
+				.state({
+					a: kv(
+						[
+							["true", '"adult"'],
+							["false", "…"],
+						],
+						{ label: "age ≥ 18 ?", tones: { true: "on" } },
+					),
+				}),
+			on("value")
+				.nth(3)
+				.state({
+					a: kv(
+						[
+							["true", '"adult"'],
+							["false", '"minor"'],
+						],
+						{ label: "age ≥ 18 ?", tones: { false: "on" } },
+					),
+				}),
+			on("two")
+				.nth(2)
+				.state({
+					a: kv(
+						[
+							["true", '"adult"'],
+							["false", '"minor"'],
+						],
+						{
+							label: "age ≥ 18 ?",
+							tones: { true: "good", false: "dim" },
+							note: "age is 20",
+						},
+					),
+				}),
+			on("equals").state({
+				c: vars({ label: '"adult"' }, { tones: { label: "good" } }),
+			}),
+		],
+	),
 })
 
 const booleanExpressions = section("boolean-expressions", {
@@ -185,5 +474,8 @@ export default chapter(
 		group("choices", "Making Choices", [ifStatement, elseBranch, elseIf]),
 		group("branch-details", "Details", [scope, ternary, booleanExpressions]),
 	],
-	{ description: "if, else, else if, scope and the conditional operator", order: 11 },
+	{
+		description: "if, else, else if, scope and the conditional operator",
+		order: 11,
+	},
 )

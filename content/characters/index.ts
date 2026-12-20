@@ -1,4 +1,4 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, group, kv, line, on, output, section, slot, stack, vars } from "@/lib/content"
 
 // Follows "Characters" in Modern Java by Ethan McCue (https://javabook.mccue.dev/characters, Apache-2.0).
 // Lesson text and examples are original.
@@ -29,6 +29,12 @@ const chars = section("char", {
 	},
 })
 
+const esc: [string, string][] = [
+	["\\n", "new line"],
+	["\\'", "'"],
+	["\\\\", "\\"],
+]
+
 const escapes = section("escape-sequences", {
 	transcript: `
 		Some characters can't be typed directly between the quotes.
@@ -52,7 +58,18 @@ const escapes = section("escape-sequences", {
 			on("two").slots({ bs: "shown" }).focus("bs").bright("\\\\"),
 		],
 	},
+	component: diagram({ k: kv([["\\n", "?"]]) }, [
+		on("line")
+			.nth(1)
+			.state({ k: kv(esc.slice(0, 1), { tones: { "\\n": "on" } }) }),
+		on("special").state({ k: kv(esc.slice(0, 1), { note: "\\ = next is special" }) }),
+		on("itself").state({ k: kv(esc.slice(0, 2), { tones: { "\\'": "on" } }) }),
+		on("two").state({ k: kv(esc, { tones: { "\\\\": "on" } }) }),
+	]),
 })
+
+const CODES = { 0: "97", 1: "98", 3: "103", 5: "122" }
+const abc = (opts: Parameters<typeof arr>[1] = {}) => arr(["a", "b", "…", "g", "…", "z"], { indices: false, ...opts })
 
 const charNumbers = section("chars-are-numbers", {
 	transcript: `
@@ -71,7 +88,10 @@ const charNumbers = section("chars-are-numbers", {
 			slot.optional("c", line("c", "char letter = 'g';")),
 			slot.optional(
 				"check",
-				line("check", ["IO.println(letter >= 'a' && letter <= 'z');", slot.optional("o2", output("true"))]),
+				stack(
+					line("check", "IO.println(letter >= 'a'"),
+					line("check2", ["    && letter <= 'z');", slot.optional("o2", output("true"))]),
+				),
 			),
 		),
 		flow: [
@@ -79,10 +99,22 @@ const charNumbers = section("chars-are-numbers", {
 			on("Assign").cursor("int"),
 			on("see").slots({ p: "shown", o1: "shown" }).focus("p"),
 			on("order").slots({ blank: "shown", c: "shown" }).focus("c"),
-			on("compare").slots({ check: "shown" }).focus("check"),
+			on("compare").slots({ check: "shown" }).focus("check", "check2"),
 			on("lowercase").slots({ o2: "shown" }).sound("success"),
 		],
 	},
+	component: diagram({ order: ["a", "v"], a: abc() }, [
+		on("seven").state({ a: abc({ under: { 0: "97" }, tones: { 0: "on" } }) }),
+		on("eight").state({ a: abc({ under: { 0: "97", 1: "98" }, tones: { 1: "on" } }) }),
+		on("so").state({ a: abc({ under: CODES }) }),
+		on("see").state({ v: vars({ code: 97 }, { label: "int", note: "'a' as a number" }) }),
+		on("order").state({ a: abc({ under: CODES, note: "in order" }), v: null }),
+		on("compare").state({ a: abc({ under: CODES, ptr: { letter: 3 }, tones: { 3: "on" } }) }),
+		on("check").state({ a: abc({ under: CODES, ptr: { letter: 3 }, span: [0, 5], tones: { 3: "on" } }) }),
+		on("lowercase").state({
+			a: abc({ under: CODES, ptr: { letter: 3 }, span: [0, 5], tones: { 3: "good" }, note: "g is between a and z" }),
+		}),
+	]),
 })
 
 export default chapter("characters", "Characters", [group("chars", "Characters", [chars, escapes, charNumbers])], {
