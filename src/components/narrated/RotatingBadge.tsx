@@ -156,30 +156,43 @@ export function RotatingBadge({ activeWord, flowingGlow = false }: RotatingBadge
 	)
 }
 
+/**
+ * Rings grow out of the centre and fade. Size and opacity run on one CSS animation per ring, so they
+ * can't drift apart (with motion, `r` ran in JS and opacity in WAAPI, and when their loops slipped a
+ * fully grown ring flashed back to full opacity at the edge).
+ */
 function PulsingCircles() {
 	const maxRadius = 85 // Fill up to just inside the text ring
 	const rings = [0, 1, 2, 3]
+	const duration = 3
 
 	return (
 		<svg viewBox="0 0 200 200" className="w-[180px] h-[180px]">
+			<style>{`
+				@keyframes badge-pulse {
+					0% { transform: scale(${4 / maxRadius}); opacity: 0.8; }
+					100% { transform: scale(1); opacity: 0; }
+				}
+				@media (prefers-reduced-motion: reduce) {
+					.badge-pulse { animation: none !important; opacity: 0; }
+				}
+			`}</style>
 			{rings.map((i) => (
-				<motion.circle
+				<circle
 					key={i}
+					className="badge-pulse"
 					cx="100"
 					cy="100"
+					r={maxRadius}
 					fill="none"
 					stroke="color-mix(in srgb, var(--color-fg) 60%, transparent)"
 					strokeWidth="1"
-					initial={{ r: 4, opacity: 0.8 }}
-					animate={{
-						r: maxRadius,
+					vectorEffect="non-scaling-stroke"
+					style={{
+						transformBox: "fill-box",
+						transformOrigin: "center",
 						opacity: 0,
-					}}
-					transition={{
-						duration: 3,
-						repeat: Infinity,
-						delay: i * 0.75,
-						ease: "easeOut",
+						animation: `badge-pulse ${duration}s cubic-bezier(0, 0, 0.58, 1) ${(i * duration) / rings.length}s infinite both`,
 					}}
 				/>
 			))}
