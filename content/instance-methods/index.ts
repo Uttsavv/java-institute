@@ -1,4 +1,4 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { chapter, classCard, diagram, group, line, obj, on, output, refs, section, slot, stack } from "@/lib/content"
 
 // Follows "Instance Methods" in Modern Java by Ethan McCue
 // (https://javabook.mccue.dev/instance_methods, Apache-2.0). Lesson text and examples are original.
@@ -44,6 +44,22 @@ const invocation = section("declaring-and-calling", {
 			on("already").slots({ callSay: "shown", o2: "shown" }).focus("callSay"),
 		],
 	},
+	component: diagram({ a: classCard("Robot"), b: null }, [
+		on("methods")
+			.nth(1)
+			.state({ a: classCard("Robot", ["void wave()"], { note: "methods too" }) }),
+		on("instance")
+			.nth(1)
+			.state({ a: classCard("Robot", ["void wave()"], { note: "instance method" }) }),
+		on("object").state({ b: refs({ bolt: "@r" }, { r: obj("Robot") }) }),
+		on("dot").state({
+			b: refs({ bolt: "@r" }, { r: obj("Robot") }, { tones: { bolt: "on", r: "on" }, note: "bolt.wave()" }),
+		}),
+		on("parameters").state({
+			a: classCard("Robot", ["void wave()", "void say(String w)"]),
+			b: refs({ bolt: "@r" }, { r: obj("Robot") }, { tones: { bolt: "on", r: "on" }, note: 'bolt.say("hello")' }),
+		}),
+	]),
 })
 
 const fieldUse = section("using-fields", {
@@ -86,6 +102,39 @@ const fieldUse = section("using-fields", {
 			on("second").slots({ o2: "shown" }).focus("rep2").sound("success"),
 		],
 	},
+	component: diagram({ a: refs({ bolt: "@r" }, { r: obj("Robot", { battery: 50 }) }) }, [
+		on("names").state({
+			a: refs(
+				{ bolt: "@r" },
+				{ r: obj("Robot", { battery: 50 }) },
+				{ fieldTones: { "r.battery": "on" }, note: "just battery" },
+			),
+		}),
+		on("change").state({
+			a: refs(
+				{ bolt: "@r" },
+				{ r: obj("Robot", { battery: 50 }) },
+				{ fieldTones: { "r.battery": "warn" }, note: "can change it" },
+			),
+		}),
+		on("adds").state({
+			a: refs(
+				{ bolt: "@r" },
+				{ r: obj("Robot", { battery: 60 }) },
+				{ fieldTones: { "r.battery": "good" }, note: "+ 10" },
+			),
+		}),
+		on("call").state({
+			a: refs({ bolt: "@r" }, { r: obj("Robot", { battery: 60 }) }, { tones: { r: "on" }, note: "bolt's own battery" }),
+		}),
+		on("second").state({
+			a: refs(
+				{ bolt: "@r" },
+				{ r: obj("Robot", { battery: 60 }) },
+				{ fieldTones: { "r.battery": "on" }, note: "Battery: 60" },
+			),
+		}),
+	]),
 })
 
 const derived = section("derived-values", {
@@ -190,6 +239,57 @@ const thisKeyword = section("this", {
 			on("clarity").focus("m2").bright("this."),
 		],
 	},
+	component: diagram({ a: refs({ tom: "@c" }, { c: obj("Cat", { age: 4 }) }) }, [
+		on("this")
+			.nth(1)
+			.state({ a: refs({ tom: "@c", this: "@c" }, { c: obj("Cat", { age: 4 }) }, { tones: { this: "on" } }) }),
+		on("called")
+			.nth(2)
+			.state({
+				a: refs(
+					{ tom: "@c", this: "@c" },
+					{ c: obj("Cat", { age: 4 }) },
+					{ tones: { this: "on", c: "on" }, note: "the object called on" },
+				),
+			}),
+		on("parameter")
+			.nth(1)
+			.state({
+				a: refs(
+					{ tom: "@c", this: "@c", age: 2 },
+					{ c: obj("Cat", { age: 4 }) },
+					{ tones: { age: "warn" }, fieldTones: { "c.age": "warn" }, note: "same name" },
+				),
+			}),
+		on("means")
+			.nth(1)
+			.state({
+				a: refs(
+					{ tom: "@c", this: "@c", age: 2 },
+					{ c: obj("Cat", { age: 4 }) },
+					{ tones: { age: "on" }, note: "age: parameter" },
+				),
+			}),
+		on("means")
+			.nth(2)
+			.state({
+				a: refs(
+					{ tom: "@c", this: "@c", age: 2 },
+					{ c: obj("Cat", { age: 4 }) },
+					{ tones: { this: "on" }, fieldTones: { "c.age": "on" }, note: "this.age: field" },
+				),
+			}),
+		on("doubt").state({
+			a: refs(
+				{ tom: "@c", this: "@c", age: 2 },
+				{ c: obj("Cat", { age: 4 }) },
+				{ tones: { this: "good", age: "good" }, note: "4 > 2" },
+			),
+		}),
+		on("clarity").state({
+			a: refs({ tom: "@c", this: "@c" }, { c: obj("Cat", { age: 4 }) }, { tones: { this: "on" }, note: "this.field" }),
+		}),
+	]),
 })
 
 export default chapter(

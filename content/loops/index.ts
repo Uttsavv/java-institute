@@ -1,7 +1,108 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import {
+	arr,
+	chapter,
+	diagram,
+	flow,
+	graph,
+	grid,
+	group,
+	line,
+	on,
+	output,
+	section,
+	slot,
+	stack,
+	vars,
+} from "@/lib/content"
 
 // Follows "Loops" in Modern Java by Ethan McCue (https://javabook.mccue.dev/loops, Apache-2.0).
 // Lesson text and examples are original.
+
+type GraphOpts = NonNullable<Parameters<typeof graph>[2]>
+type GridOpts = NonNullable<Parameters<typeof grid>[1]>
+type ArrOpts = NonNullable<Parameters<typeof arr>[1]>
+
+/** A loop: check → body → step → back to the check; "end" leaves on false */
+const cycle = (names: readonly string[], o: GraphOpts = {}) =>
+	graph(
+		names,
+		[
+			[0, 1],
+			[1, 2],
+			[2, 0],
+			[0, 3],
+		],
+		{
+			layout: [
+				[0, 0],
+				[2.8, 1.6],
+				[0, 3.2],
+				[-3, 0],
+			],
+			directed: true,
+			pad: [0.4, 1.2, 0.3, 0.6],
+			scale: 1.5,
+			...o,
+		},
+	)
+const counting = (o: GraphOpts = {}) => cycle(["≤ 3?", "print", "+1", "end"], o)
+const asking = (o: GraphOpts = {}) =>
+	graph(
+		["true", "ask", "ok?", "out"],
+		[
+			[0, 1],
+			[1, 2],
+			[2, 0],
+			[2, 3],
+		],
+		{
+			layout: [
+				[0, 0],
+				[2.8, 1.6],
+				[0, 3.2],
+				[-3.2, 3.2],
+			],
+			directed: true,
+			pad: [0.4, 1.2, 0.3, 0.6],
+			scale: 1.5,
+			...o,
+		},
+	)
+/** while (n < 5): n++, skip the print when n == 3 (continue jumps back to the check) */
+const skipper = (o: GraphOpts = {}) =>
+	graph(
+		["< 5?", "n++", "== 3?", "print"],
+		[
+			[0, 1],
+			[1, 2],
+			[2, 3],
+			[3, 0],
+			[2, 0],
+		],
+		{
+			layout: [
+				[0, 0],
+				[3.6, 0],
+				[3.6, 3.6],
+				[0, 3.6],
+			],
+			directed: true,
+			pad: [0.4, 1.2, 0.3, 0.6],
+			scale: 1.5,
+			...o,
+		},
+	)
+const squares = (cells: Parameters<typeof grid>[0] | undefined, o: GridOpts = {}) =>
+	grid(
+		cells ?? [
+			[null, null, null],
+			[null, null, null],
+			[null, null, null],
+		],
+		o,
+	)
+const ROW0 = { "0,0": "good", "0,1": "good", "0,2": "good" } as const
+const loopWord = (o: ArrOpts = {}) => arr(["l", "o", "o", "p"], { label: "word", ...o })
 
 const whileLoop = section("while", {
 	transcript: `
@@ -37,6 +138,36 @@ const whileLoop = section("while", {
 			on("ends").focus.all().sound("success"),
 		],
 	},
+	component: diagram({ a: counting({ hidden: ["2-0"] }), b: null }, [
+		on("over").state({ a: counting({ edgeTones: { "2-0": "on" } }) }),
+		on("start").state({ a: counting({ dot: 0 }), b: vars({ count: 1 }) }),
+		on("most")
+			.nth(2)
+			.state({
+				a: counting({ dot: 0, tones: { 0: "good" }, edgeTones: { "0-1": "good" } }),
+			}),
+		on("so").state({
+			a: counting({
+				dot: 1,
+				tones: { 0: "good", 1: "good" },
+				edgeTones: { "0-1": "good" },
+			}),
+		}),
+		on("add").state({ a: counting({ dot: 2, tones: { 2: "on" } }), b: vars({ count: 2 }, { prev: { count: 1 } }) }),
+		on("back").state({ a: counting({ dot: 0, edgeTones: { "2-0": "on" } }), b: vars({ count: 2 }) }),
+		on("checks").state({
+			a: counting({ dot: 0, tones: { 0: "good" }, edgeTones: { "0-1": "good" } }),
+		}),
+		on("count").state({ a: counting({ dot: 0 }), b: vars({ count: 4 }, { prev: { count: 3 } }) }),
+		on("false").state({
+			a: counting({
+				dot: 3,
+				tones: { 0: "bad", 3: "good" },
+				edgeTones: { "0-3": "good" },
+				edgeTags: { "0-3": "false" },
+			}),
+		}),
+	]),
 })
 
 const endless = section("endless-loops-and-break", {
@@ -53,10 +184,10 @@ const endless = section("endless-loops-and-break", {
 		animation: stack(
 			slot("shape", {
 				forever: stack(
-					line("decl", "int count = 1;"),
-					line("while", "while (count <= 3) {"),
-					line("print", "    IO.println(count);"),
-					line("close", "}"),
+					line("fdecl", "int count = 1;"),
+					line("fwhile", "while (count <= 3) {"),
+					line("fprint", "    IO.println(count);"),
+					line("fclose", "}"),
 				),
 				ask: stack(
 					line("while", "while (true) {"),
@@ -70,7 +201,7 @@ const endless = section("endless-loops-and-break", {
 			}),
 		),
 		flow: [
-			on("Forget").focus("print").status("count <= 3", "running", { persist: true }),
+			on("Forget").focus("fprint").status("count <= 3", "running", { persist: true }),
 			on("hang").sound("alarm"),
 			on("purpose").slots({ shape: "ask" }).status.clear(),
 			on("while").cursor("true"),
@@ -80,6 +211,46 @@ const endless = section("endless-loops-and-break", {
 			on("right").slots({ check: "shown", bi: "in" }).focus("check", "brk").sound("success"),
 		],
 	},
+	component: diagram({ a: counting() }, [
+		on("change").state({ a: counting({ tones: { 2: "bad" }, badges: { 2: "✗" }, badgeTones: { 2: "bad" } }) }),
+		on("never").state({
+			a: counting({
+				tones: { 2: "bad", 3: "dim" },
+				badges: { 2: "✗" },
+				badgeTones: { 2: "bad" },
+				edgeTones: { "0-3": "dim" },
+			}),
+		}),
+		on("forever").state({
+			a: counting({
+				tones: { 2: "bad", 3: "dim" },
+				badges: { 2: "✗" },
+				badgeTones: { 2: "bad" },
+				edgeTones: { "0-1": "warn", "1-2": "warn", "2-0": "warn", "0-3": "dim" },
+				note: "never ends",
+			}),
+		}),
+		on("way").state({ a: asking({ hidden: ["2-3"], hiddenNodes: [3] }) }),
+		on("forever")
+			.nth(2)
+			.state({
+				a: asking({
+					hidden: ["2-3"],
+					hiddenNodes: [3],
+					edgeTones: { "0-1": "warn", "1-2": "warn", "2-0": "warn" },
+				}),
+			}),
+		on("jumps").state({ a: asking({ edgeTones: { "2-3": "good" }, note: "break: leave the loop" }) }),
+		on("asking").state({ a: asking({ dot: 1, note: "break: leave the loop" }) }),
+		on("types").state({
+			a: asking({
+				dot: 3,
+				tones: { 2: "good", 3: "good" },
+				edgeTones: { "2-3": "good" },
+				note: "break: leave the loop",
+			}),
+		}),
+	]),
 })
 
 const continueStatement = section("continue", {
@@ -108,6 +279,23 @@ const continueStatement = section("continue", {
 			on("never").squiggle('IO.print(n + " ");').slots({ out: "shown" }),
 		],
 	},
+	component: diagram({ a: skipper({ hidden: ["2-0"] }), b: null }, [
+		on("rest").state({ a: skipper({ hidden: ["2-0"], tones: { 3: "dim" } }) }),
+		on("back").state({
+			a: skipper({ tones: { 3: "dim" }, edgeTones: { "2-0": "on" }, note: "continue = jump back to check" }),
+		}),
+		on("number").state({ a: skipper({ dot: 2, tones: { 2: "on" } }), b: vars({ n: 3 }) }),
+		on("continue")
+			.nth(2)
+			.state({
+				a: skipper({
+					dot: 0,
+					tones: { 3: "dim" },
+					edgeTones: { "2-0": "good" },
+					note: "continue = jump back to check",
+				}),
+			}),
+	]),
 })
 
 const doWhile = section("do-while", {
@@ -121,8 +309,8 @@ const doWhile = section("do-while", {
 		animation: stack(
 			line("decl", "String answer;"),
 			line("do", "do {"),
-			line("ask", '    answer = IO.readln("Continue? (y/n) ");'),
-			line("cond", '} while (!answer.equals("y") && !answer.equals("n"));'),
+			line("ask", '    answer = IO.readln("Your name? ");'),
+			line("cond", "} while (answer.isBlank());"),
 		),
 		flow: [
 			on("flips").cursor("do"),
@@ -131,6 +319,18 @@ const doWhile = section("do-while", {
 			on("asking").focus("ask", "cond"),
 		],
 	},
+	component: diagram({ a: flow(["check", "body", "↺"], { label: "while" }), b: null }, [
+		on("checks").state({ a: flow(["check", "body", "↺"], { label: "while", active: 0 }) }),
+		on("never").state({ a: flow(["check", "body", "↺"], { label: "while", active: 0, note: "maybe 0 times" }) }),
+		on("do").state({ b: flow(["body", "check", "↺"], { label: "do while" }) }),
+		on("body")
+			.nth(2)
+			.state({ b: flow(["body", "check", "↺"], { label: "do while", active: 0 }) }),
+		on("condition")
+			.nth(2)
+			.state({ b: flow(["body", "check", "↺"], { label: "do while", active: 1 }) }),
+		on("least").state({ b: flow(["body", "check", "↺"], { label: "do while", active: 1, note: "at least once" }) }),
+	]),
 })
 
 const nested = section("nested-loops-and-labels", {
@@ -150,7 +350,7 @@ const nested = section("nested-loops-and-labels", {
 			slot.optional("stop", line("stop", "        if (row == 1 && col == 1) {")),
 			slot.optional("stopBrk", line("stopBrk", "            break grid;")),
 			slot.optional("stop", line("stopEnd", "        }")),
-			line("print", ['        IO.println(row + ", " + col);', slot.optional("out", output("0, 0 ... 2, 2"))]),
+			line("print", '        IO.println(row + ", " + col);'),
 			line("ci", "        col++;"),
 			line("ic", "    }"),
 			line("ri", "    row++;"),
@@ -159,13 +359,71 @@ const nested = section("nested-loops-and-labels", {
 		flow: [
 			on("inside").focus("inner", "print", "ci", "ic"),
 			on("outer").nth(1).focus("outer"),
-			on("pair").slots({ out: "shown" }).focus("print"),
+			on("pair").focus("print"),
 			on("innermost").focus("inner"),
 			on("label").nth(1).slots({ label: "shown" }).cursor("grid:"),
-			on("break").nth(3).slots({ stop: "shown", out: "hidden" }).focus("stop"),
+			on("break").nth(3).slots({ stop: "shown" }).focus("stop"),
 			on("name").slots({ stopBrk: "shown" }).focus("stopBrk").bright("break grid"),
 		],
 	},
+	component: diagram({ a: squares(undefined) }, [
+		on("every").state({ a: squares(undefined, { heads: { rows: [0] } }) }),
+		on("inner").state({
+			a: squares(
+				[
+					["0,0", "0,1", "0,2"],
+					[null, null, null],
+					[null, null, null],
+				],
+				{ heads: { rows: [0] }, tones: { "0,0": "on", "0,1": "on", "0,2": "on" } },
+			),
+		}),
+		on("completely").state({
+			a: squares(
+				[
+					["0,0", "0,1", "0,2"],
+					["1,0", "1,1", "1,2"],
+					[null, null, null],
+				],
+				{ heads: { rows: [1] }, tones: { ...ROW0, "1,0": "on", "1,1": "on", "1,2": "on" } },
+			),
+		}),
+		on("prints").state({
+			a: squares(
+				[
+					["0,0", "0,1", "0,2"],
+					["1,0", "1,1", "1,2"],
+					["2,0", "2,1", "2,2"],
+				],
+				{
+					tones: { ...ROW0, "1,0": "good", "1,1": "good", "1,2": "good", "2,0": "good", "2,1": "good", "2,2": "good" },
+				},
+			),
+		}),
+		on("leaves").state({
+			a: squares(
+				[
+					["0,0", "0,1", "0,2"],
+					["1,0", "✗", null],
+					["2,0", "2,1", "2,2"],
+				],
+				{
+					tones: { ...ROW0, "1,0": "good", "1,1": "bad", "2,0": "good", "2,1": "good", "2,2": "good" },
+					note: "inner loop only",
+				},
+			),
+		}),
+		on("both").state({
+			a: squares(
+				[
+					["0,0", "0,1", "0,2"],
+					["1,0", "✗", null],
+					[null, null, null],
+				],
+				{ tones: { ...ROW0, "1,0": "good", "1,1": "bad" }, note: "break grid: both" },
+			),
+		}),
+	]),
 })
 
 const iteration = section("iteration", {
@@ -201,6 +459,18 @@ const iteration = section("iteration", {
 			on("subtracting").cursor("i--"),
 		],
 	},
+	component: diagram({ a: loopWord() }, [
+		on("zero").state({ a: loopWord({ ptr: { i: 0 }, tones: { 0: "on" } }) }),
+		on("visit").state({ a: loopWord({ ptr: { i: 1 }, trail: { i: [0] }, tones: { 1: "on" } }) }),
+		on("string").state({ a: loopWord({ ptr: { i: 2 }, trail: { i: [0, 1] }, tones: { 2: "on" } }) }),
+		on("charAt").state({ a: loopWord({ ptr: { i: 3 }, trail: { i: [0, 1, 2] }, tones: { 3: "on" } }) }),
+		on("reaches").state({ a: loopWord({ ptr: { i: 4 }, ghosts: 1, note: "i = length: stop" }) }),
+		on("past").state({ a: loopWord({ ptr: { i: 4 }, ghosts: 1, tones: { 3: "good" }, note: "one past the last" }) }),
+		on("end").state({ a: loopWord({ ptr: { i: 3 }, tones: { 3: "on" } }) }),
+		on("each")
+			.nth(2)
+			.state({ a: loopWord({ ptr: { i: 2 }, trail: { i: [3] }, tones: { 2: "on" } }) }),
+	]),
 })
 
 export default chapter(

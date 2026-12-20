@@ -184,7 +184,85 @@ export interface ListsRow {
 	readonly note?: string
 }
 
+/** One line typed at a terminal prompt, with what it printed */
+export interface TermLine {
+	readonly cmd: string
+	/** Printed output, one string per line */
+	readonly out?: readonly string[]
+	/** Folder shown in the prompt before this command (default: the row's cwd) */
+	readonly cwd?: string
+	readonly tone?: Tone
+}
+
+/** A terminal window: a title bar, prompts, commands and their output */
+export interface TermRow {
+	readonly kind: "term"
+	readonly label?: string
+	readonly lines: readonly TermLine[]
+	/** Folder shown in the waiting prompt at the bottom */
+	readonly cwd?: string
+	/** Show a blinking cursor at an empty prompt after the last line (default true) */
+	readonly prompt?: boolean
+	readonly note?: string
+}
+
+/** One file or folder in a folder tree */
+export interface FileEntry {
+	readonly name: string
+	readonly depth: number
+	readonly dir: boolean
+}
+
+/** A folder tree, with a "you are here" marker */
+export interface FilesRow {
+	readonly kind: "files"
+	readonly label?: string
+	readonly entries: readonly FileEntry[]
+	/** Name of the folder you are in */
+	readonly here?: string
+	readonly tones?: Readonly<Record<string, Tone>>
+	readonly note?: string
+}
+
+/** A variable in a refs row: a primitive value, a reference to an object (`to`: its id) or null */
+export interface RefVar {
+	readonly name: string
+	/** A primitive value shown in the box */
+	readonly value?: string | number
+	/** The id of the object it refers to; null draws an arrow to a "null" end */
+	readonly to?: string | null
+}
+
+/** An object in a refs row: a card with a title (its type) and fields */
+export interface RefObject {
+	readonly id: string
+	readonly title: string
+	/** Field name and value; an empty name shows the value alone, an empty value the name alone */
+	readonly fields: readonly (readonly [string, string | number])[]
+}
+
+/**
+ * References: variables on the left, objects on the right, an arrow from each reference to its
+ * object. Objects fade in and out, arrows move smoothly when a variable changes object.
+ */
+export interface RefsRow {
+	readonly kind: "refs"
+	readonly label?: string
+	readonly vars: readonly RefVar[]
+	readonly objects: readonly RefObject[]
+	/** Tone per variable name or object id */
+	readonly tones?: Readonly<Record<string, Tone>>
+	/** Tone per field, keyed "id.field" */
+	readonly fieldTones?: Readonly<Record<string, Tone>>
+	/** Variables whose arrow is crossed out (a reference you can't follow) */
+	readonly crossed?: readonly string[]
+	readonly note?: string
+}
+
 export type DiagramRow =
+	| TermRow
+	| RefsRow
+	| FilesRow
 	| ArrayRow
 	| StackRow
 	| MapRow
@@ -1230,8 +1308,499 @@ function ListsView({ row }: { row: ListsRow }) {
 	)
 }
 
+const TERM_BG = "color-mix(in srgb, var(--color-surface) 70%, black)"
+
+function TermView({ row }: { row: TermRow }) {
+	const cwd = row.cwd ?? "~"
+	const promptFor = (dir: string) => (
+		<span style={{ color: "var(--color-success-bright)" }}>
+			{dir}
+			<span className="text-fg-subtle"> $ </span>
+		</span>
+	)
+	return (
+		<div className="flex items-center gap-3" style={wrapRow}>
+			<Label text={row.label} />
+			<div
+				style={{
+					minWidth: "17em",
+					border: "1.5px solid var(--color-line-strong)",
+					borderRadius: "0.5em",
+					overflow: "hidden",
+					background: TERM_BG,
+				}}
+			>
+				<div
+					className="flex items-center"
+					style={{
+						gap: "0.35em",
+						padding: "0.35em 0.6em",
+						borderBottom: "1.5px solid var(--color-line-subtle)",
+						background: "var(--color-surface)",
+					}}
+				>
+					{["var(--color-danger)", "var(--color-warning)", "var(--color-success-bright)"].map((c) => (
+						<span
+							key={c}
+							style={{ width: "0.6em", height: "0.6em", borderRadius: "50%", background: c, opacity: 0.8 }}
+						/>
+					))}
+					<span className="text-fg-subtle" style={{ fontSize: "0.7em", marginLeft: "0.6em" }}>
+						Terminal
+					</span>
+				</div>
+				<div style={{ padding: "0.55em 0.8em", fontSize: "0.85em", lineHeight: 1.5, whiteSpace: "pre" }}>
+					<AnimatePresence initial={false}>
+						{row.lines.map((l, i) => (
+							<motion.div
+								key={`${i}:${l.cmd}`}
+								initial={{ opacity: 0, y: 4 }}
+								animate={{ opacity: 1, y: 0 }}
+								exit={{ opacity: 0 }}
+								transition={spring}
+							>
+								<div>
+									{promptFor(l.cwd ?? cwd)}
+									<span style={{ color: l.tone ? toneStyle[l.tone].border : "var(--color-fg)" }}>{l.cmd}</span>
+								</div>
+								{l.out?.map((o, j) => (
+									<motion.div
+										key={j}
+										initial={{ opacity: 0 }}
+										animate={{ opacity: 1 }}
+										transition={{ duration: 0.25, delay: 0.15 + j * 0.08 }}
+										{...(l.tone ? { style: { color: toneStyle[l.tone].border } } : { className: "text-fg-muted" })}
+									>
+										{o}
+									</motion.div>
+								))}
+							</motion.div>
+						))}
+					</AnimatePresence>
+					{row.prompt !== false && (
+						<div>
+							{promptFor(cwd)}
+							<motion.span
+								animate={{ opacity: [1, 1, 0, 0] }}
+								transition={{ duration: 1, repeat: Number.POSITIVE_INFINITY, times: [0, 0.5, 0.5, 1] }}
+								style={{
+									display: "inline-block",
+									width: "0.55em",
+									height: "1.05em",
+									verticalAlign: "text-bottom",
+									background: "var(--color-fg-muted)",
+								}}
+							/>
+						</div>
+					)}
+				</div>
+			</div>
+			<Note text={row.note} />
+		</div>
+	)
+}
+
+function FolderIcon({ open }: { open: boolean }) {
+	return (
+		<svg viewBox="0 0 16 12" style={{ width: "1.05em", height: "0.8em", flexShrink: 0 }} aria-hidden>
+			<path
+				d="M1 2.2 Q1 1 2.2 1 H6 L7.4 2.6 H13.8 Q15 2.6 15 3.8 V9.8 Q15 11 13.8 11 H2.2 Q1 11 1 9.8 Z"
+				fill={open ? "color-mix(in srgb, var(--color-info) 30%, transparent)" : "transparent"}
+				stroke="var(--color-info)"
+				strokeWidth="1.2"
+			/>
+		</svg>
+	)
+}
+
+function FileIcon() {
+	return (
+		<svg viewBox="0 0 12 14" style={{ width: "0.8em", height: "0.9em", flexShrink: 0 }} aria-hidden>
+			<path d="M1.5 1 H7.5 L10.5 4 V13 H1.5 Z" fill="transparent" stroke="var(--color-fg-subtle)" strokeWidth="1.1" />
+		</svg>
+	)
+}
+
+function FilesView({ row }: { row: FilesRow }) {
+	return (
+		<div className="flex items-center gap-3" style={wrapRow}>
+			<Label text={row.label} />
+			<div className="flex flex-col" style={{ gap: "0.15em" }}>
+				<AnimatePresence initial={false}>
+					{row.entries.map((e) => {
+						const tone = row.tones?.[e.name]
+						const here = row.here === e.name
+						const s = tone ? toneStyle[tone] : here ? toneStyle.on : undefined
+						return (
+							<motion.div
+								key={`${e.depth}:${e.name}`}
+								layout="position"
+								initial={{ opacity: 0, x: -8 }}
+								animate={{ opacity: 1, x: 0 }}
+								exit={{ opacity: 0 }}
+								transition={spring}
+								className="flex items-center"
+								style={{ gap: "0.5em", paddingLeft: `${e.depth * 1.3}em`, whiteSpace: "nowrap" }}
+							>
+								<motion.div
+									className="flex items-center"
+									animate={{
+										backgroundColor: s ? s.bg : "rgba(0,0,0,0)",
+										borderColor: s ? s.border : "rgba(0,0,0,0)",
+									}}
+									transition={spring}
+									style={{ gap: "0.4em", padding: "0.1em 0.45em", borderWidth: 1.5, fontSize: "0.85em" }}
+								>
+									{e.name.startsWith("(") ? null : e.dir ? <FolderIcon open={here} /> : <FileIcon />}
+									<span
+										style={{
+											color: e.dir
+												? "var(--color-fg)"
+												: e.name.startsWith("(")
+													? "var(--color-fg-faint)"
+													: "var(--color-fg-muted)",
+											fontStyle: e.name.startsWith("(") ? "italic" : undefined,
+										}}
+									>
+										{e.name}
+									</span>
+								</motion.div>
+								<AnimatePresence>
+									{here && (
+										<motion.span
+											key="here"
+											layoutId="files-here"
+											initial={{ opacity: 0 }}
+											animate={{ opacity: 1 }}
+											exit={{ opacity: 0 }}
+											transition={spring}
+											style={{ fontSize: "0.7em", color: "var(--color-info)" }}
+										>
+											← you are here
+										</motion.span>
+									)}
+								</AnimatePresence>
+							</motion.div>
+						)
+					})}
+				</AnimatePresence>
+			</div>
+			<Note text={row.note} />
+		</div>
+	)
+}
+
+/** Refs row sizes, in em of the row's font */
+const REF = {
+	/** Variable font, box height and gap between boxes */
+	varFont: 0.85,
+	varH: 1.7,
+	varGap: 0.5,
+	/** Room between the variables and the objects, for the arrows */
+	gap: 3.4,
+	/** Object card: title font and line height, field font and line height, padding */
+	titleFont: 0.9,
+	titleH: 1.4,
+	fieldFont: 0.8,
+	fieldH: 1.1,
+	pad: 0.3,
+	objGap: 0.6,
+	/** Where a null arrow ends, past the variable boxes */
+	nullAt: 1,
+} as const
+
+const fieldText = (k: string, v: string | number) => (v === "" ? k : k ? `${k} = ${v}` : String(v))
+const cardHeight = (o: RefObject) => REF.titleH + o.fields.length * REF.fieldH + REF.pad
+const f3 = (n: number) => n.toFixed(3)
+
+function RefsView({ row }: { row: RefsRow }) {
+	const nameW = Math.max(0, ...row.vars.map((v) => v.name.length)) * CH * REF.varFont + 0.45
+	const cellW = Math.max(
+		REF.varH,
+		...row.vars.map((v) => (v.value === undefined ? 0 : String(v.value).length * CH * REF.varFont + 0.7)),
+	)
+	const leftW = nameW + cellW
+	const cardW = Math.max(
+		3.5,
+		...row.objects.map(
+			(o) =>
+				Math.max(
+					o.title.length * CH * REF.titleFont,
+					...o.fields.map(([k, v]) => fieldText(k, v).length * CH * REF.fieldFont),
+				) + 1,
+		),
+	)
+	const heights = row.objects.map(cardHeight)
+	const objsH = heights.reduce((a, b) => a + b, 0) + Math.max(0, row.objects.length - 1) * REF.objGap
+	const varsH = row.vars.length * REF.varH + Math.max(0, row.vars.length - 1) * REF.varGap
+	const H = Math.max(varsH, objsH, REF.varH)
+	const objX = row.vars.length ? leftW + REF.gap : 0
+	const anyNull = row.vars.some((v) => v.to === null)
+	const W = Math.max(row.objects.length ? objX + cardW : leftW, anyNull ? leftW + REF.nullAt + 2.7 : 0)
+	const objTop = new Map<string, number>()
+	let y = (H - objsH) / 2
+	row.objects.forEach((o, i) => {
+		objTop.set(o.id, y)
+		y += (heights[i] ?? 0) + REF.objGap
+	})
+	const varTop = (i: number) => (H - varsH) / 2 + i * (REF.varH + REF.varGap)
+	// Arrows into one object land spread over its left edge
+	const incoming = new Map<string, string[]>()
+	for (const v of row.vars) if (v.to && objTop.has(v.to)) incoming.set(v.to, [...(incoming.get(v.to) ?? []), v.name])
+	const crossed = new Set(row.crossed ?? [])
+	const arrows = row.vars.flatMap((v, i) => {
+		if (v.to === undefined) return []
+		const sx = nameW + cellW / 2
+		const sy = varTop(i) + REF.varH / 2
+		let ex: number
+		let ey: number
+		if (v.to === null) {
+			ex = leftW + REF.nullAt
+			ey = sy
+		} else {
+			const top = objTop.get(v.to)
+			const into = incoming.get(v.to) ?? []
+			if (top === undefined) return []
+			const h = heights[row.objects.findIndex((o) => o.id === v.to)] ?? 0
+			ex = objX - 0.08
+			ey = top + (h * (into.indexOf(v.name) + 1)) / (into.length + 1)
+		}
+		const dx = ex - sx
+		const d = `M ${f3(sx)} ${f3(sy)} C ${f3(sx + dx * 0.45)} ${f3(sy)} ${f3(ex - dx * 0.45)} ${f3(ey)} ${f3(ex)} ${f3(ey)}`
+		// Arrowhead: the curve always arrives level, so it points right
+		const head = `M ${f3(ex)} ${f3(ey)} L ${f3(ex - 0.42)} ${f3(ey - 0.2)} L ${f3(ex - 0.42)} ${f3(ey + 0.2)} Z`
+		const mx = (sx + 3 * (sx + dx * 0.45) + 3 * (ex - dx * 0.45) + ex) / 8
+		const my = (sy + 3 * sy + 3 * ey + ey) / 8
+		const tone = row.tones?.[v.name]
+		return [{ v, sx, sy, ex, ey, d, head, mx, my, color: tone ? toneStyle[tone].border : "var(--color-fg-muted)" }]
+	})
+	return (
+		<div className="flex items-center gap-3" style={wrapRow}>
+			<Label text={row.label} />
+			<div
+				style={{
+					position: "relative",
+					width: em(W),
+					height: em(H),
+					flexShrink: 0,
+					transition: "width 0.4s, height 0.4s",
+				}}
+			>
+				<AnimatePresence>
+					{row.vars.map((v, i) => {
+						const tone = row.tones?.[v.name]
+						const s = tone ? toneStyle[tone] : plain
+						const top = em(varTop(i))
+						return (
+							<motion.div
+								key={`v:${v.name}`}
+								initial={{ opacity: 0, x: -8, top }}
+								animate={{ opacity: 1, x: 0, top }}
+								exit={{ opacity: 0 }}
+								transition={spring}
+								className="flex items-center"
+								style={{ position: "absolute", left: 0, height: em(REF.varH), whiteSpace: "nowrap" }}
+							>
+								<span
+									className="text-fg-subtle"
+									style={{
+										width: em(nameW / REF.varFont),
+										paddingRight: "0.45em",
+										textAlign: "right",
+										fontSize: `${REF.varFont}em`,
+									}}
+								>
+									{v.name}
+								</span>
+								<motion.div
+									animate={{ backgroundColor: s.bg, borderColor: s.border }}
+									transition={spring}
+									className="flex items-center justify-center tabular-nums"
+									style={{
+										width: em(cellW),
+										height: em(REF.varH),
+										borderWidth: 1.5,
+										color: s.fg,
+									}}
+								>
+									{v.value !== undefined && (
+										<motion.span
+											key={String(v.value)}
+											initial={{ opacity: 0, y: -4 }}
+											animate={{ opacity: 1, y: 0 }}
+											transition={spring}
+											style={{ fontSize: `${REF.varFont}em` }}
+										>
+											{v.value}
+										</motion.span>
+									)}
+								</motion.div>
+							</motion.div>
+						)
+					})}
+				</AnimatePresence>
+				<AnimatePresence>
+					{row.objects.map((o) => {
+						const tone = row.tones?.[o.id]
+						const s = tone ? toneStyle[tone] : plain
+						const top = em(objTop.get(o.id) ?? 0)
+						return (
+							<motion.div
+								key={`o:${o.id}`}
+								initial={{ opacity: 0, scale: 0.85, top }}
+								animate={{ opacity: 1, scale: 1, top, backgroundColor: s.bg, borderColor: s.border }}
+								exit={{ opacity: 0, scale: 0.85 }}
+								transition={spring}
+								style={{
+									position: "absolute",
+									left: em(objX),
+									width: em(cardW),
+									borderWidth: 1.5,
+									color: s.fg,
+									whiteSpace: "nowrap",
+									paddingBottom: em(REF.pad),
+								}}
+							>
+								<div
+									className="text-fg-subtle"
+									style={{
+										height: em(REF.titleH / REF.titleFont),
+										lineHeight: em(REF.titleH / REF.titleFont),
+										fontSize: `${REF.titleFont}em`,
+										padding: "0 0.6em",
+										borderBottom: "1px solid var(--color-line-subtle)",
+									}}
+								>
+									{o.title}
+								</div>
+								{o.fields.map(([k, val]) => {
+									const ft = row.fieldTones?.[`${o.id}.${k}`]
+									return (
+										<motion.div
+											key={k}
+											animate={{ backgroundColor: ft ? toneStyle[ft].bg : "rgba(0,0,0,0)" }}
+											transition={spring}
+											className="flex items-center"
+											style={{ height: em(REF.fieldH), padding: "0 0.45em" }}
+										>
+											<span style={{ fontSize: `${REF.fieldFont}em` }}>
+												{k && val !== "" && (
+													<span className="text-fg-subtle">
+														{k}
+														{" = "}
+													</span>
+												)}
+												<motion.span
+													key={String(val)}
+													initial={{ opacity: 0 }}
+													animate={{ opacity: 1 }}
+													transition={{ duration: 0.25 }}
+													style={{
+														color: ft ? toneStyle[ft].border : tone === "dim" ? s.fg : "var(--color-fg)",
+														fontWeight: 600,
+													}}
+												>
+													{val === "" ? k : val}
+												</motion.span>
+											</span>
+										</motion.div>
+									)
+								})}
+							</motion.div>
+						)
+					})}
+				</AnimatePresence>
+				<svg
+					viewBox={`0 0 ${f3(W)} ${f3(H)}`}
+					style={{
+						position: "absolute",
+						inset: 0,
+						width: em(W),
+						height: em(H),
+						overflow: "visible",
+						pointerEvents: "none",
+						letterSpacing: "normal",
+						transition: "width 0.4s, height 0.4s",
+					}}
+					aria-hidden
+				>
+					<AnimatePresence>
+						{arrows.map((a) => (
+							<motion.g key={`a:${a.v.name}`} {...fade}>
+								<motion.circle
+									initial={{ cx: a.sx, cy: a.sy }}
+									animate={{ cx: a.sx, cy: a.sy, fill: a.color }}
+									transition={spring}
+									r={0.16}
+								/>
+								<motion.path
+									initial={{ d: a.d, pathLength: 0 }}
+									animate={{ d: a.d, pathLength: 1, stroke: a.color }}
+									transition={{ ...spring, pathLength: { duration: 0.4 } }}
+									fill="none"
+									strokeWidth={0.1}
+									strokeLinecap="round"
+								/>
+								<motion.path
+									initial={{ d: a.head, opacity: 0 }}
+									animate={{ d: a.head, opacity: a.v.to === null ? 0 : 1, fill: a.color }}
+									transition={spring}
+								/>
+							</motion.g>
+						))}
+					</AnimatePresence>
+					<AnimatePresence>
+						{arrows
+							.filter((a) => a.v.to === null)
+							.map((a) => (
+								<motion.g key={`n:${a.v.name}`} {...fade} style={{ stroke: a.color }} strokeWidth={0.1}>
+									{[0.42, 0.27, 0.12].map((h, k) => (
+										<line
+											key={h}
+											x1={a.ex + k * 0.17}
+											x2={a.ex + k * 0.17}
+											y1={a.ey - h}
+											y2={a.ey + h}
+											strokeLinecap="round"
+										/>
+									))}
+									<text x={a.ex + 0.5} y={a.ey + 0.27} fontSize={0.8} stroke="none" fill="var(--color-fg-subtle)">
+										null
+									</text>
+								</motion.g>
+							))}
+					</AnimatePresence>
+					<AnimatePresence>
+						{arrows
+							.filter((a) => crossed.has(a.v.name))
+							.map((a) => (
+								<motion.g
+									key={`x:${a.v.name}`}
+									{...fade}
+									stroke="var(--color-danger)"
+									strokeWidth={0.13}
+									strokeLinecap="round"
+								>
+									<line x1={a.mx - 0.28} y1={a.my - 0.28} x2={a.mx + 0.28} y2={a.my + 0.28} />
+									<line x1={a.mx + 0.28} y1={a.my - 0.28} x2={a.mx - 0.28} y2={a.my + 0.28} />
+								</motion.g>
+							))}
+					</AnimatePresence>
+				</svg>
+			</div>
+			<Note text={row.note} />
+		</div>
+	)
+}
+
 function RowView({ row }: { row: DiagramRow }) {
 	switch (row.kind) {
+		case "refs":
+			return <RefsView row={row} />
+		case "term":
+			return <TermView row={row} />
+		case "files":
+			return <FilesView row={row} />
 		case "array":
 			return <ArrayView row={row} />
 		case "stack":

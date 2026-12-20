@@ -1,9 +1,20 @@
-import { chapter, empty, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { chapter, diagram, empty, group, kv, line, on, output, refs, section, slot, stack, vars } from "@/lib/content"
 
 // Follows "Switch II" in Modern Java by Ethan McCue (https://javabook.mccue.dev/switch_ii, Apache-2.0).
 // Lesson text and examples are original.
 
 // Shared by the first two sections: slot "form" flips a switch statement into a switch expression.
+/** The weather switch as a lookup: case → the Gear it yields */
+const gearCases = (o: NonNullable<Parameters<typeof kv>[1]> = {}) =>
+	kv(
+		[
+			["SUNNY", "SUNGLASSES"],
+			["RAINY", "UMBRELLA"],
+			["SNOWY", "BOOTS"],
+		],
+		o,
+	)
+
 const gearSwitch = () => {
 	const kw = () => slot("form", { stmt: "gear = ", expr: "yield " })
 	return stack(
@@ -69,6 +80,23 @@ const yieldSection = section("yield", {
 			on("evaluates").focus("decl").slots({ out: "shown" }),
 		],
 	},
+	component: diagram({ a: gearCases(), b: null }, [
+		on("expression").state({ b: refs({ gear: null }, {}, { note: "null for now" }) }),
+		on("right").state({ b: refs({ gear: null }, {}, { note: "= switch (today)" }) }),
+		on("yield")
+			.nth(1)
+			.state({ a: gearCases({ tones: { SUNNY: "on", RAINY: "on", SNOWY: "on" }, note: "yield" }) }),
+		on("semicolon").state({ b: refs({ gear: null }, {}, { note: "ends with ;" }) }),
+		on("statement").state({ b: refs({ gear: null }, {}, { note: "one statement" }) }),
+		on("return")
+			.nth(1)
+			.state({ a: gearCases({ note: "like return" }) }),
+		on("leaves").state({ a: gearCases({ note: "but stays in method" }) }),
+		on("evaluates").state({
+			a: gearCases({ tones: { RAINY: "good" } }),
+			b: vars({ gear: "UMBRELLA" }, { tones: { gear: "good" } }),
+		}),
+	]),
 })
 
 const omitted = section("omitted-yield", {

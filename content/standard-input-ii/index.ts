@@ -1,7 +1,33 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { chapter, diagram, graph, group, line, on, output, section, slot, stack, vars } from "@/lib/content"
 
 // Follows "Standard Input II" in Modern Java by Ethan McCue
 // (https://javabook.mccue.dev/standard_input_ii, Apache-2.0). Lesson text and examples are original.
+
+type GraphOpts = NonNullable<Parameters<typeof graph>[2]>
+
+/** ask → check → done, or → retry (hint or catch) → back to ask */
+const askLoop = (retry: string, o: GraphOpts = {}) =>
+	graph(
+		["ask", retry === "catch" ? "parse" : "ok?", retry, "done"],
+		[
+			[0, 1],
+			[1, 3],
+			[1, 2],
+			[2, 0],
+		],
+		{
+			layout: [
+				[0, 0],
+				[3.2, 0],
+				[1.6, 2.6],
+				[6.4, 0],
+			],
+			directed: true,
+			pad: [0.4, 1.2, 0.3, 0.6],
+			scale: 1.3,
+			...o,
+		},
+	)
 
 const reprompting = section("reprompting", {
 	transcript: `
@@ -36,6 +62,25 @@ const reprompting = section("reprompting", {
 			on("top").focus("while", "ask"),
 		],
 	},
+	component: diagram({ a: askLoop("hint"), b: null }, [
+		on("explain").state({ a: askLoop("hint", { tones: { 2: "on" } }) }),
+		on("again")
+			.nth(1)
+			.state({ a: askLoop("hint", { tones: { 0: "on" }, edgeTones: { "2-0": "on" } }) }),
+		on("nicely").state({ a: askLoop("hint", { note: "a loop" }) }),
+		on("question").state({ a: askLoop("hint", { dot: 0, tones: { 0: "on" } }) }),
+		on("valid").state({
+			a: askLoop("hint", { dot: 1, tones: { 1: "on" } }),
+			b: vars({ reply: '"tea"' }, { tones: { reply: "good" } }),
+		}),
+		on("break").state({ a: askLoop("hint", { dot: 3, tones: { 3: "good" }, edgeTones: { "1-3": "good" } }) }),
+		on("hint").state({
+			a: askLoop("hint", { dot: 2, tones: { 2: "warn" }, edgeTones: { "1-2": "warn" } }),
+			b: vars({ reply: '"milk"' }, { tones: { reply: "bad" } }),
+		}),
+		on("top").state({ a: askLoop("hint", { dot: 0, tones: { 0: "on" }, edgeTones: { "2-0": "on" } }) }),
+		on("asks").state({ a: askLoop("hint", { dot: 0, tones: { 0: "on" }, note: "asks again" }) }),
+	]),
 })
 
 const delayed = section("reprompting-with-try-catch", {
@@ -73,6 +118,18 @@ const delayed = section("reprompting-with-try-catch", {
 			on("always").focus("decl", "parse", "use").sound("success"),
 		],
 	},
+	component: diagram({ a: askLoop("catch"), b: null }, [
+		on("parseInt").state({ a: askLoop("catch", { dot: 1, tones: { 1: "on" } }) }),
+		on("exception").state({ a: askLoop("catch", { dot: 1, tones: { 1: "bad" }, note: "throws" }) }),
+		on("Wrap").state({ a: askLoop("catch", { dot: 1, tones: { 1: "on" }, note: "in a try" }) }),
+		on("continue").state({ a: askLoop("catch", { dot: 2, tones: { 2: "warn" }, edgeTones: { "1-2": "warn" } }) }),
+		on("again").state({ a: askLoop("catch", { dot: 0, tones: { 0: "on" }, edgeTones: { "2-0": "on" } }) }),
+		on("declared").state({ b: vars({ age: "?" }, { note: "no value yet" }) }),
+		on("delayed").state({ b: vars({ age: "?" }, { note: "delayed assignment" }) }),
+		on("definitely").state({ b: vars({ age: "?" }, { tones: { age: "warn" }, note: "set before use?" }) }),
+		on("break").state({ a: askLoop("catch", { dot: 3, tones: { 3: "good" }, edgeTones: { "1-3": "good" } }) }),
+		on("worked").state({ b: vars({ age: 30 }, { tones: { age: "good" }, note: "always set" }) }),
+	]),
 })
 
 const enumInput = section("enum-input", {

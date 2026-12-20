@@ -1,7 +1,26 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import {
+	arr,
+	chapter,
+	compare,
+	diagram,
+	flow,
+	group,
+	kv,
+	line,
+	on,
+	output,
+	section,
+	slot,
+	stack,
+	vars,
+} from "@/lib/content"
+
+type ArrOpts = Parameters<typeof arr>[1]
 
 // Follows "Strings" in Modern Java by Ethan McCue (https://javabook.mccue.dev/strings, Apache-2.0).
 // Lesson text and examples are original.
+
+const queen = (opts: ArrOpts = {}) => arr(["Q", "u", "e", "e", "n"], { label: "band", indices: false, ...opts })
 
 const strings = section("string-literals", {
 	transcript: `
@@ -23,6 +42,19 @@ const strings = section("string-literals", {
 			on("empty").nth(1).slots({ empty: "shown" }).focus("empty").cursor('""'),
 		],
 	},
+	component: diagram({ order: ["s", "e"] }, [
+		on("strings").state({ s: queen() }),
+		on("characters").state({
+			s: queen({ tones: { 0: "on", 1: "on", 2: "on", 3: "on", 4: "on" }, note: "5 characters" }),
+		}),
+		on("quotes")
+			.nth(1)
+			.state({ s: queen({ note: 'written "Queen"' }) }),
+		on("empty")
+			.nth(1)
+			.state({ e: arr([], { label: "nothing", indices: false, ghosts: 1, note: '"" holds no chars' }) }),
+		on("good").state({ e: arr([], { label: "nothing", indices: false, ghosts: 1, note: "still a String" }) }),
+	]),
 })
 
 const escapes = section("string-escapes", {
@@ -71,17 +103,24 @@ const concatenation = section("concatenation", {
 	`,
 	code: {
 		animation: stack(
-			line("a", ['String greeting = "Hello, " + "Ada";', slot.optional("o1", output("Hello, Ada"))]),
+			line("a", 'String greeting = "Hello, " + "Ada";'),
 			slot.optional("b", line("b", "int age = 36;")),
-			slot.optional("c", line("c", ['IO.println("Ada is " + age);', slot.optional("o2", output("Ada is 36"))])),
+			slot.optional("c", line("c", 'IO.println("Ada is " + age);')),
 		),
 		flow: [
 			on("plus").cursor("+"),
-			on("concatenation").slots({ o1: "shown" }).sound("pop"),
+			on("concatenation").sound("pop"),
 			on("other").slots({ b: "shown", c: "shown" }).focus("b", "c"),
-			on("joins").slots({ o2: "shown" }).sound("success"),
+			on("joins").sound("success"),
 		],
 	},
+	component: diagram({ order: ["a", "b"], a: flow(['"Hello, "', '+ "Ada"']) }, [
+		on("glues").state({ a: flow(['"Hello, "', '+ "Ada"'], { active: 1 }) }),
+		on("concatenation").state({ a: flow(['"Hello, "', '+ "Ada"', '"Hello, Ada"'], { active: 2 }) }),
+		on("other").state({ b: flow(['"Ada is "', "+ 36"]) }),
+		on("number").state({ b: flow(['"Ada is "', "+ 36", '"36"'], { active: 2, note: "number → text" }) }),
+		on("joins").state({ b: flow(['"Ada is "', '+ "36"', '"Ada is 36"'], { active: 2 }) }),
+	]),
 })
 
 const equality = section("string-equality", {
@@ -97,17 +136,48 @@ const equality = section("string-equality", {
 	code: {
 		animation: stack(
 			line("a", 'String typed = "secret";'),
-			line("b", ['boolean ok = typed.equals("secret");', slot.optional("o1", output("true"))]),
-			slot.optional("bad", line("bad", 'boolean risky = typed == "secret";  // don\'t')),
+			line("b", 'boolean ok = typed.equals("secret");'),
+			slot.optional("bad", line("bad", 'boolean risky = typed == "secret";')),
 		),
 		flow: [
 			on("equals").nth(1).cursor("equals"),
-			on("parentheses").slots({ o1: "shown" }).bright('"secret"', { nth: 2 }),
+			on("parentheses").bright('"secret"', { nth: 2 }),
 			on("not").slots({ bad: "shown" }).focus("bad").squiggle("==", { color: "red" }).sound("error"),
 			on("always").focus("b").cursor("equals"),
 		],
 	},
+	component: diagram({ order: ["t", "r", "c", "k"], t: vars({ typed: '"secret"' }) }, [
+		on("same").state({
+			t: vars({ typed: '"secret"' }, { tones: { typed: "on" }, note: 'same text as "secret"?' }),
+		}),
+		on("parentheses").state({ r: kv([[".equals", "true"]], { tones: { ".equals": "good" } }) }),
+		on("not").state({ r: null, c: compare("==", ".equals") }),
+		on("different").state({
+			c: compare("==", ".equals", { badNote: "same copy?", goodNote: "same text?" }),
+		}),
+		on("false").state({ r: kv([["==", "false ?!"]], { tones: { "==": "bad" }, note: "different copy" }) }),
+		on("ints").state({ t: null, r: null, k: kv([["int, char", "=="]]) }),
+		on("Doubles").state({
+			k: kv([
+				["int, char", "=="],
+				["double", "close enough"],
+			]),
+		}),
+		on("always").state({
+			k: kv(
+				[
+					["int, char", "=="],
+					["double", "close enough"],
+					["String", ".equals"],
+				],
+				{ tones: { String: "good" } },
+			),
+		}),
+	]),
 })
+
+const ALL7 = { 0: "on", 1: "on", 2: "on", 3: "on", 4: "on", 5: "on", 6: "on" } as const
+const food = (opts: ArrOpts = {}) => arr(["p", "a", "n", "c", "a", "k", "e"], { indices: false, ...opts })
 
 const lengthAndCharAt = section("length-and-charat", {
 	transcript: `
@@ -127,10 +197,7 @@ const lengthAndCharAt = section("length-and-charat", {
 			slot.optional("len", line("len", ["IO.println(food.length());", slot.optional("o1", output("7"))])),
 			slot.optional("c0", line("c0", ["IO.println(food.charAt(0));", slot.optional("o2", output("p"))])),
 			slot.optional("c6", line("c6", ["IO.println(food.charAt(6));", slot.optional("o3", output("e"))])),
-			slot.optional(
-				"c9",
-				line("c9", ["IO.println(food.charAt(9));", slot.optional("o4", output("crash: out of bounds"))]),
-			),
+			slot.optional("c9", line("c9", ["IO.println(food.charAt(9));", slot.optional("o4", output("crash"))])),
 		),
 		flow: [
 			on("length").nth(1).slots({ len: "shown" }).cursor("length"),
@@ -143,6 +210,22 @@ const lengthAndCharAt = section("length-and-charat", {
 			on("crashes").slots({ o4: "shown" }).sound("doom"),
 		],
 	},
+	component: diagram({ s: food() }, [
+		on("characters").state({ s: food({ tones: ALL7 }) }),
+		on("seven").state({ s: food({ note: "length 7" }) }),
+		on("index").state({ s: food({ indices: true }) }),
+		on("zero")
+			.nth(1)
+			.state({ s: food({ indices: true, tones: { 0: "on" }, note: "starts at 0" }) }),
+		on("zero")
+			.nth(2)
+			.state({ s: food({ indices: true, ptr: { charAt: 0 }, tones: { 0: "on" } }) }),
+		on("p").state({ s: food({ indices: true, ptr: { charAt: 0 }, tones: { 0: "good" } }) }),
+		on("six").state({ s: food({ indices: true, ptr: { charAt: 6 }, tones: { 6: "good" } }) }),
+		on("last").state({ s: food({ indices: true, ptr: { charAt: 6 }, tones: { 6: "good" }, note: "last = 6" }) }),
+		on("past").state({ s: food({ indices: true, ghosts: 3, ptr: { charAt: 9 } }) }),
+		on("crashes").state({ s: food({ indices: true, ghosts: 3, ptr: { charAt: 9 }, note: "crash!" }) }),
+	]),
 })
 
 export default chapter(

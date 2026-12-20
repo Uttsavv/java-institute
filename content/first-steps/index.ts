@@ -1,4 +1,4 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, flow, group, line, on, output, section, slot, stack, term } from "@/lib/content"
 
 // Follows "First Steps" in Modern Java by Ethan McCue (https://javabook.mccue.dev/first_steps, Apache-2.0).
 // Lesson text is original.
@@ -19,7 +19,7 @@ const helloWorld = section("hello-world", {
 	code: {
 		animation: stack(
 			line("main", ["void main() ", "{"]),
-			line("print", ['    IO.println("Hello, World!");', slot.optional("out", output("Hello, World!"))]),
+			line("print", '    IO.println("Hello, World!");'),
 			line("close", "}"),
 		),
 		flow: [
@@ -31,9 +31,18 @@ const helloWorld = section("hello-world", {
 			on("one").focus("print"),
 			on("IO.println").cursor("IO.println"),
 			on("quotes").at('"Hello, World!"', (t) => t.bright().cursor()),
-			on("run").nth(2).slots({ out: "shown" }).focus.all().sound("success").burst("Hello", "✨"),
+			on("run").nth(2).focus.all().sound("success").burst("Hello", "✨"),
 		],
 	},
+	component: diagram({ order: ["p", "t"], p: flow(["Java", "main()", "println", "screen"]) }, [
+		on("starts").state({ p: flow(["Java", "main()", "println", "screen"], { active: 1 }) }),
+		on("door").state({ p: flow(["Java", "main()", "println", "screen"], { active: 1, note: "the front door" }) }),
+		on("IO.println").state({ p: flow(["Java", "main()", "println", "screen"], { active: 2 }) }),
+		on("screen").state({ p: flow(["Java", "main()", "println", "screen"], { active: 3 }) }),
+		on("run")
+			.nth(2)
+			.state({ t: term([{ cmd: "java Main.java", out: ["Hello, World!"], tone: "good" }]) }),
+	]),
 })
 
 const printAndPrintln = section("print-and-println", {
@@ -77,6 +86,37 @@ const printAndPrintln = section("print-and-println", {
 			on("result").slots({ blank: "shown", out: "shown" }).focus.all().sound("success"),
 		],
 	},
+	component: diagram({ order: ["a", "b", "s"], a: arr(["text", "↵"], { label: "println", indices: false }) }, [
+		on("line")
+			.nth(1)
+			.state({
+				a: arr(["text", "↵"], { label: "println", indices: false, tones: { 1: "on" }, note: "then a new line" }),
+			}),
+		on("sibling").state({
+			a: arr(["text", "↵"], { label: "println", indices: false }),
+			b: arr(["text"], { label: "print", indices: false }),
+		}),
+		on("stays").state({ b: arr(["text"], { label: "print", indices: false, tones: { 0: "on" }, note: "same line" }) }),
+		on("three").state({ a: null, b: null, s: arr([], { label: "screen", indices: false, ghosts: 3 }) }),
+		on("Hello").state({ s: arr(["Hello,"], { label: "screen", indices: false, ghosts: 2, tones: { 0: "on" } }) }),
+		on("World")
+			.nth(1)
+			.state({ s: arr(["Hello,", "World"], { label: "screen", indices: false, ghosts: 1, tones: { 1: "on" } }) }),
+		on("exclamation").state({
+			s: arr(["Hello,", "World", "!"], { label: "screen", indices: false, tones: { 2: "on" } }),
+		}),
+		on("ends").state({
+			s: arr(["Hello,", "World", "!", "↵"], { label: "screen", indices: false, tones: { 3: "on" } }),
+		}),
+		on("result").state({
+			s: arr(["Hello,", "World", "!", "↵"], {
+				label: "screen",
+				indices: false,
+				tones: { 0: "good", 1: "good", 2: "good" },
+				note: "one line",
+			}),
+		}),
+	]),
 })
 
 const comments = section("comments", {
@@ -123,6 +163,9 @@ const comments = section("comments", {
 	},
 })
 
+const stmt = (ends: string[], opts: Parameters<typeof arr>[1] = {}) =>
+	arr(["IO.print(", '"Hello, "', ")", ...ends], { indices: false, ...opts })
+
 const semicolons = section("semicolons", {
 	transcript: `
 		Notice the semicolon at the end of the line.
@@ -160,6 +203,15 @@ const semicolons = section("semicolons", {
 			on("nothing").bright(";;"),
 		],
 	},
+	component: diagram({ s: stmt([";"], { tones: { 3: "on" } }) }, [
+		on("statement").state({ s: stmt([";"], { span: [0, 3], note: "one statement" }) }),
+		on("instruction").state({ s: stmt([";"], { span: [0, 3], note: "one instruction" }) }),
+		on("spread").state({ s: stmt([";"], { span: [0, 3], under: { 0: "line 1", 1: "line 2", 2: "line 3" } }) }),
+		on("waits").state({ s: stmt([";"], { ptr: { end: 3 }, tones: { 3: "good" } }) }),
+		on("Forget").state({ s: stmt([";"], { crossed: [3], note: "never ends" }) }),
+		on("extra").state({ s: stmt([";", ";"], { tones: { 4: "dim" } }) }),
+		on("empty").state({ s: stmt([";", ";"], { tones: { 4: "dim" }, under: { 4: "empty" } }) }),
+	]),
 })
 
 const formatting = section("formatting", {

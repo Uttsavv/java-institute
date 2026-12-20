@@ -1,7 +1,11 @@
-import { chapter, empty, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { chapter, diagram, empty, family, group, line, on, output, pile, section, slot, stack } from "@/lib/content"
 
 // Follows "Exceptions II" in Modern Java by Ethan McCue (https://javabook.mccue.dev/exceptions_ii, Apache-2.0).
 // Lesson text and examples are original.
+
+/** The exception family: Exception (checked) with a checked and an unchecked child */
+const kinds = (lit: readonly string[], note?: string) =>
+	family("Exception", ["IOException", "RuntimeException"], { lit, ...(note ? { note } : {}) })
 
 const checked = section("checked-exceptions", {
 	transcript: `
@@ -33,6 +37,15 @@ const checked = section("checked-exceptions", {
 			on("recover").focus("sig"),
 		],
 	},
+	component: diagram({ a: kinds(["RuntimeException"]), b: null }, [
+		on("many").state({ a: kinds([], "many kinds") }),
+		on("families").state({ a: kinds([], "two families") }),
+		on("unchecked").state({ a: kinds(["RuntimeException"], "unchecked") }),
+		on("forces").state({ a: kinds(["Exception", "IOException"], "must handle") }),
+		on("plain").state({ a: kinds(["Exception"], "checked too") }),
+		on("refuse").state({ b: pile(["splitBill"], { tones: { 0: "bad" }, note: "won't compile" }) }),
+		on("recover").state({ a: kinds(["Exception", "IOException"], "can recover") }),
+	]),
 })
 
 const unchecked = section("unchecked-exceptions", {
@@ -69,6 +82,14 @@ const unchecked = section("unchecked-exceptions", {
 			on("itself").cursor("RuntimeException"),
 		],
 	},
+	component: diagram({ a: kinds(["Exception"], "checked") }, [
+		on("disappears").state({ a: kinds(["RuntimeException"], "unchecked") }),
+		on("forced").state({ a: kinds(["RuntimeException"], "nobody is forced") }),
+		on("plain").state({ a: kinds(["Exception"], "usual checked pick") }),
+		on("reach").state({ a: kinds(["RuntimeException"], "usual unchecked pick") }),
+		on("accident").state({ a: kinds([], "names: an accident") }),
+		on("itself").state({ a: kinds(["RuntimeException"], "from the Java runtime") }),
+	]),
 })
 
 const throwsClause = section("throws", {
@@ -112,6 +133,21 @@ const throwsClause = section("throws", {
 			on("humans").bright("throws RuntimeException"),
 		],
 	},
+	component: diagram({ a: pile(["splitBill"], { label: "calls", tones: { 0: "bad" }, note: "won't compile" }) }, [
+		on("admit").state({ a: pile(["splitBill"], { label: "calls", tones: { 0: "warn" }, note: "admit it" }) }),
+		on("throws")
+			.nth(1)
+			.state({ a: pile(["splitBill"], { label: "calls", tones: { 0: "warn" }, note: "throws Exception" }) }),
+		on("compiles").state({ a: pile(["splitBill"], { label: "calls", tones: { 0: "good" }, note: "compiles" }) }),
+		on("whoever").state({
+			a: pile(["party", "splitBill"], { label: "calls", tones: { 0: "on", 1: "good" }, note: "caller's problem" }),
+		}),
+		on("fails").state({
+			a: pile(["party", "splitBill"], { label: "calls", tones: { 0: "bad", 1: "good" }, note: "party fails" }),
+		}),
+		on("unchecked").state({ a: pile(["party", "splitBill"], { label: "calls", note: "unchecked: optional" }) }),
+		on("humans").state({ a: pile(["party", "splitBill"], { label: "calls", note: "a hint for humans" }) }),
+	]),
 })
 
 const propagating = section("propagating-exceptions", {
@@ -153,6 +189,42 @@ const propagating = section("propagating-exceptions", {
 			on("crashes").slots({ out: "shown" }).sound("doom"),
 		],
 	},
+	component: diagram({ a: pile(["main", "start", "open"], { label: "calls" }) }, [
+		on("propagate").state({ a: pile(["main", "start", "open"], { label: "calls", note: "spreads to callers" }) }),
+		on("Open")
+			.nth(1)
+			.state({ a: pile(["main", "start", "open"], { label: "calls", tones: { 2: "bad" }, note: "open throws" }) }),
+		on("calls")
+			.nth(2)
+			.state({
+				a: pile(["main", "start", "open"], {
+					label: "calls",
+					tones: { 1: "warn", 2: "bad" },
+					note: "start: throws too",
+				}),
+			}),
+		on("main")
+			.nth(1)
+			.state({
+				a: pile(["main", "start", "open"], {
+					label: "calls",
+					tones: { 0: "warn", 1: "warn", 2: "bad" },
+					note: "main too",
+				}),
+			}),
+		on("allowed").state({
+			a: pile(["main", "start", "open"], {
+				label: "calls",
+				tones: { 0: "warn", 1: "warn", 2: "bad" },
+				note: "main may throw",
+			}),
+		}),
+		on("travels").state({
+			a: pile(["main", "start"], { label: "calls", tones: { 0: "warn", 1: "bad" }, note: "climbs up" }),
+		}),
+		on("up").state({ a: pile(["main"], { label: "calls", tones: { 0: "bad" } }) }),
+		on("crashes").state({ a: pile(["main"], { label: "calls", tones: { 0: "bad" }, note: "crash, printed" }) }),
+	]),
 })
 
 const rethrowing = section("rethrowing-exceptions", {

@@ -1,7 +1,32 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import {
+	arr,
+	chapter,
+	classCard,
+	diagram,
+	flow,
+	group,
+	line,
+	obj,
+	on,
+	output,
+	refs,
+	section,
+	slot,
+	stack,
+	vars,
+} from "@/lib/content"
 
 // Follows "Classes" in Modern Java by Ethan McCue (https://javabook.mccue.dev/classes, Apache-2.0).
 // Lesson text and examples are original.
+
+/** A Plant object's fields in one compact row; fields not given yet show "?" */
+const plantFields = (
+	v: Partial<Record<"name" | "height" | "price" | "alive", string | number>>,
+	opts: Parameters<typeof vars>[1] = {},
+) => vars({ name: v.name ?? "?", height: v.height ?? "?", price: v.price ?? "?", alive: v.alive ?? "?" }, opts)
+
+/** A Plant with just a name */
+const plant = (name: string) => obj("Plant", { name })
 
 const declaration = section("class-declaration", {
 	transcript: `
@@ -29,6 +54,18 @@ const declaration = section("class-declaration", {
 			on("HousePlant").bright("HousePlant"),
 		],
 	},
+	component: diagram({ a: arr(["int", "String"], { label: "built in", indices: false }), b: null }, [
+		on("own").state({ b: classCard("Plant", [], { note: "your own type" }) }),
+		on("describes").state({ b: classCard("Plant", [], { note: "a kind of thing" }) }),
+		on("data").state({ b: classCard("Plant", ["data it holds"]) }),
+		on("do").state({ b: classCard("Plant", ["data it holds", "what it can do"]) }),
+		on("capital")
+			.nth(1)
+			.state({ b: classCard("Plant", ["data it holds", "what it can do"], { note: "Capital first" }) }),
+		on("HousePlant").state({
+			b: classCard("HousePlant", ["data it holds", "what it can do"], { note: "every word capital" }),
+		}),
+	]),
 })
 
 const fields = section("fields-and-instances", {
@@ -63,6 +100,39 @@ const fields = section("fields-and-instances", {
 			on("read").slots({ print: "shown", out: "shown" }).focus("print"),
 		],
 	},
+	component: diagram({ a: classCard("Plant", []), b: null }, [
+		on("fields")
+			.nth(1)
+			.state({ a: classCard("Plant", ["String name", "int height"], { note: "fields" }) }),
+		on("belongs").state({ a: classCard("Plant", ["String name", "int height"], { note: "one set per object" }) }),
+		on("instance").state({
+			b: refs({ fern: "@p" }, { p: obj("Plant", { name: "null", height: 0 }) }, { tones: { p: "on" } }),
+		}),
+		on("box").state({
+			b: refs(
+				{ fern: "@p" },
+				{ p: obj("Plant", { name: "null", height: 0 }) },
+				{ tones: { p: "on" }, note: "a fresh box" },
+			),
+		}),
+		on("dot").state({
+			b: refs(
+				{ fern: "@p" },
+				{ p: obj("Plant", { name: "null", height: 0 }) },
+				{ fieldTones: { "p.name": "on" }, note: "fern.name" },
+			),
+		}),
+		on("assign").state({
+			b: refs({ fern: "@p" }, { p: obj("Plant", { name: '"Fern"', height: 0 }) }, { fieldTones: { "p.name": "good" } }),
+		}),
+		on("read").state({
+			b: refs(
+				{ fern: "@p" },
+				{ p: obj("Plant", { name: '"Fern"', height: 0 }) },
+				{ fieldTones: { "p.name": "on" }, note: 'reads "Fern"' },
+			),
+		}),
+	]),
 })
 
 const defaults = section("field-defaults", {
@@ -99,6 +169,32 @@ const defaults = section("field-defaults", {
 			on("alive").slots({ o3: "hidden", o3b: "shown" }).focus("f4", "p3").sound("pop"),
 		],
 	},
+	component: diagram({ a: plantFields({}) }, [
+		on("before").state({ a: plantFields({}, { note: "never set" }) }),
+		on("default")
+			.nth(1)
+			.state({ a: plantFields({}, { note: "a default" }) }),
+		on("Zero").state({ a: plantFields({ height: 0 }, { tones: { height: "on" } }) }),
+		on("point").state({ a: plantFields({ height: 0, price: "0.0" }, { tones: { price: "on" } }) }),
+		on("false").state({
+			a: plantFields({ height: 0, price: "0.0", alive: "false" }, { tones: { alive: "on" } }),
+		}),
+		on("null").state({
+			a: plantFields({ name: "null", height: 0, price: "0.0", alive: "false" }, { tones: { name: "on" } }),
+		}),
+		on("declaration").state({
+			a: plantFields(
+				{ name: "null", height: 0, price: "0.0", alive: "false" },
+				{ tones: { alive: "warn" }, note: "= true" },
+			),
+		}),
+		on("alive").state({
+			a: plantFields(
+				{ name: "null", height: 0, price: "0.0", alive: "true" },
+				{ tones: { alive: "good" }, note: "starts alive" },
+			),
+		}),
+	]),
 })
 
 const multiple = section("multiple-instances-and-aliasing", {
@@ -135,6 +231,51 @@ const multiple = section("multiple-instances-and-aliasing", {
 			on("aliasing").slots({ o2: "shown" }).focus("print").sound("pop"),
 		],
 	},
+	component: diagram({ a: refs({ a: "@p1" }, { p1: plant("null") }) }, [
+		on("separate").state({
+			a: refs({ a: "@p1", b: "@p2" }, { p1: plant("null"), p2: plant("null") }, { note: "two objects" }),
+		}),
+		on("fern").state({
+			a: refs(
+				{ a: "@p1", b: "@p2" },
+				{ p1: plant('"Fern"'), p2: plant("null") },
+				{ fieldTones: { "p1.name": "good" } },
+			),
+		}),
+		on("cactus").state({
+			a: refs(
+				{ a: "@p1", b: "@p2" },
+				{ p1: plant('"Fern"'), p2: plant('"Cactus"') },
+				{ fieldTones: { "p2.name": "good" } },
+			),
+		}),
+		on("identity").state({
+			a: refs(
+				{ a: "@p1", b: "@p2" },
+				{ p1: plant('"Fern"'), p2: plant('"Cactus"') },
+				{ tones: { p1: "good", p2: "good" }, note: "own identity" },
+			),
+		}),
+		on("copy").state({
+			a: refs({ a: "@p1", b: "@p1" }, { p1: plant('"Fern"') }, { tones: { b: "on" }, note: "no copy" }),
+		}),
+		on("same").state({
+			a: refs({ a: "@p1", b: "@p1" }, { p1: plant('"Fern"') }, { tones: { p1: "on" }, note: "one object" }),
+		}),
+		on("Change").state({
+			a: refs(
+				{ a: "@p1", b: "@p1" },
+				{ p1: plant('"Cactus"') },
+				{ tones: { b: "on" }, fieldTones: { "p1.name": "on" } },
+			),
+		}),
+		on("sees").state({
+			a: refs({ a: "@p1", b: "@p1" }, { p1: plant('"Cactus"') }, { tones: { a: "good" }, note: "a sees it too" }),
+		}),
+		on("aliasing").state({
+			a: refs({ a: "@p1", b: "@p1" }, { p1: plant('"Cactus"') }, { tones: { a: "on", b: "on" }, note: "aliasing" }),
+		}),
+	]),
 })
 
 const returnMultiple = section("return-multiple-values", {
@@ -172,6 +313,38 @@ const returnMultiple = section("return-multiple-values", {
 			on("dot").slots({ out: "shown" }).focus("print").sound("success"),
 		],
 	},
+	component: diagram({ a: flow(["measure()", "?"]), b: null, c: null }, [
+		on("one")
+			.nth(1)
+			.state({ a: flow(["measure()", "one value"], { active: 1 }) }),
+		on("width")
+			.nth(1)
+			.state({ a: flow(["measure()", "width, height?"], { active: 1, note: "two?" }) }),
+		on("class").state({ a: null, b: classCard("Size", ["int width", "int height"]) }),
+		on("create").state({ c: refs({ s: "@o" }, { o: obj("Size", { width: 0, height: 0 }) }, { tones: { o: "on" } }) }),
+		on("fill").state({
+			c: refs(
+				{ s: "@o" },
+				{ o: obj("Size", { width: 1920, height: 1080 }) },
+				{ fieldTones: { "o.width": "good", "o.height": "good" } },
+			),
+		}),
+		on("hand").state({ c: refs({ s: "@o" }, { o: obj("Size", { width: 1920, height: 1080 }) }, { note: "return s" }) }),
+		on("caller").state({
+			c: refs(
+				{ size: "@o" },
+				{ o: obj("Size", { width: 1920, height: 1080 }) },
+				{ tones: { size: "on" }, note: "one object" },
+			),
+		}),
+		on("dot").state({
+			c: refs(
+				{ size: "@o" },
+				{ o: obj("Size", { width: 1920, height: 1080 }) },
+				{ fieldTones: { "o.width": "on", "o.height": "on" }, note: "size.width" },
+			),
+		}),
+	]),
 })
 
 export default chapter(

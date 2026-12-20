@@ -1,7 +1,44 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, graph, grid, group, line, on, output, section, slot, stack, vars } from "@/lib/content"
 
 // Follows "Loops II" in Modern Java by Ethan McCue (https://javabook.mccue.dev/loops_ii, Apache-2.0).
 // Lesson text and examples are original.
+
+type GraphOpts = NonNullable<Parameters<typeof graph>[2]>
+type ArrOpts = NonNullable<Parameters<typeof arr>[1]>
+type GridOpts = NonNullable<Parameters<typeof grid>[1]>
+
+/** A for loop's parts: start once, then check → body → step → check again */
+const forParts = (o: GraphOpts = {}) =>
+	graph(
+		["i=0", "i<3?", "body", "i++"],
+		[
+			[0, 1],
+			[1, 2],
+			[2, 3],
+			[3, 1],
+		],
+		{
+			layout: [
+				[0, 0],
+				[3.2, 0],
+				[6.4, 0],
+				[4.8, 2.8],
+			],
+			directed: true,
+			pad: [0.4, 0.6, 0.3, 0.6],
+			scale: 1.4,
+			...o,
+		},
+	)
+const parts3 = { 0: "pick", 1: "pick", 3: "pick" } as const
+const scores = (o: ArrOpts = {}) => arr([90, 72, 85], { label: "scores", ...o })
+
+/** The first n rows of a 4-row star triangle */
+const stars = (n: number, o: GridOpts = {}) =>
+	grid(
+		Array.from({ length: 4 }, (_, r) => Array.from({ length: 4 }, (_, c) => (r < n && c <= r ? "*" : null))),
+		{ indices: false, ...o },
+	)
 
 const forLoop = section("for-loops", {
 	transcript: `
@@ -24,9 +61,9 @@ const forLoop = section("for-loops", {
 					line("close", "}"),
 				),
 				for: stack(
-					line("head", "for (int i = 0; i < 3; i++) {"),
-					line("body", ["    IO.println(i);", slot.optional("out", output("0 1 2"))]),
-					line("close", "}"),
+					line("fhead", "for (int i = 0; i < 3; i++) {"),
+					line("fbody", ["    IO.println(i);", slot.optional("out", output("0 1 2"))]),
+					line("fclose", "}"),
 				),
 			}),
 		),
@@ -39,6 +76,14 @@ const forLoop = section("for-loops", {
 			on("Same").slots({ out: "shown" }).sound("success"),
 		],
 	},
+	component: diagram({ a: forParts(), b: null }, [
+		on("three").state({ a: forParts({ tones: parts3 }) }),
+		on("First").state({ a: forParts({ dot: 0, tones: { 0: "on" } }), b: vars({ i: 0 }) }),
+		on("then").state({ a: forParts({ dot: 1, tones: { 0: "good", 1: "on" } }) }),
+		on("runs").state({ a: forParts({ dot: 2, tones: { 0: "good", 1: "good", 2: "on" } }) }),
+		on("each").state({ a: forParts({ dot: 3, tones: { 0: "good", 3: "on" } }), b: vars({ i: 1 }, { prev: { i: 0 } }) }),
+		on("everything").state({ a: forParts({ tones: parts3, note: "all in one line" }), b: null }),
+	]),
 })
 
 const forArrays = section("for-over-arrays", {
@@ -72,6 +117,28 @@ const forArrays = section("for-over-arrays", {
 			on("down").nth(1).slots({ dir: "down" }).sound("whoosh"),
 		],
 	},
+	component: diagram({ a: scores(), b: null }, [
+		on("zero").state({ a: scores({ ptr: { i: 0 }, tones: { 0: "on" } }) }),
+		on("before").state({ a: scores({ ptr: { i: 3 }, ghosts: 1, note: "stop: i < 3" }) }),
+		on("index").state({ a: scores({ ptr: { i: 0 }, tones: { 0: "on" } }) }),
+		on("item").state({ a: scores({ ptr: { i: 2 }, trail: { i: [0, 1] }, tones: { 2: "on" } }) }),
+		on("add").state({ a: scores({ ptr: { i: 0 }, tones: { 0: "on" } }), b: vars({ total: 90 }) }),
+		on("score").state({
+			a: scores({ ptr: { i: 1 }, trail: { i: [0] }, tones: { 1: "on" } }),
+			b: vars({ total: 162 }, { prev: { total: 90 } }),
+		}),
+		on("index")
+			.nth(2)
+			.state({
+				a: scores({ ptr: { i: 2 }, trail: { i: [0, 1] }, tones: { 2: "on" } }),
+				b: vars({ total: 247 }, { prev: { total: 162 }, tones: { total: "good" } }),
+			}),
+		on("last").state({ a: scores({ ptr: { i: 2 }, tones: { 2: "on" } }), b: null }),
+		on("go").state({ a: scores({ ptr: { i: 1 }, trail: { i: [2] }, tones: { 1: "on" } }) }),
+		on("zero")
+			.nth(2)
+			.state({ a: scores({ ptr: { i: 0 }, trail: { i: [2, 1] }, tones: { 0: "on" } }) }),
+	]),
 })
 
 const triangles = section("drawing-triangles", {
@@ -106,6 +173,17 @@ const triangles = section("drawing-triangles", {
 			on("predicting").focus.all(),
 		],
 	},
+	component: diagram({ a: stars(0) }, [
+		on("shapes").state({ a: stars(4, { note: "the goal" }) }),
+		on("outer").state({ a: stars(0, { heads: { rows: [0] } }) }),
+		on("star").state({ a: stars(1, { heads: { rows: [0] }, tones: { "0,0": "on" } }) }),
+		on("gets").state({ a: stars(1, { tones: { "0,0": "good" } }) }),
+		on("two")
+			.nth(2)
+			.state({ a: stars(2, { heads: { rows: [1] }, tones: { "1,0": "on", "1,1": "on" } }) }),
+		on("building").state({ a: stars(3, { heads: { rows: [2] } }) }),
+		on("changing").state({ a: stars(4, { note: "a right triangle" }) }),
+	]),
 })
 
 const forDetails = section("for-loop-details", {

@@ -1,7 +1,18 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, group, line, on, output, pile, section, slot, stack } from "@/lib/content"
 
 // Follows "Exceptions" in Modern Java by Ethan McCue (https://javabook.mccue.dev/exceptions, Apache-2.0).
 // Lesson text and examples are original.
+
+type ArrOpts = NonNullable<Parameters<typeof arr>[1]>
+
+/** The four lines of main, joined in running order */
+const lines = (o: ArrOpts = {}) => arr(["slices", "people", "each", "print"], { links: true, indices: false, ...o })
+
+/** The try block: parse, then print */
+const tryRow = (o: ArrOpts = {}) => arr(["parseInt", "Got n"], { label: "try", links: true, indices: false, ...o })
+
+/** The catch block */
+const catchRow = (o: ArrOpts = {}) => arr(["Not a number"], { label: "catch", indices: false, ...o })
 
 const whatIs = section("what-is-an-exception", {
 	transcript: `
@@ -31,6 +42,14 @@ const whatIs = section("what-is-an-exception", {
 			on("never").squiggle('IO.println("Everyone gets " + each)'),
 		],
 	},
+	component: diagram({ a: lines() }, [
+		on("dividing").state({ a: lines({ tones: { 2: "on" } }) }),
+		on("throws").state({ a: lines({ tones: { 2: "bad" }, note: "exception" }) }),
+		on("bottom").state({ a: lines({ tones: { 0: "good", 1: "good", 2: "good", 3: "good" }, note: "top to bottom" }) }),
+		on("breaks").state({ a: lines({ tones: { 0: "good", 1: "good", 2: "bad" }, note: "breaks the flow" }) }),
+		on("stops").state({ a: lines({ tones: { 0: "good", 1: "good", 2: "bad", 3: "dim" }, note: "stops here" }) }),
+		on("never").state({ a: lines({ tones: { 0: "good", 1: "good", 2: "bad", 3: "dim" }, note: "never runs" }) }),
+	]),
 })
 
 const throwing = section("throw", {
@@ -75,6 +94,18 @@ const throwing = section("throw", {
 			on("crash").nth(2).slots({ o2: "hidden", o3: "shown" }).focus("c2", "err"),
 		],
 	},
+	component: diagram({ a: pile(["main"], { label: "running" }) }, [
+		on("first").state({ a: pile(["main", "checkAge(30)"], { label: "running", tones: { 1: "good" }, note: "fine" }) }),
+		on("second").state({ a: pile(["main", "checkAge(-5)"], { label: "running", tones: { 1: "on" } }) }),
+		on("throws").state({
+			a: pile(["main", "checkAge(-5)"], { label: "running", tones: { 1: "bad" }, note: "throws" }),
+		}),
+		on("crashes").state({ a: pile(["main"], { label: "running", tones: { 0: "bad" }, note: "crash" }) }),
+		on("last").state({ a: pile(["main"], { label: "running", tones: { 0: "bad" }, note: "last line skipped" }) }),
+		on("message").state({
+			a: pile(["main"], { label: "running", tones: { 0: "bad" }, note: "Age can't be negative" }),
+		}),
+	]),
 })
 
 const stackTraces = section("stack-traces", {
@@ -118,6 +149,35 @@ const stackTraces = section("stack-traces", {
 			on("map").focus.all(),
 		],
 	},
+	component: diagram({ a: pile(["main"], { label: "calls" }) }, [
+		on("main")
+			.nth(1)
+			.state({ a: pile(["main"], { label: "calls", tones: { 0: "on" } }) }),
+		on("load")
+			.nth(2)
+			.state({ a: pile(["main", "load"], { label: "calls", tones: { 1: "on" } }) }),
+		on("parse")
+			.nth(1)
+			.state({ a: pile(["main", "load", "parse"], { label: "calls", tones: { 2: "on" } }) }),
+		on("pile").state({ a: pile(["main", "load", "parse"], { label: "calls", note: "piled up" }) }),
+		on("throws").state({ a: pile(["main", "load", "parse"], { label: "calls", tones: { 2: "bad" }, note: "throws" }) }),
+		on("lists").state({
+			a: pile(["main", "load", "parse"], { label: "trace", tones: { 2: "bad" }, note: "every method" }),
+		}),
+		on("failed").state({
+			a: pile(["main", "load", "parse"], { label: "trace", tones: { 2: "bad" }, note: "top: failed" }),
+		}),
+		on("down").state({
+			a: pile(["main", "load", "parse"], {
+				label: "trace",
+				tones: { 0: "warn", 1: "warn", 2: "bad" },
+				note: "down to main",
+			}),
+		}),
+		on("map").state({
+			a: pile(["main", "load", "parse"], { label: "trace", tones: { 2: "bad" }, note: "where, and how" }),
+		}),
+	]),
 })
 
 const tryCatch = section("try-catch", {
@@ -154,6 +214,26 @@ const tryCatch = section("try-catch", {
 			on("without").nth(1).focus("try", "catch"),
 		],
 	},
+	component: diagram({ a: tryRow(), b: null }, [
+		on("fail").state({ a: tryRow({ tones: { 0: "warn" }, note: "might fail" }) }),
+		on("catch")
+			.nth(1)
+			.state({ b: catchRow({ tones: { 0: "dim" } }) }),
+		on("risky").state({ a: tryRow({ tones: { 0: "on" } }) }),
+		on("catch")
+			.nth(2)
+			.state({ b: catchRow({ tones: { 0: "on" } }) }),
+		on("kind").state({ b: catchRow({ tones: { 0: "on" }, note: "RuntimeException e" }) }),
+		on("underscore").state({ b: catchRow({ tones: { 0: "on" }, note: "or just _" }) }),
+		on("runs").state({
+			a: tryRow({ tones: { 0: "bad" }, crossed: [1], note: '"twelve"' }),
+			b: catchRow({ tones: { 0: "good" }, note: "runs instead" }),
+		}),
+		on("without")
+			.nth(1)
+			.state({ b: catchRow({ note: "needs a try" }) }),
+		on("needs").state({ a: tryRow({ note: "needs a catch" }), b: catchRow() }),
+	]),
 })
 
 export default chapter(

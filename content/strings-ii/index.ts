@@ -1,7 +1,14 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, group, line, obj, on, output, refs, section, slot, stack } from "@/lib/content"
 
 // Follows "Strings II" in Modern Java by Ethan McCue (https://javabook.mccue.dev/strings_ii, Apache-2.0).
 // Lesson text and examples are original.
+
+/** A String object card */
+const str = (text: string) => obj("String", { "": `"${text}"` })
+
+/** "   Ada Lovelace   " drawn as pieces, with the spaces at each end as ␣ */
+const padded = (o: Parameters<typeof arr>[1] = {}) =>
+	arr(["␣", "␣", "␣", "Ada", "␣", "Lovelace", "␣", "␣", "␣"], { indices: false, ...o })
 
 const changingCase = section("changing-case", {
 	transcript: `
@@ -37,6 +44,43 @@ const changingCase = section("changing-case", {
 			on("Locale").slots({ loc: "shown" }).cursor("Locale.US"),
 		],
 	},
+	component: diagram({ a: refs({ title: "@t" }, { t: str("Hello, World") }) }, [
+		on("toUpperCase").state({
+			a: refs(
+				{ title: "@t" },
+				{ t: str("Hello, World"), u: str("HELLO, WORLD") },
+				{ tones: { u: "good" }, note: "a new string" },
+			),
+		}),
+		on("toLowerCase").state({
+			a: refs(
+				{ title: "@t" },
+				{ t: str("Hello, World"), u: str("HELLO, WORLD"), l: str("hello, world") },
+				{ tones: { l: "good" } },
+			),
+		}),
+		on("original").state({
+			a: refs(
+				{ title: "@t" },
+				{ t: str("Hello, World"), u: str("HELLO, WORLD"), l: str("hello, world") },
+				{ tones: { t: "on" }, note: "unchanged" },
+			),
+		}),
+		on("fresh").state({
+			a: refs(
+				{ title: "@t" },
+				{ t: str("Hello, World"), u: str("HELLO, WORLD"), l: str("hello, world") },
+				{ tones: { u: "good", l: "good" }, note: "fresh copies" },
+			),
+		}),
+		on("Locale").state({
+			a: refs(
+				{ title: "@t" },
+				{ t: str("Hello, World"), u: str("HELLO, WORLD") },
+				{ tones: { u: "good" }, note: "same on every machine" },
+			),
+		}),
+	]),
 })
 
 const ignoreCase = section("equals-ignore-case", {
@@ -93,6 +137,24 @@ const emptyBlank = section("empty-and-blank", {
 			on("empty").nth(2).slots({ se: "shown", o3: "shown" }).focus("se"),
 		],
 	},
+	component: diagram({ a: arr([], { label: "none", ghosts: 1, indices: false, note: "no characters" }), b: null }, [
+		on("length").state({ a: arr([], { label: "none", ghosts: 1, indices: false, note: "length() == 0" }) }),
+		on("isEmpty").state({ a: arr([], { label: "none", ghosts: 1, indices: false, note: "isEmpty() true" }) }),
+		on("blank")
+			.nth(1)
+			.state({ b: arr(["␣", "␣", "␣"], { label: "spaces", tones: { 0: "dim", 1: "dim", 2: "dim" } }) }),
+		on("isBlank").state({
+			b: arr(["␣", "␣", "␣"], { label: "spaces", tones: { 0: "dim", 1: "dim", 2: "dim" }, note: "isBlank() true" }),
+		}),
+		on("three").state({
+			b: arr(["␣", "␣", "␣"], { label: "spaces", tones: { 0: "on", 1: "on", 2: "on" }, note: "blank" }),
+		}),
+		on("empty")
+			.nth(2)
+			.state({
+				b: arr(["␣", "␣", "␣"], { label: "spaces", tones: { 0: "on", 1: "on", 2: "on" }, note: "blank, not empty" }),
+			}),
+	]),
 })
 
 const strip = section("strip", {
@@ -126,6 +188,25 @@ const strip = section("strip", {
 			on("stripTrailing").slots({ m: "trail", o2: "hidden", o3: "shown" }).cursor("stripTrailing"),
 		],
 	},
+	component: diagram({ a: padded() }, [
+		on("spaces")
+			.nth(1)
+			.state({
+				a: padded({
+					tones: { 0: "warn", 1: "warn", 2: "warn", 6: "warn", 7: "warn", 8: "warn" },
+					note: "extra spaces",
+				}),
+			}),
+		on("strip")
+			.nth(1)
+			.state({
+				a: padded({ tones: { 0: "warn", 1: "warn", 2: "warn", 6: "warn", 7: "warn", 8: "warn" }, note: "strip()" }),
+			}),
+		on("removed").state({ a: padded({ crossed: [0, 1, 2, 6, 7, 8], note: "strip()" }) }),
+		on("middle").state({ a: padded({ crossed: [0, 1, 2, 6, 7, 8], tones: { 4: "good" }, note: "middle stays" }) }),
+		on("stripLeading").state({ a: padded({ crossed: [0, 1, 2], note: "stripLeading()" }) }),
+		on("stripTrailing").state({ a: padded({ crossed: [6, 7, 8], note: "stripTrailing()" }) }),
+	]),
 })
 
 export default chapter(

@@ -1,7 +1,37 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, group, kv, line, on, output, section, slot, stack, vars } from "@/lib/content"
 
 // Follows "Switch" in Modern Java by Ethan McCue (https://javabook.mccue.dev/switch, Apache-2.0).
 // Lesson text and examples are original.
+
+type KvOpts = NonNullable<Parameters<typeof kv>[1]>
+type ArrOpts = NonNullable<Parameters<typeof arr>[1]>
+
+/** The drink switch as a lookup: case → what it prints */
+const drinks = (o: KvOpts = {}) =>
+	kv(
+		[
+			['"coffee"', "Strong"],
+			['"tea"', "Calm"],
+			["default", "Mystery"],
+		],
+		o,
+	)
+
+/** The days of the week */
+const week = (o: ArrOpts = {}) => arr(["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"], { indices: false, ...o })
+
+/** The Day switch: one case for the given labels, then default */
+const dayCases = (labels: readonly string[], o: KvOpts = {}) =>
+	kv(
+		[
+			[labels.join(", "), "Sleep in"],
+			["default", "Alarm at seven"],
+		],
+		o,
+	)
+
+/** The two Coin variants */
+const coins = (o: ArrOpts = {}) => arr(["HEADS", "TAILS"], { label: "Coin", indices: false, ...o })
 
 const caseAndDefault = section("case-and-default", {
 	since: {
@@ -57,6 +87,19 @@ const caseAndDefault = section("case-and-default", {
 			on("default").nth(1).focus("c3", "b3", "e3").cursor("default"),
 		],
 	},
+	component: diagram({ a: vars({ drink: '"tea"' }), b: null }, [
+		on("comparing").state({ a: vars({ drink: '"tea"' }, { note: "one variable" }) }),
+		on("neatly").state({ b: drinks() }),
+		on("names").state({ b: drinks({ tones: { '"coffee"': "on", '"tea"': "on" }, note: "case → code" }) }),
+		on("matches").state({
+			a: vars({ drink: '"tea"' }, { tones: { drink: "on" } }),
+			b: drinks({ tones: { '"tea"': "good" } }),
+		}),
+		on("default")
+			.nth(1)
+			.state({ b: drinks({ tones: { '"tea"': "good", default: "on" }, note: "the rest" }) }),
+		on("final").state({ b: drinks({ tones: { default: "on" }, note: "like else" }) }),
+	]),
 })
 
 const intsAndOmitted = section("ints-and-omitted-default", {
@@ -119,6 +162,21 @@ const enumsAndCombining = section("enums-and-combining-cases", {
 			on("default").focus("c2", "b2", "e2"),
 		],
 	},
+	component: diagram({ a: week(), b: null }, [
+		on("variant").state({ b: dayCases(["SAT"], { tones: { SAT: "on" }, note: "no Day." }) }),
+		on("commas").state({
+			a: week({ tones: { 5: "on", 6: "on" } }),
+			b: dayCases(["SAT", "SUN"], { tones: { "SAT, SUN": "on" } }),
+		}),
+		on("Sunday").state({
+			a: week({ tones: { 5: "on", 6: "good" } }),
+			b: dayCases(["SAT", "SUN"], { tones: { "SAT, SUN": "good" }, note: "today = SUN" }),
+		}),
+		on("default").state({
+			a: week({ tones: { 0: "warn", 1: "warn", 2: "warn", 3: "warn", 4: "warn" } }),
+			b: dayCases(["SAT", "SUN"], { tones: { default: "warn" }, note: "every other day" }),
+		}),
+	]),
 })
 
 const nullCase = section("null", {
@@ -200,6 +258,26 @@ const exhaustive = section("exhaustiveness", {
 			on("null").slots({ fix: "shown", err: "hidden" }).focus("fix").sound("success"),
 		],
 	},
+	component: diagram({ a: coins(), b: null }, [
+		on("exhaustive").state({ a: coins({ note: "a case for each?" }) }),
+		on("ints").state({ b: arr([1, 2, 3, "…"], { label: "int", indices: false, note: "too many" }) }),
+		on("default")
+			.nth(1)
+			.state({ b: arr([1, 2, 3, "…"], { label: "int", indices: false, tones: { 3: "on" }, note: "needs a default" }) }),
+		on("enum")
+			.nth(1)
+			.state({ a: coins({ tones: { 0: "on", 1: "on" }, note: "every variant" }), b: null }),
+		on("Surprisingly").state({ a: coins({ tones: { 0: "warn", 1: "warn" }, note: "not enough" }) }),
+		on("compile").state({ a: coins({ tones: { 0: "bad", 1: "bad" }, note: "won't compile" }) }),
+		on("null").state({
+			a: arr(["HEADS", "TAILS", "null"], {
+				label: "Coin",
+				indices: false,
+				tones: { 0: "good", 1: "good", 2: "good" },
+				note: "covered",
+			}),
+		}),
+	]),
 })
 
 export default chapter(

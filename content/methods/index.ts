@@ -1,7 +1,17 @@
-import { chapter, empty, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, empty, group, line, on, output, pile, section, slot, stack, vars } from "@/lib/content"
 
 // Follows "Methods" in Modern Java by Ethan McCue (https://javabook.mccue.dev/methods, Apache-2.0).
 // Lesson text and examples are original.
+
+type ArrOpts = NonNullable<Parameters<typeof arr>[1]>
+type Cells = Parameters<typeof arr>[0]
+
+const mainBlocks = (cells: Cells, o: ArrOpts = {}) => arr(cells, { label: "main", indices: false, ...o })
+const banners = ["banner", "code", "banner"]
+const calls = ["banner()", "code", "banner()"]
+/** void cheer() { … } as its four pieces */
+const all4 = (tone: NonNullable<ArrOpts["tones"]>[string]) => ({ 0: tone, 1: tone, 2: tone, 3: tone })
+const pieces = (o: ArrOpts = {}) => arr(["void", "cheer", "()", "{ … }"], { indices: false, ...o })
 
 const whyMethods = section("why-methods", {
 	transcript: `
@@ -47,6 +57,19 @@ const whyMethods = section("why-methods", {
 			on("functions").focus.all(),
 		],
 	},
+	component: diagram({ a: mainBlocks(["code"]), b: null }, [
+		on("two").state({ a: mainBlocks(banners) }),
+		on("copy").state({ a: mainBlocks(banners, { tones: { 0: "warn", 2: "warn" }, under: { 2: "copy" } }) }),
+		on("changes").state({
+			a: mainBlocks(banners, { tones: { 0: "on", 2: "warn" }, under: { 0: "changed", 2: "copy" } }),
+		}),
+		on("copy")
+			.nth(2)
+			.state({ a: mainBlocks(banners, { tones: { 0: "bad", 2: "bad" }, note: "fix both" }) }),
+		on("named").state({ b: arr(["banner"], { label: "method", indices: false, tones: { 0: "good" } }) }),
+		on("like").state({ a: mainBlocks(calls, { tones: { 0: "on", 2: "on" } }) }),
+		on("split").state({ a: mainBlocks(calls, { tones: { 0: "on", 2: "on" }, note: "small pieces" }) }),
+	]),
 })
 
 const declaration = section("method-declaration", {
@@ -77,6 +100,19 @@ const declaration = section("method-declaration", {
 			on("lowercase").cursor("cheer"),
 		],
 	},
+	component: diagram({ a: pieces({ tones: { 0: "dim", 1: "dim", 2: "dim", 3: "dim" } }) }, [
+		on("You")
+			.nth(2)
+			.state({ a: pieces({ tones: { 0: "on", 1: "dim", 2: "dim", 3: "dim" } }) }),
+		on("an").state({ a: pieces({ tones: { 1: "on", 2: "on", 3: "dim" }, under: { 1: "name", 2: "empty" } }) }),
+		on("comes").state({ a: pieces({ tones: { 3: "on" }, under: { 1: "name", 2: "empty", 3: "body" } }) }),
+		on("hand").state({
+			a: pieces({ tones: { 0: "warn" }, under: { 0: "no result", 1: "name", 2: "empty", 3: "body" } }),
+		}),
+		on("names").state({
+			a: pieces({ tones: { 1: "good" }, under: { 0: "no result", 1: "lowercase", 2: "empty", 3: "body" } }),
+		}),
+	]),
 })
 
 const invocation = section("method-invocation", {
@@ -111,6 +147,25 @@ const invocation = section("method-invocation", {
 			on("comes").focus("call2"),
 		],
 	},
+	component: diagram({ a: pile(["main"], { label: "running" }), b: null }, [
+		on("doesn't").state({ a: pile(["main"], { label: "running", note: "cheer waits" }) }),
+		on("statement").state({ a: pile(["main", "cheer()"], { label: "running", tones: { 1: "on" }, note: "call" }) }),
+		on("method")
+			.nth(3)
+			.state({ a: pile(["main"], { label: "running", tones: { 0: "on" } }), b: vars({ printed: 1 }) }),
+		on("Call")
+			.nth(4)
+			.state({ a: pile(["main", "cheer()"], { label: "running", tones: { 1: "on" } }) }),
+		on("runs").state({
+			a: pile(["main"], { label: "running", tones: { 0: "on" } }),
+			b: vars({ printed: 2 }, { prev: { printed: 1 } }),
+		}),
+		on("Each").state({ a: pile(["main", "cheer()"], { label: "running", tones: { 1: "on" }, note: "jump in" }) }),
+		on("runs")
+			.nth(2)
+			.state({ a: pile(["main", "cheer()"], { label: "running", tones: { 1: "good" }, note: "every line" }) }),
+		on("where").state({ a: pile(["main"], { label: "running", tones: { 0: "on" }, note: "back to main" }) }),
+	]),
 })
 
 const scope = section("method-scope", {
@@ -145,6 +200,16 @@ const scope = section("method-scope", {
 			on("local").nth(1).focus("decl").bright("int total"),
 		],
 	},
+	component: diagram({ a: vars({}, { label: "addUp" }), b: null }, [
+		on("including").state({ a: vars({ total: 7 }, { label: "addUp" }) }),
+		on("belongs").state({ a: vars({ total: 7 }, { label: "addUp", tones: { total: "on" }, note: "belongs here" }) }),
+		on("other").state({ b: vars({}, { label: "main" }) }),
+		on("tries").state({ b: vars({ total: "?" }, { label: "main", tones: { total: "bad" } }) }),
+		on("such").state({ b: vars({ total: "?" }, { label: "main", tones: { total: "bad" }, note: "no such variable" }) }),
+		on("local")
+			.nth(2)
+			.state({ a: vars({ total: 7 }, { label: "addUp", tones: { total: "good" }, note: "local" }) }),
+	]),
 })
 
 const mainMethod = section("main-is-a-method", {
@@ -178,6 +243,15 @@ const mainMethod = section("main-is-a-method", {
 			on("begins").focus.all().sound("success"),
 		],
 	},
+	component: diagram({ a: arr(["void", "main", "()", "{ … }"], { indices: false }), b: null }, [
+		on("exactly").state({ a: arr(["void", "main", "()", "{ … }"], { indices: false, tones: all4("on") }) }),
+		on("calls").state({ a: null, b: pile([], { label: "running", note: "Java calls main" }) }),
+		on("invokes").state({ b: pile(["main"], { label: "running", tones: { 0: "on" }, note: "Java starts it" }) }),
+		on("anything").state({
+			b: pile(["main", "cheer()"], { label: "running", tones: { 1: "on" }, note: "main calls cheer" }),
+		}),
+		on("begins").state({ b: pile(["main"], { label: "running", tones: { 0: "good" }, note: "starts here" }) }),
+	]),
 })
 
 export default chapter(

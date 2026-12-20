@@ -1,7 +1,11 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, compare, diagram, group, line, on, output, section, slot, stack, vars } from "@/lib/content"
 
 // Follows "Local Variables" in Modern Java by Ethan McCue (https://javabook.mccue.dev/variables, Apache-2.0).
 // Lesson text and examples are original.
+
+const allParts = { 0: "type", 1: "name", 2: "value" }
+const parts = (cells: (string | null)[], opts: Parameters<typeof arr>[1] = {}) =>
+	arr(cells, { indices: false, label: "variable", ...opts })
 
 const declaring = section("declaring-variables", {
 	transcript: `
@@ -35,6 +39,23 @@ const declaring = section("declaring-variables", {
 			on("Ada").nth(1).slots({ out: "shown" }).sound("success"),
 		],
 	},
+	component: diagram({ order: ["p", "v"], p: parts([null, null, null]) }, [
+		on("variables").state({ p: parts([null, null, null]) }),
+		on("type")
+			.nth(1)
+			.state({ p: parts(["String", null, null], { tones: { 0: "on" }, under: { 0: "type" } }) }),
+		on("name")
+			.nth(1)
+			.state({ p: parts(["String", "captain", null], { tones: { 1: "on" }, under: { 0: "type", 1: "name" } }) }),
+		on("initial").state({ p: parts(["String", "captain", '"Ada"'], { tones: { 2: "on" }, under: allParts }) }),
+		on("stands").state({
+			p: parts(["String", "captain", '"Ada"'], { under: allParts }),
+			v: vars({ captain: '"Ada"' }, { label: "String", note: "name → value" }),
+		}),
+		on("Ada")
+			.nth(1)
+			.state({ v: vars({ captain: '"Ada"' }, { label: "String", tones: { captain: "good" } }) }),
+	]),
 })
 
 const usingVariables = section("using-variables", {
@@ -61,6 +82,15 @@ const usingVariables = section("using-variables", {
 			on("Ada").slots({ o1: "shown", o2: "shown" }).sound("success"),
 		],
 	},
+	component: diagram({ v: vars({ captain: '"Ada"' }) }, [
+		on("right").state({ v: vars({ captain: '"Ada"', firstMate: "?" }, { tones: { firstMate: "dim" } }) }),
+		on("holds").state({
+			v: vars({ captain: '"Ada"', firstMate: '"Ada"' }, { tones: { firstMate: "on" }, note: "copied" }),
+		}),
+		on("Ada").state({
+			v: vars({ captain: '"Ada"', firstMate: '"Ada"' }, { tones: { captain: "good", firstMate: "good" } }),
+		}),
+	]),
 })
 
 const naming = section("naming", {
@@ -117,6 +147,20 @@ const reassignment = section("reassignment", {
 			on("second").slots({ p2: "shown", o2: "shown" }).focus("p2").sound("success"),
 		],
 	},
+	component: diagram({ v: vars({ captain: '"Ada"' }) }, [
+		on("change").state({ v: vars({ captain: '"Ada"' }, { note: "can change" }) }),
+		on("new")
+			.nth(1)
+			.state({ v: vars({ captain: '"Ada"' }, { tones: { captain: "on" }, note: "new value?" }) }),
+		on("repeat").state({ v: vars({ captain: '"Ada"' }, { note: "no type the 2nd time" }) }),
+		on("first").state({ v: vars({ captain: '"Ada"' }, { tones: { captain: "good" }, note: "prints Ada" }) }),
+		on("reassignment").state({
+			v: vars({ captain: '"Grace"' }, { prev: { captain: '"Ada"' }, tones: { captain: "on" } }),
+		}),
+		on("second").state({
+			v: vars({ captain: '"Grace"' }, { prev: { captain: '"Ada"' }, tones: { captain: "good" }, note: "prints Grace" }),
+		}),
+	]),
 })
 
 const delayed = section("delayed-assignment", {
@@ -133,21 +177,30 @@ const delayed = section("delayed-assignment", {
 		animation: stack(
 			line("main", "void main() {"),
 			line("decl", "    String winner;"),
-			slot("order", {
-				ok: stack(line("assign", '    winner = "Boaty McBoatface";'), line("print", "    IO.println(winner);")),
-				bad: stack(line("print", "    IO.println(winner);"), line("assign", '    winner = "Boaty McBoatface";')),
-			}),
+			slot.optional("early", line("early", "    IO.println(winner);")),
+			slot.optional("assign", line("assign", '    winner = "Boaty McBoatface";')),
+			slot.optional("print", line("print", "    IO.println(winner);")),
 			line("close", "}"),
 		),
 		flow: [
 			on("declare").focus("decl").cursor("winner"),
-			on("later").focus("assign"),
+			on("later").slots({ assign: "shown", print: "shown" }).focus("assign"),
 			on("reassignment").at("winner", (t) => t.bright(), { nth: 2 }),
-			on("before").slots({ order: "bad" }).focus("print"),
+			on("before").slots({ early: "shown", print: "hidden" }).focus("early"),
 			on("compile").squiggle("winner", { nth: 2, color: "red" }).sound("error"),
 		],
 	},
+	component: diagram({ v: vars({ winner: "?" }, { tones: { winner: "dim" } }) }, [
+		on("declare").state({ v: vars({ winner: "?" }, { tones: { winner: "dim" }, note: "no value yet" }) }),
+		on("later").state({ v: vars({ winner: '"Boaty McBoatface"' }, { tones: { winner: "good" } }) }),
+		on("reassignment").state({ v: vars({ winner: '"Boaty McBoatface"' }, { note: "first assignment" }) }),
+		on("before").state({ v: vars({ winner: "?" }, { tones: { winner: "warn" }, note: "read while empty?" }) }),
+		on("compile").state({ v: vars({ winner: "?" }, { tones: { winner: "bad" }, note: "won't compile" }) }),
+	]),
 })
+
+const color = (value: string, opts: Parameters<typeof vars>[1] = {}) =>
+	vars({ color: value }, { label: "String", ...opts })
 
 const types = section("types", {
 	transcript: `
@@ -169,7 +222,21 @@ const types = section("types", {
 			on("mistakes").status("String", "success"),
 		],
 	},
+	component: diagram({ order: ["v", "c"], v: color('"green"') }, [
+		on("type")
+			.nth(1)
+			.state({ v: color('"green"', { note: "type never changes" }) }),
+		on("text").state({ v: color('"green"', { tones: { color: "good" }, note: "text only" }) }),
+		on("number").state({ v: color("8", { tones: { color: "bad" }, note: "refused" }) }),
+		on("shape").state({ v: color('"green"'), c: compare("String gets 8", 'String gets "green"') }),
+		on("pegs").state({
+			c: compare("String gets 8", 'String gets "green"', { badNote: "wrong shape", goodNote: "fits" }),
+		}),
+		on("mistakes").state({ v: color('"green"', { tones: { color: "good" }, note: "mistakes caught early" }) }),
+	]),
 })
+
+const chef = (opts: Parameters<typeof vars>[1] = {}) => vars({ chef: '"Remy"' }, opts)
 
 const finalVariables = section("final-variables", {
 	transcript: `
@@ -197,7 +264,19 @@ const finalVariables = section("final-variables", {
 			on("comfort").focus("decl"),
 		],
 	},
+	component: diagram({ v: chef() }, [
+		on("final")
+			.nth(1)
+			.state({ v: chef({ label: "final", note: "locked" }) }),
+		on("reassign").state({ v: chef({ label: "final", tones: { chef: "warn" }, note: '= "Linguini"?' }) }),
+		on("error").state({ v: chef({ label: "final", tones: { chef: "bad" }, note: "error" }) }),
+		on("comfort").state({ v: chef({ label: "final" }) }),
+		on("still").state({ v: chef({ label: "final", tones: { chef: "good" }, note: "still Remy" }) }),
+	]),
 })
+
+const dude = (type: string, opts: Parameters<typeof vars>[1] = {}) =>
+	vars({ dude: '"Lebowski"' }, { label: type, ...opts })
 
 const inferredTypes = section("inferred-types", {
 	since: { version: 10, feature: "var", note: "Local variable type inference" },
@@ -224,6 +303,22 @@ const inferredTypes = section("inferred-types", {
 			on("explicitly").slots({ type: "explicit", bad: "hidden" }).focus.all().cursor("String"),
 		],
 	},
+	component: diagram({ order: ["v", "b"], v: dude("String") }, [
+		on("type")
+			.nth(1)
+			.state({ v: dude("?", { note: "Java works it out" }) }),
+		on("var")
+			.nth(1)
+			.state({ v: dude("var") }),
+		on("quotes").state({ v: dude("var", { tones: { dude: "on" }, note: "quotes → String" }) }),
+		on("String")
+			.nth(1)
+			.state({ v: dude("String", { tones: { dude: "good" } }) }),
+		on("delayed").state({
+			b: vars({ abide: "?" }, { label: "var", tones: { abide: "bad" }, note: "no value, no type" }),
+		}),
+		on("explicitly").state({ v: dude("String"), b: null }),
+	]),
 })
 
 export default chapter(

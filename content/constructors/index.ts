@@ -1,7 +1,51 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import {
+	arr,
+	chapter,
+	classCard,
+	diagram,
+	group,
+	kv,
+	line,
+	obj,
+	on,
+	output,
+	refs,
+	section,
+	slot,
+	stack,
+} from "@/lib/content"
 
 // Follows "Constructors" in Modern Java by Ethan McCue (https://javabook.mccue.dev/constructors, Apache-2.0).
 // Lesson text and examples are original.
+
+type RefsOpts = NonNullable<Parameters<typeof refs>[2]>
+type KvOpts = NonNullable<Parameters<typeof kv>[1]>
+
+/** bolt and its final fields; `wheels` only once it is declared */
+const finalBolt = (v: { name?: string; wheels?: number }, o: RefsOpts = {}) =>
+	refs(
+		{ bolt: "@r" },
+		{ r: obj("Robot", { "final name": v.name ?? '"Bolt"', ...(v.wheels ? { "final wheels": v.wheels } : {}) }) },
+		o,
+	)
+
+/** Battery levels the constructor refuses (red) or accepts (green) */
+const levels = (tones: Record<number, "on" | "good"> = {}, note?: string) =>
+	arr(["< 0", "0 … 100", "> 100"], {
+		indices: false,
+		tones: { 0: "bad", 2: "bad", ...tones },
+		...(note ? { note } : {}),
+	})
+
+/** The two constructors and what the short one does */
+const ctors = (short: string, o: KvOpts = {}) =>
+	kv(
+		[
+			["short", short],
+			["long", "check, set"],
+		],
+		o,
+	)
 
 const declaration = section("declaration", {
 	transcript: `
@@ -35,6 +79,28 @@ const declaration = section("declaration", {
 			on("printing").slots({ out: "shown" }).focus("print").sound("success"),
 		],
 	},
+	component: diagram({ a: classCard("Robot", ["boolean awake"]), b: null }, [
+		on("sets").state({ a: classCard("Robot", ["boolean awake"], { note: "sets up new objects" }) }),
+		on("declare").state({ a: classCard("Robot", ["boolean awake", "Robot() { }"], { note: "no return type" }) }),
+		on("starting").state({ a: classCard("Robot", ["boolean awake", "Robot() { awake = true; }"]) }),
+		on("new")
+			.nth(3)
+			.state({ b: refs({ bolt: "@r" }, { r: obj("Robot", { awake: "false" }) }, { tones: { r: "on" }, note: "new" }) }),
+		on("runs").state({
+			b: refs(
+				{ bolt: "@r" },
+				{ r: obj("Robot", { awake: "true" }) },
+				{ fieldTones: { "r.awake": "good" }, note: "constructor ran" },
+			),
+		}),
+		on("printing").state({
+			b: refs(
+				{ bolt: "@r" },
+				{ r: obj("Robot", { awake: "true" }) },
+				{ fieldTones: { "r.awake": "on" }, note: "prints true" },
+			),
+		}),
+	]),
 })
 
 const defaultConstructor = section("the-default-constructor", {
@@ -67,6 +133,30 @@ const defaultConstructor = section("the-default-constructor", {
 			on("making").focus("make").cursor("new"),
 		],
 	},
+	component: diagram({ a: classCard("Robot", ["boolean awake"]), b: null }, [
+		on("quietly").state({
+			a: classCard("Robot", ["boolean awake", "Robot() { }"], {
+				fieldTones: { "k.Robot() { }": "on" },
+				note: "added for you",
+			}),
+		}),
+		on("arguments").state({
+			a: classCard("Robot", ["boolean awake", "Robot() { }"], {
+				fieldTones: { "k.Robot() { }": "on" },
+				note: "no args, no code",
+			}),
+		}),
+		on("keeps").state({
+			b: refs(
+				{ bolt: "@r" },
+				{ r: obj("Robot", { awake: "false" }) },
+				{ fieldTones: { "r.awake": "on" }, note: "defaults" },
+			),
+		}),
+		on("gone").state({
+			a: classCard("Robot", ["boolean awake", "Robot() { }"], { fieldTones: { "k.Robot() { }": "bad" }, note: "gone" }),
+		}),
+	]),
 })
 
 const args = section("arguments", {
@@ -105,6 +195,37 @@ const args = section("arguments", {
 			on("compile").squiggle("new Robot()").sound("error"),
 		],
 	},
+	component: diagram({ a: classCard("Robot", ["String name", "Robot(String name)"]), b: null }, [
+		on("fill").state({ a: classCard("Robot", ["String name", "Robot(String name)"], { note: "caller picks" }) }),
+		on("share").state({
+			b: refs(
+				{ name: '"Bolt"', this: "@r" },
+				{ r: obj("Robot", { name: "null" }) },
+				{ tones: { name: "on" }, fieldTones: { "r.name": "on" } },
+			),
+		}),
+		on("dot").state({
+			b: refs(
+				{ name: '"Bolt"', this: "@r" },
+				{ r: obj("Robot", { name: "null" }) },
+				{ tones: { this: "on" }, fieldTones: { "r.name": "on" }, note: "this.name" },
+			),
+		}),
+		on("copies").state({
+			b: refs(
+				{ name: '"Bolt"', this: "@r" },
+				{ r: obj("Robot", { name: '"Bolt"' }) },
+				{ fieldTones: { "r.name": "good" }, note: "copied in" },
+			),
+		}),
+		on("pass").state({
+			b: refs({ name: '"Bolt"', this: "@r" }, { r: obj("Robot", { name: '"Bolt"' }) }, { note: 'new Robot("Bolt")' }),
+		}),
+		on("named").state({ b: refs({ bolt: "@r" }, { r: obj("Robot", { name: '"Bolt"' }) }, { tones: { r: "good" } }) }),
+		on("disappears").state({
+			a: classCard("Robot", ["String name", "Robot(String name)"], { note: "no Robot() now" }),
+		}),
+	]),
 })
 
 const finalFields = section("final-fields", {
@@ -141,6 +262,22 @@ const finalFields = section("final-fields", {
 			on("four").bright("= 4"),
 		],
 	},
+	component: diagram({ a: finalBolt({}) }, [
+		on("final")
+			.nth(1)
+			.state({ a: finalBolt({}, { fieldTones: { "r.final name": "on" }, note: "can't change" }) }),
+		on("insists").state({
+			a: finalBolt({}, { fieldTones: { "r.final name": "warn" }, note: "constructor must set it" }),
+		}),
+		on("Leave").state({
+			a: finalBolt({ name: "?" }, { fieldTones: { "r.final name": "bad" }, note: "won't compile" }),
+		}),
+		on("rename").state({ a: finalBolt({}, { fieldTones: { "r.final name": "bad" }, note: '= "Zap" is an error' }) }),
+		on("declare").state({ a: finalBolt({ wheels: 4 }, { fieldTones: { "r.final wheels": "good" } }) }),
+		on("four").state({
+			a: finalBolt({ wheels: 4 }, { fieldTones: { "r.final wheels": "good" }, note: "no constructor work" }),
+		}),
+	]),
 })
 
 const invariants = section("invariants", {
@@ -177,6 +314,21 @@ const invariants = section("invariants", {
 			on("invariant").focus.all().sound("success"),
 		],
 	},
+	component: diagram({ a: classCard("Robot", ["final int battery"]), b: null, c: null }, [
+		on("refuses").state({ b: levels() }),
+		on("Try").state({ b: levels({ 2: "on" }), c: refs({ r: "" }, {}, { note: "new Robot(150)" }) }),
+		on("crashes").state({ c: refs({ r: "" }, {}, { tones: { r: "bad" }, note: "no object" }) }),
+		on("exist")
+			.nth(2)
+			.state({
+				b: levels({ 1: "on" }),
+				c: refs({ r: "@o" }, { o: obj("Robot", { battery: 80 }) }, { tones: { o: "good" }, note: "sensible" }),
+			}),
+		on("final").state({
+			c: refs({ r: "@o" }, { o: obj("Robot", { battery: 80 }) }, { tones: { o: "good" }, note: "stays sensible" }),
+		}),
+		on("invariant").state({ b: levels({ 1: "good" }, "the invariant") }),
+	]),
 })
 
 const overloads = section("overloads", {
@@ -270,6 +422,17 @@ const delegation = section("delegation", {
 			on("statements").bright("this(name, 100)"),
 		],
 	},
+	component: diagram({ a: ctors("check, set") }, [
+		on("same").state({ a: ctors("check, set", { tones: { short: "warn", long: "warn" }, note: "same work" }) }),
+		on("drift").state({ a: ctors("check, set", { tones: { short: "bad", long: "bad" }, note: "copies drift" }) }),
+		on("delegate").state({ a: ctors("this(name, 100)", { tones: { short: "on" } }) }),
+		on("hands").state({ a: ctors("this(name, 100)", { tones: { short: "on", long: "on" }, note: "full battery" }) }),
+		on("exactly").state({ a: ctors("this(name, 100)", { tones: { long: "good" }, note: "one place" }) }),
+		on("very").state({ a: ctors("this(name, 100)", { tones: { short: "on" }, note: "had to be first" }) }),
+		on("statements").state({
+			a: ctors("this(name, 100)", { tones: { short: "good" }, note: "Java 25: code first" }),
+		}),
+	]),
 })
 
 export default chapter(

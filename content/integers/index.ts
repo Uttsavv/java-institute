@@ -1,4 +1,6 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, flow, group, kv, line, on, output, section, slot, stack, vars } from "@/lib/content"
+
+type ArrOpts = Parameters<typeof arr>[1]
 
 // Follows "Integers" in Modern Java by Ethan McCue (https://javabook.mccue.dev/integers, Apache-2.0).
 // Lesson text and examples are original.
@@ -54,6 +56,9 @@ const arithmetic = section("arithmetic", {
 	},
 })
 
+const PAIRS = { 0: "on", 1: "on", 2: "pick", 3: "pick", 4: "on", 5: "on" } as const
+const dots = (opts: ArrOpts = {}) => arr(["●", "●", "●", "●", "●", "●", "●"], { indices: false, ...opts })
+
 const division = section("division", {
 	transcript: `
 		Division is where integers get surprising.
@@ -78,7 +83,26 @@ const division = section("division", {
 			on("one").nth(2).slots({ o2: "shown" }).sound("success"),
 		],
 	},
+	component: diagram({ d: dots({ label: "7" }) }, [
+		on("two").state({ d: dots({ label: "7", tones: PAIRS, note: "pairs of 2" }) }),
+		on("half")
+			.nth(1)
+			.state({ d: dots({ label: "7", tones: PAIRS, note: "3½ ?" }) }),
+		on("half")
+			.nth(2)
+			.state({ d: dots({ label: "7", tones: { ...PAIRS, 6: "warn" }, under: { 6: "half" } }) }),
+		on("away")
+			.nth(1)
+			.state({ d: dots({ label: "7", tones: PAIRS, crossed: [6], note: "7 / 2 = 3" }) }),
+		on("percent").state({ d: dots({ label: "7", tones: { ...PAIRS, 6: "on" }, note: "7 % 2 = ?" }) }),
+		on("over").state({ d: dots({ label: "7", tones: { ...PAIRS, 6: "good" }, under: { 6: "left" } }) }),
+		on("one")
+			.nth(2)
+			.state({ d: dots({ label: "7", tones: { ...PAIRS, 6: "good" }, under: { 6: "left" }, note: "7 % 2 = 1" }) }),
+	]),
 })
+
+const ring = (opts: ArrOpts = {}) => arr([0, 1, 2], { indices: false, ...opts })
 
 const remainderCircle = section("going-in-circles", {
 	transcript: `
@@ -108,7 +132,41 @@ const remainderCircle = section("going-in-circles", {
 			on("Clock").focus.all(),
 		],
 	},
+	component: diagram({ order: ["c", "f"], c: ring() }, [
+		on("circle").state({ c: ring({ note: "round and round" }) }),
+		on("count").state({ c: ring({ ptr: { turn: 0 }, tones: { 0: "on" } }) }),
+		on("one").state({ c: ring({ ptr: { turn: 1 }, tones: { 1: "on" } }) }),
+		on("and").state({ c: ring({ ptr: { turn: 2 }, tones: { 2: "on" } }) }),
+		on("wrap").state({
+			c: ring({ ptr: { turn: 0 }, tones: { 0: "good" }, note: "back to 0" }),
+		}),
+		on("Add").state({ c: ring({ ptr: { turn: 0 } }), f: flow(["turn", "+ 1", "% 3"], { active: 1 }) }),
+		on("remainder")
+			.nth(2)
+			.state({ f: flow(["turn", "+ 1", "% 3"], { active: 2 }) }),
+		on("three").state({
+			c: arr([0, 1, 2, 3], {
+				indices: false,
+				ptr: { turn: 3 },
+				tones: { 3: "warn" },
+				note: "3 % 3 = 0",
+			}),
+		}),
+		on("nothing").state({
+			c: arr([0, 1, 2, 3], {
+				indices: false,
+				ptr: { turn: 0 },
+				crossed: [3],
+				tones: { 0: "good" },
+				note: "back to 0",
+			}),
+		}),
+		on("wraps").state({ c: ring({ ptr: { turn: 0 }, tones: { 0: "good" }, note: "back to 0" }) }),
+		on("Clock").state({ c: ring({ note: "clocks, turns, days" }), f: null }),
+	]),
 })
+
+const line5 = (opts: ArrOpts = {}) => arr([0, 1, 2, 3, 4, 5], { indices: false, ptr: { x: 3 }, ...opts })
 
 const comparison = section("comparison", {
 	transcript: `
@@ -142,6 +200,35 @@ const comparison = section("comparison", {
 			on("join").slots({ rangeExpr: "java" }).cursor("&&").sound("success"),
 		],
 	},
+	component: diagram({ order: ["x", "k", "n"], x: vars({ x: 3 }) }, [
+		on("signs").state({ k: kv([["x == 3", "?"]]) }),
+		on("equal")
+			.after("whether")
+			.state({ k: kv([["x == 3", "true"]], { tones: { "x == 3": "good" } }) }),
+		on("exclamation").state({
+			k: kv(
+				[
+					["x == 3", "true"],
+					["x != 3", "false"],
+				],
+				{ tones: { "x != 3": "on" } },
+			),
+		}),
+		on("less").state({
+			k: kv(
+				[
+					["x == 3", "true"],
+					["x != 3", "false"],
+					["x < 5", "true"],
+				],
+				{ tones: { "x < 5": "on" }, note: "answers are booleans" },
+			),
+		}),
+		on("between").state({ k: null, n: line5({ span: [1, 4] }) }),
+		on("allow").state({ n: line5({ span: [1, 4], note: "0 < x < 5 ✗" }) }),
+		on("side").state({ n: line5({ tones: { 0: "on" }, note: "0 < x" }) }),
+		on("join").state({ n: line5({ tones: { 0: "on", 5: "on" }, span: [1, 4], note: "0 < x && x < 5" }) }),
+	]),
 })
 
 const shorthands = section("shorthands", {
@@ -173,6 +260,9 @@ const shorthands = section("shorthands", {
 	},
 })
 
+const range = (opts: ArrOpts = {}) =>
+	arr(["min", "…", "0", "…", "max"], { indices: false, under: { 0: "-2.1B", 4: "+2.1B" }, ...opts })
+
 const limits = section("limits", {
 	transcript: `
 		Unlike numbers in math, an \`int\` has limits.
@@ -195,6 +285,14 @@ const limits = section("limits", {
 			on("wrong").squiggle("oneMore", { color: "red" }),
 		],
 	},
+	component: diagram({ n: range() }, [
+		on("limits").state({ n: range({ tones: { 0: "warn", 4: "warn" }, note: "int has ends" }) }),
+		on("negative").state({ n: range({ tones: { 0: "on" } }) }),
+		on("positive").state({ n: range({ tones: { 4: "on" } }) }),
+		on("top").state({ n: range({ ptr: { x: 4 }, tones: { 4: "on" }, note: "max + 1 ?" }) }),
+		on("wraps").state({ n: range({ ptr: { x: 0 }, trail: { x: [4] }, tones: { 0: "bad" }, note: "wraps to min" }) }),
+		on("error").state({ n: range({ ptr: { x: 0 }, trail: { x: [4] }, tones: { 0: "bad" }, note: "no error!" }) }),
+	]),
 })
 
 export default chapter(
