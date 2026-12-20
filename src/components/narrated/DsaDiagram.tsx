@@ -184,7 +184,49 @@ export interface ListsRow {
 	readonly note?: string
 }
 
+/** One line typed at a terminal prompt, with what it printed */
+export interface TermLine {
+	readonly cmd: string
+	/** Printed output, one string per line */
+	readonly out?: readonly string[]
+	/** Folder shown in the prompt before this command (default: the row's cwd) */
+	readonly cwd?: string
+	readonly tone?: Tone
+}
+
+/** A terminal window: a title bar, prompts, commands and their output */
+export interface TermRow {
+	readonly kind: "term"
+	readonly label?: string
+	readonly lines: readonly TermLine[]
+	/** Folder shown in the waiting prompt at the bottom */
+	readonly cwd?: string
+	/** Show a blinking cursor at an empty prompt after the last line (default true) */
+	readonly prompt?: boolean
+	readonly note?: string
+}
+
+/** One file or folder in a folder tree */
+export interface FileEntry {
+	readonly name: string
+	readonly depth: number
+	readonly dir: boolean
+}
+
+/** A folder tree, with a "you are here" marker */
+export interface FilesRow {
+	readonly kind: "files"
+	readonly label?: string
+	readonly entries: readonly FileEntry[]
+	/** Name of the folder you are in */
+	readonly here?: string
+	readonly tones?: Readonly<Record<string, Tone>>
+	readonly note?: string
+}
+
 export type DiagramRow =
+	| TermRow
+	| FilesRow
 	| ArrayRow
 	| StackRow
 	| MapRow
@@ -1230,8 +1272,194 @@ function ListsView({ row }: { row: ListsRow }) {
 	)
 }
 
+const TERM_BG = "color-mix(in srgb, var(--color-surface) 70%, black)"
+
+function TermView({ row }: { row: TermRow }) {
+	const cwd = row.cwd ?? "~"
+	const promptFor = (dir: string) => (
+		<span style={{ color: "var(--color-success-bright)" }}>
+			{dir}
+			<span className="text-fg-subtle"> $ </span>
+		</span>
+	)
+	return (
+		<div className="flex items-center gap-3" style={wrapRow}>
+			<Label text={row.label} />
+			<div
+				style={{
+					minWidth: "17em",
+					border: "1.5px solid var(--color-line-strong)",
+					borderRadius: "0.5em",
+					overflow: "hidden",
+					background: TERM_BG,
+				}}
+			>
+				<div
+					className="flex items-center"
+					style={{
+						gap: "0.35em",
+						padding: "0.35em 0.6em",
+						borderBottom: "1.5px solid var(--color-line-subtle)",
+						background: "var(--color-surface)",
+					}}
+				>
+					{["var(--color-danger)", "var(--color-warning)", "var(--color-success-bright)"].map((c) => (
+						<span
+							key={c}
+							style={{ width: "0.6em", height: "0.6em", borderRadius: "50%", background: c, opacity: 0.8 }}
+						/>
+					))}
+					<span className="text-fg-subtle" style={{ fontSize: "0.7em", marginLeft: "0.6em" }}>
+						Terminal
+					</span>
+				</div>
+				<div style={{ padding: "0.55em 0.8em", fontSize: "0.85em", lineHeight: 1.5, whiteSpace: "pre" }}>
+					<AnimatePresence initial={false}>
+						{row.lines.map((l, i) => (
+							<motion.div
+								key={`${i}:${l.cmd}`}
+								initial={{ opacity: 0, y: 4 }}
+								animate={{ opacity: 1, y: 0 }}
+								exit={{ opacity: 0 }}
+								transition={spring}
+							>
+								<div>
+									{promptFor(l.cwd ?? cwd)}
+									<span style={{ color: l.tone ? toneStyle[l.tone].border : "var(--color-fg)" }}>{l.cmd}</span>
+								</div>
+								{l.out?.map((o, j) => (
+									<motion.div
+										key={j}
+										initial={{ opacity: 0 }}
+										animate={{ opacity: 1 }}
+										transition={{ duration: 0.25, delay: 0.15 + j * 0.08 }}
+										{...(l.tone ? { style: { color: toneStyle[l.tone].border } } : { className: "text-fg-muted" })}
+									>
+										{o}
+									</motion.div>
+								))}
+							</motion.div>
+						))}
+					</AnimatePresence>
+					{row.prompt !== false && (
+						<div>
+							{promptFor(cwd)}
+							<motion.span
+								animate={{ opacity: [1, 1, 0, 0] }}
+								transition={{ duration: 1, repeat: Number.POSITIVE_INFINITY, times: [0, 0.5, 0.5, 1] }}
+								style={{
+									display: "inline-block",
+									width: "0.55em",
+									height: "1.05em",
+									verticalAlign: "text-bottom",
+									background: "var(--color-fg-muted)",
+								}}
+							/>
+						</div>
+					)}
+				</div>
+			</div>
+			<Note text={row.note} />
+		</div>
+	)
+}
+
+function FolderIcon({ open }: { open: boolean }) {
+	return (
+		<svg viewBox="0 0 16 12" style={{ width: "1.05em", height: "0.8em", flexShrink: 0 }} aria-hidden>
+			<path
+				d="M1 2.2 Q1 1 2.2 1 H6 L7.4 2.6 H13.8 Q15 2.6 15 3.8 V9.8 Q15 11 13.8 11 H2.2 Q1 11 1 9.8 Z"
+				fill={open ? "color-mix(in srgb, var(--color-info) 30%, transparent)" : "transparent"}
+				stroke="var(--color-info)"
+				strokeWidth="1.2"
+			/>
+		</svg>
+	)
+}
+
+function FileIcon() {
+	return (
+		<svg viewBox="0 0 12 14" style={{ width: "0.8em", height: "0.9em", flexShrink: 0 }} aria-hidden>
+			<path d="M1.5 1 H7.5 L10.5 4 V13 H1.5 Z" fill="transparent" stroke="var(--color-fg-subtle)" strokeWidth="1.1" />
+		</svg>
+	)
+}
+
+function FilesView({ row }: { row: FilesRow }) {
+	return (
+		<div className="flex items-center gap-3" style={wrapRow}>
+			<Label text={row.label} />
+			<div className="flex flex-col" style={{ gap: "0.15em" }}>
+				<AnimatePresence initial={false}>
+					{row.entries.map((e) => {
+						const tone = row.tones?.[e.name]
+						const here = row.here === e.name
+						const s = tone ? toneStyle[tone] : here ? toneStyle.on : undefined
+						return (
+							<motion.div
+								key={`${e.depth}:${e.name}`}
+								layout="position"
+								initial={{ opacity: 0, x: -8 }}
+								animate={{ opacity: 1, x: 0 }}
+								exit={{ opacity: 0 }}
+								transition={spring}
+								className="flex items-center"
+								style={{ gap: "0.5em", paddingLeft: `${e.depth * 1.3}em`, whiteSpace: "nowrap" }}
+							>
+								<motion.div
+									className="flex items-center"
+									animate={{
+										backgroundColor: s ? s.bg : "rgba(0,0,0,0)",
+										borderColor: s ? s.border : "rgba(0,0,0,0)",
+									}}
+									transition={spring}
+									style={{ gap: "0.4em", padding: "0.1em 0.45em", borderWidth: 1.5, fontSize: "0.85em" }}
+								>
+									{e.name.startsWith("(") ? null : e.dir ? <FolderIcon open={here} /> : <FileIcon />}
+									<span
+										style={{
+											color: e.dir
+												? "var(--color-fg)"
+												: e.name.startsWith("(")
+													? "var(--color-fg-faint)"
+													: "var(--color-fg-muted)",
+											fontStyle: e.name.startsWith("(") ? "italic" : undefined,
+										}}
+									>
+										{e.name}
+									</span>
+								</motion.div>
+								<AnimatePresence>
+									{here && (
+										<motion.span
+											key="here"
+											layoutId="files-here"
+											initial={{ opacity: 0 }}
+											animate={{ opacity: 1 }}
+											exit={{ opacity: 0 }}
+											transition={spring}
+											style={{ fontSize: "0.7em", color: "var(--color-info)" }}
+										>
+											← you are here
+										</motion.span>
+									)}
+								</AnimatePresence>
+							</motion.div>
+						)
+					})}
+				</AnimatePresence>
+			</div>
+			<Note text={row.note} />
+		</div>
+	)
+}
+
 function RowView({ row }: { row: DiagramRow }) {
 	switch (row.kind) {
+		case "term":
+			return <TermView row={row} />
+		case "files":
+			return <FilesView row={row} />
 		case "array":
 			return <ArrayView row={row} />
 		case "stack":

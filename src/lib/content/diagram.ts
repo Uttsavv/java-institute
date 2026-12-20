@@ -18,6 +18,7 @@ import type {
 	ArrayRow,
 	CompareRow,
 	FamilyRow,
+	FilesRow,
 	FlowRow,
 	GraphNode,
 	GraphRow,
@@ -25,6 +26,8 @@ import type {
 	ListsRow,
 	MapRow,
 	StackRow,
+	TermLine,
+	TermRow,
 	VarsRow,
 } from "@/components/narrated/DsaDiagram"
 
@@ -112,6 +115,31 @@ export const graph = (
 export const adjList = (rows: ListsRow["rows"], opts: Omit<ListsRow, "kind" | "rows"> = {}): ListsRow => ({
 	kind: "lists",
 	rows,
+	...opts,
+})
+
+/**
+ * A terminal window. Lines are `"$ ls"`-free commands with optional output:
+ * `term([{ cmd: "ls", out: ["Desktop  Documents"] }], { cwd: "~" })`.
+ */
+export const term = (lines: readonly TermLine[], opts: Omit<TermRow, "kind" | "lines"> = {}): TermRow => ({
+	kind: "term",
+	lines,
+	...opts,
+})
+
+/**
+ * A folder tree from indented names; a trailing "/" marks a folder:
+ * `files(["~/", "  Desktop/", "  notes.txt"], { here: "Desktop" })`. Names drop the "/".
+ */
+export const files = (paths: readonly string[], opts: Omit<FilesRow, "kind" | "entries"> = {}): FilesRow => ({
+	kind: "files",
+	entries: paths.map((p) => {
+		const depth = Math.floor((p.length - p.trimStart().length) / 2)
+		const name = p.trim()
+		const dir = name.endsWith("/")
+		return { name: dir ? name.slice(0, -1) : name, depth, dir }
+	}),
 	...opts,
 })
 
