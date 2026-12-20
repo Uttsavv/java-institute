@@ -1,8 +1,9 @@
 /**
- * Static preview build: a client-only single-page app with relative URLs, for hosting the course
+ * Static build: a client-only single-page app with relative URLs, for hosting the course
  * as plain files. Output goes to dist-spa/.
  *
- * - `bun run build:spa` (Vercel, any normal static host): narration streams from its plain URL.
+ * - `bun run build:spa` (Vercel, any static host that serves it at / and rewrites unknown paths to
+ *   index.html, see vercel.json): narration streams from its plain URL and lesson URLs are real.
  * - `bun run build:artifact` sets VITE_BLOB_AUDIO=1: narration is fetched and played from blob: URLs,
  *   for sandboxed hosts (the Claude artifact host) whose content policy only allows blob: media.
  */
@@ -25,14 +26,24 @@ function inlineFont(): Plugin {
 	}
 }
 
+const isArtifact = ["1", "true"].includes(process.env.VITE_BLOB_AUDIO ?? "")
+
+/** Resolve relative URLs from the site root, so they also work on /chapters/<id>. */
+function rootBase(): Plugin {
+	return {
+		name: "root-base",
+		transformIndexHtml: () => [{ tag: "base", attrs: { href: "/" }, injectTo: "head-prepend" }],
+	}
+}
+
 export default defineConfig({
 	base: "./",
 	define: {
 		"import.meta.env.VITE_SPA": "true",
-		"import.meta.env.VITE_BLOB_AUDIO": JSON.stringify(["1", "true"].includes(process.env.VITE_BLOB_AUDIO ?? "")),
+		"import.meta.env.VITE_BLOB_AUDIO": JSON.stringify(isArtifact),
 	},
 	resolve: { tsconfigPaths: true },
-	plugins: [inlineFont(), tailwindcss(), viteReact()],
+	plugins: [inlineFont(), tailwindcss(), viteReact(), ...(isArtifact ? [] : [rootBase()])],
 	build: {
 		outDir: "dist-spa",
 		emptyOutDir: true,
