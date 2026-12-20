@@ -1,4 +1,4 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { chapter, diagram, family, group, line, on, output, section, slot, stack, vars } from "@/lib/content"
 
 // Follows "Global Fields" in Modern Java by Ethan McCue (https://javabook.mccue.dev/global_fields, Apache-2.0).
 // Lesson text and examples are original.
@@ -36,6 +36,26 @@ const globals = section("global-fields", {
 			on("fib").sound("derp"),
 		],
 	},
+	component: diagram({ a: family("Main.java", ["visits", "main()"]), b: null }, [
+		on("own").state({ a: family("Main.java", ["visits", "main()"], { lit: ["visits"], note: "top of the file" }) }),
+		on("global")
+			.nth(1)
+			.state({ a: family("Main.java", ["visits", "main()"], { lit: ["visits", "main()"], note: "everyone sees it" }) }),
+		on("prints")
+			.nth(1)
+			.state({ b: vars({ visits: 0 }) }),
+		on("adds").state({ b: vars({ visits: 1 }, { prev: { visits: 0 }, tones: { visits: "good" } }) }),
+		on("again").state({ b: vars({ visits: 1 }, { note: "prints 1" }) }),
+		on("tied").state({
+			a: family("Main.java", ["visits", "main()", "other()"], {
+				lit: ["visits", "main()", "other()"],
+				note: "any method",
+			}),
+		}),
+		on("fib").state({
+			a: family("Main.java", ["visits", "main()", "other()"], { lit: ["visits"], note: "a slight fib" }),
+		}),
+	]),
 })
 
 const defaultsAndFinal = section("defaults-final-and-types", {

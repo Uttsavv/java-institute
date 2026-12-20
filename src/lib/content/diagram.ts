@@ -13,6 +13,9 @@
  * Graphs: `graph([0, 1, 2], [[0, 1], [1, 2]], { tones: { 0: "on" }, badges: { 1: "✓" } })`. Nodes and
  * edges stay put between steps; tones, tags, badges and hidden edges change smoothly. Put a row next
  * to the one before it with `beside: ["b"]` in the diagram state.
+ *
+ * References: `refs({ a: "@rex", n: 3, b: null }, { rex: obj("Dog", { name: '"Rex"' }) })`. A var
+ * written "@id" points at that object, `null` points at a null end, anything else is a plain value.
  */
 import type {
 	ArrayRow,
@@ -25,6 +28,9 @@ import type {
 	GridRow,
 	ListsRow,
 	MapRow,
+	RefObject,
+	RefsRow,
+	RefVar,
 	StackRow,
 	TermLine,
 	TermRow,
@@ -142,6 +148,49 @@ export const files = (paths: readonly string[], opts: Omit<FilesRow, "kind" | "e
 	}),
 	...opts,
 })
+
+/**
+ * An object card for `refs`: its type and its fields (`{ name: '"Rex"' }`; an empty key shows the value
+ * alone). A list of lines (`["String name", "int height"]`) draws a class card with declarations.
+ */
+export const obj = (
+	title: string,
+	fields: Readonly<Record<string, string | number>> | readonly string[] = {},
+): { readonly title: string; readonly fields: Readonly<Record<string, string | number>> } => ({
+	title,
+	fields: Array.isArray(fields)
+		? Object.fromEntries(fields.map((f) => [f, ""]))
+		: (fields as Record<string, string | number>),
+})
+
+/**
+ * Variables (left) with arrows to objects (right). A var value "@id" refers to object `id`, `null` is
+ * a null reference, a number or other text is a primitive in the box. Options: `tones` (by var
+ * name or object id), `fieldTones` ("id.field"), `crossed` (var names), `note`, `label`.
+ */
+export const refs = (
+	vars: Readonly<Record<string, string | number | null>>,
+	objects: Readonly<Record<string, ReturnType<typeof obj>>> = {},
+	opts: Omit<RefsRow, "kind" | "vars" | "objects"> = {},
+): RefsRow => ({
+	kind: "refs",
+	vars: Object.entries(vars).map(([name, v]): RefVar => {
+		if (v === null) return { name, to: null }
+		if (typeof v === "string" && v.startsWith("@")) return { name, to: v.slice(1) }
+		return v === "" ? { name } : { name, value: v }
+	}),
+	objects: Object.entries(objects).map(
+		([id, o]): RefObject => ({ id, title: o.title, fields: Object.entries(o.fields) }),
+	),
+	...opts,
+})
+
+/** A class drawn as a blueprint card in a `refs` row: `class Robot` with its declarations, no variables */
+export const classCard = (
+	name: string,
+	lines: readonly string[] = [],
+	opts: Omit<RefsRow, "kind" | "vars" | "objects"> = {},
+): RefsRow => refs({}, { k: obj(`class ${name}`, lines) }, { ...opts, tones: { k: "pick", ...opts.tones } })
 
 /** Build a step-driven DsaDiagram component definition */
 export const diagram = <F>(base: Record<string, unknown>, flow: F) => ({ name: "DsaDiagram", base, flow })

@@ -1,7 +1,24 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import {
+	arr,
+	chapter,
+	classCard,
+	compare,
+	diagram,
+	group,
+	line,
+	on,
+	output,
+	section,
+	slot,
+	stack,
+	vars,
+} from "@/lib/content"
 
 // Follows "Enums" in Modern Java by Ethan McCue (https://javabook.mccue.dev/enums, Apache-2.0).
 // Lesson text and examples are original.
+
+/** The three Weather variants */
+const weather = (o: Parameters<typeof arr>[1] = {}) => arr(["SUNNY", "CLOUDY", "RAINY"], { indices: false, ...o })
 
 const declaration = section("enum-declaration", {
 	transcript: `
@@ -34,6 +51,34 @@ const declaration = section("enum-declaration", {
 			on("underscores").slots({ v4: "shown" }).focus("v4").cursor("EXTRA_LARGE"),
 		],
 	},
+	component: diagram({ a: weather({ tones: { 0: "dim", 1: "dim", 2: "dim" }, note: "a fixed list" }) }, [
+		on("sunny").state({ a: weather({ tones: { 0: "on", 1: "dim", 2: "dim" } }) }),
+		on("rainy").state({ a: weather({ tones: { 0: "on", 1: "on", 2: "on" } }) }),
+		on("nothing").state({ a: weather({ tones: { 0: "on", 1: "on", 2: "on" }, note: "nothing else" }) }),
+		on("enums")
+			.nth(1)
+			.state({ a: weather({ label: "enum\nWeather" }) }),
+		on("variant").state({
+			a: weather({ label: "enum\nWeather", tones: { 0: "good", 1: "good", 2: "good" }, note: "variants" }),
+		}),
+		on("class").state({
+			a: arr(["SMALL", "MEDIUM", "LARGE"], { label: "Coffee\nSize", indices: false, note: "like a class" }),
+		}),
+		on("capitals").state({
+			a: arr(["SMALL", "MEDIUM", "LARGE"], {
+				label: "Coffee\nSize",
+				indices: false,
+				tones: { 0: "on", 1: "on", 2: "on" },
+			}),
+		}),
+		on("underscores").state({
+			a: arr(["SMALL", "MEDIUM", "LARGE", "EXTRA_LARGE"], {
+				label: "Coffee\nSize",
+				indices: false,
+				tones: { 3: "good" },
+			}),
+		}),
+	]),
 })
 
 const usage = section("using-enums", {
@@ -62,6 +107,16 @@ const usage = section("using-enums", {
 			on("field").slots({ field: "shown" }).focus("cls", "f", "clsEnd").cursor("Weather forecast"),
 		],
 	},
+	component: diagram({ a: weather({ label: "Weather" }), b: null, c: null }, [
+		on("type").state({ b: vars({ today: "?" }, { label: "Weather" }) }),
+		on("dot").state({
+			a: weather({ label: "Weather", tones: { 2: "on" } }),
+			b: vars({ today: "RAINY" }, { label: "Weather", tones: { today: "on" } }),
+		}),
+		on("print").state({ b: vars({ today: "RAINY" }, { label: "Weather", note: "prints RAINY" }) }),
+		on("class").state({ c: classCard("Trip", ["Weather forecast"]) }),
+		on("field").state({ c: classCard("Trip", ["Weather forecast"], { note: "an enum field" }) }),
+	]),
 })
 
 const equality = section("enum-equality", {
@@ -118,6 +173,28 @@ const vsBoolean = section("enums-and-booleans", {
 			on("cost").focus("decl"),
 		],
 	},
+	component: diagram({ a: arr(["true", "false"], { label: "boolean", indices: false }), b: null, c: null }, [
+		on("true")
+			.nth(1)
+			.state({
+				a: arr(["true", "false"], {
+					label: "boolean",
+					indices: false,
+					tones: { 0: "on", 1: "on" },
+					note: "exactly two",
+				}),
+			}),
+		on("names").state({ b: weather({ label: "enum", note: "your names" }) }),
+		on("two")
+			.nth(2)
+			.state({ b: weather({ label: "enum", tones: { 0: "on", 1: "on", 2: "on" }, note: "more than two" }) }),
+		on("reads").state({ b: arr(["LOCKED", "UNLOCKED"], { label: "Lock", indices: false }) }),
+		on("LOCKED")
+			.nth(1)
+			.state({ b: arr(["LOCKED", "UNLOCKED"], { label: "Lock", indices: false, tones: { 0: "on" } }) }),
+		on("says").state({ c: compare("locked = true", "Lock.LOCKED", { goodNote: "says more" }) }),
+		on("cost").state({ b: arr(["LOCKED", "UNLOCKED"], { label: "Lock", indices: false, note: "a bit more code" }) }),
+	]),
 })
 
 export default chapter(

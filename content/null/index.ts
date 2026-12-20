@@ -1,4 +1,4 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { chapter, diagram, group, kv, line, obj, on, output, refs, section, slot, stack } from "@/lib/content"
 
 // Follows "null" in Modern Java by Ethan McCue (https://javabook.mccue.dev/null, Apache-2.0).
 // Lesson text and examples are original.
@@ -29,6 +29,18 @@ const nullIntro = section("what-is-null", {
 			on("compile").slots({ err: "shown" }).squiggle("null", { nth: 4, color: "red" }).sound("error"),
 		],
 	},
+	component: diagram({ a: refs({ nickname: "" }), b: null }, [
+		on("null")
+			.nth(1)
+			.state({ a: refs({ nickname: null }, {}, { tones: { nickname: "on" }, note: "no value here" }) }),
+		on("strings").state({ a: refs({ nickname: null, scores: null }, {}, { note: "String, int[]" }) }),
+		on("Print").state({
+			a: refs({ nickname: null, scores: null }, {}, { tones: { nickname: "on" }, note: "prints null" }),
+		}),
+		on("exception").state({ b: refs({ age: "null" }, {}, { tones: { age: "warn" }, note: "an int?" }) }),
+		on("compile").state({ b: refs({ age: "null" }, {}, { tones: { age: "bad" }, note: "won't compile" }) }),
+		on("real").state({ b: refs({ age: "null" }, {}, { tones: { age: "bad" }, note: "an int can't hold null" }) }),
+	]),
 })
 
 const nullMeanings = section("null-absent-or-unknown", {
@@ -58,7 +70,35 @@ const nullMeanings = section("null-absent-or-unknown", {
 			on("fill").slots({ ask: "shown" }).focus("ask").sound("pop"),
 		],
 	},
+	component: diagram({ a: refs({ first: "@f" }, { f: obj("String", { "": '"Biscuit"' }) }), b: null }, [
+		on("absence").state({
+			a: refs(
+				{ first: "@f", middle: null },
+				{ f: obj("String", { "": '"Biscuit"' }) },
+				{
+					tones: { middle: "dim" },
+					note: "absent",
+				},
+			),
+		}),
+		on("unknown")
+			.nth(1)
+			.state({ b: refs({ city: null }, {}, { tones: { city: "warn" }, note: "not known yet" }) }),
+		on("allowed").state({ b: refs({ city: null }, {}, { tones: { city: "warn" }, note: "usable while null" }) }),
+		on("fill").state({
+			b: refs({ city: "@c" }, { c: obj("String", { "": '"Oslo"' }) }, { tones: { city: "good" }, note: "filled in" }),
+		}),
+	]),
 })
+
+const greetings = (o: Parameters<typeof kv>[1] = {}) =>
+	kv(
+		[
+			["null", "Hi first"],
+			["else", "Hi first middle"],
+		],
+		o,
+	)
 
 const checking = section("checking-for-null", {
 	transcript: `
@@ -90,6 +130,19 @@ const checking = section("checking-for-null", {
 			on("Pass").slots({ c2: "shown", o2: "shown" }).focus("c2").sound("pop"),
 		],
 	},
+	component: diagram({ a: refs({ middle: null }, {}, { note: "might be null" }), b: null }, [
+		on("Compare").state({ a: refs({ middle: null }, {}, { tones: { middle: "on" }, note: "== null?" }) }),
+		on("skips").state({ b: greetings({ tones: { null: "on" } }) }),
+		on("Otherwise").state({ b: greetings({ tones: { else: "on" } }) }),
+		on("Call").state({
+			a: refs({ middle: "@m" }, { m: obj("String", { "": '"Von"' }) }, { tones: { middle: "good" } }),
+			b: greetings({ tones: { else: "good" } }),
+		}),
+		on("Pass").state({
+			a: refs({ middle: null }, {}, { tones: { middle: "warn" }, note: "null" }),
+			b: greetings({ tones: { null: "good" } }),
+		}),
+	]),
 })
 
 const npe = section("null-pointer-exception", {
@@ -119,6 +172,24 @@ const npe = section("null-pointer-exception", {
 			on("bug").focus("decl"),
 		],
 	},
+	component: diagram({ a: refs({ word: null }), b: null }, [
+		on("Asking").state({ a: refs({ word: null }, {}, { tones: { word: "on" }, note: "word.length()?" }) }),
+		on("crashes").state({ a: refs({ word: null }, {}, { tones: { word: "bad" }, crossed: ["word"], note: "crash!" }) }),
+		on("NullPointerException").state({
+			a: refs({ word: null }, {}, { tones: { word: "bad" }, crossed: ["word"], note: "NullPointerException" }),
+		}),
+		on("tried").state({ b: kv([["call", "length()"]], { tones: { call: "on" } }) }),
+		on("which").state({
+			b: kv(
+				[
+					["call", "length()"],
+					["null", "word"],
+				],
+				{ tones: { null: "bad" } },
+			),
+		}),
+		on("bug").state({ a: refs({ word: null }, {}, { tones: { word: "warn" }, note: "the bug" }) }),
+	]),
 })
 
 export default chapter(

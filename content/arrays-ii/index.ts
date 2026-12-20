@@ -1,4 +1,4 @@
-import { chapter, group, line, on, output, section, slot, stack } from "@/lib/content"
+import { arr, chapter, diagram, group, kv, line, on, output, section, slot, stack } from "@/lib/content"
 
 // Follows "Arrays II" in Modern Java by Ethan McCue (https://javabook.mccue.dev/arrays_ii, Apache-2.0).
 // Lesson text and examples are original.
@@ -31,6 +31,23 @@ const sizedArrays = section("arrays-sized-by-need", {
 	},
 })
 
+/** Array type → what a new one is full of, the first n types; `over` replaces some values */
+const defaultsOf = (n: number, over: Record<string, string> = {}, o: Parameters<typeof kv>[1] = {}) =>
+	kv(
+		(
+			[
+				["int[]", "all 0"],
+				["double[]", "all 0.0"],
+				["boolean[]", "all false"],
+				["String[]", "all null"],
+				["Integer[]", "all null"],
+			] as const
+		)
+			.slice(0, n)
+			.map(([k, v]) => [k, over[k] ?? v] as const),
+		o,
+	)
+
 const defaults = section("array-default-values", {
 	transcript: `
 		Before you put anything in, every element already has a default value, and it depends on the type.
@@ -59,6 +76,19 @@ const defaults = section("array-default-values", {
 			on("nulls").sound("pop"),
 		],
 	},
+	component: diagram({ a: defaultsOf(1, { "int[]": "all ?" }) }, [
+		on("default").state({ a: defaultsOf(1, { "int[]": "all ?" }, { tones: { "int[]": "on" }, note: "already set" }) }),
+		on("Numbers").state({ a: defaultsOf(1, {}, { tones: { "int[]": "good" } }) }),
+		on("double").state({ a: defaultsOf(2, {}, { tones: { "double[]": "good" } }) }),
+		on("false").state({ a: defaultsOf(3, {}, { tones: { "boolean[]": "good" } }) }),
+		on("null")
+			.nth(1)
+			.state({ a: defaultsOf(4, {}, { tones: { "String[]": "on" } }) }),
+		on("Integer")
+			.nth(1)
+			.state({ a: defaultsOf(5, {}, { tones: { "Integer[]": "warn" } }) }),
+		on("nulls").state({ a: defaultsOf(5, {}, { tones: { "Integer[]": "on" }, note: "not zeros" }) }),
+	]),
 })
 
 const populating = section("populating-arrays", {
@@ -91,6 +121,18 @@ const populating = section("populating-arrays", {
 			on("pattern").focus.all(),
 		],
 	},
+	component: diagram({ a: arr([0, 0, 0, 0, 0], { label: "tens", note: "all 0" }) }, [
+		on("fill").state({ a: arr([0, 0, 0, 0, 0], { label: "tens", note: "fill it yourself" }) }),
+		on("from").state({ a: arr([0, 0, 0, 0, 0], { label: "tens", ptr: { i: 0 }, tones: { 0: "on" } }) }),
+		on("assign").state({ a: arr([0, 0, 0, 0, 0], { label: "tens", ptr: { i: 0 }, tones: { 0: "good" } }) }),
+		on("times").state({
+			a: arr([0, 10, 0, 0, 0], { label: "tens", ptr: { i: 1 }, tones: { 1: "good" }, note: "i * 10" }),
+		}),
+		on("holds").state({ a: arr([0, 10, 20, 0, 0], { label: "tens", ptr: { i: 2 }, tones: { 2: "good" } }) }),
+		on("twenty").state({ a: arr([0, 10, 20, 30, 0], { label: "tens", ptr: { i: 3 }, tones: { 3: "good" } }) }),
+		on("forty").state({ a: arr([0, 10, 20, 30, 40], { label: "tens", ptr: { i: 4 }, tones: { 4: "good" } }) }),
+		on("pattern").state({ a: arr([0, 10, 20, 30, 40], { label: "tens", note: "size, then loop" }) }),
+	]),
 })
 
 export default chapter(
